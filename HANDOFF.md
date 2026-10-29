@@ -59,6 +59,6 @@ mentor/ui/{cards,chat,sidebar,theme}.py tests/{test_chat,test_llm_context,test_l
 - A keyed `st.container(key=…)` IS the `stVerticalBlock` — style it directly, not via a descendant selector.
 - Do NOT run `ruff format` repo-wide without checking the diff.
 
-## Next: Stage 5 — File upload + writing assistant (spec in PLAN.md 5)
+## Next: Stage 5 — File upload + writing assistant (spec in PLAN.md 5; follow PLAN.md "Token budget rules")
 Then 5b (live grammar check), 6 (reference search), 6b (Writing Gym), 7 (storage backend), 7b (accounts/hosting/admin),
 8 (tests + deploy). All new UI strings en + vi.
