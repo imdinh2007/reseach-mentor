@@ -26,7 +26,7 @@ class MissingAPIKeyError(ConfigError):
 @dataclass(frozen=True)
 class LLMConfig:
     base_url: str = "https://api.deepseek.com"
-    model: str = "deepseek-chat"
+    model: str = "deepseek-flash"
     api_key_env: str = "DEEPSEEK_API_KEY"
     timeout_seconds: int = 60
     max_retries: int = 3

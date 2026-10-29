@@ -38,7 +38,7 @@ Edit `config.toml`. Missing values use the defaults shown below.
 | Section | Key | Default | Purpose |
 |---|---|---:|---|
 | `llm` | `base_url` | `https://api.deepseek.com` | OpenAI-compatible API endpoint |
-| `llm` | `model` | `deepseek-chat` | Model name; check DeepSeek docs for current names |
+| `llm` | `model` | `deepseek-flash` | API alias served by DeepSeek-V4.1-Flash-1017 (Oct 2026) |
 | `llm` | `api_key_env` | `DEEPSEEK_API_KEY` | Environment variable containing the key |
 | `llm` | `timeout_seconds` | `60` | Request timeout |
 | `llm` | `max_retries` | `3` | Retry count for later API calls |

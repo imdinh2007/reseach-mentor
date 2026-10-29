@@ -84,4 +84,5 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
 ## Leftovers
 - S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);
   sidebar brand has ~90px empty space above it. Target: left-aligned single-line rows ~40px, 4px gap.
-- S1: DeepSeek model name `deepseek-chat` in config.toml is unverified against current DeepSeek docs — confirm in stage 2.
+- ~~S1: verify DeepSeek model name~~ — resolved S2: `deepseek-chat` retired; now `deepseek-flash` (alias served by
+  DeepSeek-V4.1-Flash-1017, per api-docs.deepseek.com, Oct 2026). Not yet exercised against the live API (no key in tests).

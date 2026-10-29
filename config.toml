@@ -1,7 +1,7 @@
 [llm]
 base_url = "https://api.deepseek.com"
-# Check DeepSeek docs for current model names.
-model = "deepseek-chat"
+# API alias; served by DeepSeek-V4.1-Flash-1017 (Oct 2026)
+model = "deepseek-flash"
 api_key_env = "DEEPSEEK_API_KEY"
 timeout_seconds = 60
 max_retries = 3

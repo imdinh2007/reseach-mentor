@@ -22,7 +22,7 @@ def write_config(tmp_path: Path, text: str) -> Path:
 def test_defaults_load_from_project_config() -> None:
     cfg = load_config()
     assert cfg == load_config(DEFAULT_CONFIG_PATH)
-    assert cfg.llm.model == "deepseek-chat"
+    assert cfg.llm.model == "deepseek-flash"
     assert cfg.llm.timeout_seconds == 60
     assert cfg.scholar.timeout_seconds == 20
 

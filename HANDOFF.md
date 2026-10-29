@@ -1,43 +1,52 @@
-# HANDOFF — after Stage 1 (setup & config)
+# HANDOFF — after Stage 2 (LLM client)
 
 Read `PLAN.md` (design, tree, stage AC, Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, high, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
 sol (`gpt-6.1-sol`, high, read-only) reviews → max 2 fix loops → commit `stage N: …` → update this file → **stop**.
 Invoke via `codex exec -m <slug> -c model_reasoning_effort='"high"' -s workspace-write|read-only --skip-git-repo-check -o out.md - < prompt.md`.
+Stage new files with `git add -N` before sol reviews (read-only sandbox can't).
 
-## Done (Stage 1 — sol: APPROVE after 2 fix loops)
-- Scaffold, `config.toml` + validated loader, 8 stages, data models with JSON round-trip, themed Streamlit shell
-  (sidebar, header, progress ring + stats, stage bars, project summary, key-missing card, placeholders), README.
-- 36 tests green, ruff clean. App renders with no API key, no console errors, no horizontal scroll at 390px / 1440px.
+## Done (Stage 2 — sol: APPROVE after 2 fix loops)
+- `mentor/llm/client.py`: OpenAI SDK → DeepSeek, streaming, own retries (SDK `max_retries=0`), typed safe errors.
+- `mentor/llm/context.py`: one system message (prompt + memory + details + current stage + capped refs + condensed older
+  turns) + last N turns verbatim.
+- `mentor/llm/memory.py`: rolling memory → `projects/<slug>/memory.md`, reset notice, session restart.
+- `mentor/storage/paths.py`: `project_slug`, `project_dir`, `atomic_write_text`.
+- Model is now `deepseek-flash` (`deepseek-chat` retired; alias served by DeepSeek-V4.1-Flash-1017 — user confirmed).
+- 81 tests green, ruff clean; key-leak test covers every error path.
 
-## Contracts later stages use
-- `mentor.config`: `load_config(path) -> AppConfig` (`.llm/.memory/.context/.storage/.scholar/.root`), `ConfigError`,
-  `MissingAPIKeyError`, `load_system_prompt(cfg)`, `load_env_file(cfg)` (skipped when `MENTOR_SKIP_DOTENV=1`),
-  `get_api_key(cfg)`, `has_api_key(cfg)`. **Only this module may read the key** (enforced by `tests/test_key_isolation.py`).
-- `mentor.stages`: `STAGES`, `STAGE_IDS`, `stage_by_id(id)`.
-- `mentor.models`: `Project` (`new`, `overall_progress`, `to_dict`, `from_dict`, fields `details`, `current_stage_id`,
-  `stage_progress`, `messages`, `memory_summary`, `memory_updated_at`, `references`, `requests_since_reset`),
-  `ProjectDetails`, `Message(role user|assistant|notice, content, stage_id, created_at)`, `ReferenceTemplate`,
-  `stage_progress_counts()`, `LEVELS`, `SCHEMA_VERSION=1`.
-- `mentor.ui.cards`: `render_*` card functions, `progress_ring_svg`; card containers use `key="card-…"` for CSS.
+## Contracts later stages use (Stage 1 contracts unchanged — see git history of this file / `mentor/config.py`, `models.py`)
+- `LLMClient(cfg, *, sdk_client=None, sleep=time.sleep)` — raises `MissingAPIKeyError` if no key.
+  `.stream_chat(messages) -> Iterator[str]` (retries only before first chunk; closes SDK stream on early close),
+  `.complete(messages, *, max_tokens=None, temperature=None) -> str`.
+- Errors: `LLMError(.user_message, .retryable, .status_code)`; `str(err) == user_message`, safe to show in UI.
+  Subclasses `LLMAuthError LLMRateLimitError LLMTimeoutError LLMConnectionError LLMServerError LLMBadRequestError LLMResponseError`.
+- `build_messages(*, system_prompt, project, cfg) -> list[dict]` — pure; history = `messages[context_start_index:]`, notices dropped.
+- `memory`: `needs_reset(project, cfg)`, `register_request(project, content, stage_id=None) -> Message`,
+  `refresh_memory(client, project, cfg, *, now=None) -> str` (call **before** `register_request`; mutates project only after
+  memory.md is written; raises `LLMError` / `MemoryWriteError`), `summarise`, `memory_markdown`, `reset_notice_text()`.
+- `Project.context_start_index: int = 0` (new, round-trips; SCHEMA_VERSION still 1).
 
 ## Files
-New: `app.py config.toml pyproject.toml requirements.txt requirements-dev.txt .env.example .streamlit/config.toml README.md
-mentor/{__init__,config,models,stages}.py mentor/ui/{__init__,cards,sidebar,theme}.py tests/{conftest,test_config,
-test_key_isolation,test_models,test_stages,test_ui}.py`. Changed: `.gitignore`, `PLAN.md`.
+New: `mentor/llm/{__init__,client,context,memory}.py mentor/storage/{__init__,paths}.py
+tests/{test_llm_client,test_llm_context,test_llm_memory,test_storage_paths}.py`.
+Changed: `mentor/{config,models}.py config.toml README.md pyproject.toml (pytest pythonpath) tests/{test_config,test_models}.py PLAN.md`.
 
 ## Open issues
-- See PLAN.md Leftovers: sidebar inactive rows centred/spaced (→ stage 4); verify DeepSeek model name (→ stage 2).
+- PLAN.md Leftovers: sidebar inactive rows centred/spaced (→ stage 4). `deepseek-flash` not yet tried against the live API.
 - `preview.jpg` (style reference) is in `.git/info/exclude`, not committed.
 
 ## Gotchas
-- Restart Streamlit after editing `.streamlit/config.toml` (theme isn't hot-reloaded).
-- Plain `chrome --screenshot` only captures Streamlit's skeleton; use Playwright and wait for `stAppViewContainer`.
-- Streamlit 1.66 DOM: target `data-testid` selectors (e.g. `stMainBlockContainer`), not `.main .block-container`.
+- openai 3.41 uses `httpx2` for Request/Response objects in its exception constructors (tests build them from it).
+- Restart Streamlit after editing `.streamlit/config.toml`; screenshots need Playwright waiting for `stAppViewContainer`.
+- Streamlit 1.66 DOM: target `data-testid` selectors, not `.main .block-container`.
 
-## Next: Stage 2 — LLM client
-`mentor/llm/client.py` (OpenAI SDK → `cfg.llm.base_url`, streaming, timeouts, retries with backoff on 429/5xx/timeout,
-typed `LLMError` subclasses with safe messages), `mentor/llm/context.py` (system prompt + memory + project details +
-current stage + reference structures + last `recent_messages` turns; older turns summarised), `mentor/llm/memory.py`
-(every `reset_every_requests` → ≤300-word summary → `projects/<slug>/memory.md` with timestamp → fresh context =
-system + memory + latest message; notice text). AC: all paths tested with a fake client; key never in any error string.
+## Next: Stage 3 — Chat interface
+`mentor/ui/chat.py` in the Chat card (replace placeholder): render `project.messages` (student bubble accent-soft, mentor
+`#F4F5FA`, notice = small muted centred row, 12px timestamps); `st.chat_input` disabled + key-missing hint without a key.
+On send: `if needs_reset → refresh_memory` (show notice) → `register_request` → `build_messages` → `st.write_stream(
+client.stream_chat(...))` → append assistant Message. Project lives in `st.session_state` (no saving yet — stage 7).
+`LLMError` → error banner with `user_message` (retryable ones get a Retry button), user message kept, no assistant message
+on failure; partial streamed text on mid-stream failure kept with "(reply interrupted)". Request counter shown in card
+header ("n / 15 until context refresh"). Cache `LLMClient` in session_state. AC: tests with a fake client via
+`streamlit.testing.v1.AppTest` (send, stream, error banner, reset notice at 15), screenshots 1440/390, no console errors.

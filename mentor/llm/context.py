@@ -1,0 +1,88 @@
+"""Build the compact system and chat messages sent for one conversation turn."""
+
+from __future__ import annotations
+
+from mentor.config import AppConfig
+from mentor.models import LEVELS, Project
+from mentor.stages import stage_by_id
+
+
+def _digest_line(role: str, content: str) -> str:
+    compact = " ".join(content.split())
+    if len(compact) > 200:
+        compact = compact[:199].rstrip() + "…"
+    return f"{role}: {compact}"
+
+
+def _digest(messages: list[dict[str, str]]) -> str:
+    lines = [
+        _digest_line("Student" if msg["role"] == "user" else "Mentor", msg["content"])
+        for msg in messages
+    ]
+    kept: list[str] = []
+    total = 0
+    # Keep the newest digest lines when the compact history reaches its cap.
+    for line in reversed(lines):
+        extra = len(line) + (1 if kept else 0)
+        if total + extra > 2000:
+            break
+        kept.append(line)
+        total += extra
+    return "\n".join(reversed(kept))
+
+
+def build_messages(*, system_prompt: str, project: Project, cfg: AppConfig) -> list[dict[str, str]]:
+    """Build a bounded context without doing I/O or making model calls."""
+    sections: list[str] = []
+    if project.memory_summary.strip():
+        updated = project.memory_updated_at or "unknown"
+        sections.append(f"## Project memory (updated {updated})\n{project.memory_summary.strip()}")
+
+    details = project.details
+    detail_lines = [
+        f"Field: {details.field.strip() or 'not provided yet'}",
+        f"Topic: {details.topic.strip() or 'not provided yet'}",
+        f"Level: {LEVELS.get(details.level, 'not provided yet')}",
+        f"Target journal: {details.target_journal.strip() or 'not provided yet'}",
+        f"Deadline: {details.deadline.isoformat() if details.deadline else 'not provided yet'}",
+    ]
+    sections.append("## Project details\n" + "\n".join(detail_lines))
+
+    stage = stage_by_id(project.current_stage_id)
+    sections.append(f"## Current stage: {stage.number} of 8 — {stage.title}\n{stage.summary}")
+
+    if project.references:
+        ref_lines = [
+            "Use for structure, style and rhetorical moves only — never as facts or wording to copy."
+        ]
+        for reference in project.references:
+            summary = reference.structure_summary
+            limit = cfg.context.reference_summary_max_chars
+            if len(summary) > limit:
+                summary = summary[:limit].rstrip() + "…"
+            ref_lines.append(
+                f"- {reference.title} | source: {reference.source} | license: {reference.license} "
+                f"| url: {reference.url} | structure: {summary}"
+            )
+        sections.append("## Reference article structures\n" + "\n".join(ref_lines))
+
+    # This index marks the first message in the current session after a memory refresh.
+    history = [
+        {"role": message.role, "content": message.content}
+        for message in project.messages[project.context_start_index :]
+        if message.role in {"user", "assistant"}
+    ]
+    window_size = max(0, cfg.context.recent_messages)
+    recent = history[-window_size:] if window_size else []
+    if recent and recent[0]["role"] == "assistant":
+        recent = recent[1:]
+    condensed_count = len(history) - len(recent)
+    if condensed_count:
+        condensed = _digest(history[:condensed_count])
+        if condensed:
+            sections.append("## Earlier in this session (condensed)\n" + condensed)
+
+    system_content = system_prompt
+    if sections:
+        system_content += "\n\n" + "\n\n".join(sections)
+    return [{"role": "system", "content": system_content}, *recent]

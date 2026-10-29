@@ -73,6 +73,7 @@ class Project:
     memory_updated_at: str | None = None
     references: list[ReferenceTemplate] = field(default_factory=list)
     requests_since_reset: int = 0
+    context_start_index: int = 0
     created_at: str = field(default_factory=_now)
     updated_at: str = field(default_factory=_now)
 
@@ -102,6 +103,7 @@ class Project:
             "memory_updated_at": self.memory_updated_at,
             "references": [asdict(reference) for reference in self.references],
             "requests_since_reset": self.requests_since_reset,
+            "context_start_index": self.context_start_index,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }
@@ -179,6 +181,11 @@ class Project:
             requests = data.get("requests_since_reset", 0)
             if isinstance(requests, bool) or not isinstance(requests, int) or requests < 0:
                 raise ValueError("requests_since_reset must be a non-negative integer")
+            context_start = data.get("context_start_index", 0)
+            if isinstance(context_start, bool) or not isinstance(context_start, int):
+                raise ValueError("context_start_index must be an integer")
+            if not 0 <= context_start <= len(messages):
+                raise ValueError("context_start_index must be between 0 and the message count")
             return cls(
                 name=name,
                 details=details,
@@ -189,6 +196,7 @@ class Project:
                 memory_updated_at=_nullable_iso(data.get("memory_updated_at"), "memory_updated_at"),
                 references=references,
                 requests_since_reset=requests,
+                context_start_index=context_start,
                 created_at=_iso_string(data, "created_at"),
                 updated_at=_iso_string(data, "updated_at"),
             )

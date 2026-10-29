@@ -18,6 +18,16 @@ def test_project_round_trip_and_fills_missing_stage_progress() -> None:
     assert Project.from_dict(minimal).stage_progress["methodology"] == 0
 
 
+def test_context_start_index_round_trip_and_legacy_default() -> None:
+    project = Project.new("A paper")
+    project.messages.append(Message("user", "Hi", "topic_gap"))
+    project.context_start_index = 1
+    assert Project.from_dict(project.to_dict()).context_start_index == 1
+    legacy = project.to_dict()
+    del legacy["context_start_index"]
+    assert Project.from_dict(legacy).context_start_index == 0
+
+
 def test_progress_uses_rounded_mean() -> None:
     project = Project.new("Paper")
     project.stage_progress.update({"topic_gap": 100, "research_questions": 50})
@@ -44,6 +54,9 @@ def test_progress_uses_rounded_mean() -> None:
         (lambda d: d["stage_progress"].update(topic_gap=101), "0 to 100"),
         (lambda d: d["details"].update(level="expert"), "academic level"),
         (lambda d: d.update(current_stage_id="missing"), "stage id"),
+        (lambda d: d.update(context_start_index=True), "context_start_index"),
+        (lambda d: d.update(context_start_index=-1), "context_start_index"),
+        (lambda d: d.update(context_start_index=1), "context_start_index"),
     ],
 )
 def test_validation_rejects_bad_data(mutate, message: str) -> None:
