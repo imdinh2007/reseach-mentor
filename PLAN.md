@@ -93,6 +93,11 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    AC: test that `en` and `vi` have identical keys and matching `{placeholders}`; AppTest switching to vi changes titles
    but leaves chat/model messages untouched; screenshots in vi at 1440/390 (longer labels must not break the 240px
    sidebar or card headers; Inter covers Vietnamese diacritics).
+   **Mentor reply language (user, 2026-10-30):** add a rule to `system_prompt.txt`: reply in the language of the student's
+   latest message (Vietnamese in → Vietnamese explanation out), independent of the UI toggle; but anything meant for the
+   paper — example sentences, suggested wording, outlines, search keywords — stays in English, and English academic terms
+   stay English with a short Vietnamese gloss when helpful. Memory summaries (memory.md) stay English. AC: context test
+   that the rule is in the system message; prompt text reviewed by sol.
    **Rule for stages 5–8:** every new UI string goes through `t()` with both `en` and `vi` entries.
 5. **File upload + writing assistant** — .docx/.pdf/.txt extraction → feedback; assistant panel (paragraph mode;
    grammar / tone / clarity as a change list; only the paragraph is sent).
