@@ -3,13 +3,10 @@
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
 sol (`gpt-6.1-sol`, read-only) reviews → max 2 fix loops → commit `stage N: …` → update this file → **stop**.
-Invoke via `codex exec -m <slug> -c model_reasoning_effort='"high"|"medium"' -s workspace-write|read-only --skip-git-repo-check -o out.md - < prompt.md`.
+Invoke via `codex exec -m <slug> -c model_reasoning_effort='"high"' -s workspace-write|read-only --skip-git-repo-check -o out.md - < prompt.md`.
 Stage new files with `git add -N` before sol reviews (read-only sandbox can't; it also can't run pytest).
-**Codex token budget (user, 2026-10-30):** Stage 5 burned ~660k Codex tokens. From now on: spec in ONE file read by path
-(never re-inlined in fix/re-check prompts); every prompt forbids reading `.venv`/site-packages/library bundles unless one
-API is unknown; fix prompts = findings only; re-checks = `git diff -- <touched files>` at effort `medium` (high only for
-the first implementation + first review); final reports ≤ 15 lines; one-line CSS/copy fixes done by the orchestrator and
-sol verifies only that hunk (S5 final verify cost 8k tokens vs ~90k for a full re-check).
+**Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
+spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
 ## Done (Stage 5 — sol: APPROVE after 2 luna fix loops + 1 orchestrator CSS line, sol-verified)
 - Config: `[assistant]` max_paragraph_chars 3000 · check_max_tokens 1200 · max_suggestions 12 · cache_entries 50 ·
