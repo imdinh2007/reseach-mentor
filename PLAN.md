@@ -51,6 +51,30 @@ Key only from env (`.env` loaded via python-dotenv, `.env` gitignored). Never lo
 exported, or shown in UI/errors. Missing key → app still renders with a friendly "set DEEPSEEK_API_KEY" card; chat disabled.
 Hosted mode (stage 7b): no `.env` writes; student keys live only in their session; owner keys only in `st.secrets`.
 
+## Token budget rules (user, 2026-10-30 — apply to every stage)
+Every feature must be token-efficient: students may pay with their own key, and hosted mode spends the owner's key
+under a quota. Each luna prompt repeats these rules; sol reviews token cost as a standing item.
+1. **Local first, 0 tokens when possible.** Spelling (pyspellchecker), near-copy detection, quizzes, flashcards, SRS,
+   stats, ranking, dedupe, structure parsing and validation run locally. Call the LLM only for what needs judgement.
+2. **Send only what the task needs.** Checker/grader calls (5, 5b, 6b) get the selected text plus a short fixed
+   instruction — no project details, no chat history, no memory. Chat uses `build_messages` (recent N verbatim +
+   capped digest + memory); reference structures are capped (`reference_summary_max_chars`); uploads capped
+   (`max_upload_chars`) and sent once as an excerpt, not re-sent every turn.
+3. **Compact output.** Ask for compact JSON with short fields (reason ≤ 8–12 words), no prose wrapper, no echo of the
+   input beyond the span needed; set a small `max_tokens` per call type (in config, not hard-coded) and for Claude use
+   effort `low` on check/grade calls.
+4. **Never pay twice.** Cache results by content hash (sentence / paragraph / query) in the session (persisted from
+   stage 7); only re-check what changed; debounce live features (5b: ≥ 20 s and only if text changed); batch small
+   items into one call (≤ 20 sentences / ≤ 3000 chars).
+5. **Cache-friendly prompts.** Keep the stable part (system prompt, fixed instructions) first and byte-identical
+   across calls, variable parts last, so DeepSeek's automatic prefix cache hits; consider Anthropic `cache_control`
+   only where the stable prefix exceeds the model's minimum cacheable length (check current docs at that stage).
+6. **User-triggered, visible cost.** No LLM call on page load or on a rerun; generation features (e.g. "More on my
+   topic") are explicit buttons; failed/invalid replies are not retried automatically more than the client's retry
+   policy; hosted mode logs tokens per call (7b `usage`).
+7. **Tested.** Each LLM feature has tests with a fake client asserting the number of calls, that no history/project
+   context leaks into checker prompts, a prompt-size ceiling, and the configured `max_tokens`.
+
 ## Design tokens (visual style only; content is ours)
 - bg `#F4F5FA` · card `#FFFFFF` · border `#ECEEF4` · text `#1E2233` · muted `#6B7085` · accent `#6D5DF6` (only accent:
   buttons, progress, active nav) · accent-soft `#EEEBFE` · success `#22A06B` · warning `#C98A00` · error `#D64545`.
