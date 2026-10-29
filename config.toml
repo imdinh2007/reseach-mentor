@@ -1,0 +1,27 @@
+[llm]
+base_url = "https://api.deepseek.com"
+# Check DeepSeek docs for current model names.
+model = "deepseek-chat"
+api_key_env = "DEEPSEEK_API_KEY"
+timeout_seconds = 60
+max_retries = 3
+temperature = 0.4
+max_output_tokens = 2048
+
+[memory]
+reset_every_requests = 15
+summary_max_words = 300
+
+[context]
+recent_messages = 10
+max_upload_chars = 40000
+reference_summary_max_chars = 1500
+
+[storage]
+projects_dir = "projects"
+
+[scholar]
+per_source_limit = 10
+recent_years = 5
+contact_email = ""
+timeout_seconds = 20

@@ -1,0 +1,69 @@
+from datetime import date
+
+import pytest
+
+from mentor.models import LEVELS, Message, Project, ProjectDetails, ReferenceTemplate, stage_progress_counts
+
+
+def test_project_round_trip_and_fills_missing_stage_progress() -> None:
+    project = Project.new("A paper")
+    project.details = ProjectDetails("Biology", "Plant growth", "phd", deadline=date(2027, 2, 1))
+    project.messages.append(Message("user", "Help me plan", "topic_gap"))
+    project.references.append(ReferenceTemplate("Paper", "https://example.org", "CC BY", "OpenAlex", "IMRaD"))
+    restored = Project.from_dict(project.to_dict())
+    assert restored.to_dict() == project.to_dict()
+    assert restored.details.deadline == date(2027, 2, 1)
+    minimal = project.to_dict()
+    minimal["stage_progress"] = {"topic_gap": 25}
+    assert Project.from_dict(minimal).stage_progress["methodology"] == 0
+
+
+def test_progress_uses_rounded_mean() -> None:
+    project = Project.new("Paper")
+    project.stage_progress.update({"topic_gap": 100, "research_questions": 50})
+    assert project.overall_progress() == 19
+
+
+@pytest.mark.parametrize(
+    "mutate, message",
+    [
+        (lambda d: d.update(schema_version=2), "schema_version"),
+        (lambda d: d.update(schema_version=True), "schema_version"),
+        (lambda d: d.update(schema_version=1.0), "schema_version"),
+        (
+            lambda d: d["messages"].append(
+                {
+                    "role": "system",
+                    "content": "x",
+                    "stage_id": "topic_gap",
+                    "created_at": "2025-01-01T00:00:00+00:00",
+                }
+            ),
+            "role",
+        ),
+        (lambda d: d["stage_progress"].update(topic_gap=101), "0 to 100"),
+        (lambda d: d["details"].update(level="expert"), "academic level"),
+        (lambda d: d.update(current_stage_id="missing"), "stage id"),
+    ],
+)
+def test_validation_rejects_bad_data(mutate, message: str) -> None:
+    data = Project.new("Paper").to_dict()
+    mutate(data)
+    with pytest.raises(ValueError, match=message):
+        Project.from_dict(data)
+
+
+def test_reference_limit_and_level_constants() -> None:
+    data = Project.new("Paper").to_dict()
+    data["references"] = [
+        {"title": str(i), "url": "url", "license": "license", "source": "source", "structure_summary": ""}
+        for i in range(4)
+    ]
+    with pytest.raises(ValueError, match="at most 3"):
+        Project.from_dict(data)
+    assert set(LEVELS) == {"undergraduate", "masters", "phd"}
+
+
+def test_stage_progress_counts_include_empty_current_stage_as_active() -> None:
+    counts = stage_progress_counts({"topic_gap": 100, "research_questions": 40}, "methodology")
+    assert counts == {"done": 1, "in_progress": 2, "not_started": 5}

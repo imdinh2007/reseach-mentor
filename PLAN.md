@@ -50,9 +50,16 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
   buttons, progress, active nav) · accent-soft `#EEEBFE` · success `#22A06B` · warning `#C98A00` · error `#D64545`.
 - Font: Inter (Google Fonts) fallback system sans. Sizes 12/14/16/20/28. Headers semibold, tight tracking.
 - Cards: radius 16px, 1px border, shadow `0 2px 12px rgba(30,34,51,.06)`, padding 20–24px.
-- Sidebar: slim (~240px), white, Material icons per stage (`:material/...:`), active stage = accent-soft pill + accent text.
-- Main: header row (project title + stage chip) → row of Progress card (circular ring % + per-stage bars) and Project
-  summary card → Chat card (2/3) beside Writing assistant card (1/3) → Reference articles card. Stack on narrow screens.
+- Sidebar: slim (~240px), white, small brand mark + name top-left, outline Material icons + label per stage
+  (`:material/...:`); active stage = **solid accent pill, white text + icon**; inactive = muted text, hover bg `#F4F5FA`.
+- Main: header row (bold 28px project title + muted subline "Overall progress 38% · Stage 3 of 8 · Literature review",
+  one accent CTA right) → row of Progress card (circular ring % big centred + stat row under it: done / in progress /
+  not started / days to deadline, + per-stage thin bars "label … %" on grey track `#ECEEF4`) and Project summary card →
+  Chat card (2/3) beside Writing assistant card (1/3) → Reference articles card. Stack on narrow screens.
+- Card header: 16px semibold title, optional 32px tinted icon tile (accent-soft bg, accent icon) left, small soft pill
+  action button right. Status chips = soft pill (tinted bg + coloured text): Done green, In progress accent, Not started grey.
+  Chat bubbles: student = accent-soft, mentor = `#F4F5FA`; 12px muted timestamps. Generous whitespace, 16–20px gaps.
+- Source: `preview.jpg` (third-party "TeamBoard" dashboard; style reference only — not committed, no names/data/layout copied).
 
 ## Stages & acceptance criteria (every stage: `pytest` green, `ruff check` clean, sol APPROVE)
 1. **Setup & config** — scaffold tree, config.toml + `mentor/config.py`, `stages.py`, `models.py`, system_prompt.txt,
@@ -75,4 +82,6 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
 8. **Final testing** — fresh venv install per README, full suite, headless UI smoke of each card, sol final review.
 
 ## Leftovers
-(none yet)
+- S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);
+  sidebar brand has ~90px empty space above it. Target: left-aligned single-line rows ~40px, 4px gap.
+- S1: DeepSeek model name `deepseek-chat` in config.toml is unverified against current DeepSeek docs — confirm in stage 2.

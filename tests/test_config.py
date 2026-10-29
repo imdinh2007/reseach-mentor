@@ -1,0 +1,126 @@
+from pathlib import Path
+
+import pytest
+
+from mentor.config import (
+    DEFAULT_CONFIG_PATH,
+    ConfigError,
+    MissingAPIKeyError,
+    get_api_key,
+    has_api_key,
+    load_config,
+    load_system_prompt,
+)
+
+
+def write_config(tmp_path: Path, text: str) -> Path:
+    path = tmp_path / "config.toml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_defaults_load_from_project_config() -> None:
+    cfg = load_config()
+    assert cfg == load_config(DEFAULT_CONFIG_PATH)
+    assert cfg.llm.model == "deepseek-chat"
+    assert cfg.llm.timeout_seconds == 60
+    assert cfg.scholar.timeout_seconds == 20
+
+
+@pytest.mark.parametrize(
+    "text, match", [("[other]\nx=1", "unknown section"), ("[llm]\nextra=1", "unknown key")]
+)
+def test_rejects_unknown_config_items(tmp_path: Path, text: str, match: str) -> None:
+    with pytest.raises(ConfigError, match=match):
+        load_config(write_config(tmp_path, text))
+
+
+def test_rejects_api_key_in_config(tmp_path: Path) -> None:
+    with pytest.raises(ConfigError, match="API keys must not be stored"):
+        load_config(write_config(tmp_path, '[llm]\napi_key="secret"'))
+
+
+@pytest.mark.parametrize(
+    "misplaced_key",
+    ['api_key="secret"', '[memory]\napi_key="secret"', '[llm.nested]\napi_key="secret"'],
+)
+def test_api_key_error_uses_configured_environment_variable(tmp_path: Path, misplaced_key: str) -> None:
+    path = write_config(tmp_path, f'[llm]\napi_key_env="PAPER_KEY"\n{misplaced_key}')
+    with pytest.raises(ConfigError, match="PAPER_KEY"):
+        load_config(path)
+
+
+def test_invalid_utf8_is_a_config_error(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    path.write_bytes(b"[llm]\nmodel=\xff")
+    with pytest.raises(ConfigError, match="Invalid config.*config.toml.*utf-8"):
+        load_config(path)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "[llm]\ntemperature=3",
+        "[llm]\nmax_retries=-1",
+        "[context]\nrecent_messages=true",
+        '[llm]\nmodel=""',
+    ],
+)
+def test_rejects_bad_values(tmp_path: Path, text: str) -> None:
+    with pytest.raises(ConfigError):
+        load_config(write_config(tmp_path, text))
+
+
+def test_http_allowed_only_for_localhost(tmp_path: Path) -> None:
+    local = load_config(write_config(tmp_path, '[llm]\nbase_url="http://localhost:8080/v1"'))
+    assert local.llm.base_url == "http://localhost:8080/v1"
+    with pytest.raises(ConfigError, match="https"):
+        load_config(write_config(tmp_path, '[llm]\nbase_url="http://example.com"'))
+
+
+@pytest.mark.parametrize(
+    "url", ["https://[oops", "https:///missing", "https://example.com:bad", "https://example.com:99999"]
+)
+def test_rejects_malformed_url_hosts_and_ports(tmp_path: Path, url: str) -> None:
+    escaped = url.replace('"', '\\"')
+    with pytest.raises(ConfigError):
+        load_config(write_config(tmp_path, f'[llm]\nbase_url="{escaped}"'))
+
+
+def test_relative_project_path_is_based_on_config_directory(tmp_path: Path) -> None:
+    cfg = load_config(write_config(tmp_path, '[storage]\nprojects_dir="my-projects"'))
+    assert cfg.storage.projects_dir == tmp_path / "my-projects"
+
+
+def test_missing_file_and_bad_toml(tmp_path: Path) -> None:
+    with pytest.raises(ConfigError, match="file not found"):
+        load_config(tmp_path / "absent.toml")
+    with pytest.raises(ConfigError, match="Invalid config"):
+        load_config(write_config(tmp_path, "[llm\n"))
+
+
+def test_key_presence_and_safe_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = load_config()
+    monkeypatch.delenv(cfg.llm.api_key_env, raising=False)
+    assert not has_api_key(cfg)
+    with pytest.raises(MissingAPIKeyError) as missing:
+        get_api_key(cfg)
+    assert cfg.llm.api_key_env in str(missing.value)
+    monkeypatch.setenv(cfg.llm.api_key_env, "  ")
+    assert not has_api_key(cfg)
+    with pytest.raises(MissingAPIKeyError):
+        get_api_key(cfg)
+    monkeypatch.setenv(cfg.llm.api_key_env, "secret-value")
+    assert has_api_key(cfg)
+    assert get_api_key(cfg) == "secret-value"
+    monkeypatch.delenv(cfg.llm.api_key_env)
+    assert "secret-value" not in str(missing.value)
+
+
+def test_load_system_prompt(tmp_path: Path) -> None:
+    cfg = load_config(write_config(tmp_path, ""))
+    (tmp_path / "system_prompt.txt").write_text("Guide students carefully.", encoding="utf-8")
+    assert load_system_prompt(cfg) == "Guide students carefully."
+    (tmp_path / "system_prompt.txt").write_text("  ", encoding="utf-8")
+    with pytest.raises(ConfigError, match="blank"):
+        load_system_prompt(cfg)
