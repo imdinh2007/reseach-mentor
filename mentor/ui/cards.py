@@ -1,4 +1,4 @@
-"""Reusable cards for the initial project dashboard."""
+"""Reusable cards for the project dashboard."""
 
 from datetime import date
 from html import escape
@@ -37,11 +37,18 @@ def render_header(project: Project) -> None:
     )
 
 
-def _render_heading(icon: str, title: str) -> None:
+def render_heading(
+    icon: str, title: str, pill: str | None = None, pill_title: str | None = None
+) -> None:
     """Render a compact, single-row card title with a Material Symbols icon."""
+    if pill is not None:
+        title_attr = f' title="{escape(pill_title)}"' if pill_title else ""
+        pill_html = f'<span class="mentor-chat-pill"{title_attr}>{escape(pill)}</span>'
+    else:
+        pill_html = ""
     st.markdown(
         f'<div class="mentor-card-heading"><span class="mentor-card-icon">{escape(icon)}</span>'
-        f'<div class="mentor-section-title">{escape(title)}</div></div>',
+        f'<div class="mentor-section-title">{escape(title)}</div>{pill_html}</div>',
         unsafe_allow_html=True,
     )
 
@@ -67,7 +74,7 @@ def _render_stats(project: Project) -> None:
 def render_progress_card(project: Project) -> None:
     """Render the completion ring and compact project statistics."""
     with st.container(key="card-progress"):
-        _render_heading("donut_large", "Research progress")
+        render_heading("donut_large", "Research progress")
         overall = project.overall_progress()
         st.markdown(
             f'<div class="mentor-ring-wrap">{progress_ring_svg(overall, "Overall progress")}'
@@ -80,7 +87,7 @@ def render_progress_card(project: Project) -> None:
 def render_stage_progress_card(project: Project) -> None:
     """Render a compact row for each paper-writing stage."""
     with st.container(key="card-stage-progress"):
-        _render_heading("checklist", "Stage progress")
+        render_heading("checklist", "Stage progress")
         for stage in STAGES:
             value = project.stage_progress.get(stage.id, 0)
             active = " active" if stage.id == project.current_stage_id else ""
@@ -96,7 +103,7 @@ def render_stage_progress_card(project: Project) -> None:
 def render_summary_card(project: Project) -> None:
     """Show every project detail and whether the profile is complete."""
     with st.container(key="card-summary"):
-        _render_heading("description", "Project summary")
+        render_heading("description", "Project summary")
         details = project.details
         rows = (
             ("Field", details.field),
@@ -120,16 +127,5 @@ def render_summary_card(project: Project) -> None:
 def render_placeholder_card(key: str, title: str, icon: str, text: str) -> None:
     """Show a card for a feature that will be built in a later stage."""
     with st.container(key=f"card-{key}"):
-        _render_heading(icon, title)
+        render_heading(icon, title)
         st.markdown(f'<div class="mentor-empty">{escape(text)}</div>', unsafe_allow_html=True)
-
-
-def render_key_missing_card(env_name: str) -> None:
-    """Explain how to configure a missing key without displaying a secret."""
-    with st.container(key="card-key-missing"):
-        _render_heading("key", "Connect your writing mentor")
-        st.markdown(
-            f'<div class="mentor-empty">Add <code>{escape(env_name)}</code> to a local <code>.env</code> '
-            "file or your shell environment. Chat will be available after it is configured.</div>",
-            unsafe_allow_html=True,
-        )

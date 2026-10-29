@@ -207,6 +207,11 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
     )
 
 
+def config_path_override() -> str | None:
+    """Read the optional config path while keeping environment access in this module."""
+    return os.environ.get("MENTOR_CONFIG")
+
+
 def load_system_prompt(cfg: AppConfig) -> str:
     """Read the mentor instructions bundled beside the application config."""
     prompt_path = cfg.root / "system_prompt.txt"

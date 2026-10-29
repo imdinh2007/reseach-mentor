@@ -1,24 +1,27 @@
-"""Streamlit entry point for the Stage 1 dashboard shell."""
+"""Streamlit entry point for the Research Paper Mentor dashboard."""
+
+from pathlib import Path
 
 import streamlit as st
 
-from mentor.config import ConfigError, has_api_key, load_config, load_env_file
+from mentor.config import ConfigError, config_path_override, load_config, load_env_file
 from mentor.models import Project
 from mentor.ui.cards import (
     render_header,
-    render_key_missing_card,
     render_placeholder_card,
     render_progress_card,
     render_stage_progress_card,
     render_summary_card,
 )
+from mentor.ui.chat import render_chat_card
 from mentor.ui.sidebar import render_sidebar
 from mentor.ui.theme import inject_css
 
 st.set_page_config(page_title="Research Paper Mentor", layout="wide")
 
 try:
-    config = load_config()
+    config_path = config_path_override()
+    config = load_config(Path(config_path)) if config_path else load_config()
 except ConfigError as error:
     st.error(str(error))
     st.stop()
@@ -42,12 +45,7 @@ render_stage_progress_card(project)
 
 chat_col, assistant_col = st.columns([2, 1], gap="medium")
 with chat_col:
-    if has_api_key(config):
-        render_placeholder_card(
-            "chat", "Research mentor chat", "forum", "Chat will be available in a later build stage."
-        )
-    else:
-        render_key_missing_card(config.llm.api_key_env)
+    render_chat_card(project, config)
 with assistant_col:
     render_placeholder_card(
         "assistant",

@@ -18,7 +18,8 @@ def test_app_runs_without_key_and_stage_button_works(monkeypatch) -> None:
     app_path = Path(__file__).resolve().parents[1] / "app.py"
     app = AppTest.from_file(app_path).run()
     assert not app.exception
-    assert any("Connect your writing mentor" in item.value for item in app.markdown)
+    assert any("Research mentor chat" in item.value for item in app.markdown)
+    assert any("DEEPSEEK_API_KEY" in item.value for item in app.markdown)
     assistant_title = next(item.value for item in app.markdown if "Writing assistant" in item.value)
     assert ":material" not in assistant_title
     summary_text = " ".join(item.value for item in app.markdown)

@@ -40,6 +40,8 @@ def inject_css() -> None:
           min-width:0; }
         .mentor-card-heading .mentor-section-title { margin:0; white-space:nowrap; overflow:hidden;
           text-overflow:ellipsis; }
+        .mentor-chat-pill { margin-left:auto; flex:0 0 auto; border-radius:999px; padding:5px 9px;
+          background:#F0F1F6; color:var(--mentor-muted); font-size:12px; font-weight:500; }
         .mentor-card-icon { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px;
           border-radius:9px; background:var(--mentor-soft); color:var(--mentor-accent);
           font-family:"Material Symbols Rounded"; font-size:20px; line-height:1; font-weight:normal;
@@ -81,6 +83,19 @@ def inject_css() -> None:
         .mentor-summary-row > span { color:var(--mentor-muted); }
         .mentor-summary-row strong { text-align:right; font-weight:500; }
         .mentor-muted, .mentor-empty { color:var(--mentor-muted); font-size:14px; line-height:1.5; }
+        [class*="st-key-chatmsg-"] { width:fit-content; max-width:88%; border-radius:14px;
+          padding:10px 14px; gap:6px; margin-bottom:10px; font-size:14px; }
+        [class*="st-key-chatmsg-user-"] { margin-left:auto; max-width:82%; background:var(--mentor-soft); }
+        [class*="st-key-chatmsg-assistant"] { margin-right:auto; background:#F4F5FA; }
+        [class*="st-key-chatmsg-"] p, [class*="st-key-chatmsg-"] li { font-size:14px; }
+        [class*="st-key-chatmsg-"] p:last-child { margin-bottom:0; }
+        /* Streamlit pulls markdown up by -1rem to cancel <p> margins; we zeroed those, so undo it. */
+        [class*="st-key-chatmsg-"] [data-testid="stMarkdownContainer"] { margin-bottom:0; }
+        .mentor-time { color:var(--mentor-muted); font-size:12px; margin-top:2px; line-height:1.2; }
+        .mentor-notice { color:var(--mentor-muted); font-size:12px; text-align:center; margin:12px 0; }
+        @media (max-width:640px) {
+          [class*="st-key-chatmsg-"] { max-width:100%; }
+        }
         @media (max-width:640px) { .mentor-header { align-items:flex-start; flex-direction:column; gap:10px; }
           .mentor-header h1 { font-size:25px; } }
         </style>

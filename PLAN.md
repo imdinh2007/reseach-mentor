@@ -72,10 +72,27 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    summary → memory.md with timestamp → fresh context = system + memory + latest msg; notice text).
    AC: all paths tested with a fake OpenAI client; key never appears in any error string.
 3. **Chat interface** — chat card, streaming replies, session history, request counter, reset notice, error banners.
+3b. **Claude provider + model dropdown** (user, 2026-10-30) — `[llm].provider = "deepseek"|"anthropic"`; new
+   `mentor/llm/anthropic_client.py` on the official `anthropic` SDK with the same `stream_chat`/`complete` + same `LLMError`
+   subclasses (`max_retries=0`, own retries; system message → top-level `system=`; NO temperature — Haiku 5.5 400s on
+   non-default sampling; `output_config.effort` configurable, default `low`; `max_tokens` ≥ 16000 because adaptive thinking
+   is on by default; `stop_reason == "refusal"` → safe "the mentor declined" error); key env `ANTHROPIC_API_KEY`; default
+   model `claude-haiku-5-5`. `make_client(cfg, provider)` factory used by chat.py. Sidebar selectbox "Mentor model"
+   (DeepSeek Flash / Claude Haiku 5.5), default = config provider, keyless providers listed as "(no key)"; switching drops
+   the cached `chat_client`; key hint + `has_api_key` follow the chosen provider; choice in session_state (saved in stage 7).
+   AC: fake-SDK tests for every error path + key-leak test for the new client; dropdown AppTest; README table.
 4. **Stage sidebar & project form** — stage switching, progress ring/bars, summary card, form (field, topic, level,
    journal, deadline) → model context.
 5. **File upload + writing assistant** — .docx/.pdf/.txt extraction → feedback; assistant panel (paragraph mode;
    grammar / tone / clarity as a change list; only the paragraph is sent).
+5b. **Live grammar check (Grammarly-style)** (user, 2026-10-30) — editor in the assistant card: small static Streamlit custom
+   component (contenteditable + JS, no build step) inside an `st.fragment`; wavy underline (red spelling, blue grammar);
+   hover highlights the span + popover above it with suggestion + one-line reason, Accept / Ignore. Token budget: JS sends
+   text only if changed AND ≥ `[assistant].live_check_seconds` (default 20) since the last check; spelling = local
+   `pyspellchecker` (0 tokens; per-project ignore list); grammar = LLM on CHANGED sentences only (sentence-hash cache in
+   session), batched ≤ 20 sentences / ≤ 3000 chars, compact JSON `{id, original, replacement, kind, reason ≤ 8 words}`,
+   spans located by substring search (not model offsets), small `max_tokens`, thinking off / low effort. Minimal fixes only
+   (spelling/grammar/punctuation) — never change meaning, facts or citations (SPEC §7).
 6. **Reference article search** — 6 free APIs, OA-only, ranking (citations, venue, ≤5 yrs), structure extraction,
    breakdown + link + license, pick 1–3 templates → context (capped).
 7. **Save & export** — projects JSON save/load/list, memory.md alongside, Markdown export download.
@@ -88,6 +105,8 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    Windows works without WSL/Git Bash. Same defaults; README documents both.
 
 ## Leftovers
+- S3: orchestrator applied 3 small fixes after luna's 2 fix loops (pending cleared before `_finalize` in recovery, Retry
+  derived from "last message is an unanswered user message", bubble markdown margin CSS); each verified by sol + tests.
 - S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);
   sidebar brand has ~90px empty space above it. Target: left-aligned single-line rows ~40px, 4px gap.
 - ~~S1: verify DeepSeek model name~~ — resolved S2: `deepseek-chat` retired; now `deepseek-flash` (alias served by

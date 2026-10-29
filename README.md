@@ -4,7 +4,7 @@ Research Paper Mentor is a Streamlit workspace for guiding students through the 
 
 ## Build status
 
-Stage 1 of 8 is complete: the project dashboard shell, workflow stages, configuration, and project data models are in place. Chat, scholarly search, file analysis, persistence, and export are planned for later stages.
+Stages 1–3 of 8 are complete: the project dashboard, configuration, project data models, and research mentor chat are in place. Scholarly search, file analysis, persistence, and export are planned for later stages.
 
 ## Setup
 
@@ -22,7 +22,7 @@ Edit `.env` and replace `your-key-here` with your DeepSeek API key. Keep `.env` 
 .venv/bin/streamlit run app.py
 ```
 
-The dashboard opens without an API key. Chat will be enabled in a later build stage.
+The dashboard opens without an API key. Configure the key to start chatting.
 
 ## Test and lint
 
@@ -34,6 +34,7 @@ The dashboard opens without an API key. Chat will be enabled in a later build st
 ## Configuration
 
 Edit `config.toml`. Missing values use the defaults shown below.
+Set `MENTOR_CONFIG` to override the config path (used by tests).
 
 | Section | Key | Default | Purpose |
 |---|---|---:|---|
