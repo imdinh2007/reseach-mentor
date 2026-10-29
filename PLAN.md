@@ -44,6 +44,7 @@ contact_email="" (OpenAlex/Crossref polite pool), timeout_seconds. Unknown keys 
 ## Key handling rules (security)
 Key only from env (`.env` loaded via python-dotenv, `.env` gitignored). Never logged, printed, stored in project JSON,
 exported, or shown in UI/errors. Missing key → app still renders with a friendly "set DEEPSEEK_API_KEY" card; chat disabled.
+Hosted mode (stage 7b): no `.env` writes; student keys live only in their session; owner keys only in `st.secrets`.
 
 ## Design tokens (visual style only; content is ours)
 - bg `#F4F5FA` · card `#FFFFFF` · border `#ECEEF4` · text `#1E2233` · muted `#6B7085` · accent `#6D5DF6` (only accent:
@@ -117,41 +118,66 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    (spelling/grammar/punctuation) — never change meaning, facts or citations (SPEC §7).
 6. **Reference article search** — 6 free APIs, OA-only, ranking (citations, venue, ≤5 yrs), structure extraction,
    breakdown + link + license, pick 1–3 templates → context (capped).
-7. **Save & export** — projects JSON save/load/list, memory.md alongside, Markdown export download.
-7b. **Licence activation (user, 2026-10-30)** — only people the owner chooses can use the app, one device per licence.
-   Offline signed licences (no server, no cost): the owner holds an Ed25519 private key; the app ships only the public key.
-   - Device code: app shows `RPM-XXXX-XXXX-XXXX` = SHA-256(app salt + machine id) → base32, 12 chars. Machine id:
-     Linux `/etc/machine-id`, macOS `ioreg IOPlatformUUID`, Windows registry `MachineGuid`; if none, a random id stored once
-     in the per-user data dir (weaker; noted in README).
-   - Owner script `tools/licence_admin.py` (stdlib + `cryptography`): `init` (keypair → `~/.config/research-mentor-admin/
-     private.pem`, 0600, never in the repo; prints the public key for `mentor/licence_pubkey.py`), `issue --device CODE
-     --name "Student A" --days 180` (prints the licence code, appends to a local ledger `issued.jsonl`), `list`.
-   - Licence code: `RPM1.<base64url JSON {v, lid, name, device, issued, expires}>.<base64url signature>`; app verifies
-     signature, device match, expiry (and refuses if the clock went >1 day back from the last-seen time it stores).
-   - Flow: first launch shows only an activation screen (device code + copy button, paste licence, "Activate"); nothing
-     else renders and no API call can happen until a valid licence is stored in the per-user data dir
-     (`~/.config/research-mentor/licence.txt` / `%APPDATA%\research-mentor\`), not the repo. Sidebar footer:
-     "Licensed to <name> · until <date>". Expired/invalid → back to the activation screen with a clear message (en + vi).
-   - Revocation: offline licences can't be revoked early — keep validity short (e.g. 90–180 days) and re-issue.
-   - Honest limit (README + owner notes): the app is Python source on the student's machine, so a technical user could
-     edit out the check; this stops copying the folder to another laptop or sharing a code, not a determined developer.
-     If real enforcement is ever needed: hosted mode (owner runs the server, students log in; per-user keys instead of
-     `.env`) or an online activation server — out of scope unless the owner asks.
-   - Never ship the owner's own LLM API key with the app; students use their own keys (stage 3b key box).
-   AC: tests for issue→verify round trip, wrong device, tampered payload/signature, expired, clock rollback, malformed
-   codes; AppTest that the dashboard doesn't render without a licence; `private.pem` never under the repo (key-isolation
-   test); sol reviews the crypto use.
-8. **Final testing** — fresh venv install per README, full suite incl. licence activation flow, headless UI smoke of each card in en + vi (no untranslated UI keys), sol final review.
+7. **Save & export (storage backend)** — projects save/load/list, memory text alongside, Markdown export download.
+   **Hosted change (user chose option B, 2026-10-30):** Community Cloud disk is wiped on restart, so storage goes behind
+   `mentor/storage/backend.py` `ProjectStore` protocol with two implementations: `FileStore` (local mode: JSON + memory.md
+   under `projects_dir`, as before) and `SqlStore` (hosted mode: SQLAlchemy + Postgres URL from `st.secrets["database"]
+   ["url"]`; tables `projects(id, owner_email, name, data_json, memory_md, updated_at)`; every query filtered by the
+   signed-in user's email — a student can never load another student's project). Free Postgres host chosen at this stage
+   after checking current free tiers (Supabase / Neon); migrations via a tiny `CREATE TABLE IF NOT EXISTS` bootstrap.
+   AC: same store contract tests run against FileStore and SqlStore (SQLite URL in tests); cross-user access test.
+7b. **Accounts, hosting & admin dashboard (user chose option B, 2026-10-30)** — the app is hosted on **Streamlit Community
+   Cloud** (free) from a **private GitHub repo**; students never get the code. Only people the owner allows can use it.
+   - `[deploy].mode = "local" | "hosted"` (config.toml; hosted read from `st.secrets["deploy"]["mode"]` when present).
+     Local mode = today's single-user app (no login, `.env` key box, run.sh). Hosted mode adds everything below.
+   - **Sign-in:** Streamlit native auth `st.login()` / `st.user` / `st.logout()` with Google OIDC (free OAuth client;
+     `[auth]` secrets: redirect_uri, cookie_secret, client_id, client_secret, server_metadata_url). Everyone must sign in;
+     nothing else renders before that. Outer layer (optional, belt and braces): make the Community Cloud app private and
+     add the same emails to its viewer list.
+   - **Allow-list in the DB** (`users(email, name, role student|admin, status active|suspended, expires_at, key_policy,
+     monthly_token_quota, created_at)`); admins = `st.secrets["admin"]["emails"]` (bootstrap, cannot be removed from the
+     UI). Signed-in but not on the list / suspended / expired → "Ask your teacher for access" screen (en + vi).
+   - **One device at a time** (replaces the device-bound licence): `sessions(email, session_id, device_label, user_agent
+     hash, started_at, last_seen)`. A new sign-in becomes the active session; the older device shows "You signed in on
+     another device" on its next rerun and must sign in again to take over. Admin can sign a user out everywhere.
+   - **API keys in hosted mode:** the 3b `.env` key box is DISABLED (the server disk is shared by all users and wiped).
+     Per-user `key_policy`: `student` (default — student pastes their own key; kept only in that browser session's
+     `session_state`, never written to disk/DB/logs) or `owner` (uses the owner's key from `st.secrets["llm_keys"]`,
+     limited by `monthly_token_quota`; requests stop with a friendly message when the quota is used up).
+   - **Admin dashboard** (`st.navigation` page shown only when `st.user.email` is an admin; every admin action re-checks
+     the role server-side; en + vi):
+     * Users: add / edit / suspend / remove, expiry date, key policy, monthly quota; bulk add by pasting emails.
+     * Sessions: who is signed in, device label, last seen; "Sign out everywhere".
+     * Usage: requests, input/output tokens, estimated cost (from API `usage`), errors — per user, per day, per model;
+       charts (follow the dataviz skill); `usage(email, ts, provider, model, input_tokens, output_tokens, ok, error_kind)`
+       written after every LLM call (no message text).
+     * Projects: per-user metadata only (project name, stage, progress, last updated) — student writing is NOT shown by
+       default (privacy); an explicit "view project" action is logged.
+     * Audit log of admin actions (`audit(ts, admin_email, action, target)`); maintenance switch (blocks students, shows
+       a notice); default quota/policy for new users.
+   - **Security:** secrets only in `st.secrets` (never in the repo — `.streamlit/secrets.toml` gitignored, an
+     `secrets.example.toml` documents the shape); all DB access parameterised; admin pages unreachable by URL for
+     non-admins; owner keys never shown in the dashboard; rate limit per user (requests/minute).
+   AC: AppTest with a mocked `st.user` for: signed-out, not allowed, suspended, expired, student, admin; second-session
+   takeover; quota enforcement; hosted key box never touches disk; admin actions denied for students even when the
+   admin page function is called directly; usage rows contain no message text; SQLite-backed tests; sol reviews auth.
+8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card in en + vi (no untranslated UI keys), sol final review.
    **Packaging (user, 2026-10-30): no .exe / PyInstaller / bundling.** Ship `run.sh` (POSIX sh, executable) that: checks
    python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
    `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
    default (the server spends the user's API key); `HOST`/`PORT` env vars override. README "Run" section points to it.
    Plus `run.bat` (user, 2026-10-30) doing the same on Windows (`py -3` / `python`, `.venv\Scripts\streamlit.exe`), so
    Windows works without WSL/Git Bash. Same defaults; README documents both.
+   `run.sh` / `run.bat` stay for local mode (owner testing). **Deployment guide (DEPLOY.md):** private GitHub repo →
+   Streamlit Community Cloud "New app" → paste secrets (`[deploy] mode="hosted"`, `[auth]`, `[admin] emails`,
+   `[database] url`, optional `[llm_keys]`) → Google Cloud OAuth client (redirect `https://<app>.streamlit.app/oauth2callback`)
+   → free Postgres project → first admin sign-in → add students. Note free-tier limits (sleeps after ~12h idle, ~2.7 GB
+   RAM, 1 private app) and verify them on the official pages at deploy time. Smoke-test the deployed URL (sign-in, chat,
+   admin) before handing it out.
 
 ## Leftovers
 - S3b: orchestrator applied 2 small fixes after luna's 2 fix loops (BOM + whitespace-only lines kept in `.env` rewrite;
-  scoped Forget-key button CSS); sol-verified. Stage 7b approach (local licences vs hosted) awaits the user's choice.
+  scoped Forget-key button CSS); sol-verified. Stage 7b: user chose hosted (option B) — Community Cloud + Google sign-in + DB allow-list + admin dashboard.
 - S3: orchestrator applied 3 small fixes after luna's 2 fix loops (pending cleared before `_finalize` in recovery, Retry
   derived from "last message is an unanswered user message", bubble markdown margin CSS); each verified by sol + tests.
 - S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);

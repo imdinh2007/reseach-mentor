@@ -38,10 +38,11 @@ mentor/ui/{chat,sidebar,theme}.py README.md PLAN.md tests/{test_chat,test_config
 
 ## Open issues
 - Neither `deepseek-flash` nor `claude-haiku-5-5` has been exercised against the live API (no keys in tests).
-- **Pending user decision: Stage 7b licensing** — option A (local: signed device-bound licences + signed revocation list on
-  a free static host + optional Nuitka/Cython compile + licence-encrypted system prompt) vs option B (host on Streamlit
-  Community Cloud private app with viewer allow-list; then the key box must keep keys per session, not in `.env`, and
-  projects need persistent storage). Ask before Stage 7b; it may change stage 7/8.
+- **Stage 7b decided (user, 2026-10-30): option B — hosted.** Streamlit Community Cloud from a private repo, Google sign-in
+  (`st.login`), DB allow-list, one active device per account, admin dashboard (users, sessions, usage/cost, project
+  metadata, audit log). Stage 7 storage becomes `ProjectStore` (FileStore local / SqlStore Postgres hosted). In hosted
+  mode the 3b `.env` key box is disabled → session-only student keys or owner keys from `st.secrets` with quotas.
+  Full spec in PLAN.md stages 7, 7b, 8.
 - Sidebar stage-button spacing/centering → stage 4 (Leftovers).
 
 ## Gotchas
@@ -53,4 +54,4 @@ mentor/ui/{chat,sidebar,theme}.py README.md PLAN.md tests/{test_chat,test_config
 
 ## Next: Stage 4 — Stage sidebar & project form + Vietnamese interface (spec in PLAN.md 4)
 Include: move every UI string (stages 1–3b, incl. the model/key box) into `t()`; mentor-reply language rule in
-system_prompt.txt; fix the S1 sidebar leftover. Then 5, 5b, 6, 7, 7b (licensing — decision pending), 8.
+system_prompt.txt; fix the S1 sidebar leftover. Then 5, 5b, 6, 7 (storage backend), 7b (accounts, hosting, admin dashboard), 8 (tests + deploy).
