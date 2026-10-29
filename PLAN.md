@@ -83,6 +83,17 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    AC: fake-SDK tests for every error path + key-leak test for the new client; dropdown AppTest; README table.
 4. **Stage sidebar & project form** — stage switching, progress ring/bars, summary card, form (field, topic, level,
    journal, deadline) → model context.
+   **+ Vietnamese interface (user, 2026-10-30).** `mentor/i18n.py`: `STRINGS = {"en": {...}, "vi": {...}}` +
+   `t(key, **fmt)`; missing `vi` key falls back to `en`. Sidebar selectbox "Language / Ngôn ngữ" (English / Tiếng Việt),
+   kept in session_state (saved as an app preference in stage 7). Translate ONLY interface text: card titles, stage names
+   + summaries, buttons, form labels, hints, empty states, banners/notices, counter pill, dropdown labels, error
+   `user_message`s (via message keys, not by translating SDK text). Do NOT translate or change: the student's writing,
+   mentor replies, system prompt, grammar/tone/clarity checks and suggestions (always English academic writing),
+   reference article content, memory.md, exported Markdown. Move every existing UI string (stages 1–3b) into `t()`.
+   AC: test that `en` and `vi` have identical keys and matching `{placeholders}`; AppTest switching to vi changes titles
+   but leaves chat/model messages untouched; screenshots in vi at 1440/390 (longer labels must not break the 240px
+   sidebar or card headers; Inter covers Vietnamese diacritics).
+   **Rule for stages 5–8:** every new UI string goes through `t()` with both `en` and `vi` entries.
 5. **File upload + writing assistant** — .docx/.pdf/.txt extraction → feedback; assistant panel (paragraph mode;
    grammar / tone / clarity as a change list; only the paragraph is sent).
 5b. **Live grammar check (Grammarly-style)** (user, 2026-10-30) — editor in the assistant card: small static Streamlit custom
@@ -96,7 +107,7 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
 6. **Reference article search** — 6 free APIs, OA-only, ranking (citations, venue, ≤5 yrs), structure extraction,
    breakdown + link + license, pick 1–3 templates → context (capped).
 7. **Save & export** — projects JSON save/load/list, memory.md alongside, Markdown export download.
-8. **Final testing** — fresh venv install per README, full suite, headless UI smoke of each card, sol final review.
+8. **Final testing** — fresh venv install per README, full suite, headless UI smoke of each card in en + vi (no untranslated UI keys), sol final review.
    **Packaging (user, 2026-10-30): no .exe / PyInstaller / bundling.** Ship `run.sh` (POSIX sh, executable) that: checks
    python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
    `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
