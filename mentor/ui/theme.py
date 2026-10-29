@@ -30,7 +30,20 @@ def inject_css() -> None:
           font-size:14px; }
         [data-testid="stSidebar"] .stButton > button p { margin:0; white-space:nowrap; overflow:hidden;
           text-overflow:ellipsis; font-size:14px; }
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] label,
+        [data-testid="stSidebar"] [data-testid="stTextInput"] label { font-size:12px; }
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { font-size:12px; margin-bottom:4px; }
+        [data-testid="stSidebar"] [data-testid="stForm"] { padding:0; border:0; }
+        [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button {
+          min-height:34px; padding:5px 10px;
+          font-size:13px; }
         [data-testid="stSidebar"] .stButton > button:hover { background:#F4F5FA; color:var(--mentor-text); }
+        /* Forget key is an action, not a stage row: give it the same compact bordered look as Save key. */
+        [data-testid="stSidebar"] .st-key-forget-key .stButton > button,
+        [data-testid="stSidebar"] .st-key-forget-key button { width:auto; min-height:34px; padding:5px 10px;
+          font-size:13px; justify-content:center; background:#fff; border:1px solid var(--mentor-border);
+          border-radius:8px; }
+        [data-testid="stSidebar"] .st-key-forget-key button p { font-size:13px; }
         [data-testid="stSidebar"] .stButton > button[kind="primary"] { background:var(--mentor-accent);
           color:white; border:0; }
         [data-testid="stSidebar"] .stButton > button[kind="primary"] * { color:white; }

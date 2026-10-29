@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
 
 from mentor.llm.client import LLMError
@@ -41,6 +42,7 @@ def make_app(tmp_path: Path, monkeypatch, client: FakeClient | None = None) -> A
         (root / "system_prompt.txt").read_text(encoding="utf-8"), encoding="utf-8"
     )
     monkeypatch.setenv("MENTOR_CONFIG", str(config_path))
+    monkeypatch.setenv("MENTOR_SKIP_DOTENV", "1")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test-secret")
     app = AppTest.from_file(root / "app.py")
     if client:
@@ -187,6 +189,57 @@ def test_guarded_stream_keeps_chunks_and_midstream_error() -> None:
     assert guarded.text == "partial"
     assert guarded.error is not None
     assert guarded.error.user_message == "safe"
+
+
+def test_app_owned_client_is_rebuilt_after_credential_revision(tmp_path, monkeypatch) -> None:
+    import mentor.ui.chat as chat
+    from mentor.config import load_config
+
+    cfg = load_config(Path(__file__).resolve().parents[1] / "config.toml")
+
+    class State(dict):
+        __getattr__ = dict.__getitem__
+
+        def __setattr__(self, key, value):
+            self[key] = value
+
+    state = State(chat_error={"message": "stale auth", "retryable": False})
+    monkeypatch.setattr(chat.st, "session_state", state)
+    revision = [1]
+    monkeypatch.setattr(chat, "credential_revision", lambda: revision[0])
+    clients = [FakeClient(), FakeClient()]
+    monkeypatch.setattr(chat, "make_client", lambda *_: clients.pop(0))
+
+    first = chat._get_client(cfg)
+    assert first is not None
+    assert state["chat_client_owned"] is True
+    assert state["chat_client_rev"] == 1
+    revision[0] = 2
+    second = chat._get_client(cfg)
+    assert second is not first
+    assert state["chat_client_rev"] == 2
+    assert state["chat_error"] is None
+
+
+def test_injected_client_survives_credential_revision_change(monkeypatch) -> None:
+    import mentor.ui.chat as chat
+    from mentor.config import load_config
+
+    cfg = load_config(Path(__file__).resolve().parents[1] / "config.toml")
+
+    injected = FakeClient()
+    class State(dict):
+        __getattr__ = dict.__getitem__
+
+        def __setattr__(self, key, value):
+            self[key] = value
+
+    state = State(chat_client=injected)
+    monkeypatch.setattr(chat.st, "session_state", state)
+    monkeypatch.setattr(chat, "credential_revision", lambda: 10)
+    monkeypatch.setattr(chat, "make_client", lambda *_: pytest.fail("injected client was dropped"))
+
+    assert chat._get_client(cfg) is injected
 
 
 def test_guarded_stream_error_before_text() -> None:

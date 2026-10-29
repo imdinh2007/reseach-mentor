@@ -4,7 +4,7 @@ Research Paper Mentor is a Streamlit workspace for guiding students through the 
 
 ## Build status
 
-Stages 1–3 of 8 are complete: the project dashboard, configuration, project data models, and research mentor chat are in place. Scholarly search, file analysis, persistence, and export are planned for later stages.
+Stages 1–3b of 8 are complete: the project dashboard, configuration, project data models, research mentor chat, and Claude model option are in place. Scholarly search, file analysis, persistence, and export are planned for later stages.
 
 ## Setup
 
@@ -24,6 +24,10 @@ Edit `.env` and replace `your-key-here` with your DeepSeek API key. Keep `.env` 
 
 The dashboard opens without an API key. Configure the key to start chatting.
 
+### Choosing the mentor model
+
+Choose DeepSeek Flash or Claude Haiku 5.5 in the sidebar. The key box saves the key to this computer's `.env` file; a key exported in the shell takes precedence on the next launch. `.env` is git-ignored. Claude Haiku 5.5 needs `ANTHROPIC_API_KEY`.
+
 ## Test and lint
 
 ```bash
@@ -39,12 +43,19 @@ Set `MENTOR_CONFIG` to override the config path (used by tests).
 | Section | Key | Default | Purpose |
 |---|---|---:|---|
 | `llm` | `base_url` | `https://api.deepseek.com` | OpenAI-compatible API endpoint |
+| `llm` | `provider` | `deepseek` | Active provider: `deepseek` or `anthropic` |
 | `llm` | `model` | `deepseek-flash` | API alias served by DeepSeek-V4.1-Flash-1017 (Oct 2026) |
 | `llm` | `api_key_env` | `DEEPSEEK_API_KEY` | Environment variable containing the key |
 | `llm` | `timeout_seconds` | `60` | Request timeout |
 | `llm` | `max_retries` | `3` | Retry count for later API calls |
 | `llm` | `temperature` | `0.4` | Response variation |
 | `llm` | `max_output_tokens` | `2048` | Maximum model output |
+| `anthropic` | `model` | `claude-haiku-5-5` | Claude model name |
+| `anthropic` | `api_key_env` | `ANTHROPIC_API_KEY` | Environment variable containing the Claude key |
+| `anthropic` | `timeout_seconds` | `120` | Claude request timeout |
+| `anthropic` | `max_retries` | `3` | Retry count for retryable Claude errors |
+| `anthropic` | `effort` | `low` | Adaptive thinking effort (`low`, `medium`, `high`, `xhigh`, `max`) |
+| `anthropic` | `max_output_tokens` | `16000` | Claude output limit (minimum 16000 for adaptive thinking) |
 | `memory` | `reset_every_requests` | `15` | Requests between memory resets |
 | `memory` | `summary_max_words` | `300` | Maximum rolling-memory summary length |
 | `context` | `recent_messages` | `10` | Recent messages retained verbatim |
@@ -60,4 +71,4 @@ Relative `storage.projects_dir` paths are resolved from the directory containing
 
 ## Key security
 
-API keys belong only in the environment variable named by `llm.api_key_env` (or the local `.env` file), never in `config.toml`, project data, exports, or logs. The app only displays the variable name when a key is missing.
+API keys belong only in the environment variable named by the selected provider's `api_key_env` (or the local `.env` file), never in `config.toml`, project data, exports, or logs. The app only displays the variable name when a key is missing. Saving a key in the sidebar replaces a shell-exported value for this process; shell exports take precedence again on the next launch.

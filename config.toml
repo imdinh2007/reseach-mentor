@@ -1,4 +1,6 @@
 [llm]
+# Active mentor provider.
+provider = "deepseek"
 base_url = "https://api.deepseek.com"
 # API alias; served by DeepSeek-V4.1-Flash-1017 (Oct 2026)
 model = "deepseek-flash"
@@ -7,6 +9,15 @@ timeout_seconds = 60
 max_retries = 3
 temperature = 0.4
 max_output_tokens = 2048
+
+[anthropic]
+# Claude Messages API settings; adaptive thinking needs at least 16000 tokens.
+model = "claude-haiku-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+timeout_seconds = 120
+max_retries = 3
+effort = "low"
+max_output_tokens = 16000
 
 [memory]
 reset_every_requests = 15

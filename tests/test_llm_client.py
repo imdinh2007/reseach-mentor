@@ -9,6 +9,24 @@ from mentor.config import MissingAPIKeyError, load_config
 from mentor.llm.client import LLMAuthError, LLMClient, LLMError, LLMResponseError
 
 
+def test_provider_clients_use_their_own_keys_with_anthropic_default(monkeypatch):
+    from mentor.llm.anthropic_client import AnthropicClient
+
+    cfg = replace(load_config(), llm=replace(load_config().llm, provider="anthropic"))
+    monkeypatch.setenv(cfg.llm.api_key_env, "deepseek-distinct-secret")
+    monkeypatch.setenv(cfg.anthropic.api_key_env, "anthropic-distinct-secret")
+
+    deepseek = LLMClient(cfg)._client
+    anthropic = AnthropicClient(cfg)._client
+    assert deepseek.api_key == "deepseek-distinct-secret"
+    assert deepseek.api_key != "anthropic-distinct-secret"
+    assert anthropic.api_key == "anthropic-distinct-secret"
+    assert anthropic.api_key != "deepseek-distinct-secret"
+
+    cfg = replace(cfg, llm=replace(cfg.llm, provider="deepseek"))
+    assert AnthropicClient(cfg)._client.api_key == "anthropic-distinct-secret"
+
+
 class FakeCompletions:
     def __init__(self, script):
         self.script = list(script)

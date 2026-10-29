@@ -6,6 +6,7 @@ from mentor.config import (
     DEFAULT_CONFIG_PATH,
     ConfigError,
     MissingAPIKeyError,
+    api_key_env_for,
     get_api_key,
     has_api_key,
     load_config,
@@ -25,6 +26,19 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.llm.model == "deepseek-flash"
     assert cfg.llm.timeout_seconds == 60
     assert cfg.scholar.timeout_seconds == 20
+    assert cfg.llm.provider == "deepseek"
+    assert cfg.anthropic.model == "claude-haiku-5-5"
+    assert cfg.anthropic.max_output_tokens == 16000
+
+
+def test_provider_and_anthropic_validation(tmp_path: Path) -> None:
+    with pytest.raises(ConfigError, match="provider"):
+        load_config(write_config(tmp_path, '[llm]\nprovider="other"'))
+    for setting in ['effort="urgent"', "max_output_tokens=15999", 'api_key="secret"']:
+        with pytest.raises(ConfigError):
+            load_config(write_config(tmp_path, f"[anthropic]\n{setting}"))
+    with pytest.raises(ConfigError, match="ANTHROPIC_API_KEY"):
+        load_config(write_config(tmp_path, '[anthropic]\napi_key="secret"'))
 
 
 @pytest.mark.parametrize(
@@ -113,6 +127,8 @@ def test_key_presence_and_safe_errors(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(cfg.llm.api_key_env, "secret-value")
     assert has_api_key(cfg)
     assert get_api_key(cfg) == "secret-value"
+    assert api_key_env_for(cfg, "deepseek") == "DEEPSEEK_API_KEY"
+    assert api_key_env_for(cfg, "anthropic") == "ANTHROPIC_API_KEY"
     monkeypatch.delenv(cfg.llm.api_key_env)
     assert "secret-value" not in str(missing.value)
 

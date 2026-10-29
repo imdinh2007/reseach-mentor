@@ -5,12 +5,21 @@ from __future__ import annotations
 from collections.abc import Iterator
 from datetime import datetime
 from html import escape
-from typing import TypedDict
+from typing import Any, TypedDict
 
 import streamlit as st
 
-from mentor.config import AppConfig, ConfigError, MissingAPIKeyError, has_api_key, load_system_prompt
-from mentor.llm.client import LLMClient, LLMError
+from mentor.config import (
+    AppConfig,
+    ConfigError,
+    MissingAPIKeyError,
+    api_key_env_for,
+    credential_revision,
+    has_api_key,
+    load_system_prompt,
+)
+from mentor.llm import make_client
+from mentor.llm.client import LLMError
 from mentor.llm.context import build_messages
 from mentor.llm.memory import MemoryWriteError, needs_reset, refresh_memory, register_request
 from mentor.models import Message, Project
@@ -81,9 +90,7 @@ def _message_time(created_at: str) -> str | None:
 
 def _render_message(message: Message, index: int) -> None:
     if message.role == "notice":
-        st.markdown(
-            f'<div class="mentor-notice">{escape(message.content)}</div>', unsafe_allow_html=True
-        )
+        st.markdown(f'<div class="mentor-notice">{escape(message.content)}</div>', unsafe_allow_html=True)
         return
 
     role = "user" if message.role == "user" else "assistant"
@@ -91,22 +98,39 @@ def _render_message(message: Message, index: int) -> None:
         st.markdown(message.content)
         timestamp = _message_time(message.created_at)
         if timestamp:
-            st.markdown(
-                f'<div class="mentor-time">{escape(timestamp)}</div>', unsafe_allow_html=True
-            )
+            st.markdown(f'<div class="mentor-time">{escape(timestamp)}</div>', unsafe_allow_html=True)
 
 
-def _get_client(cfg: AppConfig) -> LLMClient | None:
+def _get_client(cfg: AppConfig) -> Any | None:
+    _drop_stale_owned_client()
     client = st.session_state.get("chat_client")
     if client is not None:
         return client
+    provider = st.session_state.get("llm_provider", cfg.llm.provider)
+    client_revision = credential_revision()
     try:
-        client = LLMClient(cfg)
+        client = make_client(cfg, provider)
     except MissingAPIKeyError as error:
         st.session_state.chat_error = {"message": str(error), "retryable": False}
         return None
     st.session_state.chat_client = client
+    st.session_state.chat_client_rev = client_revision
+    st.session_state.chat_client_owned = True
     return client
+
+
+def _drop_stale_owned_client() -> None:
+    """Discard app-created clients after a key changes in another session."""
+    if not st.session_state.get("chat_client_owned"):
+        return
+    if st.session_state.get("chat_client_rev") == credential_revision():
+        return
+    st.session_state.pop("chat_client", None)
+    st.session_state.pop("chat_client_rev", None)
+    st.session_state.pop("chat_client_owned", None)
+    error = st.session_state.get("chat_error")
+    if error and not error.get("retryable", True):
+        st.session_state.chat_error = None
 
 
 def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None:
@@ -147,6 +171,7 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
 
 def render_chat_card(project: Project, cfg: AppConfig) -> None:
     """Render complete chat history, safe setup guidance, and the send controls."""
+    _drop_stale_owned_client()
     st.session_state.setdefault("chat_error", None)
     st.session_state.setdefault("chat_warning", None)
     pending: PendingSend | None = st.session_state.get("chat_pending")
@@ -188,11 +213,13 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
                     unsafe_allow_html=True,
                 )
 
-        key_available = has_api_key(cfg)
+        provider = st.session_state.get("llm_provider", cfg.llm.provider)
+        env_name = api_key_env_for(cfg, provider)
+        key_available = has_api_key(cfg, provider)
         if not key_available:
             st.markdown(
-                f'<div class="mentor-empty">Add <code>{escape(cfg.llm.api_key_env)}</code> to a local '
-                '<code>.env</code> file or your shell to start chatting.</div>',
+                f'<div class="mentor-empty">Add <code>{escape(env_name)}</code> to a local '
+                "<code>.env</code> file or your shell to start chatting.</div>",
                 unsafe_allow_html=True,
             )
         if warning := st.session_state.chat_warning:

@@ -56,11 +56,11 @@ class LLMServerError(LLMError):
 
 
 class LLMBadRequestError(LLMError):
-    def __init__(self, status_code: int | None = None):
+    def __init__(self, status_code: int | None = None, config_section: str = "llm"):
         """Create a non-retryable request error."""
         message = "The request could not be processed. Please check your message and settings."
         if status_code == 404:
-            message = "The requested model was not found. Check [llm].model in config.toml."
+            message = f"The requested model was not found. Check [{config_section}].model in config.toml."
         super().__init__(message, False, status_code)
 
 
@@ -68,6 +68,26 @@ class LLMResponseError(LLMError):
     def __init__(self):
         """Create an error for an empty or malformed model reply."""
         super().__init__("The mentor returned an empty or unreadable reply. Please try again.")
+
+
+class LLMRefusalError(LLMError):
+    def __init__(self):
+        """Create a safe, non-retryable refusal message."""
+        super().__init__("The mentor declined to answer this request. Try rephrasing your question.")
+
+
+def retry_delay(error: Exception, attempt_index: int) -> float:
+    """Use a valid Retry-After value, otherwise apply bounded exponential backoff."""
+    delay = min(20, 1 * 2**attempt_index)
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", {})
+    try:
+        retry_after = float(headers.get("Retry-After"))
+        if 0 <= retry_after <= 60:
+            return retry_after
+    except (TypeError, ValueError, AttributeError):
+        pass
+    return delay
 
 
 class LLMClient:
@@ -85,7 +105,7 @@ class LLMClient:
         self._sleep = sleep
         if sdk_client is None:
             sdk_client = openai.OpenAI(
-                api_key=get_api_key(cfg),
+                api_key=get_api_key(cfg, "deepseek"),
                 base_url=cfg.llm.base_url,
                 timeout=cfg.llm.timeout_seconds,
                 max_retries=0,
@@ -116,16 +136,7 @@ class LLMClient:
         return LLMError("The mentor service could not complete this request."), False
 
     def _retry_delay(self, error: Exception, attempt_index: int) -> float:
-        delay = min(20, 1 * 2**attempt_index)
-        response = getattr(error, "response", None)
-        headers = getattr(response, "headers", {})
-        try:
-            retry_after = float(headers.get("Retry-After"))
-            if 0 <= retry_after <= 60:
-                return retry_after
-        except (TypeError, ValueError):
-            pass
-        return delay
+        return retry_delay(error, attempt_index)
 
     def _create_kwargs(self, messages: list[dict[str, str]], *, stream: bool, **overrides: object) -> dict:
         return {

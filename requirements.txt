@@ -1,5 +1,6 @@
 streamlit>=1.66,<2
 openai>=3.41,<4
+anthropic>=2.3,<3
 httpx
 pypdf
 python-docx

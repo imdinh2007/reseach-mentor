@@ -2,17 +2,24 @@
 
 from __future__ import annotations
 
+import io
 import os
 import re
+import tempfile
+import threading
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
+from dotenv.parser import parse_stream
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT / "config.toml"
+PROVIDERS = ("deepseek", "anthropic")
+_ENV_FILE_LOCK = threading.Lock()
+_CREDENTIAL_REVISION = 0
 
 
 class ConfigError(Exception):
@@ -25,6 +32,7 @@ class MissingAPIKeyError(ConfigError):
 
 @dataclass(frozen=True)
 class LLMConfig:
+    provider: str = "deepseek"
     base_url: str = "https://api.deepseek.com"
     model: str = "deepseek-flash"
     api_key_env: str = "DEEPSEEK_API_KEY"
@@ -32,6 +40,16 @@ class LLMConfig:
     max_retries: int = 3
     temperature: float = 0.4
     max_output_tokens: int = 2048
+
+
+@dataclass(frozen=True)
+class AnthropicConfig:
+    model: str = "claude-haiku-5-5"
+    api_key_env: str = "ANTHROPIC_API_KEY"
+    timeout_seconds: int = 120
+    max_retries: int = 3
+    effort: str = "low"
+    max_output_tokens: int = 16000
 
 
 @dataclass(frozen=True)
@@ -63,6 +81,7 @@ class ScholarConfig:
 @dataclass(frozen=True)
 class AppConfig:
     llm: LLMConfig
+    anthropic: AnthropicConfig
     memory: MemoryConfig
     context: ContextConfig
     storage: StorageConfig
@@ -72,6 +91,7 @@ class AppConfig:
 
 _DEFAULTS = {
     "llm": LLMConfig,
+    "anthropic": AnthropicConfig,
     "memory": MemoryConfig,
     "context": ContextConfig,
     "storage": StorageConfig,
@@ -79,6 +99,7 @@ _DEFAULTS = {
 }
 _KEYS = {
     "llm": {
+        "provider",
         "base_url",
         "model",
         "api_key_env",
@@ -87,6 +108,7 @@ _KEYS = {
         "temperature",
         "max_output_tokens",
     },
+    "anthropic": {"model", "api_key_env", "timeout_seconds", "max_retries", "effort", "max_output_tokens"},
     "memory": {"reset_every_requests", "summary_max_words"},
     "context": {"recent_messages", "max_upload_chars", "reference_summary_max_chars"},
     "storage": {"projects_dir"},
@@ -98,14 +120,28 @@ def _config_error(path: Path, reason: str) -> ConfigError:
     return ConfigError(f"Invalid config {path}: {reason}")
 
 
-def _validate_values(data: dict[str, object], path: Path, api_key_env: str) -> None:
+def _validate_values(data: dict[str, object], path: Path) -> None:
+    llm_values = data.get("llm", {})
+    anthropic_values = data.get("anthropic", {})
+    llm_env = (
+        llm_values.get("api_key_env", "DEEPSEEK_API_KEY")
+        if isinstance(llm_values, dict)
+        else "DEEPSEEK_API_KEY"
+    )
+    anthropic_env = (
+        anthropic_values.get("api_key_env", "ANTHROPIC_API_KEY")
+        if isinstance(anthropic_values, dict)
+        else "ANTHROPIC_API_KEY"
+    )
+
     def reject_secret_key(section: str, values: dict[str, object]) -> None:
         for key, value in values.items():
             if key == "api_key":
                 raise _config_error(
                     path,
                     "API keys must not be stored in config.toml; "
-                    f"set the {api_key_env} environment variable instead",
+                    f"set the {api_key_env_for_section(section, values, llm_env, anthropic_env)} "
+                    "environment variable instead",
                 )
             if isinstance(value, dict):
                 reject_secret_key(f"{section}.{key}", value)
@@ -127,13 +163,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
     except (tomllib.TOMLDecodeError, UnicodeDecodeError, OSError) as exc:
         raise _config_error(config_path, str(exc)) from exc
 
-    configured_llm = data.get("llm", {})
-    env_name = (
-        configured_llm.get("api_key_env", "DEEPSEEK_API_KEY")
-        if isinstance(configured_llm, dict)
-        else "DEEPSEEK_API_KEY"
-    )
-    _validate_values(data, config_path, env_name)
+    _validate_values(data, config_path)
     unknown_sections = set(data) - set(_KEYS)
     if unknown_sections:
         section = sorted(unknown_sections)[0]
@@ -158,13 +188,25 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 parsed[key] = (
                     (config_path.parent / target).resolve() if not target.is_absolute() else target.resolve()
                 )
-            elif key in {"base_url", "model", "api_key_env", "contact_email"}:
+            elif key in {"base_url", "model", "api_key_env", "contact_email", "provider", "effort"}:
                 if not isinstance(value, str):
                     raise _config_error(config_path, f"[{section}].{key} must be a string")
-                if key in {"base_url", "model", "api_key_env"} and not value.strip():
+                if key in {"base_url", "model", "api_key_env", "provider", "effort"} and not value.strip():
                     raise _config_error(config_path, f"[{section}].{key} must not be empty")
                 if key == "api_key_env" and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value):
-                    raise _config_error(config_path, "[llm].api_key_env must be a non-empty identifier")
+                    raise _config_error(
+                        config_path, f"[{section}].api_key_env must be a non-empty identifier"
+                    )
+                if key == "provider" and value not in PROVIDERS:
+                    raise _config_error(config_path, f"[llm].provider must be one of {', '.join(PROVIDERS)}")
+                if (
+                    section == "anthropic"
+                    and key == "effort"
+                    and value not in {"low", "medium", "high", "xhigh", "max"}
+                ):
+                    raise _config_error(
+                        config_path, "[anthropic].effort must be low, medium, high, xhigh, or max"
+                    )
                 parsed[key] = value
             elif key == "temperature":
                 if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -176,12 +218,20 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 if isinstance(value, bool) or not isinstance(value, int):
                     raise _config_error(config_path, f"[{section}].{key} must be an integer")
                 minimum = 0 if key == "max_retries" else 1
+                if section == "anthropic" and key == "max_output_tokens":
+                    minimum = 16000
                 if value < minimum:
-                    raise _config_error(config_path, f"[{section}].{key} must be at least {minimum}")
+                    reason = (
+                        " because Haiku 5.5 thinks by default and thinking counts toward max_tokens"
+                        if key == "max_output_tokens" and section == "anthropic"
+                        else ""
+                    )
+                    raise _config_error(config_path, f"[{section}].{key} must be at least {minimum}{reason}")
                 parsed[key] = value
         configs[section] = cls(**parsed)
 
     llm = configs["llm"]
+    anthropic = configs["anthropic"]
     try:
         parsed_url = urlsplit(llm.base_url)
         hostname = parsed_url.hostname
@@ -199,6 +249,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
 
     return AppConfig(
         llm=llm,
+        anthropic=anthropic,
         memory=configs["memory"],
         context=configs["context"],
         storage=configs["storage"],
@@ -228,17 +279,138 @@ def load_env_file(cfg: AppConfig) -> None:
     """Load the project .env without replacing values already set by the shell."""
     if os.environ.get("MENTOR_SKIP_DOTENV") == "1":
         return
-    load_dotenv(cfg.root / ".env", override=False)
+    with _ENV_FILE_LOCK:
+        load_dotenv(cfg.root / ".env", override=False)
 
 
-def get_api_key(cfg: AppConfig) -> str:
+def credential_revision() -> int:
+    """Return the version of credentials saved or forgotten in this process."""
+    with _ENV_FILE_LOCK:
+        return _CREDENTIAL_REVISION
+
+
+def _is_env_binding(binding, env_name: str) -> bool:
+    """Match dotenv names, including a BOM or quotes kept in the source text."""
+    key = (binding.key or "").lstrip("\ufeff")
+    if len(key) >= 2 and key[0] == key[-1] and key[0] in {"'", '"'}:
+        key = key[1:-1]
+    return key == env_name
+
+
+def _kept_dotenv_text(text: str, env_name: str) -> str:
+    """Drop env_name's bindings and keep every other byte of the file as it was."""
+    # dotenv's parser silently drops a leading BOM, so set it aside and put it back.
+    bom = "\ufeff" if text.startswith("\ufeff") else ""
+    kept: list[str] = [bom]
+    for binding in parse_stream(io.StringIO(text[len(bom):])):
+        original = binding.original.string
+        if _is_env_binding(binding, env_name):
+            # A binding's text starts with the blank (or whitespace-only) lines before it; keep those lines.
+            lead = original[: len(original) - len(original.lstrip())]
+            kept.append(lead[: max(lead.rfind("\n"), lead.rfind("\r")) + 1])
+        else:
+            kept.append(original)
+    return "".join(kept)
+
+
+def api_key_env_for(cfg: AppConfig, provider: str) -> str:
+    """Return the environment variable name for one supported provider."""
+    if provider == "deepseek":
+        return cfg.llm.api_key_env
+    if provider == "anthropic":
+        return cfg.anthropic.api_key_env
+    raise ValueError(f"Unsupported LLM provider: {provider}")
+
+
+def get_api_key(cfg: AppConfig, provider: str | None = None) -> str:
     """Return the configured key only to trusted caller code, never in errors."""
-    value = os.environ.get(cfg.llm.api_key_env, "").strip()
+    provider = provider or cfg.llm.provider
+    env_name = api_key_env_for(cfg, provider)
+    value = os.environ.get(env_name, "").strip()
     if not value:
-        raise MissingAPIKeyError(f"Set the {cfg.llm.api_key_env} environment variable to enable chat")
+        raise MissingAPIKeyError(f"Set the {env_name} environment variable to enable chat")
     return value
 
 
-def has_api_key(cfg: AppConfig) -> bool:
+def has_api_key(cfg: AppConfig, provider: str | None = None) -> bool:
     """Check key availability without exposing its value."""
-    return bool(os.environ.get(cfg.llm.api_key_env, "").strip())
+    return bool(os.environ.get(api_key_env_for(cfg, provider or cfg.llm.provider), "").strip())
+
+
+def save_api_key(cfg: AppConfig, provider: str, value: str) -> None:
+    """Save one validated key locally and make it available to this process."""
+    env_name = api_key_env_for(cfg, provider)
+    value = value.strip()
+    if not re.fullmatch(r"[A-Za-z0-9._~+/=-]{8,512}", value):
+        raise ConfigError("That doesn't look like an API key — paste it without spaces or line breaks.")
+    path = cfg.root / ".env"
+    global _CREDENTIAL_REVISION
+    with _ENV_FILE_LOCK:
+        try:
+            original = path.read_bytes().decode("utf-8") if path.exists() else ""
+            kept = _kept_dotenv_text(original, env_name)
+            if kept and not kept.endswith(("\n", "\r")):
+                kept += "\n"
+            kept += f"{env_name}={value}\n"
+            _replace_env_file(path, kept.encode("utf-8"))
+            os.environ[env_name] = value
+            _CREDENTIAL_REVISION += 1
+        except Exception as exc:
+            raise ConfigError(
+                f"Could not save the key to .env: {getattr(exc, 'strerror', None) or 'I/O error'}"
+            ) from None
+
+
+def forget_api_key(cfg: AppConfig, provider: str) -> None:
+    """Remove one provider key from the local file and this process."""
+    env_name = api_key_env_for(cfg, provider)
+    path = cfg.root / ".env"
+    global _CREDENTIAL_REVISION
+    with _ENV_FILE_LOCK:
+        try:
+            if path.exists():
+                original = path.read_bytes().decode("utf-8")
+                contents = _kept_dotenv_text(original, env_name)
+                _replace_env_file(path, contents.encode("utf-8"))
+            os.environ.pop(env_name, None)
+            _CREDENTIAL_REVISION += 1
+        except Exception as exc:
+            raise ConfigError(
+                f"Could not update .env: {getattr(exc, 'strerror', None) or 'I/O error'}"
+            ) from None
+
+
+def _replace_env_file(path: Path, contents: bytes) -> None:
+    """Write an env file privately, then atomically replace the old file."""
+    fd, temp_name = tempfile.mkstemp(dir=path.parent, prefix=".env.")
+    try:
+        # mkstemp creates mode 0600; fchmod keeps that guarantee explicit on POSIX.
+        if hasattr(os, "fchmod"):
+            os.fchmod(fd, 0o600)
+        temp_file = os.fdopen(fd, "wb")
+        fd = None
+        with temp_file:
+            temp_file.write(contents)
+            temp_file.flush()
+            os.fsync(temp_file.fileno())
+        os.replace(temp_name, path)
+    except BaseException:
+        try:
+            if fd is not None:
+                os.close(fd)
+        except OSError:
+            pass
+        try:
+            os.unlink(temp_name)
+        except OSError:
+            pass
+        raise
+
+
+def api_key_env_for_section(
+    section: str, values: dict[str, object], llm_env: object, anthropic_env: object
+) -> str:
+    """Pick the key hint for the section containing a misplaced secret."""
+    default = anthropic_env if section.split(".", 1)[0] == "anthropic" else llm_env
+    env_name = values.get("api_key_env", default)
+    return env_name if isinstance(env_name, str) else str(default)

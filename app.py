@@ -32,7 +32,7 @@ if "project" not in st.session_state:
 
 inject_css()
 project = st.session_state.project
-render_sidebar(project)
+render_sidebar(project, config)
 render_header(project)
 
 progress_col, summary_col = st.columns([1, 1], gap="medium")
