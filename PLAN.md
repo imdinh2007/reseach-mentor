@@ -84,6 +84,8 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
    `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
    default (the server spends the user's API key); `HOST`/`PORT` env vars override. README "Run" section points to it.
+   Plus `run.bat` (user, 2026-10-30) doing the same on Windows (`py -3` / `python`, `.venv\Scripts\streamlit.exe`), so
+   Windows works without WSL/Git Bash. Same defaults; README documents both.
 
 ## Leftovers
 - S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);
