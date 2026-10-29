@@ -80,6 +80,10 @@ exported, or shown in UI/errors. Missing key → app still renders with a friend
    breakdown + link + license, pick 1–3 templates → context (capped).
 7. **Save & export** — projects JSON save/load/list, memory.md alongside, Markdown export download.
 8. **Final testing** — fresh venv install per README, full suite, headless UI smoke of each card, sol final review.
+   **Packaging (user, 2026-10-30): no .exe / PyInstaller / bundling.** Ship `run.sh` (POSIX sh, executable) that: checks
+   python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
+   `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
+   default (the server spends the user's API key); `HOST`/`PORT` env vars override. README "Run" section points to it.
 
 ## Leftovers
 - S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);
