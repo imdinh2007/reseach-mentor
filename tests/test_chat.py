@@ -16,6 +16,8 @@ class FakeClient:
         self.scripts = scripts or []
         self.messages: list[list[dict[str, str]]] = []
         self.complete_error: Exception | None = None
+        self.json_calls = []
+        self.json_reply = '{"items":[]}'
 
     def stream_chat(self, messages: list[dict[str, str]]) -> Iterator[str]:
         self.messages.append(messages)
@@ -29,6 +31,10 @@ class FakeClient:
         if self.complete_error:
             raise self.complete_error
         return "A compact research summary."
+
+    def complete_json(self, messages, *, schema, max_tokens):
+        self.json_calls.append((messages, schema, max_tokens))
+        return self.json_reply
 
 
 def make_app(tmp_path: Path, monkeypatch, client: FakeClient | None = None) -> AppTest:

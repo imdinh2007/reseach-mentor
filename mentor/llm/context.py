@@ -31,7 +31,8 @@ def _digest(messages: list[dict[str, str]]) -> str:
     return "\n".join(reversed(kept))
 
 
-def build_messages(*, system_prompt: str, project: Project, cfg: AppConfig) -> list[dict[str, str]]:
+def build_messages(*, system_prompt: str, project: Project, cfg: AppConfig,
+                   latest_user_override: str | None = None) -> list[dict[str, str]]:
     """Build a bounded context without doing I/O or making model calls."""
     sections: list[str] = []
     if project.memory_summary.strip():
@@ -76,6 +77,8 @@ def build_messages(*, system_prompt: str, project: Project, cfg: AppConfig) -> l
     recent = history[-window_size:] if window_size else []
     if recent and recent[0]["role"] == "assistant":
         recent = recent[1:]
+    if latest_user_override is not None and recent and recent[-1]["role"] == "user":
+        recent = [*recent[:-1], {"role": "user", "content": latest_user_override}]
     condensed_count = len(history) - len(recent)
     if condensed_count:
         condensed = _digest(history[:condensed_count])

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from datetime import datetime
 from html import escape
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 import streamlit as st
 
@@ -31,6 +31,7 @@ from mentor.llm.memory import (
 )
 from mentor.models import Message, Project
 from mentor.ui.cards import render_heading
+from mentor.ui.llm_session import drop_stale_owned_client, get_session_client
 
 
 class GuardedStream:
@@ -64,6 +65,7 @@ class PendingSend(TypedDict):
     started: bool
     registered: bool
     stream: GuardedStream | None
+    model_text: NotRequired[str | None]
 
 
 def _finalize(project: Project, stream: GuardedStream | None, *, interrupted: bool) -> dict | None:
@@ -113,35 +115,15 @@ def _render_message(message: Message, index: int) -> None:
 
 
 def _get_client(cfg: AppConfig) -> Any | None:
-    _drop_stale_owned_client()
-    client = st.session_state.get("chat_client")
-    if client is not None:
-        return client
-    provider = st.session_state.get("llm_provider", cfg.llm.provider)
-    client_revision = credential_revision()
     try:
-        client = make_client(cfg, provider)
+        return get_session_client(cfg, factory=make_client, revision_getter=credential_revision)
     except MissingAPIKeyError as error:
         st.session_state.chat_error = {"key": error.message_key, "params": error.params, "retryable": False}
         return None
-    st.session_state.chat_client = client
-    st.session_state.chat_client_rev = client_revision
-    st.session_state.chat_client_owned = True
-    return client
 
 
 def _drop_stale_owned_client() -> None:
-    """Discard app-created clients after a key changes in another session."""
-    if not st.session_state.get("chat_client_owned"):
-        return
-    if st.session_state.get("chat_client_rev") == credential_revision():
-        return
-    st.session_state.pop("chat_client", None)
-    st.session_state.pop("chat_client_rev", None)
-    st.session_state.pop("chat_client_owned", None)
-    error = st.session_state.get("chat_error")
-    if error and not error.get("retryable", True):
-        st.session_state.chat_error = None
+    drop_stale_owned_client(credential_revision)
 
 
 def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None:
@@ -160,11 +142,28 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
                 st.session_state.chat_warning = {"key": "warning.memory", "params": {}}
         user_message = register_request(project, pending["text"])
         pending["registered"] = True
+        if pending.get("model_text"):
+            st.session_state.chat_attachment = {
+                "index": len(project.messages) - 1,
+                "created_at": user_message.created_at,
+                "model_text": pending["model_text"],
+            }
         with history:
             _render_message(user_message, len(project.messages) - 1)
 
+    attachment = st.session_state.get("chat_attachment")
+    override = None
+    if (
+        attachment
+        and project.messages
+        and attachment.get("index") == len(project.messages) - 1
+        and attachment.get("created_at") == project.messages[-1].created_at
+    ):
+        override = pending.get("model_text") or attachment.get("model_text")
     guarded = GuardedStream(
-        client.stream_chat(build_messages(system_prompt=prompt, project=project, cfg=cfg))
+        client.stream_chat(build_messages(
+            system_prompt=prompt, project=project, cfg=cfg, latest_user_override=override
+        ))
     )
     pending["stream"] = guarded
     with history:
@@ -174,7 +173,31 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
     st.session_state.chat_pending = None
     # Otherwise a rerun before pending clears could append this reply twice on recovery.
     st.session_state.chat_error = _finalize(project, guarded, interrupted=False)
+    if st.session_state.chat_error is None:
+        st.session_state.pop("chat_attachment", None)
     st.rerun()
+
+
+def queue_draft_feedback(cfg: AppConfig, display_text: str, model_text: str) -> bool:
+    """Queue a draft excerpt only when chat can accept a new request."""
+    if st.session_state.get("chat_pending") is not None:
+        return False
+    provider = st.session_state.get("llm_provider", cfg.llm.provider)
+    if not has_api_key(cfg, provider):
+        return False
+    if st.session_state.get("chat_system_prompt") is None:
+        try:
+            st.session_state.chat_system_prompt = load_system_prompt(cfg)
+        except ConfigError:
+            return False
+    st.session_state.chat_error = None
+    st.session_state.chat_warning = None
+    st.session_state.pop("chat_attachment", None)
+    st.session_state.chat_pending = {
+        "text": display_text, "started": False, "registered": False,
+        "stream": None, "model_text": model_text,
+    }
+    return True
 
 
 def render_chat_card(project: Project, cfg: AppConfig) -> None:
@@ -263,6 +286,7 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
                 "started": False,
                 "registered": False,
                 "stream": None,
+                "model_text": (st.session_state.get("chat_attachment") or {}).get("model_text"),
             }
             st.rerun()
         if (
@@ -281,7 +305,9 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
                     "started": False,
                     "registered": False,
                     "stream": None,
+                    "model_text": None,
                 }
+                st.session_state.pop("chat_attachment", None)
                 st.rerun()
 
         if pending is not None and not pending["started"] and prompt is not None and not prompt_error:

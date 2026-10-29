@@ -137,6 +137,12 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    **Rule for stages 5–8:** every new UI string goes through `t()` with both `en` and `vi` entries.
 5. **File upload + writing assistant** — .docx/.pdf/.txt extraction → feedback; assistant panel (paragraph mode;
    grammar / tone / clarity as a change list; only the paragraph is sent).
+   Design (2026-10-30): `[assistant]` + `[upload]` config; `complete_json(messages, schema, max_tokens)` on both clients
+   (DeepSeek JSON mode; Claude thinking disabled + effort low + json_schema, exact small cap); `writing/assistant.py`
+   (fixed system instruction, compact JSON items, spans by substring search, citation/number guard, sha256 LRU cache,
+   Apply/Dismiss); `files/extract.py` (caps, zip-bomb guard, encrypted/scanned PDF errors) → "Your draft" card: parts of
+   ≤ `feedback_part_chars` sent ONCE to the chat (stored message = short marker; Retry re-sends the excerpt), paragraph →
+   assistant copy. Chat and assistant share one session client (`ui/llm_session.py`).
 5b. **Live grammar check (Grammarly-style)** (user, 2026-10-30) — editor in the assistant card: small static Streamlit custom
    component (contenteditable + JS, no build step) inside an `st.fragment`; wavy underline (red spelling, blue grammar);
    hover highlights the span + popover above it with suggestion + one-line reason, Accept / Ignore. Token budget: JS sends
@@ -259,6 +265,8 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S5: orchestrator fixed 1 CSS line after luna's 2 fix loops (draft preview bottom margin); sol-verified.
+  Uploader hint text is Streamlit's own (not translatable). Live JSON check mode untested against real APIs.
 - S4: orchestrator made 3 small edits after luna's loop 1 (stage-nav gap selector, h1 padding + summary label nowrap,
   markdown error list); sol-verified. Cosmetic: key-help caption has 16px top margin; "(no key)" ellipsized in dropdown.
 - Plan (user, 2026-10-30): added stage 6b Writing Gym + My progress (paraphrase drill, vocab cards/quizzes/phrases/

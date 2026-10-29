@@ -85,6 +85,61 @@ def test_empty_stream_and_completion_raise_response_error() -> None:
     assert client.complete([]) == "  answer  "
 
 
+def test_complete_json_uses_bounded_json_mode_kwargs():
+    cfg = load_config()
+    cfg = replace(cfg, assistant=replace(cfg.assistant, temperature=0.7))
+    completions = FakeCompletions([response('{"items":[]}')])
+    sdk = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+    client = LLMClient(cfg, sdk_client=sdk)
+    schema = {"type": "object"}
+    assert client.complete_json(
+        [{"role": "system", "content": "Reply in JSON."}], schema=schema, max_tokens=321
+    ) == '{"items":[]}'
+    kwargs = completions.calls[0]
+    assert kwargs["response_format"] == {"type": "json_object"}
+    assert kwargs["max_tokens"] == 321
+    assert kwargs["temperature"] == 0.7
+
+
+@pytest.mark.parametrize(
+    "error_factory, delay",
+    [
+        (lambda: status_error(429), 3),
+        (lambda: status_error(503), 3),
+        (lambda: openai.APITimeoutError(httpx2.Request("POST", "https://api.example.test")), 1),
+    ],
+)
+def test_complete_json_retries_provider_failures_with_a_bounded_call_count(error_factory, delay):
+    client, completions, sleeps = client_for([error_factory(), response('{"items":[]}')], retries=1)
+    output = client.complete_json(
+        [{"role": "system", "content": "Reply in JSON."}], schema={"type": "object"}, max_tokens=222
+    )
+    assert output == '{"items":[]}'
+    assert len(completions.calls) == 2
+    assert all(call["response_format"] == {"type": "json_object"} for call in completions.calls)
+    assert sleeps == [delay]
+
+
+def test_complete_json_auth_empty_and_exhausted_retry_errors_are_safe():
+    messages = [{"role": "user", "content": "Reply in JSON."}]
+    client, calls, sleeps = client_for([status_error(401, "sk-secret")], retries=3)
+    with pytest.raises(LLMAuthError) as caught:
+        client.complete_json(messages, schema={}, max_tokens=222)
+    assert len(calls.calls) == 1 and sleeps == []
+    assert "sk-secret" not in str(caught.value)
+    assert caught.value.__cause__ is None
+
+    client, calls, _ = client_for([response("")], retries=3)
+    with pytest.raises(LLMResponseError):
+        client.complete_json(messages, schema={}, max_tokens=222)
+    assert len(calls.calls) == 1
+
+    client, calls, sleeps = client_for([status_error(500), status_error(500)], retries=1)
+    with pytest.raises(LLMError):
+        client.complete_json(messages, schema={}, max_tokens=222)
+    assert len(calls.calls) == 2 and sleeps == [3]
+
+
 @pytest.mark.parametrize(
     "error_factory, delays",
     [

@@ -36,3 +36,16 @@ per_source_limit = 10
 recent_years = 5
 contact_email = ""
 timeout_seconds = 20
+
+[assistant]
+max_paragraph_chars = 3000
+check_max_tokens = 1200
+max_suggestions = 12
+cache_entries = 50
+temperature = 0.0
+
+[upload]
+max_bytes = 10000000
+max_pdf_pages = 80
+max_docx_unzipped_bytes = 60000000
+feedback_part_chars = 6000

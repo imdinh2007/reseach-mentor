@@ -7,6 +7,7 @@ import streamlit as st
 from mentor.config import ConfigError, config_path_override, load_config, load_env_file
 from mentor.i18n import level_label, t
 from mentor.models import LEVELS, Project
+from mentor.ui.assistant_panel import render_assistant_card
 from mentor.ui.cards import (
     render_header,
     render_placeholder_card,
@@ -17,6 +18,7 @@ from mentor.ui.chat import render_chat_card
 from mentor.ui.project_form import render_project_form
 from mentor.ui.sidebar import render_sidebar
 from mentor.ui.theme import inject_css
+from mentor.ui.upload import render_draft_card
 
 st.set_page_config(page_title="Research Paper Mentor", layout="wide")
 
@@ -62,12 +64,9 @@ chat_col, assistant_col = st.columns([2, 1], gap="medium")
 with chat_col:
     render_chat_card(project, config)
 with assistant_col:
-    render_placeholder_card(
-        "assistant",
-        t("card.assistant.title"),
-        "edit_note",
-        t("card.assistant.empty"),
-    )
+    render_assistant_card(project, config)
+
+render_draft_card(project, config)
 
 render_placeholder_card(
     "references",

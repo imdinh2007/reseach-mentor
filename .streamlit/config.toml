@@ -9,5 +9,8 @@ font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;70
 [client]
 toolbarMode = "minimal"
 
+[server]
+maxUploadSize = 10
+
 [browser]
 gatherUsageStats = false

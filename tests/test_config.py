@@ -29,6 +29,9 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.llm.provider == "deepseek"
     assert cfg.anthropic.model == "claude-haiku-5-5"
     assert cfg.anthropic.max_output_tokens == 16000
+    assert cfg.assistant.max_paragraph_chars == 3000
+    assert cfg.assistant.check_max_tokens == 1200
+    assert cfg.upload.max_bytes == 10_000_000
 
 
 def test_provider_and_anthropic_validation(tmp_path: Path) -> None:
@@ -77,6 +80,10 @@ def test_invalid_utf8_is_a_config_error(tmp_path: Path) -> None:
         "[llm]\ntemperature=3",
         "[llm]\nmax_retries=-1",
         "[context]\nrecent_messages=true",
+        "[assistant]\ncheck_max_tokens=199",
+        "[assistant]\ntemperature=2.1",
+        "[upload]\nfeedback_part_chars=499",
+        "[upload]\nmax_pdf_pages=0",
         '[llm]\nmodel=""',
     ],
 )

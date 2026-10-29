@@ -55,6 +55,24 @@ def inject_css() -> None:
         [data-testid="stSidebar"] .stButton > button[kind="primary"] { background:var(--mentor-accent);
           color:white; border:0; }
         [data-testid="stSidebar"] .stButton > button[kind="primary"] * { color:white; }
+        [data-testid="stMain"] .stButton > button[kind="primary"],
+        .st-key-header-cta button[kind="primary"] {
+          background:#6D5DF6; color:white; border-color:#6D5DF6; }
+        [data-testid="stMain"] .stButton > button[kind="primary"]:hover,
+        [data-testid="stMain"] .stButton > button[kind="primary"]:active,
+        [data-testid="stMain"] .stButton > button[kind="primary"]:focus,
+        .st-key-header-cta button[kind="primary"]:hover,
+        .st-key-header-cta button[kind="primary"]:active,
+        .st-key-header-cta button[kind="primary"]:focus {
+          background:#5B4BE0; border-color:#5B4BE0; color:white; }
+        [data-testid="stMain"] .stButton > button[kind="primary"]:focus-visible,
+        .st-key-header-cta button[kind="primary"]:focus-visible {
+          box-shadow:0 0 0 3px #EEEBFE; outline:none; }
+        [data-testid="stMain"] .stButton > button[kind="primary"]:disabled,
+        .st-key-header-cta button[kind="primary"]:disabled {
+          background:#ECEEF4; color:#9AA0B4; border-color:#ECEEF4; box-shadow:none; cursor:not-allowed; }
+        [data-testid="stMain"] .stButton > button[kind="primary"]:disabled *,
+        .st-key-header-cta button[kind="primary"]:disabled * { color:#9AA0B4; }
         .mentor-section-title { color:var(--mentor-text); font-size:16px; font-weight:600;
           letter-spacing:-.02em; margin:0 0 14px; }
         .mentor-card-heading { display:flex; align-items:center; gap:8px; margin:0 0 14px;
@@ -106,6 +124,7 @@ def inject_css() -> None:
         .mentor-summary-row > span { color:var(--mentor-muted); white-space:nowrap; }
         .mentor-summary-row strong { text-align:right; font-weight:500; }
         .mentor-muted, .mentor-empty { color:var(--mentor-muted); font-size:14px; line-height:1.5; }
+        .mentor-key-hint { margin-bottom:8px; }
         [class*="st-key-card-"] [data-testid="stTextInput"] input,
         [class*="st-key-card-"] [data-testid="stTextArea"] textarea,
         [class*="st-key-card-"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
@@ -128,6 +147,26 @@ def inject_css() -> None:
         [class*="st-key-chatmsg-"] [data-testid="stMarkdownContainer"] { margin-bottom:0; }
         .mentor-time { color:var(--mentor-muted); font-size:12px; margin-top:2px; line-height:1.2; }
         .mentor-notice { color:var(--mentor-muted); font-size:12px; text-align:center; margin:12px 0; }
+        .mentor-suggestion, .mentor-suggestion-reason { overflow-wrap:anywhere; word-break:break-word; }
+        .mentor-suggestion { margin:8px 0 3px; font-size:14px; line-height:1.45; }
+        .mentor-suggestion del { color:var(--mentor-muted); }
+        .mentor-suggestion strong { font-weight:600; }
+        .mentor-suggestion-reason { color:var(--mentor-muted); font-size:12px; }
+        .mentor-chip-grammar, .mentor-chip-tone, .mentor-chip-clarity {
+          display:inline-block; border-radius:999px; padding:3px 8px; font-size:12px; }
+        .mentor-chip-grammar { background:#FDECEC; color:#D64545; }
+        .mentor-chip-tone { background:#EEEBFE; color:#6D5DF6; }
+        .mentor-chip-clarity { background:#FFF4D6; color:#C98A00; }
+        [class*="st-key-assistant-apply-"] button,
+        [class*="st-key-assistant-dismiss-"] button {
+          width:auto; min-width:0; min-height:28px; height:28px; padding:3px 9px;
+          font-size:12px; line-height:1.1; }
+        [class*="st-key-assistant-apply-"] [data-testid="stMarkdownContainer"],
+        [class*="st-key-assistant-dismiss-"] [data-testid="stMarkdownContainer"] { white-space:nowrap; }
+        .mentor-draft-preview { height:220px; overflow-y:auto; white-space:pre-wrap; overflow-wrap:anywhere;
+          background:#F4F5FA; border:1px solid var(--mentor-border); border-radius:10px;
+          padding:12px; margin-bottom:12px; color:var(--mentor-text); font-size:14px; line-height:1.55; }
+        [class*="st-key-card-assistant"] [data-testid="stVerticalBlock"] { min-width:0; }
         @media (max-width:640px) {
           [class*="st-key-chatmsg-"] { max-width:100%; }
         }

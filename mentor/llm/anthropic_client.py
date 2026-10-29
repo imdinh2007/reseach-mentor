@@ -19,8 +19,20 @@ from mentor.llm.client import (
     LLMResponseError,
     LLMServerError,
     LLMTimeoutError,
+    _complete_with_retry,
     retry_delay,
 )
+
+
+def _split_system_messages(messages: list[dict[str, str]]) -> tuple[str, list[dict[str, str]]]:
+    """Move system messages to Anthropic's top-level field."""
+    system = [message["content"] for message in messages if message.get("role") == "system"]
+    conversation = [
+        {"role": message["role"], "content": message["content"]}
+        for message in messages
+        if message.get("role") != "system"
+    ]
+    return "\n\n".join(system), conversation
 
 
 class AnthropicClient:
@@ -47,12 +59,7 @@ class AnthropicClient:
         return f"AnthropicClient(model={self.cfg.anthropic.model!r})"
 
     def _message_kwargs(self, messages: list[dict[str, str]], *, max_tokens: int | None) -> dict[str, Any]:
-        system = [message["content"] for message in messages if message.get("role") == "system"]
-        conversation = [
-            {"role": message["role"], "content": message["content"]}
-            for message in messages
-            if message.get("role") != "system"
-        ]
+        system, conversation = _split_system_messages(messages)
         # Short caller caps are for compact outputs; adaptive thinking needs token headroom.
         token_limit = max(max_tokens or 0, self.cfg.anthropic.max_output_tokens)
         kwargs: dict[str, Any] = {
@@ -62,7 +69,7 @@ class AnthropicClient:
             "output_config": {"effort": self.cfg.anthropic.effort},
         }
         if system:
-            kwargs["system"] = "\n\n".join(system)
+            kwargs["system"] = system
         return kwargs
 
     def _mapped_error(self, error: Exception) -> tuple[LLMError, bool]:
@@ -142,32 +149,49 @@ class AnthropicClient:
         # Haiku 5.5 rejects sampling controls; keep temperature for memory.py compatibility.
         del temperature
         kwargs = self._message_kwargs(messages, max_tokens=max_tokens)
-        for attempt in range(self.cfg.anthropic.max_retries + 1):
-            mapped_error: LLMError | None = None
-            retryable = False
-            error: Exception | None = None
-            try:
-                response = self._client.messages.create(**kwargs)
-                if getattr(response, "stop_reason", None) == "refusal":
-                    raise LLMRefusalError()
-                content = "".join(
-                    block.text
-                    for block in getattr(response, "content", [])
-                    if getattr(block, "type", None) == "text"
-                    and isinstance(getattr(block, "text", None), str)
-                )
-                if not content.strip():
-                    raise LLMResponseError()
-                return content
-            except LLMError:
-                raise
-            except Exception as caught:
-                error = caught
-                mapped_error, retryable = self._mapped_error(caught)
-            if mapped_error is not None:
-                if retryable and attempt < self.cfg.anthropic.max_retries:
-                    assert error is not None
-                    self._sleep(self._retry_delay(error, attempt))
-                    continue
-                raise mapped_error from None
-        raise LLMError("error.generic")
+
+        def call() -> str:
+            response = self._client.messages.create(**kwargs)
+            if getattr(response, "stop_reason", None) == "refusal":
+                raise LLMRefusalError()
+            return "".join(
+                block.text
+                for block in getattr(response, "content", [])
+                if getattr(block, "type", None) == "text"
+                and isinstance(getattr(block, "text", None), str)
+            )
+
+        return _complete_with_retry(
+            call, retries=self.cfg.anthropic.max_retries, sleep=self._sleep,
+            retry_delay_for=self._retry_delay, map_error=self._mapped_error,
+        )
+
+    def complete_json(self, messages: list[dict[str, str]], *, schema: dict, max_tokens: int) -> str:
+        """Return a schema-constrained JSON reply with thinking disabled."""
+        system, conversation = _split_system_messages(messages)
+        kwargs: dict[str, Any] = {
+            "model": self.cfg.anthropic.model,
+            "messages": conversation,
+            "max_tokens": max_tokens,
+            "thinking": {"type": "disabled"},
+            "output_config": {
+                "effort": "low",
+                "format": {"type": "json_schema", "schema": schema},
+            },
+        }
+        if system:
+            kwargs["system"] = system
+
+        def call() -> str:
+            response = self._client.messages.create(**kwargs)
+            if getattr(response, "stop_reason", None) == "refusal":
+                raise LLMRefusalError()
+            return "".join(
+                block.text for block in getattr(response, "content", [])
+                if getattr(block, "type", None) == "text" and isinstance(getattr(block, "text", None), str)
+            )
+
+        return _complete_with_retry(
+            call, retries=self.cfg.anthropic.max_retries, sleep=self._sleep,
+            retry_delay_for=self._retry_delay, map_error=self._mapped_error,
+        )

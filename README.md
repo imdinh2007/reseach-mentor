@@ -60,6 +60,15 @@ Set `MENTOR_CONFIG` to override the config path (used by tests).
 | `memory` | `summary_max_words` | `300` | Maximum rolling-memory summary length |
 | `context` | `recent_messages` | `10` | Recent messages retained verbatim |
 | `context` | `max_upload_chars` | `40000` | Upload text character cap |
+| `assistant` | `max_paragraph_chars` | `3000` | Paragraph check input cap |
+| `assistant` | `check_max_tokens` | `1200` | Maximum tokens for a writing check |
+| `assistant` | `max_suggestions` | `12` | Suggestions returned per check |
+| `assistant` | `cache_entries` | `50` | Session writing-check cache entries |
+| `assistant` | `temperature` | `0.0` | DeepSeek writing-check temperature |
+| `upload` | `max_bytes` | `10000000` | Maximum file size in bytes |
+| `upload` | `max_pdf_pages` | `80` | Maximum PDF pages read |
+| `upload` | `max_docx_unzipped_bytes` | `60000000` | DOCX expanded archive limit |
+| `upload` | `feedback_part_chars` | `6000` | Maximum draft excerpt per part |
 | `context` | `reference_summary_max_chars` | `1500` | Reference summary character cap |
 | `storage` | `projects_dir` | `projects` | Directory for saved projects |
 | `scholar` | `per_source_limit` | `10` | Results requested from each source |

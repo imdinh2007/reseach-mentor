@@ -115,6 +115,73 @@ def test_complete_skips_thinking_and_ignores_sampling_controls():
     assert not {"temperature", "top_p", "top_k", "thinking"} & messages.create_calls[0].keys()
 
 
+def test_complete_json_has_exact_schema_mode_kwargs():
+    response = SimpleNamespace(
+        stop_reason="end_turn", content=[SimpleNamespace(type="text", text='{"items":[]}')]
+    )
+    client, messages, _ = client_for(creates=[response])
+    schema = {"type": "object", "additionalProperties": False}
+    assert client.complete_json(
+        [{"role": "system", "content": "Stable"}, {"role": "user", "content": "Paragraph"}],
+        schema=schema, max_tokens=432,
+    ) == '{"items":[]}'
+    assert messages.create_calls[0] == {
+        "model": "claude-haiku-5-5", "messages": [{"role": "user", "content": "Paragraph"}],
+        "max_tokens": 432, "thinking": {"type": "disabled"},
+        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+        "system": "Stable",
+    }
+
+
+@pytest.mark.parametrize(
+    "error_factory, delay",
+    [
+        (lambda: status_error(429), 3),
+        (lambda: status_error(503), 3),
+        (lambda: anthropic.APITimeoutError(httpx2.Request("POST", "https://api.example.test")), 1),
+    ],
+)
+def test_complete_json_retries_and_stays_within_retry_budget(error_factory, delay):
+    success = SimpleNamespace(
+        stop_reason="end_turn",
+        content=[SimpleNamespace(type="text", text='{"items":[]}')],
+    )
+    client, messages, sleeps = client_for(creates=[error_factory(), success], retries=1)
+    assert client.complete_json([], schema={"type": "object"}, max_tokens=245) == '{"items":[]}'
+    assert len(messages.create_calls) == 2
+    assert all(call["max_tokens"] == 245 for call in messages.create_calls)
+    assert all(call["thinking"] == {"type": "disabled"} for call in messages.create_calls)
+    assert sleeps == [delay]
+
+
+def test_complete_json_refusal_auth_empty_and_retry_exhaustion_are_safe():
+    client, messages, sleeps = client_for(
+        creates=[SimpleNamespace(stop_reason="refusal", content=[])], retries=3
+    )
+    with pytest.raises(LLMRefusalError):
+        client.complete_json([], schema={}, max_tokens=222)
+    assert len(messages.create_calls) == 1 and sleeps == []
+
+    secret = "sk-ant-secret"
+    client, messages, sleeps = client_for(creates=[status_error(401, secret)], retries=3)
+    with pytest.raises(LLMAuthError) as caught:
+        client.complete_json([], schema={}, max_tokens=222)
+    assert len(messages.create_calls) == 1 and sleeps == []
+    assert secret not in str(caught.value) and caught.value.__cause__ is None
+
+    client, messages, _ = client_for(
+        creates=[SimpleNamespace(stop_reason="end_turn", content=[])], retries=3
+    )
+    with pytest.raises(LLMResponseError):
+        client.complete_json([], schema={}, max_tokens=222)
+    assert len(messages.create_calls) == 1
+
+    client, messages, sleeps = client_for(creates=[status_error(500), status_error(500)], retries=1)
+    with pytest.raises(LLMServerError):
+        client.complete_json([], schema={}, max_tokens=222)
+    assert len(messages.create_calls) == 2 and sleeps == [3]
+
+
 @pytest.mark.parametrize("streaming", [True, False])
 def test_refusal_is_non_retryable(streaming):
     if streaming:

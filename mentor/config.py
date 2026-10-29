@@ -92,6 +92,23 @@ class ScholarConfig:
 
 
 @dataclass(frozen=True)
+class AssistantConfig:
+    max_paragraph_chars: int = 3000
+    check_max_tokens: int = 1200
+    max_suggestions: int = 12
+    cache_entries: int = 50
+    temperature: float = 0.0
+
+
+@dataclass(frozen=True)
+class UploadConfig:
+    max_bytes: int = 10_000_000
+    max_pdf_pages: int = 80
+    max_docx_unzipped_bytes: int = 60_000_000
+    feedback_part_chars: int = 6000
+
+
+@dataclass(frozen=True)
 class AppConfig:
     llm: LLMConfig
     anthropic: AnthropicConfig
@@ -99,6 +116,8 @@ class AppConfig:
     context: ContextConfig
     storage: StorageConfig
     scholar: ScholarConfig
+    assistant: AssistantConfig
+    upload: UploadConfig
     root: Path
 
 
@@ -109,6 +128,8 @@ _DEFAULTS = {
     "context": ContextConfig,
     "storage": StorageConfig,
     "scholar": ScholarConfig,
+    "assistant": AssistantConfig,
+    "upload": UploadConfig,
 }
 _KEYS = {
     "llm": {
@@ -126,6 +147,10 @@ _KEYS = {
     "context": {"recent_messages", "max_upload_chars", "reference_summary_max_chars"},
     "storage": {"projects_dir"},
     "scholar": {"per_source_limit", "recent_years", "contact_email", "timeout_seconds"},
+    "assistant": {
+        "max_paragraph_chars", "check_max_tokens", "max_suggestions", "cache_entries", "temperature"
+    },
+    "upload": {"max_bytes", "max_pdf_pages", "max_docx_unzipped_bytes", "feedback_part_chars"},
 }
 
 
@@ -223,14 +248,18 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 parsed[key] = value
             elif key == "temperature":
                 if isinstance(value, bool) or not isinstance(value, (int, float)):
-                    raise _config_error(config_path, "[llm].temperature must be a number")
+                    raise _config_error(config_path, f"[{section}].temperature must be a number")
                 if not 0 <= value <= 2:
-                    raise _config_error(config_path, "[llm].temperature must be between 0 and 2")
+                    raise _config_error(config_path, f"[{section}].temperature must be between 0 and 2")
                 parsed[key] = float(value)
             else:
                 if isinstance(value, bool) or not isinstance(value, int):
                     raise _config_error(config_path, f"[{section}].{key} must be an integer")
                 minimum = 0 if key == "max_retries" else 1
+                if section == "assistant" and key == "check_max_tokens":
+                    minimum = 200
+                if section == "upload" and key == "feedback_part_chars":
+                    minimum = 500
                 if section == "anthropic" and key == "max_output_tokens":
                     minimum = 16000
                 if value < minimum:
@@ -267,6 +296,8 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         context=configs["context"],
         storage=configs["storage"],
         scholar=configs["scholar"],
+        assistant=configs["assistant"],
+        upload=configs["upload"],
         root=config_path.parent,
     )
 

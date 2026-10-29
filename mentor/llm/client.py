@@ -100,6 +100,32 @@ def retry_delay(error: Exception, attempt_index: int) -> float:
     return delay
 
 
+def _complete_with_retry(call, *, retries: int, sleep, retry_delay_for, map_error) -> str:
+    """Share the bounded completion retry loop across provider modes."""
+    for attempt in range(retries + 1):
+        mapped = None
+        caught = None
+        retryable = False
+        try:
+            content = call()
+            if not isinstance(content, str) or not content.strip():
+                raise LLMResponseError()
+            return content
+        except LLMError:
+            raise
+        except Exception as error:
+            caught = error
+            mapped, retryable = map_error(error)
+        if retryable and attempt < retries:
+            assert caught is not None
+            sleep(retry_delay_for(caught, attempt))
+            continue
+        assert mapped is not None
+        # Raise outside the provider exception handler so credentials stay out of context.
+        raise mapped from None
+    raise LLMError("error.generic")
+
+
 class LLMClient:
     """Call chat completions while keeping provider details out of user errors."""
 
@@ -209,28 +235,40 @@ class LLMClient:
         """Return one complete response using the same bounded retry policy."""
         overrides = {"max_tokens": max_tokens, "temperature": temperature}
         overrides = {key: value for key, value in overrides.items() if value is not None}
-        for attempt in range(self.cfg.llm.max_retries + 1):
-            try:
-                response = self._client.chat.completions.create(
-                    **self._create_kwargs(messages, stream=False, **overrides)
-                )
-                choices = getattr(response, "choices", None)
-                if not isinstance(choices, (list, tuple)) or not choices:
-                    raise LLMResponseError()
-                message = getattr(choices[0], "message", None)
-                if message is None:
-                    raise LLMResponseError()
-                content = getattr(message, "content", None)
-                if not isinstance(content, str) or not content.strip():
-                    raise LLMResponseError()
-                return content
-            except LLMError:
-                raise
-            except Exception as error:
-                mapped, retryable = self._mapped_error(error)
-                if retryable and attempt < self.cfg.llm.max_retries:
-                    self._sleep(self._retry_delay(error, attempt))
-                    continue
-                # Hide provider exceptions, which can contain request details or credentials.
-                raise mapped from None
-        raise LLMError("error.generic")
+        def call() -> str:
+            response = self._client.chat.completions.create(
+                **self._create_kwargs(messages, stream=False, **overrides)
+            )
+            choices = getattr(response, "choices", None)
+            if not isinstance(choices, (list, tuple)) or not choices:
+                raise LLMResponseError()
+            message = getattr(choices[0], "message", None)
+            return getattr(message, "content", None)
+
+        return _complete_with_retry(
+            call, retries=self.cfg.llm.max_retries, sleep=self._sleep,
+            retry_delay_for=self._retry_delay, map_error=self._mapped_error,
+        )
+
+    def complete_json(self, messages: list[dict[str, str]], *, schema: dict, max_tokens: int) -> str:
+        """Return compact JSON using the provider's JSON response mode."""
+        if not any("json" in message.get("content", "").lower() for message in messages):
+            raise ValueError("JSON mode prompts must contain the word JSON")
+
+        def call() -> str:
+            kwargs = self._create_kwargs(
+                messages, stream=False, max_tokens=max_tokens,
+                temperature=self.cfg.assistant.temperature,
+            )
+            kwargs["response_format"] = {"type": "json_object"}
+            response = self._client.chat.completions.create(**kwargs)
+            choices = getattr(response, "choices", None)
+            if not isinstance(choices, (list, tuple)) or not choices:
+                raise LLMResponseError()
+            message = getattr(choices[0], "message", None)
+            return getattr(message, "content", None)
+
+        return _complete_with_retry(
+            call, retries=self.cfg.llm.max_retries, sleep=self._sleep,
+            retry_delay_for=self._retry_delay, map_error=self._mapped_error,
+        )
