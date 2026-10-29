@@ -12,11 +12,16 @@ from mentor.config import (
     has_api_key,
     save_api_key,
 )
+from mentor.i18n import LANGUAGES, stage_title, t
 from mentor.models import Project
 from mentor.stages import STAGES
 
 
 def _provider_changed() -> None:
+    widget_key = f"llm-provider-{st.session_state.ui_language}"
+    labels = st.session_state._provider_option_values
+    st.session_state.llm_provider = labels[st.session_state[widget_key]]
+    st.session_state._llm_provider_canonical = st.session_state.llm_provider
     st.session_state.pop("chat_client", None)
     st.session_state.pop("chat_client_rev", None)
     st.session_state.pop("chat_client_owned", None)
@@ -34,28 +39,42 @@ def render_sidebar(project: Project, cfg: AppConfig) -> None:
     """Render stage navigation and rerun after a selection changes."""
     with st.sidebar:
         st.markdown(
-            '<div class="mentor-brand"><span>✦</span> Research Paper Mentor</div>', unsafe_allow_html=True
+            f'<div class="mentor-brand"><span>✦</span> {t("brand.name")}</div>', unsafe_allow_html=True
         )
-        st.caption("PAPER WORKFLOW")
-        for stage in STAGES:
-            if st.button(
-                f":material/{stage.icon}: {stage.title}",
-                key=f"stage-{stage.id}",
-                type="primary" if project.current_stage_id == stage.id else "secondary",
-                use_container_width=True,
-            ):
-                project.current_stage_id = stage.id
-                st.rerun()
+        st.caption(t("sidebar.workflow"))
+        with st.container(key="stage-nav"):
+            for stage in STAGES:
+                if st.button(
+                    f":material/{stage.icon}: {stage_title(stage)}",
+                    key=f"stage-{stage.id}",
+                    type="primary" if project.current_stage_id == stage.id else "secondary",
+                    use_container_width=True,
+                ):
+                    project.current_stage_id = stage.id
+                    st.rerun()
 
-        st.caption("MENTOR MODEL")
+        st.caption(t("sidebar.model"))
         st.session_state.setdefault("llm_provider", cfg.llm.provider)
+        st.session_state.setdefault("_llm_provider_canonical", st.session_state.llm_provider)
         key_status = {provider_name: has_api_key(cfg, provider_name) for provider_name in PROVIDERS}
-        labels = {"deepseek": "DeepSeek Flash", "anthropic": "Claude Haiku 5.5"}
+        labels = {
+            "deepseek": t("sidebar.deepseek"),
+            "anthropic": t("sidebar.anthropic"),
+        }
+        options = {
+            provider: labels[provider]
+            if key_status[provider]
+            else t("sidebar.no_key", model=labels[provider])
+            for provider in PROVIDERS
+        }
+        reverse_options = {label: provider for provider, label in options.items()}
+        st.session_state._provider_option_values = reverse_options
+        widget_key = f"llm-provider-{st.session_state.ui_language}"
+        st.session_state[widget_key] = options[st.session_state.llm_provider]
         st.selectbox(
-            "Mentor model",
-            options=PROVIDERS,
-            format_func=lambda provider: labels[provider],
-            key="llm_provider",
+            t("sidebar.model_label"),
+            options=list(reverse_options),
+            key=widget_key,
             on_change=_provider_changed,
             disabled=st.session_state.get("chat_pending") is not None,
             label_visibility="collapsed",
@@ -63,23 +82,23 @@ def render_sidebar(project: Project, cfg: AppConfig) -> None:
         provider = st.session_state.llm_provider
         env_name = api_key_env_for(cfg, provider)
         if key_status[provider]:
-            st.caption(f"Key loaded from {env_name}")
-            if st.button("Forget key", key="forget-key", type="secondary", width="content"):
+            st.caption(t("sidebar.key_loaded", env_name=env_name))
+            if st.button(t("sidebar.forget_key"), key="forget-key", type="secondary", width="content"):
                 try:
                     forget_api_key(cfg, provider)
                     _clear_chat_client()
                     st.rerun()
                 except ConfigError as error:
-                    st.error(str(error))
+                    st.error(t(error.message_key, **error.params) if error.message_key else str(error))
         else:
             with st.form("api-key-form", clear_on_submit=True, border=False):
                 st.text_input(
-                    f"{labels[provider]} API key",
+                    t("sidebar.key_label", model=labels[provider]),
                     type="password",
-                    placeholder="Paste your key",
+                    placeholder=t("sidebar.key_placeholder"),
                     key="api_key_input",
                 )
-                submitted = st.form_submit_button("Save key")
+                submitted = st.form_submit_button(t("sidebar.save_key"))
             if submitted:
                 value = st.session_state.get("api_key_input", "")
                 if value:
@@ -87,8 +106,16 @@ def render_sidebar(project: Project, cfg: AppConfig) -> None:
                         save_api_key(cfg, provider, value)
                         key_status[provider] = True
                         _clear_chat_client()
-                        st.toast("Key saved")
+                        st.toast(t("sidebar.key_saved"))
                         st.rerun()
                     except ConfigError as error:
-                        st.error(str(error))
-            st.caption("Press Enter to save. Stored only in this computer's .env file.")
+                        st.error(t(error.message_key, **error.params) if error.message_key else str(error))
+            st.caption(t("sidebar.key_help"))
+
+        st.session_state.setdefault("ui_language", "en")
+        st.selectbox(
+            t("language.label"),
+            options=list(LANGUAGES),
+            format_func=LANGUAGES.get,
+            key="ui_language",
+        )

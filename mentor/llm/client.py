@@ -9,71 +9,81 @@ from typing import Any
 import openai
 
 from mentor.config import AppConfig, get_api_key
+from mentor.i18n import translate
 
 
 class LLMError(Exception):
     """An API failure with a message safe to show to a student."""
 
-    def __init__(self, user_message: str, retryable: bool = False, status_code: int | None = None):
+    def __init__(
+        self,
+        message_key: str,
+        params: dict[str, str] | None = None,
+        *,
+        retryable: bool = False,
+        status_code: int | None = None,
+    ):
         """Store a safe user message and retry metadata."""
-        self.user_message = user_message
+        self.user_message = translate("en", message_key, **(params or {}))
         self.retryable = retryable
         self.status_code = status_code
-        super().__init__(user_message)
+        self.message_key = message_key
+        self.params = params or {}
+        super().__init__(self.user_message)
 
 
 class LLMAuthError(LLMError):
     def __init__(self, env_name: str, status_code: int | None = None):
         """Create a safe API key error."""
-        message = f"The API key was rejected — check {env_name} in your environment."
-        super().__init__(message, False, status_code)
+        params = {"env_name": env_name}
+        super().__init__("error.auth", params, status_code=status_code)
 
 
 class LLMRateLimitError(LLMError):
     def __init__(self):
         """Create a retryable rate limit error."""
-        super().__init__("The mentor service is busy. Please try again shortly.", True, 429)
+        super().__init__("error.rate_limit", retryable=True, status_code=429)
 
 
 class LLMTimeoutError(LLMError):
     def __init__(self):
         """Create a retryable timeout error."""
-        super().__init__("The mentor service took too long to respond. Please try again.", True)
+        super().__init__("error.timeout", retryable=True)
 
 
 class LLMConnectionError(LLMError):
     def __init__(self):
         """Create a retryable connection error."""
-        super().__init__(
-            "Could not connect to the mentor service. Check your connection and try again.", True
-        )
+        super().__init__("error.connection", retryable=True)
 
 
 class LLMServerError(LLMError):
     def __init__(self, status_code: int | None = None):
         """Create a retryable server error."""
-        super().__init__("The mentor service had a problem. Please try again shortly.", True, status_code)
+        super().__init__("error.server", retryable=True, status_code=status_code)
 
 
 class LLMBadRequestError(LLMError):
     def __init__(self, status_code: int | None = None, config_section: str = "llm"):
         """Create a non-retryable request error."""
-        message = "The request could not be processed. Please check your message and settings."
+        key = "error.bad_request"
+        params = {}
         if status_code == 404:
-            message = f"The requested model was not found. Check [{config_section}].model in config.toml."
-        super().__init__(message, False, status_code)
+            key = "error.model_missing"
+            params = {"config_section": config_section}
+        super().__init__(key, params, status_code=status_code)
 
 
 class LLMResponseError(LLMError):
     def __init__(self):
         """Create an error for an empty or malformed model reply."""
-        super().__init__("The mentor returned an empty or unreadable reply. Please try again.")
+        super().__init__("error.response")
 
 
 class LLMRefusalError(LLMError):
     def __init__(self):
         """Create a safe, non-retryable refusal message."""
-        super().__init__("The mentor declined to answer this request. Try rephrasing your question.")
+        super().__init__("error.refusal")
 
 
 def retry_delay(error: Exception, attempt_index: int) -> float:
@@ -133,7 +143,7 @@ class LLMClient:
                 return LLMServerError(status), True
             if isinstance(status, int) and 400 <= status < 500:
                 return LLMBadRequestError(status), False
-        return LLMError("The mentor service could not complete this request."), False
+        return LLMError("error.generic"), False
 
     def _retry_delay(self, error: Exception, attempt_index: int) -> float:
         return retry_delay(error, attempt_index)
@@ -223,4 +233,4 @@ class LLMClient:
                     continue
                 # Hide provider exceptions, which can contain request details or credentials.
                 raise mapped from None
-        raise LLMError("The mentor service could not complete this request.")
+        raise LLMError("error.generic")

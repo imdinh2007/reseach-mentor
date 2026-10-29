@@ -18,10 +18,17 @@ from mentor.config import (
     has_api_key,
     load_system_prompt,
 )
+from mentor.i18n import current_language, t
 from mentor.llm import make_client
 from mentor.llm.client import LLMError
 from mentor.llm.context import build_messages
-from mentor.llm.memory import MemoryWriteError, needs_reset, refresh_memory, register_request
+from mentor.llm.memory import (
+    MemoryWriteError,
+    needs_reset,
+    refresh_memory,
+    register_request,
+    reset_notice_text,
+)
 from mentor.models import Message, Project
 from mentor.ui.cards import render_heading
 
@@ -70,12 +77,15 @@ def _finalize(project: Project, stream: GuardedStream | None, *, interrupted: bo
         project.messages.append(
             Message("assistant", text + "\n\n_(reply interrupted)_", project.current_stage_id)
         )
-        message = error.user_message if error else "The reply was interrupted. Ask again to continue."
-        return {"message": message, "retryable": False}
+        return (
+            {"key": error.message_key, "params": error.params, "retryable": False}
+            if error
+            else {"key": "error.interrupted", "params": {}, "retryable": False}
+        )
     if error is not None:
-        return {"message": error.user_message, "retryable": error.retryable}
+        return {"key": error.message_key, "params": error.params, "retryable": error.retryable}
     if interrupted and project.messages and project.messages[-1].role == "user":
-        return {"message": "The reply was interrupted before it started.", "retryable": True}
+        return {"key": "error.interrupted_before", "params": {}, "retryable": True}
     return None
 
 
@@ -85,12 +95,13 @@ def _message_time(created_at: str) -> str | None:
         parsed = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
     except ValueError:
         return None
-    return parsed.astimezone().strftime("%b %d, %H:%M")
+    return parsed.astimezone().strftime("%d/%m, %H:%M" if current_language() == "vi" else "%b %d, %H:%M")
 
 
 def _render_message(message: Message, index: int) -> None:
     if message.role == "notice":
-        st.markdown(f'<div class="mentor-notice">{escape(message.content)}</div>', unsafe_allow_html=True)
+        content = t("notice.context_refreshed") if message.content == reset_notice_text() else message.content
+        st.markdown(f'<div class="mentor-notice">{escape(content)}</div>', unsafe_allow_html=True)
         return
 
     role = "user" if message.role == "user" else "assistant"
@@ -111,7 +122,7 @@ def _get_client(cfg: AppConfig) -> Any | None:
     try:
         client = make_client(cfg, provider)
     except MissingAPIKeyError as error:
-        st.session_state.chat_error = {"message": str(error), "retryable": False}
+        st.session_state.chat_error = {"key": error.message_key, "params": error.params, "retryable": False}
         return None
     st.session_state.chat_client = client
     st.session_state.chat_client_rev = client_revision
@@ -146,10 +157,7 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
             try:
                 refresh_memory(client, project, cfg)
             except (LLMError, MemoryWriteError):
-                st.session_state.chat_warning = (
-                    "Couldn't refresh the context summary — continuing with recent messages. "
-                    "It will retry next time."
-                )
+                st.session_state.chat_warning = {"key": "warning.memory", "params": {}}
         user_message = register_request(project, pending["text"])
         pending["registered"] = True
         with history:
@@ -187,9 +195,13 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
     with st.container(key="card-chat"):
         render_heading(
             "forum",
-            "Research mentor chat",
-            f"{project.requests_since_reset} / {cfg.memory.reset_every_requests} requests",
-            pill_title=f"Context refreshes after {cfg.memory.reset_every_requests} requests",
+            t("card.chat.title"),
+            t(
+                "chat.counter",
+                current=str(project.requests_since_reset),
+                limit=str(cfg.memory.reset_every_requests),
+            ),
+            pill_title=t("chat.counter_help", limit=str(cfg.memory.reset_every_requests)),
         )
         prompt: str | None = st.session_state.get("chat_system_prompt")
         prompt_error = False
@@ -208,8 +220,7 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
                     _render_message(message, index)
             else:
                 st.markdown(
-                    '<div class="mentor-empty">Ask your mentor about your research question, sources or '
-                    "structure. The mentor guides you — it won't write the paper for you.</div>",
+                    f'<div class="mentor-empty">{escape(t("chat.empty"))}</div>',
                     unsafe_allow_html=True,
                 )
 
@@ -218,14 +229,13 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
         key_available = has_api_key(cfg, provider)
         if not key_available:
             st.markdown(
-                f'<div class="mentor-empty">Add <code>{escape(env_name)}</code> to a local '
-                "<code>.env</code> file or your shell to start chatting.</div>",
+                f'<div class="mentor-empty">{t("chat.key_missing", env_name=escape(env_name))}</div>',
                 unsafe_allow_html=True,
             )
         if warning := st.session_state.chat_warning:
-            st.warning(warning)
+            st.warning(t(warning["key"], **warning["params"]) if isinstance(warning, dict) else warning)
         if error := st.session_state.chat_error:
-            st.error(error["message"])
+            st.error(t(error["key"], **error["params"]) if "key" in error else error["message"])
 
         # Offer Retry for any unanswered question, unless the error says retrying can't help.
         # Deriving this from the messages means a lost chat_error (rerun mid-save) never strands a question.
@@ -238,9 +248,9 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
             and not (error_state and not error_state["retryable"])
             and bool(project.messages and project.messages[-1].role == "user")
         )
-        retry_clicked = can_retry and st.button("Retry", key="chat-retry")
+        retry_clicked = can_retry and st.button(t("chat.retry"), key="chat-retry")
         submitted = st.chat_input(
-            "Message your mentor…",
+            t("chat.input"),
             key="chat-input",
             disabled=not key_available or prompt_error or pending is not None,
         )

@@ -1,10 +1,11 @@
 """Reusable cards for the project dashboard."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 from html import escape
 
 import streamlit as st
 
+from mentor.i18n import stage_title, t
 from mentor.models import Project, stage_progress_counts
 from mentor.stages import STAGES, stage_by_id
 
@@ -25,21 +26,30 @@ def progress_ring_svg(percent: int, label: str) -> str:
 
 
 def render_header(project: Project) -> None:
-    """Render the project title, progress context, and current-stage chip."""
+    """Render the project title, progress context, and project action."""
     stage = stage_by_id(project.current_stage_id)
-    st.markdown(
-        f'<div class="mentor-header"><div><h1>{escape(project.name)}</h1>'
-        f'<div class="mentor-subline">Overall progress {project.overall_progress()}% · '
-        f'Stage {stage.number} of 8 · '
-        f'{escape(stage.title)}</div></div><span class="mentor-stage-pill">Stage {stage.number} · '
-        f"{escape(stage.title)}</span></div>",
-        unsafe_allow_html=True,
+    subline = t(
+        "header.progress",
+        percent=str(project.overall_progress()),
+        number=str(stage.number),
+        title=stage_title(stage),
     )
+    left, right = st.columns([5, 1])
+    with left:
+        st.markdown(
+            f'<div class="mentor-header"><div><h1>{escape(project.name)}</h1>'
+            f'<div class="mentor-subline">{escape(subline)}</div></div></div>',
+            unsafe_allow_html=True,
+        )
+    with right:
+        label = t("header.cta_edit") if project.details.is_complete() else t("header.cta_setup")
+        if st.button(label, key="header-cta", type="primary", use_container_width=True):
+            st.session_state.editing_details = True
+            st.session_state.details_errors = {}
+            st.rerun()
 
 
-def render_heading(
-    icon: str, title: str, pill: str | None = None, pill_title: str | None = None
-) -> None:
+def render_heading(icon: str, title: str, pill: str | None = None, pill_title: str | None = None) -> None:
     """Render a compact, single-row card title with a Material Symbols icon."""
     if pill is not None:
         title_attr = f' title="{escape(pill_title)}"' if pill_title else ""
@@ -57,10 +67,13 @@ def _render_stats(project: Project) -> None:
     counts = stage_progress_counts(project.stage_progress, project.current_stage_id)
     days = (project.details.deadline - date.today()).days if project.details.deadline else None
     stats = (
-        ("Done", counts["done"]),
-        ("In progress", counts["in_progress"]),
-        ("Not started", counts["not_started"]),
-        ("Days to deadline", days if days is not None else "—"),
+        (t("stats.done"), counts["done"]),
+        (t("stats.in_progress"), counts["in_progress"]),
+        (t("stats.not_started"), counts["not_started"]),
+        (
+            t("stats.days_overdue") if days is not None and days < 0 else t("stats.days_to_deadline"),
+            abs(days) if days is not None and days < 0 else days if days is not None else "—",
+        ),
     )
     cols = st.columns(4)
     for col, (label, value) in zip(cols, stats, strict=True):
@@ -74,11 +87,11 @@ def _render_stats(project: Project) -> None:
 def render_progress_card(project: Project) -> None:
     """Render the completion ring and compact project statistics."""
     with st.container(key="card-progress"):
-        render_heading("donut_large", "Research progress")
+        render_heading("donut_large", t("card.progress.title"))
         overall = project.overall_progress()
         st.markdown(
-            f'<div class="mentor-ring-wrap">{progress_ring_svg(overall, "Overall progress")}'
-            "<span>complete</span></div>",
+            f'<div class="mentor-ring-wrap">{progress_ring_svg(overall, t("ring.aria"))}'
+            f"<span>{escape(t('ring.complete'))}</span></div>",
             unsafe_allow_html=True,
         )
         _render_stats(project)
@@ -87,41 +100,44 @@ def render_progress_card(project: Project) -> None:
 def render_stage_progress_card(project: Project) -> None:
     """Render a compact row for each paper-writing stage."""
     with st.container(key="card-stage-progress"):
-        render_heading("checklist", "Stage progress")
+        render_heading("checklist", t("card.stage_progress.title"))
+        stage = stage_by_id(project.current_stage_id)
+        current_value = project.stage_progress.get(stage.id, 0)
+        steps = (0, 25, 50, 75, 100)
+        display_value = min(steps, key=lambda step: abs(step - current_value))
+        labels = {t(f"progress.level.{step}"): step for step in steps}
+        slider_key = f"current-stage-progress-{st.session_state.get('ui_language', 'en')}"
+        st.session_state[slider_key] = next(label for label, step in labels.items() if step == display_value)
+        st.session_state["progress-stage-id"] = stage.id
+        st.select_slider(
+            stage_title(stage),
+            options=list(labels),
+            key=slider_key,
+            on_change=_save_current_progress,
+            args=(project, stage.id, slider_key, labels),
+        )
+        if current_value == 100 and stage.number < len(STAGES):
+            if st.button(t("progress.next_stage"), key="next-stage", type="secondary"):
+                project.current_stage_id = STAGES[stage.number].id
+                st.session_state["progress-stage-id"] = None
+                project.updated_at = datetime.now(UTC).isoformat()
+                st.rerun()
         for stage in STAGES:
             value = project.stage_progress.get(stage.id, 0)
             active = " active" if stage.id == project.current_stage_id else ""
             st.markdown(
                 f'<div class="mentor-stage-row{active}">'
-                f'<span class="mentor-stage-name">{escape(stage.title)}</span>'
+                f'<span class="mentor-stage-name">{escape(stage_title(stage))}</span>'
                 f'<span class="mentor-stage-value">{value}%</span><div class="mentor-stage-track">'
                 f'<div class="mentor-stage-fill" style="width:{value}%"></div></div></div>',
                 unsafe_allow_html=True,
             )
 
 
-def render_summary_card(project: Project) -> None:
-    """Show every project detail and whether the profile is complete."""
-    with st.container(key="card-summary"):
-        render_heading("description", "Project summary")
-        details = project.details
-        rows = (
-            ("Field", details.field),
-            ("Topic", details.topic),
-            ("Level", details.level),
-            ("Target journal", details.target_journal),
-            ("Deadline", details.deadline.isoformat() if details.deadline else ""),
-        )
-        complete = all(value for _, value in rows)
-        status = "Details complete" if complete else "Incomplete"
-        status_class = "complete" if complete else "incomplete"
-        st.markdown(f'<span class="mentor-status {status_class}">{status}</span>', unsafe_allow_html=True)
-        for label, value in rows:
-            shown = escape(str(value)) if value else '<span class="mentor-muted">Not set yet</span>'
-            st.markdown(
-                f'<div class="mentor-summary-row"><span>{escape(label)}</span><strong>{shown}</strong></div>',
-                unsafe_allow_html=True,
-            )
+def _save_current_progress(project: Project, stage_id: str, widget_key: str, labels: dict[str, int]) -> None:
+    """Save the slider value to the stage that was active when it changed."""
+    project.stage_progress[stage_id] = labels[st.session_state[widget_key]]
+    project.updated_at = datetime.now(UTC).isoformat()
 
 
 def render_placeholder_card(key: str, title: str, icon: str, text: str) -> None:

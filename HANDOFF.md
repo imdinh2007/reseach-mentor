@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 3b (Claude provider + model dropdown + in-app API key box)
+# HANDOFF — after Stage 4 (stage sidebar, project form, stage progress, Vietnamese interface)
 
 Read `PLAN.md` (design, tree, stage AC, Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, high, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -6,52 +6,59 @@ sol (`gpt-6.1-sol`, high, read-only) reviews → max 2 fix loops → commit `sta
 Invoke via `codex exec -m <slug> -c model_reasoning_effort='"high"' -s workspace-write|read-only --skip-git-repo-check -o out.md - < prompt.md`.
 Stage new files with `git add -N` before sol reviews (read-only sandbox can't; it also can't run pytest — no writable tmp).
 
-## Done (Stage 3b — sol: APPROVE after 2 luna fix loops + 2 small orchestrator fixes, sol-verified)
-- `[llm].provider` (`deepseek`|`anthropic`) + new `[anthropic]` section (`AnthropicConfig`: model `claude-haiku-5-5`,
-  `ANTHROPIC_API_KEY`, timeout 120, retries 3, effort `low`, `max_output_tokens` ≥ 16000).
-- `mentor/llm/anthropic_client.py` `AnthropicClient`: official `anthropic` 2.3.0 SDK (`max_retries=0`, explicit `api_key=`
-  so no other env credential is used), system messages folded into `system=`, NO temperature/top_p/top_k (API version
-  2026-10-21 rejects them; `complete(temperature=…)` accepted and ignored), no `thinking` param (adaptive default),
-  `output_config.effort`, `max_tokens = max(override, configured)`, `messages.stream()` helper, thinking blocks skipped,
-  `stop_reason == "refusal"` → `LLMRefusalError`. Same retry/close semantics as `LLMClient`.
-- `mentor/llm/__init__.py` `make_client(cfg, provider)`. `LLMClient` now always uses the deepseek key (sol R1: an implicit
-  provider default could have sent the Anthropic key to DeepSeek).
-- Sidebar "MENTOR MODEL": selectbox (`llm_provider`, labels "DeepSeek Flash"/"Claude Haiku 5.5"), key box (form, password
-  input, Enter/Save key) or "Key loaded from X" + Forget key. Key status checked live every run.
-- `config.save_api_key / forget_api_key`: validation `^[A-Za-z0-9._~+/=-]{8,512}$`; `.env` rewritten via dotenv's parser
-  (other bytes kept, incl. BOM/blank lines/multiline values), mkstemp 0600 temp + fsync + `os.replace`, module lock
-  `_ENV_FILE_LOCK` (also held by `load_env_file`), `credential_revision()` bumps on save/forget.
-- 150 tests green, ruff clean; browser check: `.env` mode 600, key never in DOM, no console errors, 1440/390 OK.
+## Done (Stage 4 — sol: APPROVE after 2 luna fix loops + 3 small orchestrator CSS/markup edits, sol-verified)
+- `mentor/i18n.py`: `LANGUAGES` (en, vi), flat dotted `STRINGS`, `translate(lang, key, **fmt)` (unknown lang → en,
+  missing vi → en, missing en → KeyError), `current_language()` (reads `st.session_state.ui_language`), `t()`,
+  `stage_title/stage_summary/level_label`. Every UI string from stages 1–3b + 4 goes through `t()`.
+- Errors by key: `LLMError(message_key, params, …)` (`user_message` = English translation), student-facing
+  `ConfigError`/`MissingAPIKeyError` carry `message_key`/`params`. `chat_error = {"key","params","retryable"}`,
+  `chat_warning = {"key","params"}` — rendered with `t()` at render time. Reset notice stored English, displayed via
+  `t("notice.context_refreshed")`. Timestamps en `%b %d, %H:%M`, vi `%d/%m, %H:%M`.
+- Sidebar: stage nav in `st.container(key="stage-nav")` (40px left-aligned rows, 4px gap — S1 leftover fixed), model
+  dropdown + key box, then "Language / Ngôn ngữ" selectbox (`ui_language`).
+- Header: title + subline + one accent CTA (`header-cta`: Set up project / Edit project details); stage pill removed.
+- `mentor/ui/project_form.py`: summary card read mode + edit mode (`editing_details`), `validate_details(...)` → message
+  keys, one error box listing problems, deadline-in-past warning, date format per language. Renaming the project moves
+  its memory.md folder until stage 7 adds stable ids (comment in code).
+- Stage progress card: `select_slider` 0/25/50/75/100 for the current stage + "Next stage" at 100; overdue stat.
+- `system_prompt.txt`: Language rule (reply in the student's language; paper content stays English). Memory summary
+  prompt forces English.
+- `pyproject.toml` ruff `target-version = "py312"` + AST test that all sources parse as Python 3.12 (ruff on py314 had
+  rewritten `except (A, B):` into 3.14-only syntax).
+- 166 tests green, ruff clean; screenshots en/vi at 1440/390: no console errors, no horizontal scroll.
 
-## Contracts later stages use (Stage 1–3 contracts unchanged unless noted)
-- `get_api_key(cfg, provider=None)`, `has_api_key(cfg, provider=None)`, `api_key_env_for(cfg, provider)`, `PROVIDERS`.
-  **Always pass the provider explicitly in app code.** ANTHROPIC_API_KEY/DEEPSEEK_API_KEY only in mentor/config.py.
-- session_state: `llm_provider`; `chat_client` (+ `chat_client_owned`, `chat_client_rev`): app-built clients are dropped
-  when `credential_revision()` changes; injected test clients (no `chat_client_owned`) are kept.
-- `render_sidebar(project, cfg)`. `LLMBadRequestError(status, config_section="llm")`. `LLMRefusalError` (non-retryable).
-- `retry_delay(error, attempt)` shared helper in mentor/llm/client.py.
+## Contracts later stages use (Stage 1–3b contracts unchanged unless noted)
+- **Every new UI string: `t("key")` with both en + vi entries** (tests enforce key + placeholder parity and scan source
+  for unknown keys). Model-facing text (build_messages, summarise, grading prompts) stays English.
+- **Translated widget labels bug pattern (Streamlit 1.66 sends formatted labels on the wire):** widgets whose
+  `format_func` output depends on language/state are keyed per language (`llm-provider-{lang}`,
+  `current-stage-progress-{lang}`, `details-level-{lang}`), and their displayed value is re-assigned from the canonical
+  session value (`llm_provider`, `project.stage_progress`, form state) on every run before rendering. Copy this pattern
+  for any new translated selectbox/slider/radio.
+- App code reads the provider from `st.session_state.llm_provider` (canonical; unchanged contract).
+- session_state: `ui_language`, `editing_details`, `details_errors`, `progress-stage-id`.
+- Error banners: raise/return keyed errors; never put SDK text or keys into `params`.
 
 ## Files
-New: `mentor/llm/anthropic_client.py tests/test_anthropic_client.py tests/test_key_storage.py`.
-Changed: `app.py config.toml .env.example requirements.txt mentor/config.py mentor/llm/{__init__,client}.py
-mentor/ui/{chat,sidebar,theme}.py README.md PLAN.md tests/{test_chat,test_config,test_key_isolation,test_llm_client,test_ui}.py`.
+New: `mentor/i18n.py mentor/ui/project_form.py tests/test_i18n.py`.
+Changed: `app.py pyproject.toml system_prompt.txt mentor/config.py mentor/llm/{client,anthropic_client,memory}.py
+mentor/ui/{cards,chat,sidebar,theme}.py tests/{test_chat,test_llm_context,test_llm_memory,test_ui}.py PLAN.md`.
 
 ## Open issues
 - Neither `deepseek-flash` nor `claude-haiku-5-5` has been exercised against the live API (no keys in tests).
-- **Stage 7b decided (user, 2026-10-30): option B — hosted.** Streamlit Community Cloud from a private repo, Google sign-in
-  (`st.login`), DB allow-list, one active device per account, admin dashboard (users, sessions, usage/cost, project
-  metadata, audit log). Stage 7 storage becomes `ProjectStore` (FileStore local / SqlStore Postgres hosted). In hosted
-  mode the 3b `.env` key box is disabled → session-only student keys or owner keys from `st.secrets` with quotas.
-  Full spec in PLAN.md stages 7, 7b, 8.
-- Sidebar stage-button spacing/centering → stage 4 (Leftovers).
+- Cosmetic (Leftovers): key-help caption gets 16px top margin from the section-caption rule; "(no key)" suffix is
+  ellipsized in the 240px model dropdown.
+- New plan item (user, 2026-10-30): **stage 6b Writing Gym + My progress** (PLAN.md 6b; commit dd39f09). Orchestrator
+  must download NAWL 1.2 CSV (CC BY-SA 4.0) at the start of 6b — coder sandbox has no network.
 
 ## Gotchas
 - Streamlit caches imported `mentor.*` modules in a running server: restart it after code edits before screenshots.
-- Never press "Save key" on a server started from the repo config — it writes the real repo `.env`. For browser tests use
-  `MENTOR_CONFIG=<tmp>/config.toml` (copy config.toml + system_prompt.txt there); `.env` lands next to that config.
-- Sidebar CSS styles every secondary `.stButton` as a stage row; new sidebar buttons need a scoped `.st-key-<key>` override.
-- dotenv's `parse_stream` drops a leading BOM; `_kept_dotenv_text` puts it back.
+- Seed harness outside the repo needs `PYTHONPATH=<repo>` (script dir, not cwd, goes on sys.path).
+- Never press "Save key" on a server started from the repo config — it writes the real repo `.env`.
+- Sidebar CSS styles every secondary `.stButton` as a stage row; new sidebar buttons need a scoped `.st-key-<key>` rule.
+- A keyed `st.container(key=…)` IS the `stVerticalBlock` — style it directly, not via a descendant selector.
+- Do NOT run `ruff format` repo-wide without checking the diff.
 
-## Next: Stage 4 — Stage sidebar & project form + Vietnamese interface (spec in PLAN.md 4)
-Include: move every UI string (stages 1–3b, incl. the model/key box) into `t()`; mentor-reply language rule in
-system_prompt.txt; fix the S1 sidebar leftover. Then 5, 5b, 6, 7 (storage backend), 7b (accounts, hosting, admin dashboard), 8 (tests + deploy).
+## Next: Stage 5 — File upload + writing assistant (spec in PLAN.md 5)
+Then 5b (live grammar check), 6 (reference search), 6b (Writing Gym), 7 (storage backend), 7b (accounts/hosting/admin),
+8 (tests + deploy). All new UI strings en + vi.

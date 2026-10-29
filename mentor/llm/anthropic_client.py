@@ -84,7 +84,7 @@ class AnthropicClient:
                 return LLMServerError(status), True
             if isinstance(status, int) and 400 <= status < 500:
                 return LLMBadRequestError(status, "anthropic"), False
-        return LLMError("The mentor service could not complete this request."), False
+        return LLMError("error.generic"), False
 
     def _retry_delay(self, error: Exception, attempt_index: int) -> float:
         return retry_delay(error, attempt_index)
@@ -170,4 +170,4 @@ class AnthropicClient:
                     self._sleep(self._retry_delay(error, attempt))
                     continue
                 raise mapped_error from None
-        raise LLMError("The mentor service could not complete this request.")
+        raise LLMError("error.generic")

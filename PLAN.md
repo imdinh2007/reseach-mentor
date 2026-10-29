@@ -235,13 +235,14 @@ Hosted mode (stage 7b): no `.env` writes; student keys live only in their sessio
    admin) before handing it out.
 
 ## Leftovers
+- S4: orchestrator made 3 small edits after luna's loop 1 (stage-nav gap selector, h1 padding + summary label nowrap,
+  markdown error list); sol-verified. Cosmetic: key-help caption has 16px top margin; "(no key)" ellipsized in dropdown.
 - Plan (user, 2026-10-30): added stage 6b Writing Gym + My progress (paraphrase drill, vocab cards/quizzes/phrases/
   weak words/daily mix, report page); NAWL CC BY-SA ok, Pearson ACL + Manchester Phrasebank not usable.
 - S3b: orchestrator applied 2 small fixes after luna's 2 fix loops (BOM + whitespace-only lines kept in `.env` rewrite;
   scoped Forget-key button CSS); sol-verified. Stage 7b: user chose hosted (option B) — Community Cloud + Google sign-in + DB allow-list + admin dashboard.
 - S3: orchestrator applied 3 small fixes after luna's 2 fix loops (pending cleared before `_finalize` in recovery, Retry
   derived from "last message is an unanswered user message", bubble markdown margin CSS); each verified by sol + tests.
-- S1 (fix stage 4): inactive sidebar stage buttons still render centred with ~60px row spacing (active pill is fine);
-  sidebar brand has ~90px empty space above it. Target: left-aligned single-line rows ~40px, 4px gap.
+- ~~S1: sidebar stage rows centred / spaced~~ — fixed S4 (40px left-aligned rows, 4px gap).
 - ~~S1: verify DeepSeek model name~~ — resolved S2: `deepseek-chat` retired; now `deepseek-flash` (alias served by
   DeepSeek-V4.1-Flash-1017, per api-docs.deepseek.com, Oct 2026). Not yet exercised against the live API (no key in tests).

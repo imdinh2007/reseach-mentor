@@ -27,6 +27,18 @@ def test_context_sections_omission_labels_reference_cut_and_current_stage() -> N
     assert messages[1:] == [{"role": "user", "content": "hello"}]
 
 
+def test_system_language_rule_reaches_build_messages_in_english() -> None:
+    from mentor.config import load_system_prompt
+
+    cfg = load_config()
+    prompt = load_system_prompt(cfg)
+    project = Project.new("Paper")
+    messages = build_messages(system_prompt=prompt, project=project, cfg=cfg)
+    assert "Reply in the language of the student's latest message." in messages[0]["content"]
+    assert "Anything meant for the paper stays in English" in messages[0]["content"]
+    assert "## Current stage: 1 of 8 — Topic & research gap" in messages[0]["content"]
+
+
 def test_context_respects_start_index_and_recent_window() -> None:
     cfg = load_config()
     cfg = replace(cfg, context=replace(cfg.context, recent_messages=2))

@@ -50,6 +50,10 @@ def test_summarise_prompt_content_word_cap_and_empty_reply() -> None:
     assert result == "one two three four …"
     assert max_tokens == 108 and temperature == 0.2
     assert "under 4 words" in messages[0]["content"]
+    assert (
+        "Write the memory in English, even if the conversation is in another language."
+        in messages[0]["content"]
+    )
     assert "Topic: Waves" in messages[1]["content"]
     assert "Field: Physics" in messages[1]["content"]
     assert "Deadline: unknown" in messages[1]["content"]
@@ -65,10 +69,7 @@ def test_summarise_keeps_project_header_and_newest_session_with_large_history() 
     project.memory_summary = "Prior findings " + ("memory " * 500)
     project.details = ProjectDetails("Physics", "Wave motion", "phd", "Journal X", date(2027, 5, 1))
     project.messages = [
-        *[
-            Message("user", f"old-session-{index} " + ("old " * 500), "topic_gap")
-            for index in range(20)
-        ],
+        *[Message("user", f"old-session-{index} " + ("old " * 500), "topic_gap") for index in range(20)],
         Message("assistant", "newest kept message", "topic_gap"),
     ]
     client = FakeClient("memory")

@@ -15,6 +15,8 @@ from urllib.parse import urlsplit
 from dotenv import load_dotenv
 from dotenv.parser import parse_stream
 
+from mentor.i18n import translate
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT / "config.toml"
 PROVIDERS = ("deepseek", "anthropic")
@@ -25,9 +27,20 @@ _CREDENTIAL_REVISION = 0
 class ConfigError(Exception):
     """Raised when configuration or its required local resources are invalid."""
 
+    def __init__(self, message: str, message_key: str | None = None, params: dict[str, str] | None = None):
+        self.message_key = message_key
+        self.params = params or {}
+        super().__init__(message)
+
 
 class MissingAPIKeyError(ConfigError):
     """Raised when the configured API-key environment variable is unavailable."""
+
+    def __init__(self, env_name: str):
+        params = {"env_name": env_name}
+        super().__init__(
+            f"Set the {env_name} environment variable to enable chat", "error.key_missing", params
+        )
 
 
 @dataclass(frozen=True)
@@ -302,7 +315,7 @@ def _kept_dotenv_text(text: str, env_name: str) -> str:
     # dotenv's parser silently drops a leading BOM, so set it aside and put it back.
     bom = "\ufeff" if text.startswith("\ufeff") else ""
     kept: list[str] = [bom]
-    for binding in parse_stream(io.StringIO(text[len(bom):])):
+    for binding in parse_stream(io.StringIO(text[len(bom) :])):
         original = binding.original.string
         if _is_env_binding(binding, env_name):
             # A binding's text starts with the blank (or whitespace-only) lines before it; keep those lines.
@@ -328,7 +341,7 @@ def get_api_key(cfg: AppConfig, provider: str | None = None) -> str:
     env_name = api_key_env_for(cfg, provider)
     value = os.environ.get(env_name, "").strip()
     if not value:
-        raise MissingAPIKeyError(f"Set the {env_name} environment variable to enable chat")
+        raise MissingAPIKeyError(env_name)
     return value
 
 
@@ -342,7 +355,7 @@ def save_api_key(cfg: AppConfig, provider: str, value: str) -> None:
     env_name = api_key_env_for(cfg, provider)
     value = value.strip()
     if not re.fullmatch(r"[A-Za-z0-9._~+/=-]{8,512}", value):
-        raise ConfigError("That doesn't look like an API key — paste it without spaces or line breaks.")
+        raise ConfigError(translate("en", "error.invalid_key"), "error.invalid_key")
     path = cfg.root / ".env"
     global _CREDENTIAL_REVISION
     with _ENV_FILE_LOCK:
@@ -357,7 +370,8 @@ def save_api_key(cfg: AppConfig, provider: str, value: str) -> None:
             _CREDENTIAL_REVISION += 1
         except Exception as exc:
             raise ConfigError(
-                f"Could not save the key to .env: {getattr(exc, 'strerror', None) or 'I/O error'}"
+                f"Could not save the key to .env: {getattr(exc, 'strerror', None) or 'I/O error'}",
+                "error.key_save",
             ) from None
 
 
@@ -376,7 +390,8 @@ def forget_api_key(cfg: AppConfig, provider: str) -> None:
             _CREDENTIAL_REVISION += 1
         except Exception as exc:
             raise ConfigError(
-                f"Could not update .env: {getattr(exc, 'strerror', None) or 'I/O error'}"
+                f"Could not update .env: {getattr(exc, 'strerror', None) or 'I/O error'}",
+                "error.key_forget",
             ) from None
 
 

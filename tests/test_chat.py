@@ -78,10 +78,10 @@ def test_send_streams_reply_and_uses_system_message_first(tmp_path, monkeypatch)
 
 
 def test_retryable_error_can_retry_without_duplicate_request(tmp_path, monkeypatch) -> None:
-    client = FakeClient([[LLMError("Please try again safely.", True)], ["Recovered reply."]])
+    client = FakeClient([[LLMError("error.generic", retryable=True)], ["Recovered reply."]])
     app = make_app(tmp_path, monkeypatch, client)
     send(app, "Try this")
-    assert any("Please try again safely." in item.value for item in app.error)
+    assert any("mentor service could not complete" in item.value for item in app.error)
     assert [button.label for button in app.button if button.key == "chat-retry"] == ["Retry"]
 
     app.button(key="chat-retry").click().run()
@@ -93,20 +93,20 @@ def test_retryable_error_can_retry_without_duplicate_request(tmp_path, monkeypat
 
 
 def test_non_retryable_error_has_no_retry_button(tmp_path, monkeypatch) -> None:
-    client = FakeClient([[LLMError("That request cannot be processed.", False)]])
+    client = FakeClient([[LLMError("error.generic")]])
     app = make_app(tmp_path, monkeypatch, client)
     send(app, "Bad request")
-    assert any("That request cannot be processed." in item.value for item in app.error)
+    assert any("mentor service could not complete" in item.value for item in app.error)
     assert not any(button.key == "chat-retry" for button in app.button)
 
 
 def test_mid_stream_error_keeps_partial_reply_without_retry(tmp_path, monkeypatch) -> None:
-    client = FakeClient([["Some useful text", LLMError("Connection ended.", True)]])
+    client = FakeClient([["Some useful text", LLMError("error.generic", retryable=True)]])
     app = make_app(tmp_path, monkeypatch, client)
     send(app, "Continue")
     assert "Some useful text" in text_values(app)
     assert "reply interrupted" in text_values(app)
-    assert any("Connection ended." in item.value for item in app.error)
+    assert any("mentor service could not complete" in item.value for item in app.error)
     assert not any(button.key == "chat-retry" for button in app.button)
 
 
@@ -127,7 +127,7 @@ def test_reset_writes_memory_and_adds_notice(tmp_path, monkeypatch) -> None:
 
 def test_reset_failure_warns_but_still_sends(tmp_path, monkeypatch) -> None:
     client = FakeClient([["one"], ["two"], ["three"]])
-    client.complete_error = LLMError("Safe summary failure.")
+    client.complete_error = LLMError("error.generic")
     app = make_app(tmp_path, monkeypatch, client)
     send(app, "first")
     send(app, "second")
@@ -182,13 +182,13 @@ def test_guarded_stream_keeps_chunks_and_midstream_error() -> None:
 
     def partial_then_error() -> Iterator[str]:
         yield "partial"
-        raise LLMError("safe")
+        raise LLMError("error.generic")
 
     guarded = GuardedStream(partial_then_error())
     assert list(guarded) == ["partial"]
     assert guarded.text == "partial"
     assert guarded.error is not None
-    assert guarded.error.user_message == "safe"
+    assert guarded.error.user_message == "The mentor service could not complete this request."
 
 
 def test_app_owned_client_is_rebuilt_after_credential_revision(tmp_path, monkeypatch) -> None:
@@ -228,6 +228,7 @@ def test_injected_client_survives_credential_revision_change(monkeypatch) -> Non
     cfg = load_config(Path(__file__).resolve().parents[1] / "config.toml")
 
     injected = FakeClient()
+
     class State(dict):
         __getattr__ = dict.__getitem__
 
@@ -244,14 +245,14 @@ def test_injected_client_survives_credential_revision_change(monkeypatch) -> Non
 
 def test_guarded_stream_error_before_text() -> None:
     def error_before_text() -> Iterator[str]:
-        raise LLMError("safe before text")
+        raise LLMError("error.generic")
         yield "unused"
 
     guarded = GuardedStream(error_before_text())
     assert list(guarded) == []
     assert guarded.text == ""
     assert guarded.error is not None
-    assert guarded.error.user_message == "safe before text"
+    assert guarded.error.user_message == "The mentor service could not complete this request."
 
 
 def test_finalize_complete_reply() -> None:
@@ -271,20 +272,17 @@ def test_finalize_partial_error_and_interruption() -> None:
     project = Project.new("Test")
     guarded = GuardedStream(iter(()))
     guarded.parts.append("partial")
-    guarded.error = LLMError("safe failure", False)
+    guarded.error = LLMError("error.generic")
     error = _finalize(project, guarded, interrupted=False)
     assert project.messages[-1].content == "partial\n\n_(reply interrupted)_"
-    assert error == {"message": "safe failure", "retryable": False}
+    assert error == {"key": "error.generic", "params": {}, "retryable": False}
 
     project = Project.new("Test")
     guarded = GuardedStream(iter(()))
     guarded.parts.append("partial")
     error = _finalize(project, guarded, interrupted=True)
     assert project.messages[-1].content == "partial\n\n_(reply interrupted)_"
-    assert error == {
-        "message": "The reply was interrupted. Ask again to continue.",
-        "retryable": False,
-    }
+    assert error == {"key": "error.interrupted", "params": {}, "retryable": False}
 
 
 def test_finalize_empty_error_and_interrupted_before_start() -> None:
@@ -296,18 +294,15 @@ def test_finalize_empty_error_and_interrupted_before_start() -> None:
     assert error is None
 
     guarded = GuardedStream(iter(()))
-    guarded.error = LLMError("retry safely", True)
+    guarded.error = LLMError("error.generic", retryable=True)
     error = _finalize(project, guarded, interrupted=False)
     assert project.messages == []
-    assert error == {"message": "retry safely", "retryable": True}
+    assert error == {"key": "error.generic", "params": {}, "retryable": True}
 
     project.messages.append(Message("user", "question", project.current_stage_id))
     error = _finalize(project, None, interrupted=True)
     assert project.messages[-1].role == "user"
-    assert error == {
-        "message": "The reply was interrupted before it started.",
-        "retryable": True,
-    }
+    assert error == {"key": "error.interrupted_before", "params": {}, "retryable": True}
 
 
 def test_guarded_stream_closes_inner_iterator_on_early_close() -> None:
@@ -400,7 +395,7 @@ def test_finalized_reply_with_no_pending_send_is_not_duplicated(tmp_path, monkey
 
 
 def test_retry_hidden_when_key_is_removed(tmp_path, monkeypatch) -> None:
-    client = FakeClient([[LLMError("Please retry.", True)]])
+    client = FakeClient([[LLMError("error.generic", retryable=True)]])
     app = make_app(tmp_path, monkeypatch, client)
     send(app, "question")
     assert any(button.key == "chat-retry" for button in app.button)

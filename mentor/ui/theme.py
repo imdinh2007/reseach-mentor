@@ -17,22 +17,30 @@ def inject_css() -> None:
         [data-testid="stHeader"] { min-height:2rem; }
         [data-testid="stSidebar"] { background:#fff; border-right:1px solid var(--mentor-border);
           min-width:240px; max-width:240px; }
-        [data-testid="stSidebarContent"] { padding-top:16px; }
-        [data-testid="stSidebarHeader"] { min-height:0; }
+        [data-testid="stSidebarContent"] { padding-top:0; }
+        [data-testid="stSidebarHeader"] { min-height:0; height:0; padding:0; }
+        [data-testid="stSidebarUserContent"] { padding-top:8px; }
+        /* The keyed container is itself the vertical block, so set its gap directly. */
+        [data-testid="stSidebar"] .st-key-stage-nav { gap:4px; }
         [class*="st-key-card-"] { background:var(--mentor-card); border:1px solid var(--mentor-border);
           border-radius:16px; box-shadow:0 2px 12px rgba(30,34,51,.06); padding:20px 22px; }
-        [data-testid="stSidebar"] .stButton { margin-bottom:4px; }
+        [data-testid="stSidebar"] .stButton { margin-bottom:0; }
+        [data-testid="stSidebar"] [data-testid="stElementContainer"] { margin-bottom:0; }
         [data-testid="stSidebar"] .stButton > button { width:100%; justify-content:flex-start;
           text-align:left; border:0; border-radius:10px; background:transparent; color:var(--mentor-muted);
           gap:8px; min-height:40px; padding:8px 10px; box-shadow:none; }
-        [data-testid="stSidebar"] .stButton > button > div[data-testid="stMarkdownContainer"] {
+        [data-testid="stSidebar"] .stButton > button > div,
+        [data-testid="stSidebar"] .stButton > button > div > span {
+          justify-content:flex-start; flex:1 1 auto; min-width:0; }
+        [data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {
           min-width:0; flex:1; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
           font-size:14px; }
         [data-testid="stSidebar"] .stButton > button p { margin:0; white-space:nowrap; overflow:hidden;
           text-overflow:ellipsis; font-size:14px; }
         [data-testid="stSidebar"] [data-testid="stSelectbox"] label,
         [data-testid="stSidebar"] [data-testid="stTextInput"] label { font-size:12px; }
-        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { font-size:12px; margin-bottom:4px; }
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] { margin-top:16px; }
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { font-size:12px; margin:0 0 4px; }
         [data-testid="stSidebar"] [data-testid="stForm"] { padding:0; border:0; }
         [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button {
           min-height:34px; padding:5px 10px;
@@ -55,14 +63,16 @@ def inject_css() -> None:
           text-overflow:ellipsis; }
         .mentor-chat-pill { margin-left:auto; flex:0 0 auto; border-radius:999px; padding:5px 9px;
           background:#F0F1F6; color:var(--mentor-muted); font-size:12px; font-weight:500; }
+        .st-key-edit-details button { min-height:30px; padding:4px 10px; border:0; border-radius:999px;
+          background:var(--mentor-soft); color:var(--mentor-accent); font-size:12px; white-space:nowrap; }
         .mentor-card-icon { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px;
           border-radius:9px; background:var(--mentor-soft); color:var(--mentor-accent);
           font-family:"Material Symbols Rounded"; font-size:20px; line-height:1; font-weight:normal;
           font-style:normal; font-feature-settings:"liga"; white-space:nowrap; }
         .mentor-header { display:flex; justify-content:space-between; align-items:center;
           gap:16px; margin:0 0 20px; }
-        .mentor-header h1 { margin:0; font-size:28px; font-weight:650; letter-spacing:-.035em; }
-        .mentor-subline { margin-top:5px; color:var(--mentor-muted); font-size:14px; }
+        .mentor-header h1 { margin:0; padding:0; font-size:28px; font-weight:650; letter-spacing:-.035em; }
+        .mentor-subline { margin-top:6px; color:var(--mentor-muted); font-size:14px; }
         .mentor-stage-pill { display:inline-flex; white-space:nowrap; border-radius:999px;
           background:var(--mentor-soft);
           color:var(--mentor-accent); font-size:12px; font-weight:600; padding:7px 12px; }
@@ -93,9 +103,21 @@ def inject_css() -> None:
         .mentor-status.incomplete { color:var(--mentor-muted); background:#F0F1F6; }
         .mentor-summary-row { display:flex; justify-content:space-between; gap:16px; padding:10px 0;
           border-bottom:1px solid var(--mentor-border); font-size:14px; }
-        .mentor-summary-row > span { color:var(--mentor-muted); }
+        .mentor-summary-row > span { color:var(--mentor-muted); white-space:nowrap; }
         .mentor-summary-row strong { text-align:right; font-weight:500; }
         .mentor-muted, .mentor-empty { color:var(--mentor-muted); font-size:14px; line-height:1.5; }
+        [class*="st-key-card-"] [data-testid="stTextInput"] input,
+        [class*="st-key-card-"] [data-testid="stTextArea"] textarea,
+        [class*="st-key-card-"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+        [class*="st-key-card-"] [data-testid="stDateInput"] input {
+          background:#F4F5FA; border:1px solid #ECEEF4; border-radius:10px; }
+        [class*="st-key-card-"] [data-testid="stTextInput"] input:focus,
+        [class*="st-key-card-"] [data-testid="stTextArea"] textarea:focus,
+        [class*="st-key-card-"] [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
+        [class*="st-key-card-"] [data-testid="stDateInput"] input:focus {
+          border-color:var(--mentor-accent); box-shadow:0 0 0 1px var(--mentor-accent); }
+        [class*="st-key-card-"] [data-testid="stForm"] [data-testid="stFormSubmitButton"] button {
+          width:auto; min-width:fit-content; }
         [class*="st-key-chatmsg-"] { width:fit-content; max-width:88%; border-radius:14px;
           padding:10px 14px; gap:6px; margin-bottom:10px; font-size:14px; }
         [class*="st-key-chatmsg-user-"] { margin-left:auto; max-width:82%; background:var(--mentor-soft); }

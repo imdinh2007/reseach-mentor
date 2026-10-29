@@ -82,7 +82,8 @@ def summarise(client: CompleteClient, project: Project, cfg: AppConfig) -> str:
         "Write a compact project memory under "
         f"{cfg.memory.summary_max_words} words. Use these headings: Topic, Field, Level, Target journal, "
         "Current stage, Decisions made, Open questions, Key feedback. Use only what's in the input; write "
-        "'unknown' when missing; include no invented sources."
+        "'unknown' when missing; include no invented sources. "
+        "Write the memory in English, even if the conversation is in another language."
     )
     result = client.complete(
         [{"role": "system", "content": prompt}, {"role": "user", "content": user_content}],
