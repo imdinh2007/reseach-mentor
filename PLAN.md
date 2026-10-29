@@ -32,6 +32,11 @@ mentor/
   export/markdown.py        project_to_markdown(project) -> str
   ui/                       theme.py (CSS) · sidebar.py · cards.py (progress ring/bars, summary) · chat.py ·
                             project_form.py · assistant_panel.py · upload.py · references.py
+  gym/                      (6b) bank.py (load/validate data/gym/*.json + NAWL csv) · drill.py (paraphrase grading) ·
+                            srs.py (Leitner boxes) · quiz.py (gap-fill / collocation / phrase items) · stats.py (report)
+  pages/                    (6b) mentor.py (today's dashboard) · gym.py (Writing Gym) · progress.py (My progress)
+data/gym/                   (6b) sentences.json · upgrades.json · collocations.json · phrases.json (our own content)
+data/vocab/                 (6b) NAWL_12_with_en_definitions.csv + SOURCE.md (CC BY-SA 4.0 attribution)
 tests/                      one test module per mentor module; no network (fakes / monkeypatch)
 ```
 
@@ -118,6 +123,55 @@ Hosted mode (stage 7b): no `.env` writes; student keys live only in their sessio
    (spelling/grammar/punctuation) — never change meaning, facts or citations (SPEC §7).
 6. **Reference article search** — 6 free APIs, OA-only, ranking (citations, venue, ≤5 yrs), structure extraction,
    breakdown + link + license, pick 1–3 templates → context (capped).
+6b. **Writing Gym + My progress (user, 2026-10-30)** — a practice area beside the mentor. App becomes multi-page with
+   `st.navigation`: **Mentor** (today's dashboard, unchanged) · **Writing Gym** (vi "Phòng luyện viết") · **My progress**
+   (vi "Tiến độ của tôi"); 7b's admin page joins the same nav later. All UI text via `t()` en + vi.
+   **Feedback language (user-approved):** corrections, suggested wording and model answers are always English; the
+   one-line *reason* for each issue follows the UI language (vi UI → Vietnamese reason). Only exception to the stage-4
+   "checks stay English" rule, because this page is for learning.
+   - **Paraphrase drill ("Make it academic")** — shows one informal sentence (e.g. "We got a lot of data and it kinda
+     shows the thing works."). Bank: `data/gym/sentences.json`, ~150 sentences we write ourselves, tagged by skill
+     (contractions, vague words, phrasal verbs, hedging, nominalisation, overclaiming, informal connectors) and difficulty
+     1–3; 0 tokens to draw. Optional "More on my topic" = ONE LLM call → 10 sentences on the project's field/topic,
+     validated + cached in session (later stored). Student types a paraphrase → **Submit** → LLM grades → compact JSON
+     `{score 0–100, band excellent|good|needs_work|meaning_changed, meaning_kept, issues:[{original, fix, kind
+     grammar|word_choice|register|meaning, reason ≤ 12 words}]}` (validated; spans located by substring search like 5b,
+     never model offsets). Feedback box: coloured score chip + band, issues underlined in the student's own sentence +
+     a list (original → fix · reason). Buttons: **Submit** (retry unlimited), **New sentence** (skip), **Next** (enabled
+     when score ≥ `[gym].pass_score` (80) and meaning_kept), **Show an example** (model answer revealed only after 3 tries
+     or a pass). Copying the original back unchanged / near-unchanged (normalised similarity ≥ 0.9, checked locally
+     before any call) → "Try changing the informal parts" with 0 tokens. Token budget: short fixed grading prompt
+     (no project context, no history), `max_tokens` ~400, low effort / thinking off, provider = sidebar choice.
+   - **Vocabulary (0 tokens, all local):**
+     1. *Word Upgrade cards* — informal → academic alternatives + one collocation + one example sentence (`get →
+        obtain / acquire`, `show → demonstrate / indicate`, `a lot of → substantial`), vi gloss shown when UI is vi,
+        plus NAWL 1.2 words with their easy-English definitions. Spaced repetition: Leitner boxes 1–5 (`srs.py`),
+        "Again / Hard / Good / Easy".
+     2. *Choose the best word* — gap-fill with 4 options differing in register/precision, instant grading + why.
+     4. *Phrases by paper section* — hedging, signposting, stating the gap, describing methods, reporting results,
+        limitations, conclusions; browse + quiz ("which phrase hedges this claim?"). Our own phrases.
+     5. *My weak words* — items missed in quizzes/cards and recurring `word_choice`/`register` issues from the drill
+        go into a personal review deck automatically (5b's live check can feed it later).
+     6. *Daily mix* — 10 items/day across all modes (due SRS cards first), streak counter.
+     (Collocation match was dropped in favour of collocations living on the Upgrade cards + gap-fill items.)
+   - **Data sources (licences checked 2026-10-30):** NAWL 1.2 (Browne, Culligan & Phillips — newgeneralservicelist.com)
+     is **CC BY-SA 4.0** → ship `NAWL_12_with_en_definitions.csv` unmodified in `data/vocab/` with `SOURCE.md`
+     (attribution, licence link, download date) and an in-app credit line on the Gym page; derived files stay CC BY-SA.
+     **Not usable:** Pearson Academic Collocation List ("© Pearson. All rights reserved"), Manchester Academic
+     Phrasebank (copyrighted), Coxhead AWL copies marked CC BY-NC-ND. So `upgrades.json`, `collocations.json`,
+     `phrases.json`, `sentences.json` are written for this project (luna drafts, orchestrator + sol review for accuracy
+     and natural academic English; ~250 upgrades, ~150 phrases, ~150 sentences, ~200 gap-fill items). The orchestrator
+     downloads the NAWL csv at the start of 6b (the coder sandbox has no network) and records its sha256 in SOURCE.md.
+   - **My progress (report page)** — score trend over time (line), pass rate by skill (bar), most common issue kinds
+     (bar), words mastered (Leitner box counts), streak, attempts, practice time, "focus next" = 3 weakest skills with a
+     button that starts a drill on that skill; CSV export of the student's own attempts. Charts follow the dataviz skill.
+     In 6b history lives in session_state (`gym_attempts`, `srs_state`) behind a small `PracticeStore` interface so
+     stage 7 can persist it; 7b's admin dashboard adds a class view.
+   AC: bank files validated by tests (schema, unique ids, no empty fields, every skill has ≥ 10 sentences); grading
+   JSON parser tests (malformed / extra fields / spans not found / score out of range → safe error); near-copy check
+   makes 0 LLM calls; Next gating; example reveal rule; Leitner transitions; daily-mix selection deterministic with a
+   seed; stats functions on fixture attempts; AppTest for all three pages in en + vi; key-leak test on the drill path;
+   screenshots 1440/390.
 7. **Save & export (storage backend)** — projects save/load/list, memory text alongside, Markdown export download.
    **Hosted change (user chose option B, 2026-10-30):** Community Cloud disk is wiped on restart, so storage goes behind
    `mentor/storage/backend.py` `ProjectStore` protocol with two implementations: `FileStore` (local mode: JSON + memory.md
@@ -125,6 +179,9 @@ Hosted mode (stage 7b): no `.env` writes; student keys live only in their sessio
    ["url"]`; tables `projects(id, owner_email, name, data_json, memory_md, updated_at)`; every query filtered by the
    signed-in user's email — a student can never load another student's project). Free Postgres host chosen at this stage
    after checking current free tiers (Supabase / Neon); migrations via a tiny `CREATE TABLE IF NOT EXISTS` bootstrap.
+   **+ Practice history (6b):** `PracticeStore` (same two backends) persists gym attempts, SRS state, weak words and
+   streak per user: tables `practice_attempts(email, ts, mode, item_id, skill, score, passed, issue_kinds)` (no free
+   text by default) and `practice_state(email, srs_json, weak_words_json, streak, updated_at)`.
    AC: same store contract tests run against FileStore and SqlStore (SQLite URL in tests); cross-user access test.
 7b. **Accounts, hosting & admin dashboard (user chose option B, 2026-10-30)** — the app is hosted on **Streamlit Community
    Cloud** (free) from a **private GitHub repo**; students never get the code. Only people the owner allows can use it.
@@ -153,6 +210,8 @@ Hosted mode (stage 7b): no `.env` writes; student keys live only in their sessio
        written after every LLM call (no message text).
      * Projects: per-user metadata only (project name, stage, progress, last updated) — student writing is NOT shown by
        default (privacy); an explicit "view project" action is logged.
+     * Practice (6b): per-student attempts, average score, pass rate by skill, streak, last practised — class view
+       + per-student drill-down; student answer text not shown.
      * Audit log of admin actions (`audit(ts, admin_email, action, target)`); maintenance switch (blocks students, shows
        a notice); default quota/policy for new users.
    - **Security:** secrets only in `st.secrets` (never in the repo — `.streamlit/secrets.toml` gitignored, an
@@ -161,7 +220,7 @@ Hosted mode (stage 7b): no `.env` writes; student keys live only in their sessio
    AC: AppTest with a mocked `st.user` for: signed-out, not allowed, suspended, expired, student, admin; second-session
    takeover; quota enforcement; hosted key box never touches disk; admin actions denied for students even when the
    admin page function is called directly; usage rows contain no message text; SQLite-backed tests; sol reviews auth.
-8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card in en + vi (no untranslated UI keys), sol final review.
+8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card and the Writing Gym / My progress pages in en + vi (no untranslated UI keys), sol final review.
    **Packaging (user, 2026-10-30): no .exe / PyInstaller / bundling.** Ship `run.sh` (POSIX sh, executable) that: checks
    python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
    `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
@@ -176,6 +235,8 @@ Hosted mode (stage 7b): no `.env` writes; student keys live only in their sessio
    admin) before handing it out.
 
 ## Leftovers
+- Plan (user, 2026-10-30): added stage 6b Writing Gym + My progress (paraphrase drill, vocab cards/quizzes/phrases/
+  weak words/daily mix, report page); NAWL CC BY-SA ok, Pearson ACL + Manchester Phrasebank not usable.
 - S3b: orchestrator applied 2 small fixes after luna's 2 fix loops (BOM + whitespace-only lines kept in `.env` rewrite;
   scoped Forget-key button CSS); sol-verified. Stage 7b: user chose hosted (option B) — Community Cloud + Google sign-in + DB allow-list + admin dashboard.
 - S3: orchestrator applied 3 small fixes after luna's 2 fix loops (pending cleared before `_finalize` in recovery, Retry
