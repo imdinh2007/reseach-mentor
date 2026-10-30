@@ -8,7 +8,7 @@ from mentor.models import Message
 def test_check_apply_dismiss_and_cached_recheck(tmp_path, monkeypatch):
     client = FakeClient()
     client.json_reply = json.dumps({"items": [{
-        "kind": "grammar", "original": "are", "fix": "is", "reason": "Subject agreement",
+        "kind": "grammar", "original": "are", "fix": "\"is\"", "reason": "Subject agreement",
     }]})
     app = make_app(tmp_path, monkeypatch, client)
     app.text_area(key="assistant-text-en").set_value("This are useful.").run()
@@ -59,7 +59,7 @@ def test_populated_project_details_memory_and_history_do_not_enter_checker_promp
 def test_vietnamese_labels_keep_model_suggestion_escaped_and_english(tmp_path, monkeypatch):
     client = FakeClient()
     client.json_reply = json.dumps({"items": [{
-        "kind": "tone", "original": "<b>bad</b>", "fix": "<script>good</script>",
+        "kind": "tone", "original": "<b>bad</b>", "fix": "\"<script>good</script>\"",
         "reason": "Use formal language",
     }]})
     app = make_app(tmp_path, monkeypatch, client)

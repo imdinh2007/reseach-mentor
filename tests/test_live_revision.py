@@ -6,7 +6,7 @@ from test_chat import FakeClient, make_app
 def test_stage_five_apply_bumps_live_editor_revision(tmp_path, monkeypatch):
     client = FakeClient()
     client.json_reply = json.dumps({"items": [{
-        "kind": "grammar", "original": "are", "fix": "is", "reason": "Subject agreement",
+        "kind": "grammar", "original": "are", "fix": "\"is\"", "reason": "Subject agreement",
     }]})
     app = make_app(tmp_path, monkeypatch, client)
     app.text_area(key="assistant-text-en").set_value("This are useful.").run()

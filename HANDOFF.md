@@ -34,7 +34,7 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
 - UI: assistant card body is an `@st.fragment`; "Live check" toggle (default on; off → stage-5 text area). Status line
   in the component (`_status()`); caption explains cost. `Project.spelling_dictionary` (≤ 500 words) holds
   "Add to dictionary" words. All new strings en + vi.
-- 279 tests green (incl. `node --test` via `tests/test_live_editor_js.py`), ruff clean. Chromium at 1440/390, en/vi:
+- 309 tests green (incl. `node --test` via `tests/test_live_editor_js.py`), ruff clean. Chromium at 1440/390, en/vi:
   underlines, one-call check, popover position/hide, Accept, candidates, stage-5 Apply → editor, draft copy, toggle —
   no console errors, no horizontal scroll.
 
@@ -63,8 +63,11 @@ upload}.py mentor/writing/assistant.py (protected_tokens public) tests/test_{cha
   so fixes were dropped — the prompt now defines `id`, and `parse_live_reply` falls back to the one sentence containing
   `original` (ambiguous → dropped). `_locate` (whole-word, combining-mark aware, edge spaces kept, overlapping
   search) is shared by parse/compute_marks/carry_over. sol: APPROVE after 2 orchestrator + 1 luna fix loops.
-- Stage 5 `tone` suggestions can add claims (real run: "very good" → "statistically significant") — SPEC §7 risk;
-  consider tightening the check prompt. Results vary run to run (Haiku takes no temperature).
+- Stage 5 check (2026-10-30, luna; sol APPROVE): `fix` puts the replacement in double quotes — only the text between
+  the first and last `"` is applied, an unquoted fix is dropped, advice belongs in `reason` (replaced 4 loops of regex
+  advice detection). Tone/clarity also drop fixes adding claim terms (`_CLAIM_ESCALATION_PATTERNS`, heuristic). Apply
+  uses the verified span only; overlapping suggestions are dismissed, later ones rebased; spans on the raw text.
+  Haiku results vary run to run (no temperature).
 - `deepseek-flash` still not exercised against the live API (no key yet).
 - Live check needs the CSS Custom Highlight API (Chrome 105+, Safari 17.2+, Firefox 140+); older browsers get no
   underlines (status counts still show).

@@ -14,7 +14,13 @@ from mentor.models import Project
 from mentor.ui.cards import render_heading
 from mentor.ui.live_editor import render_live_editor
 from mentor.ui.llm_session import get_session_client
-from mentor.writing.assistant import CheckError, Suggestion, apply_suggestion, check_paragraph
+from mentor.writing.assistant import (
+    CheckError,
+    Suggestion,
+    apply_suggestion,
+    check_paragraph,
+    rebase_suggestions_after_apply,
+)
 
 
 def _sync_text(widget_key: str) -> None:
@@ -50,9 +56,17 @@ def _apply(index: int) -> None:
     if changed is None:
         st.session_state["assistant_not_found"] = index
         return
+    rebased, invalidated = rebase_suggestions_after_apply(
+        suggestions, index,
+        applied_indices={i for i, applied in enumerate(result["applied"]) if applied},
+        dismissed_indices={i for i, dismissed in enumerate(result["dismissed"]) if dismissed},
+    )
+    result["suggestions"] = [asdict(item) for item in rebased]
+    for invalid_index in invalidated:
+        result["dismissed"][invalid_index] = True
     set_assistant_text(changed)
     result["applied"][index] = True
-    result["text_sha"] = hashlib.sha256(changed.strip().encode()).hexdigest()
+    result["text_sha"] = hashlib.sha256(changed.encode()).hexdigest()
     st.session_state.assistant_not_found = None
 
 
@@ -69,7 +83,7 @@ def _check(text: str, kinds: list[str], cfg: AppConfig) -> None:
             cache_scope=f"{provider}:{cfg.anthropic.model if provider == 'anthropic' else cfg.llm.model}",
         )
         st.session_state.assistant_result = {
-            "text_sha": hashlib.sha256(text.strip().encode("utf-8")).hexdigest(),
+            "text_sha": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "suggestions": [asdict(item) for item in result.suggestions], "dropped": result.dropped,
             "applied": [False] * len(result.suggestions), "dismissed": [False] * len(result.suggestions),
         }
@@ -140,7 +154,7 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
             st.error(t(error["key"], **error["params"]))
         result = st.session_state.get("assistant_result")
         if result:
-            digest = hashlib.sha256(text.strip().encode()).hexdigest()
+            digest = hashlib.sha256(text.encode()).hexdigest()
             if result["text_sha"] == digest:
                 suggestions = result["suggestions"]
                 visible = [i for i, item in enumerate(suggestions) if not result["dismissed"][i]]
