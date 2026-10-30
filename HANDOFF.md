@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6b (Writing Gym + My progress)
+# HANDOFF — after Stage 6c (Methods Lab: chooser + quantitative toolkit)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,32 +10,37 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6b — sol: APPROVE after 2 luna fix loops + targeted content/UI fixes, sol-verified)
-- App is multi-page: `app.py` = config, language, Project init, CSS, **shared sidebar** (brand, model, key, language;
-  stage list only on Mentor) then `st.navigation(position="top")` over `mentor/pages/{mentor,gym,progress}.py`.
-  `initial_sidebar_state="auto"` (open on desktop, collapsed on phones). Config is shared via `st.session_state
-  ["_app_config"]`.
-- Writing Gym (`mentor/ui/gym.py`, modes via `st.segmented_control` key `gym-mode`: drill · cards · gapfill · phrases ·
-  weak · daily). Drill: local near-copy check (difflib ≥ 0.9 → 0 calls), else ONE `complete_json` grade
-  (`GRADE_INSTRUCTION` fixed first; user msg = original + paraphrase + max issues + reason language; `max_tokens =
-  [gym].grade_max_tokens` 400; cached by sha256(sentence, paraphrase, language)). `parse_grade_reply` validates
-  strictly, locates spans with `locate_span` (renamed from 5b `_locate`), drops no-op / overlapping issues. Grades are
-  tied to the graded text; Next only after a pass; example after 3 tries or a pass. "More on my topic" = one call,
-  field/topic capped then hashed, skill ids listed in the instruction. Real Haiku run 2026-10-30: ≈ 770 in / 105 out
-  tokens per grade; bank model answer scored 96 "excellent".
-- Vocabulary, all local: Leitner SRS (`mentor/gym/srs.py`, boxes 1–5, 1/2/4/8/16 days), gap-fill + phrase quizzes
-  (options shuffled per item id), weak words (`weak.py`; 2 right in a row removes), daily mix (`quiz.py::daily_mix`,
-  due cards ≤ half, weak ≤ 2, one drill only with a key), streak + stats + CSV export (`stats.py`, formula-prefix
-  escaped). Dates use the browser timezone (`st.context.timezone`, fallback UTC).
-- My progress (`mentor/ui/progress.py`): KPI tiles, 4 Altair single-series accent charts with tables, focus-next (3
-  weakest skills → drill preselected), CSV download, empty states.
-- Content (`data/gym/`, our own; reviewed by orchestrator + sol): sentences 154 (22 per skill), upgrades 180, gap-fill
-  160, phrases 140 (20 per section); NAWL 1.2 csv unmodified (958 usable words, sha256 in `data/vocab/SOURCE.md`).
-  Bank tests enforce counts, Vietnamese-only glosses, no templated examples, answer named in `why`/`why_vi`.
-- `[gym]` config: pass_score 80 · grade_max_tokens 400 · topic_max_tokens 1200 · topic_sentences 10 ·
-  max_paraphrase_chars 600 · near_copy_ratio 0.9 · max_issues 5 · example_after_tries 3 · cache_entries 50 ·
-  daily_mix_size 10 · new_cards_per_day 10 · topic_field_chars 200.
-- 455 tests green, ruff clean. Chromium 1440/390 on all three pages: no exceptions, no horizontal scroll.
+## Done (Stage 6c — sol: APPROVE after 2 luna fix loops + 2 targeted luna fixes, sol-verified)
+- New nav page **Methods Lab** (`mentor/pages/methods.py` → `mentor/ui/methods.py::render_methods_page`), order
+  Mentor · Methods Lab · Writing Gym · My progress; Mentor page shows an "Open the Methods Lab" CTA only on stage 4
+  (`methodology`). Modes via `st.segmented_control` key `methods-mode`: chooser · tests · power · analysis · survey.
+  Card layout like 6b. All strings en + vi.
+- `mentor/methods/`: `chooser.py` (method chooser rule table → approach + 2–3 designs filtered by intervention /
+  data / approach; test chooser explicit mapping table incl. one-sample, paired non-normal → Wilcoxon, relationship →
+  Pearson/Spearman, repeated-measures / count notes "beyond this tool"), `power.py` (scipy nct/ncf exact searches;
+  reference values: d .5 → 64/group, ratio 2 → 48/96, d_z .5 → 34, **h .2 → 393/group** (spec's 197 was wrong:
+  Var(2·asin√p) = 1/n per group), r .3 → 85, f .25 k 3 → 53/group, survey 385 / FPC N=1000 → 278 / 30 % → 927
+  invitations; `n_complete` vs invitations), `analysis.py` (CSV utf-8-sig/cp1252 + delimiter sniff + single-column,
+  XLSX zip-size + dimension caps before iterating, openpyxl read_only/data_only, type inference, missing report,
+  descriptives, Shapiro/Levene per group, `format_p`), `stats_tests.py` (`run_test` for 19 runnable tests with one
+  shared input guard + non-finite guard → `AnalysisError`; effect sizes d/g/d_z, rank-biserial + r = Z/√N
+  (tie-corrected), η²/ω², ε² = H/(n−1), φ/V, w, OR, R²/adj R²; Welch ANOVA df2, Tukey / Games-Howell / Dunn+Holm;
+  regression with dummy coding, width checked before `get_dummies`; evidence-sensitive APA fill-in templates;
+  `reading_key` + params translated in the UI; Fisher ∞ OR → statistic None + `effect_note "infinite"`),
+  `survey.py` (linter kinds, reverse coding, Cronbach's α + item-total + α-if-deleted, Markdown/CSV export with
+  formula escaping), `review.py` (optional ONE `complete_json` call, `REVIEW_INSTRUCTION` fixed first, quoted-fix
+  convention, tolerant row parser, cache by sha256(items, language), `[methods].review_max_tokens` 600),
+  `content.py` (validated loaders for `data/methods/{designs(16),tests(20),scales(5)}.json`; `demo.csv` 180 synthetic
+  rows with modest effects, `pre_passed`/`passed` pair for McNemar, q1–q6 α ≈ .82 with q4 reversed).
+- `Project.methods` = `MethodsPlan` (approach, chooser_answers, design_id, test_id, power ≤ 10, results ≤ 20 — test id
+  + numbers only, survey {scale_id, points, na, items[{text ≤ 500, reverse}]}); tolerant nested validation; old
+  projects load. `build_messages` adds one `## Methods Lab plan` line (≤ `[methods].context_chars` 300, int sample
+  = completes) after the stage section.
+- `[methods]` config: max_upload_bytes 10 MB · max_xlsx_unzipped_bytes 60 MB · max_rows 50 000 · max_columns 100 ·
+  alpha .05 · shapiro_max_n 5000 · review_max_tokens 600 · review_max_items 30 · review_item_chars 300 ·
+  cache_entries 50 · context_chars 300 · max_survey_items 60. New deps: scipy 1.18.1, openpyxl 3.1.5.
+- 528 tests green, ruff clean. Chromium 1440/390, all five modes: no exceptions, no horizontal page scroll.
+  Stats independently re-computed by the orchestrator (Welch t/df, Welch ANOVA df2, ε², r = Z/√N, α, regression F).
 
 ## Contracts later stages use (Stage 1–5 contracts unchanged unless noted)
 - Server-side text changes go through `set_assistant_text(value)` (assistant_panel.py): writes `assistant-text` +
@@ -56,15 +61,26 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
   `srs_state`, `gym_weak`. Stage 7 adds File/Sql backends behind the same protocol. Caches `gym_grade_cache`,
   `gym_topic_cache`, `gym_topic_sentences` are session-only for now. `gym_focus_skill` + `gym-mode` preselect the drill.
 - Banks load from the repo (`mentor/gym/bank.py`, path from the package, not the config folder); `load_banks` is cached.
+- Stage 6c session keys: dataset `methods_dataset`, `methods_dataset_hash`, `methods_column_types`, `methods_is_demo`,
+  `methods_upload_gen` / `methods_upload_active` (uploader reset only via its on_change), results
+  `methods_last_result` + `methods_result_signature`, `methods_power_result`, `methods_recommendation`,
+  `methods_selected_test` (test chooser → analysis), `methods_review_cache` / `methods_review_findings` /
+  `methods_review_items_hash`. Datasets are never stored in `Project`, sent to an LLM, or logged (`_display_frame`
+  stringifies object columns before Arrow). 6d reuses `review_items(client, items, language, cfg, cache)` for the
+  interview guide and `MethodsPlan` for codebook/codes/memos (stage 7 persists `Project.methods`).
 
 ## Files
-New: `mentor/gym/{__init__,bank,drill,quiz,srs,stats,store,weak}.py mentor/pages/{__init__,mentor,gym,progress}.py
-mentor/ui/{gym,progress}.py data/gym/{sentences,upgrades,gapfill,phrases}.json data/vocab/{NAWL_12_with_en_definitions.csv,
-SOURCE.md} tests/test_gym_{bank,drill,quiz,srs,stats,store,ui,weak}.py`.
-Changed: `app.py config.toml mentor/{config,i18n}.py mentor/ui/{sidebar,theme}.py mentor/writing/live.py
-tests/test_config.py` (+ PLAN.md stages 6c/6d/6e, HANDOFF.md).
+New: `mentor/methods/{__init__,analysis,chooser,content,power,review,stats_tests,survey}.py mentor/pages/methods.py
+mentor/ui/methods.py data/methods/{designs,tests,scales}.json data/methods/demo.csv
+tests/test_methods_{analysis,chooser,config_context,content,power,review,survey,ui}.py`.
+Changed: `app.py config.toml requirements.txt mentor/{config,i18n,models}.py mentor/llm/context.py
+mentor/pages/mentor.py tests/test_models.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 6c leftovers (cosmetic / non-blocking): assumption lines read "Shapiro-Wilk p = < .001"; survey items render
+  as syntax-coloured `st.code`; percent columns unrounded; wide tables scroll inside their box at 390px; double-
+  barrelled / needs-N/A linter rules are word heuristics; goodness-of-fit uses equal expected proportions only;
+  logistic regression explained, not run; "Review my questions" not yet exercised against a live API.
 - Stage 6b content: gap-fill items fixed by sol are correct but some became easy (obvious-opposite distractors);
   a later pass could raise difficulty. Phrases are short frames; vi glosses reviewed but not by a native teacher.
 - Stage 6b cosmetics: streak tile reads "0 days" under the label "Streak (days)"; Download CSV shows with no attempts;
@@ -96,6 +112,8 @@ tests/test_config.py` (+ PLAN.md stages 6c/6d/6e, HANDOFF.md).
 - Stage 5 leftovers still open: uploader hint not translatable; PDF paragraph heuristic approximate; S4 cosmetics.
 
 ## Gotchas
+- Prompt files built with an unquoted heredoc (`<<EOF`) run backticks as shell commands — use `<<'EOF'` or escape.
+- Streamlit's Arrow fallback logs offending cell values at INFO: always render uploaded frames via `_display_frame`.
 - Streamlit caches imported `mentor.*` modules in a running server: restart it after code edits before screenshots.
 - Seed harness outside the repo needs `PYTHONPATH=<repo>`; this session's harness `seed/seed_app.py?demo=1` fakes the
   live batch reply too ("Sentences:" prompts). Use a tmp `MENTOR_CONFIG` copy with `live_check_seconds = 5` for
@@ -124,10 +142,10 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 6c — Research Methods Lab, chooser + quantitative toolkit (spec in PLAN.md 6c; "Token budget rules")
-New nav page Methods Lab (order Mentor · Methods Lab · Writing Gym · My progress): method chooser, statistical test
-chooser, sample size & power (scipy), CSV/XLSX data analysis (scipy + openpyxl — orchestrator adds the deps to
-requirements.txt and installs them into `.venv` first; the coder sandbox has no network), survey toolkit (Likert
-templates, item linter, Cronbach's α), optional one-call "Review my questions", one capped mentor-context line.
-Then 6d (qualitative + mixed + methods planner), 6e (Guide page, layout of `guide-reference.png`), 7, 7b, 8.
+## Next: Stage 6d — Research Methods Lab, qualitative + mixed toolkit + methods planner (spec in PLAN.md 6d;
+"Token budget rules")
+Same Methods Lab page, 0 tokens by default: approach guide, interview/focus-group guide builder (reuses 6c
+`review_items`), transcript workspace with anonymisation check, coding (codebook, codes, memos, themes, frequency /
+co-occurrence / saturation), inter-coder κ, trustworthiness + reflexive journal, mixed-methods designs, methods
+section planner (auto-ticks from Lab results). Transcripts never go to an LLM. Then 6e (Guide page), 7, 7b, 8.
 All new UI strings en + vi.

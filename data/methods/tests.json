@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "one_sample_t",
+      "title": "One-sample t-test",
+      "title_vi": "t kiểm định một mẫu",
+      "family": "parametric",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "No extreme outliers or strong skew for small samples"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Không có ngoại lệ cực đoan hoặc phân phối lệch mạnh khi mẫu nhỏ"
+      ],
+      "alternative": "",
+      "effect_size": "mean difference; Cohen's d",
+      "report_template": "t([df]) = [t], p = [p], d = [d], 95% CI [[low], [high]]",
+      "why": "Compare a sample mean with a prespecified reference value when observations are independent.",
+      "why_vi": "Dùng khi kiểm tra trung bình của một nhóm so với mốc có ý nghĩa.",
+      "runnable": true,
+      "effect_size_vi": "Chênh lệch trung bình; Cohen d"
+    },
+    {
+      "id": "independent_t",
+      "title": "Independent-samples t-test (Welch)",
+      "title_vi": "t độc lập (Welch)",
+      "family": "parametric",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "Outcome is roughly normal within groups or each group is sufficiently large"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Kết quả gần phân phối chuẩn trong từng nhóm hoặc mỗi nhóm đủ lớn"
+      ],
+      "alternative": "mann_whitney",
+      "effect_size": "mean difference; Cohen's d and Hedges' g",
+      "report_template": "t([df]) = [t], p = [p], d = [d], 95% CI [[low], [high]]",
+      "why": "Compare means from two independent groups; Welch's version does not require equal variances.",
+      "why_vi": "Dùng cho kết quả liên tục được đo ở hai nhóm không liên quan.",
+      "runnable": true,
+      "effect_size_vi": "Chênh lệch trung bình; Cohen d và Hedges g"
+    },
+    {
+      "id": "paired_t",
+      "title": "Paired-samples t-test",
+      "title_vi": "t ghép cặp",
+      "family": "parametric",
+      "assumptions": [
+        "Pairs are correctly matched",
+        "Pair differences are independent across pairs",
+        "Differences are roughly normal or the sample is sufficiently large"
+      ],
+      "assumptions_vi": [
+        "Các cặp được ghép đúng",
+        "Hiệu số giữa các cặp độc lập với nhau",
+        "Hiệu số gần phân phối chuẩn hoặc cỡ mẫu đủ lớn"
+      ],
+      "alternative": "wilcoxon",
+      "effect_size": "mean paired difference; Cohen's d_z",
+      "report_template": "t([df]) = [t], p = [p], d_z = [d_z], 95% CI [[low], [high]]",
+      "why": "Test the mean within-person or matched-pair change on a continuous outcome.",
+      "why_vi": "Dùng khi cùng người hoặc cặp tương đồng được đo hai lần.",
+      "runnable": true,
+      "effect_size_vi": "Chênh lệch trung bình theo cặp; Cohen d_z"
+    },
+    {
+      "id": "mann_whitney",
+      "title": "Mann–Whitney U",
+      "title_vi": "Mann–Whitney U",
+      "family": "nonparametric",
+      "assumptions": [
+        "Independent observations",
+        "Outcome is ordinal or continuous",
+        "Group distributions have similar shapes for a location-shift interpretation"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Kết quả là biến thứ bậc hoặc liên tục",
+        "Phân phối hai nhóm có hình dạng tương tự nếu diễn giải như khác biệt vị trí"
+      ],
+      "alternative": "independent_t",
+      "effect_size": "rank-biserial r; r = Z/√N",
+      "report_template": "U = [U], p = [p], r = [r]",
+      "why": "Compare two independent groups using ranks when a continuous or ordinal outcome is unsuitable for a t-test.",
+      "why_vi": "Dùng cho hai nhóm độc lập với dữ liệu thứ bậc hoặc phân phối không phù hợp.",
+      "runnable": true,
+      "effect_size_vi": "Tương quan thứ bậc hai điểm; r = Z/√N"
+    },
+    {
+      "id": "wilcoxon",
+      "title": "Wilcoxon signed-rank",
+      "title_vi": "Wilcoxon signed-rank",
+      "family": "nonparametric",
+      "assumptions": [
+        "Observations form meaningful pairs",
+        "Pair differences are independent across pairs",
+        "Differences are approximately symmetric for a median-shift interpretation"
+      ],
+      "assumptions_vi": [
+        "Các quan sát tạo thành những cặp có ý nghĩa",
+        "Hiệu số giữa các cặp độc lập với nhau",
+        "Hiệu số xấp xỉ đối xứng nếu diễn giải theo trung vị"
+      ],
+      "alternative": "paired_t",
+      "effect_size": "rank-biserial r; r = Z/√N",
+      "report_template": "W = [W], p = [p], r = [r]",
+      "why": "Assess paired ordinal or continuous differences with a signed-rank procedure.",
+      "why_vi": "Dùng cho hai phép đo ghép cặp khi t-test ghép cặp không phù hợp.",
+      "runnable": true,
+      "effect_size_vi": "Tương quan thứ bậc hai điểm; r = Z/√N"
+    },
+    {
+      "id": "one_way_anova",
+      "title": "One-way ANOVA",
+      "title_vi": "ANOVA một yếu tố",
+      "family": "parametric",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "Similar within-group variances",
+        "Residuals are roughly normal or groups are sufficiently large"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Phương sai trong các nhóm tương tự nhau",
+        "Phần dư gần phân phối chuẩn hoặc các nhóm đủ lớn"
+      ],
+      "alternative": "kruskal_wallis",
+      "effect_size": "η² and ω²",
+      "report_template": "F([df1], [df2]) = [F], p = [p], η² = [eta2]",
+      "why": "Compare means across three or more independent groups with a pooled variance estimate.",
+      "why_vi": "Dùng cho kết quả liên tục ở từ ba nhóm độc lập trở lên.",
+      "runnable": true,
+      "effect_size_vi": "η² và ω²"
+    },
+    {
+      "id": "welch_anova",
+      "title": "Welch ANOVA",
+      "title_vi": "ANOVA Welch",
+      "family": "parametric",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "No severe skew or extreme outliers within groups"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Không lệch mạnh hoặc có ngoại lệ cực đoan trong nhóm"
+      ],
+      "alternative": "kruskal_wallis",
+      "effect_size": "ω²",
+      "report_template": "F([df1], [df2]) = [F], p = [p], ω² = [omega2]",
+      "why": "Compare means across independent groups when equal variances should not be assumed.",
+      "why_vi": "Dùng khi so sánh ít nhất ba trung bình độc lập với phương sai không bằng nhau.",
+      "runnable": true,
+      "effect_size_vi": "ω²"
+    },
+    {
+      "id": "tukey_hsd",
+      "title": "Tukey HSD",
+      "title_vi": "Tukey HSD",
+      "family": "parametric",
+      "assumptions": [
+        "Independent observations",
+        "ANOVA model assumptions are reasonable",
+        "Family-wise error is controlled across pairwise comparisons"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Các giả định của mô hình ANOVA hợp lý",
+        "Kiểm soát sai số loại I cho toàn bộ các so sánh cặp"
+      ],
+      "alternative": "one_way_anova",
+      "effect_size": "adjusted mean differences and simultaneous confidence intervals",
+      "report_template": "[Group A] vs [Group B]: difference = [difference], p_adj = [p_adj], CI [[low], [high]]",
+      "why": "Locate pairwise mean differences after a suitable significant one-way ANOVA.",
+      "why_vi": "Dùng sau ANOVA một yếu tố để so sánh mọi cặp nhóm.",
+      "runnable": false,
+      "effect_size_vi": "Chênh lệch trung bình đã điều chỉnh và khoảng tin cậy đồng thời"
+    },
+    {
+      "id": "games_howell",
+      "title": "Games–Howell",
+      "title_vi": "Games–Howell",
+      "family": "parametric",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "At least three groups",
+        "No severe within-group skew or extreme outliers"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Có ít nhất ba nhóm",
+        "Không lệch mạnh hoặc có ngoại lệ cực đoan trong nhóm"
+      ],
+      "alternative": "welch_anova",
+      "effect_size": "pairwise mean differences and adjusted p-values",
+      "report_template": "[Group A] vs [Group B]: difference = [difference], p_adj = [p_adj], CI [[low], [high]]",
+      "why": "Compare all pairs after Welch ANOVA while allowing unequal variances and sample sizes.",
+      "why_vi": "Dùng sau ANOVA Welch để so sánh từng cặp trung bình.",
+      "runnable": false,
+      "effect_size_vi": "Chênh lệch trung bình theo cặp và p đã điều chỉnh"
+    },
+    {
+      "id": "kruskal_wallis",
+      "title": "Kruskal–Wallis",
+      "title_vi": "Kruskal–Wallis",
+      "family": "nonparametric",
+      "assumptions": [
+        "Independent observations",
+        "Outcome is ordinal or continuous",
+        "Group distributions have similar shapes for a location interpretation"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Kết quả là biến thứ bậc hoặc liên tục",
+        "Phân phối các nhóm có hình dạng tương tự nếu diễn giải theo vị trí"
+      ],
+      "alternative": "one_way_anova",
+      "effect_size": "ε² = H/(n−1)",
+      "report_template": "H([df]) = [H], p = [p], ε² = [epsilon2]",
+      "why": "Compare rank distributions across three or more independent groups.",
+      "why_vi": "Dùng cho từ ba nhóm độc lập khi so sánh theo thứ hạng phù hợp.",
+      "runnable": true,
+      "effect_size_vi": "ε² = H/(n−1)"
+    },
+    {
+      "id": "dunn_holm",
+      "title": "Dunn with Holm adjustment",
+      "title_vi": "Dunn hiệu chỉnh Holm",
+      "family": "nonparametric",
+      "assumptions": [
+        "Independent observations",
+        "An ordinal or continuous outcome",
+        "Omnibus Kruskal–Wallis test is considered first",
+        "Holm adjustment is applied across pairs"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Kết quả là biến thứ bậc hoặc liên tục",
+        "Nên xem xét kiểm định Kruskal–Wallis tổng thể trước",
+        "Điều chỉnh Holm được áp dụng cho các so sánh cặp"
+      ],
+      "alternative": "kruskal_wallis",
+      "effect_size": "Holm-adjusted pairwise p-values",
+      "report_template": "[Group A] vs [Group B]: z = [z], p_adj = [p_adj]",
+      "why": "Identify pairwise rank differences after a suitable significant Kruskal–Wallis test.",
+      "why_vi": "Dùng sau Kruskal–Wallis để xác định cặp nhóm khác nhau.",
+      "runnable": false,
+      "effect_size_vi": "Giá trị p theo cặp đã điều chỉnh bằng Holm"
+    },
+    {
+      "id": "chi_square_independence",
+      "title": "Chi-square independence",
+      "title_vi": "Chi-square độc lập",
+      "family": "categorical",
+      "assumptions": [
+        "Independent observations",
+        "Both variables are categorical",
+        "Expected counts are adequate; use Fisher exact for sparse 2×2 tables"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Cả hai biến đều là biến phân loại",
+        "Tần số kỳ vọng đủ lớn; dùng Fisher cho bảng 2×2 có ô thưa"
+      ],
+      "alternative": "fisher_exact",
+      "effect_size": "Cramér's V (φ for 2×2)",
+      "report_template": "χ²([df]) = [chi2], p = [p], V = [V]",
+      "why": "Test whether two categorical variables are associated in independent observations.",
+      "why_vi": "Dùng để đánh giá mối liên hệ giữa hai biến phân loại.",
+      "runnable": true,
+      "effect_size_vi": "V của Cramér (φ cho bảng 2×2)"
+    },
+    {
+      "id": "chi_square_goodness",
+      "title": "Chi-square goodness of fit",
+      "title_vi": "Chi-square độ phù hợp",
+      "family": "categorical",
+      "assumptions": [
+        "Independent observations",
+        "Categories are mutually exclusive",
+        "The null model specifies equal expected proportions",
+        "Expected counts are adequate"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Các nhóm loại trừ lẫn nhau",
+        "Mô hình không giả định khác ngoài tỷ lệ kỳ vọng bằng nhau",
+        "Tần số kỳ vọng đủ lớn"
+      ],
+      "alternative": "",
+      "effect_size": "Cohen's w",
+      "report_template": "χ²([df]) = [chi2], p = [p], w = [w]",
+      "why": "Choose this test to compare observed category counts with a null model of equal expected proportions.",
+      "why_vi": "Dùng kiểm định này để so sánh tần số quan sát với giả thuyết các nhóm có tỷ lệ kỳ vọng bằng nhau.",
+      "runnable": true,
+      "effect_size_vi": "Cohen w"
+    },
+    {
+      "id": "fisher_exact",
+      "title": "Fisher exact (2×2)",
+      "title_vi": "Fisher chính xác (2×2)",
+      "family": "categorical",
+      "assumptions": [
+        "Independent observations",
+        "Two categorical variables",
+        "A 2×2 table"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Hai biến phân loại",
+        "Bảng chéo 2×2"
+      ],
+      "alternative": "chi_square_independence",
+      "effect_size": "odds ratio",
+      "report_template": "OR = [OR], p = [p]",
+      "why": "Evaluate association in a 2×2 table when sample counts are sparse.",
+      "why_vi": "Dùng cho bảng độc lập 2×2, nhất là khi tần số kỳ vọng thấp.",
+      "runnable": true,
+      "effect_size_vi": "Tỷ số odds"
+    },
+    {
+      "id": "mcnemar",
+      "title": "McNemar test",
+      "title_vi": "McNemar",
+      "family": "categorical",
+      "assumptions": [
+        "Paired binary measurements",
+        "Pairs are independent of other pairs",
+        "Both measurements use the same two categories"
+      ],
+      "assumptions_vi": [
+        "Đo lường nhị phân theo cặp",
+        "Các cặp độc lập với những cặp khác",
+        "Cả hai lần đo dùng cùng hai nhóm"
+      ],
+      "alternative": "",
+      "effect_size": "matched odds ratio b/c",
+      "report_template": "χ²([df]) = [chi2], p = [p], matched OR = [OR]",
+      "why": "Test paired binary outcomes using the discordant pairs.",
+      "why_vi": "Dùng cho kết quả nhị phân được đo hai lần trên cùng đơn vị.",
+      "runnable": true,
+      "effect_size_vi": "Tỷ số odds ghép cặp b/c"
+    },
+    {
+      "id": "pearson",
+      "title": "Pearson correlation",
+      "title_vi": "Tương quan Pearson",
+      "family": "parametric",
+      "assumptions": [
+        "Paired observations",
+        "Both variables are continuous",
+        "Relationship is approximately linear",
+        "No influential outliers"
+      ],
+      "assumptions_vi": [
+        "Các quan sát được ghép theo cặp",
+        "Cả hai biến đều liên tục",
+        "Mối quan hệ xấp xỉ tuyến tính",
+        "Không có ngoại lệ ảnh hưởng mạnh"
+      ],
+      "alternative": "spearman",
+      "effect_size": "Pearson r; small/medium/large by conventional benchmarks",
+      "report_template": "r([df]) = [r], p = [p], 95% CI [[low], [high]]",
+      "why": "Measure the strength and direction of a linear relation between two continuous variables.",
+      "why_vi": "Dùng khi cả hai biến liên tục và mối liên hệ gần tuyến tính.",
+      "runnable": true,
+      "effect_size_vi": "Tương quan Pearson r; nhỏ/vừa/lớn theo quy ước thông dụng"
+    },
+    {
+      "id": "spearman",
+      "title": "Spearman correlation",
+      "title_vi": "Tương quan Spearman",
+      "family": "nonparametric",
+      "assumptions": [
+        "Paired observations",
+        "Variables are ordinal or continuous",
+        "Association is monotonic",
+        "Observations are independent"
+      ],
+      "assumptions_vi": [
+        "Các quan sát được ghép theo cặp",
+        "Các biến là thứ bậc hoặc liên tục",
+        "Mối liên hệ đơn điệu",
+        "Các quan sát độc lập"
+      ],
+      "alternative": "pearson",
+      "effect_size": "Spearman ρ; small/medium/large by conventional benchmarks",
+      "report_template": "ρ([df]) = [rho], p = [p]",
+      "why": "Measure a monotonic association using ranks for ordinal or non-normal variables.",
+      "why_vi": "Dùng cho biến thứ bậc hoặc liên hệ đơn điệu có ngoại lệ ảnh hưởng.",
+      "runnable": true,
+      "effect_size_vi": "Tương quan Spearman ρ; nhỏ/vừa/lớn theo quy ước thông dụng"
+    },
+    {
+      "id": "simple_linear_regression",
+      "title": "Simple linear regression",
+      "title_vi": "Hồi quy tuyến tính đơn",
+      "family": "regression",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "Linear conditional mean",
+        "Residuals have roughly constant variance"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Trung bình có điều kiện thay đổi tuyến tính",
+        "Phương sai phần dư gần như không đổi"
+      ],
+      "alternative": "pearson",
+      "effect_size": "R² and adjusted R²; coefficient CI",
+      "report_template": "F([df1], [df2]) = [F], p = [p], R² = [R2], adjusted R² = [adjusted_R2]",
+      "why": "Model a continuous outcome from one predictor when prediction is the research aim.",
+      "why_vi": "Dùng một biến dự đoán để ước lượng hoặc dự đoán kết quả liên tục.",
+      "runnable": true,
+      "effect_size_vi": "R² và R² hiệu chỉnh; khoảng tin cậy của hệ số"
+    },
+    {
+      "id": "multiple_linear_regression",
+      "title": "Multiple linear regression",
+      "title_vi": "Hồi quy tuyến tính bội",
+      "family": "regression",
+      "assumptions": [
+        "Independent observations",
+        "Continuous outcome",
+        "Linear conditional mean",
+        "No perfect multicollinearity and residual variance is roughly constant"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Biến kết quả liên tục",
+        "Trung bình có điều kiện thay đổi tuyến tính",
+        "Không đa cộng tuyến hoàn hảo và phương sai phần dư gần như không đổi"
+      ],
+      "alternative": "simple_linear_regression",
+      "effect_size": "R², adjusted R², and coefficient confidence intervals",
+      "report_template": "F([df1], [df2]) = [F], p = [p], R² = [R2], adjusted R² = [adjusted_R2]",
+      "why": "Estimate a continuous outcome from two or more prespecified predictors.",
+      "why_vi": "Dùng nhiều biến dự đoán để xây dựng mô hình điều chỉnh cho kết quả liên tục.",
+      "runnable": true,
+      "effect_size_vi": "R², R² hiệu chỉnh và khoảng tin cậy của các hệ số"
+    },
+    {
+      "id": "binary_logistic_regression",
+      "title": "Binary logistic regression (explained only)",
+      "title_vi": "Hồi quy logistic nhị phân (chỉ giải thích)",
+      "family": "regression",
+      "assumptions": [
+        "Independent observations",
+        "Binary outcome",
+        "Adequate events per predictor",
+        "No complete separation"
+      ],
+      "assumptions_vi": [
+        "Các quan sát độc lập",
+        "Kết quả nhị phân",
+        "Có đủ số biến cố cho mỗi biến dự đoán",
+        "Không có hiện tượng phân tách hoàn toàn"
+      ],
+      "alternative": "",
+      "effect_size": "odds ratios and confidence intervals",
+      "report_template": "OR = [OR], 95% CI [[low], [high]], p = [p]",
+      "why": "Model a binary outcome from predictors using log odds; this interface explains but does not fit it.",
+      "why_vi": "Dùng khi kết quả nhị phân có một hoặc nhiều biến dự đoán.",
+      "runnable": false,
+      "effect_size_vi": "Tỷ số odds và khoảng tin cậy"
+    }
+  ]
+}

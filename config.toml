@@ -76,3 +76,17 @@ cache_entries = 50
 daily_mix_size = 10
 new_cards_per_day = 10
 topic_field_chars = 200
+
+[methods]
+max_upload_bytes = 10000000
+max_xlsx_unzipped_bytes = 60000000
+max_rows = 50000
+max_columns = 100
+alpha = 0.05
+shapiro_max_n = 5000
+review_max_tokens = 600
+review_max_items = 30
+review_item_chars = 300
+cache_entries = 50
+context_chars = 300
+max_survey_items = 60

@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "descriptive_survey",
+      "approach": "quantitative",
+      "title": "Descriptive survey",
+      "title_vi": "Mô tả bằng khảo sát",
+      "fits_when": "Summarise a population or construct at one time.",
+      "fits_when_vi": "Tóm tắt một quần thể hoặc khái niệm tại một thời điểm.",
+      "watch_out": "Self-report and sampling can limit generalisation.",
+      "watch_out_vi": "Tự báo cáo và cách chọn mẫu có thể hạn chế khái quát.",
+      "typical_analysis": "Frequencies, means and dispersion.",
+      "typical_analysis_vi": "Tần suất, trung bình và độ phân tán.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "describe"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "cross_sectional",
+      "approach": "quantitative",
+      "title": "Cross-sectional study",
+      "title_vi": "Nghiên cứu cắt ngang",
+      "fits_when": "Measure variables once to compare groups or examine associations.",
+      "fits_when_vi": "Đo biến một lần để so sánh nhóm hoặc khảo sát liên hệ.",
+      "watch_out": "Temporal order and causation are not established.",
+      "watch_out_vi": "Không xác lập thứ tự thời gian hay quan hệ nhân quả.",
+      "typical_analysis": "Group comparisons or association models.",
+      "typical_analysis_vi": "So sánh nhóm hoặc mô hình liên hệ.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "compare",
+        "relate"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "correlational",
+      "approach": "quantitative",
+      "title": "Correlational study",
+      "title_vi": "Nghiên cứu tương quan",
+      "fits_when": "Estimate the direction and strength of relationships.",
+      "fits_when_vi": "Ước lượng chiều hướng và độ mạnh của mối liên hệ.",
+      "watch_out": "Association alone does not show causation.",
+      "watch_out_vi": "Tương quan không tự chứng minh nhân quả.",
+      "typical_analysis": "Correlation or regression.",
+      "typical_analysis_vi": "Tương quan hoặc hồi quy.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "relate",
+        "predict"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "randomised_experiment",
+      "approach": "quantitative",
+      "title": "Randomised experiment",
+      "title_vi": "Thực nghiệm ngẫu nhiên",
+      "fits_when": "Assign eligible participants to conditions when ethical and feasible.",
+      "fits_when_vi": "Phân nhóm ngẫu nhiên khi phù hợp đạo đức và khả thi.",
+      "watch_out": "Allocation, adherence and attrition need attention.",
+      "watch_out_vi": "Cần chú ý phân bổ, tuân thủ và hao hụt mẫu.",
+      "typical_analysis": "Between-group models and intention-to-treat analysis.",
+      "typical_analysis_vi": "Mô hình giữa nhóm và phân tích theo phân nhóm ban đầu.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "compare"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "quasi_experimental",
+      "approach": "quantitative",
+      "title": "Quasi-experimental comparison",
+      "title_vi": "So sánh bán thực nghiệm",
+      "fits_when": "Evaluate an intervention when random allocation is not possible.",
+      "fits_when_vi": "Đánh giá can thiệp khi không thể phân bổ ngẫu nhiên.",
+      "watch_out": "Baseline differences and confounding remain plausible.",
+      "watch_out_vi": "Khác biệt ban đầu và nhiễu vẫn có thể xảy ra.",
+      "typical_analysis": "Adjusted group comparisons or difference-in-differences.",
+      "typical_analysis_vi": "So sánh có điều chỉnh hoặc chênh lệch-kép.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "compare"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "single_group_pre_post",
+      "approach": "quantitative",
+      "title": "Single-group pre/post",
+      "title_vi": "Trước/sau một nhóm",
+      "fits_when": "Track a measured outcome before and after an intervention.",
+      "fits_when_vi": "Theo dõi kết quả trước và sau can thiệp.",
+      "watch_out": "Without a comparison group, history and regression to mean are alternatives.",
+      "watch_out_vi": "Thiếu nhóm so sánh khiến tác động lịch sử và hồi quy về trung bình là khả năng khác.",
+      "typical_analysis": "Paired comparison; describe change without causal overclaim.",
+      "typical_analysis_vi": "So sánh cặp; mô tả thay đổi, tránh khẳng định nhân quả.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "compare"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "longitudinal_panel",
+      "approach": "quantitative",
+      "title": "Longitudinal panel",
+      "title_vi": "Khảo sát bảng theo thời gian",
+      "fits_when": "Measure the same units on multiple occasions.",
+      "fits_when_vi": "Đo cùng đơn vị ở nhiều thời điểm.",
+      "watch_out": "Attrition and repeated-measure dependence matter.",
+      "watch_out_vi": "Hao hụt mẫu và phụ thuộc phép đo lặp cần được tính đến.",
+      "typical_analysis": "Mixed models or repeated-measures methods.",
+      "typical_analysis_vi": "Mô hình hỗn hợp hoặc phương pháp đo lặp.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "relate",
+        "predict"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "secondary_data",
+      "approach": "quantitative",
+      "title": "Secondary-data analysis",
+      "title_vi": "Phân tích dữ liệu thứ cấp",
+      "fits_when": "Answer a new question with an existing suitable dataset.",
+      "fits_when_vi": "Trả lời câu hỏi mới bằng bộ dữ liệu sẵn có phù hợp.",
+      "watch_out": "Operational definitions and missingness may not match the question.",
+      "watch_out_vi": "Định nghĩa biến và dữ liệu thiếu có thể không khớp câu hỏi.",
+      "typical_analysis": "Descriptive, comparative or regression analysis.",
+      "typical_analysis_vi": "Mô tả, so sánh hoặc hồi quy.",
+      "sample_guide": "Use an a priori power analysis based on the primary outcome, smallest meaningful effect, alpha, and expected attrition.",
+      "sample_guide_vi": "Dùng phân tích lực kiểm định tiên nghiệm dựa trên kết quả chính, tác động nhỏ nhất có ý nghĩa, alpha và hao hụt dự kiến.",
+      "aims": [
+        "describe",
+        "compare",
+        "relate",
+        "predict"
+      ],
+      "needs": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "case_study",
+      "approach": "qualitative",
+      "title": "Case study",
+      "title_vi": "Nghiên cứu tình huống",
+      "fits_when": "Understand a bounded case in its real context.",
+      "fits_when_vi": "Tìm hiểu một trường hợp có ranh giới trong bối cảnh thực.",
+      "watch_out": "Define the case boundary and triangulate evidence.",
+      "watch_out_vi": "Cần xác định ranh giới trường hợp và đối chiếu bằng chứng.",
+      "typical_analysis": "Within-case analysis and thematic patterning.",
+      "typical_analysis_vi": "Phân tích trong trường hợp và nhận diện chủ đề.",
+      "sample_guide": "Use information power: align sample size with the aim, sample specificity, theory, dialogue quality, and analysis strategy; assess saturation where appropriate.",
+      "sample_guide_vi": "Dựa vào độ đầy đủ thông tin: cân nhắc mục tiêu, tính đặc thù mẫu, lý thuyết, chất lượng trao đổi và chiến lược phân tích; đánh giá bão hòa khi phù hợp.",
+      "aims": [
+        "process_case",
+        "experiences"
+      ],
+      "needs": [
+        "words"
+      ]
+    },
+    {
+      "id": "interview_study",
+      "approach": "qualitative",
+      "title": "Interview study",
+      "title_vi": "Nghiên cứu phỏng vấn",
+      "fits_when": "Explore participants’ accounts of a focused topic.",
+      "fits_when_vi": "Khám phá chia sẻ của người tham gia về chủ đề cụ thể.",
+      "watch_out": "Interview accounts are situated, not transparent measurements.",
+      "watch_out_vi": "Lời kể phỏng vấn phụ thuộc bối cảnh, không phải phép đo khách quan.",
+      "typical_analysis": "Reflexive thematic or qualitative content analysis.",
+      "typical_analysis_vi": "Phân tích chủ đề phản tư hoặc nội dung định tính.",
+      "sample_guide": "Use information power: align sample size with the aim, sample specificity, theory, dialogue quality, and analysis strategy; assess saturation where appropriate.",
+      "sample_guide_vi": "Dựa vào độ đầy đủ thông tin: cân nhắc mục tiêu, tính đặc thù mẫu, lý thuyết, chất lượng trao đổi và chiến lược phân tích; đánh giá bão hòa khi phù hợp.",
+      "aims": [
+        "experiences"
+      ],
+      "needs": [
+        "words"
+      ]
+    },
+    {
+      "id": "grounded_theory",
+      "approach": "qualitative",
+      "title": "Grounded theory study",
+      "title_vi": "Nghiên cứu lý thuyết nền",
+      "fits_when": "Develop an explanatory account of a social process.",
+      "fits_when_vi": "Phát triển giải thích về một tiến trình xã hội.",
+      "watch_out": "Requires iterative sampling and analysis, not only coding interviews.",
+      "watch_out_vi": "Cần lấy mẫu và phân tích lặp lại, không chỉ mã hóa phỏng vấn.",
+      "typical_analysis": "Constant comparison and theoretical sampling.",
+      "typical_analysis_vi": "So sánh liên tục và lấy mẫu lý thuyết.",
+      "sample_guide": "Use information power: align sample size with the aim, sample specificity, theory, dialogue quality, and analysis strategy; assess saturation where appropriate.",
+      "sample_guide_vi": "Dựa vào độ đầy đủ thông tin: cân nhắc mục tiêu, tính đặc thù mẫu, lý thuyết, chất lượng trao đổi và chiến lược phân tích; đánh giá bão hòa khi phù hợp.",
+      "aims": [
+        "process_case"
+      ],
+      "needs": [
+        "words"
+      ]
+    },
+    {
+      "id": "phenomenology",
+      "approach": "qualitative",
+      "title": "Interpretative phenomenological analysis",
+      "title_vi": "Phân tích hiện tượng học diễn giải",
+      "fits_when": "Study how people make sense of significant lived experiences.",
+      "fits_when_vi": "Tìm hiểu cách cá nhân diễn giải trải nghiệm sống có ý nghĩa.",
+      "watch_out": "Small purposive samples and idiographic depth are central.",
+      "watch_out_vi": "Mẫu mục đích nhỏ và chiều sâu từng trường hợp là trọng tâm.",
+      "typical_analysis": "Detailed case analysis followed by cross-case patterns.",
+      "typical_analysis_vi": "Phân tích sâu từng trường hợp rồi tìm mẫu xuyên trường hợp.",
+      "sample_guide": "Use information power: align sample size with the aim, sample specificity, theory, dialogue quality, and analysis strategy; assess saturation where appropriate.",
+      "sample_guide_vi": "Dựa vào độ đầy đủ thông tin: cân nhắc mục tiêu, tính đặc thù mẫu, lý thuyết, chất lượng trao đổi và chiến lược phân tích; đánh giá bão hòa khi phù hợp.",
+      "aims": [
+        "experiences"
+      ],
+      "needs": [
+        "words"
+      ]
+    },
+    {
+      "id": "ethnography",
+      "approach": "qualitative",
+      "title": "Ethnography / observation",
+      "title_vi": "Dân tộc học / quan sát",
+      "fits_when": "Understand practices and meanings in a social setting.",
+      "fits_when_vi": "Tìm hiểu thực hành và ý nghĩa trong môi trường xã hội.",
+      "watch_out": "Access, reflexivity and time in the field shape the evidence.",
+      "watch_out_vi": "Tiếp cận, phản tư và thời gian thực địa định hình bằng chứng.",
+      "typical_analysis": "Fieldnotes, observation and contextual thematic analysis.",
+      "typical_analysis_vi": "Ghi chép thực địa, quan sát và phân tích chủ đề theo bối cảnh.",
+      "sample_guide": "Use information power: align sample size with the aim, sample specificity, theory, dialogue quality, and analysis strategy; assess saturation where appropriate.",
+      "sample_guide_vi": "Dựa vào độ đầy đủ thông tin: cân nhắc mục tiêu, tính đặc thù mẫu, lý thuyết, chất lượng trao đổi và chiến lược phân tích; đánh giá bão hòa khi phù hợp.",
+      "aims": [
+        "process_case"
+      ],
+      "needs": [
+        "words"
+      ]
+    },
+    {
+      "id": "convergent_mixed",
+      "approach": "mixed",
+      "title": "Convergent mixed methods",
+      "title_vi": "Phương pháp hỗn hợp hội tụ",
+      "fits_when": "Collect quantitative and qualitative evidence in a similar phase.",
+      "fits_when_vi": "Thu thập dữ liệu định lượng và định tính trong cùng giai đoạn.",
+      "watch_out": "Integration must do more than place two result sets side by side.",
+      "watch_out_vi": "Tích hợp cần vượt quá việc đặt hai bộ kết quả cạnh nhau.",
+      "typical_analysis": "Analyse strands separately then compare and integrate.",
+      "typical_analysis_vi": "Phân tích riêng từng nhánh rồi so sánh và tích hợp.",
+      "sample_guide": "Plan each phase separately: power the quantitative phase and justify the qualitative phase by information power, then allow for integration and attrition.",
+      "sample_guide_vi": "Lập kế hoạch riêng từng giai đoạn: tính lực kiểm định cho định lượng, biện minh mẫu định tính bằng độ đầy đủ thông tin, đồng thời dự phòng tích hợp và hao hụt.",
+      "aims": [
+        "describe",
+        "compare",
+        "experiences"
+      ],
+      "needs": [
+        "both"
+      ]
+    },
+    {
+      "id": "explanatory_sequential",
+      "approach": "mixed",
+      "title": "Explanatory sequential mixed methods",
+      "title_vi": "Hỗn hợp giải thích tuần tự",
+      "fits_when": "Use qualitative follow-up to explain quantitative patterns.",
+      "fits_when_vi": "Dùng theo dõi định tính để giải thích mẫu định lượng.",
+      "watch_out": "Follow-up selection should connect clearly to initial findings.",
+      "watch_out_vi": "Việc chọn người theo dõi cần gắn rõ với kết quả ban đầu.",
+      "typical_analysis": "Quantitative analysis followed by explanatory qualitative analysis.",
+      "typical_analysis_vi": "Phân tích định lượng rồi phân tích định tính giải thích.",
+      "sample_guide": "Plan each phase separately: power the quantitative phase and justify the qualitative phase by information power, then allow for integration and attrition.",
+      "sample_guide_vi": "Lập kế hoạch riêng từng giai đoạn: tính lực kiểm định cho định lượng, biện minh mẫu định tính bằng độ đầy đủ thông tin, đồng thời dự phòng tích hợp và hao hụt.",
+      "aims": [
+        "compare",
+        "predict"
+      ],
+      "needs": [
+        "both"
+      ]
+    },
+    {
+      "id": "exploratory_sequential",
+      "approach": "mixed",
+      "title": "Exploratory sequential mixed methods",
+      "title_vi": "Hỗn hợp khám phá tuần tự",
+      "fits_when": "Explore a topic qualitatively before measuring patterns at scale.",
+      "fits_when_vi": "Khám phá định tính trước khi đo lường mẫu ở quy mô rộng.",
+      "watch_out": "Instrument development and phase linkage take time.",
+      "watch_out_vi": "Phát triển công cụ và liên kết các giai đoạn cần thời gian.",
+      "typical_analysis": "Qualitative exploration informs survey or measure development.",
+      "typical_analysis_vi": "Khám phá định tính định hướng xây dựng khảo sát hoặc thang đo.",
+      "sample_guide": "Plan each phase separately: power the quantitative phase and justify the qualitative phase by information power, then allow for integration and attrition.",
+      "sample_guide_vi": "Lập kế hoạch riêng từng giai đoạn: tính lực kiểm định cho định lượng, biện minh mẫu định tính bằng độ đầy đủ thông tin, đồng thời dự phòng tích hợp và hao hụt.",
+      "aims": [
+        "experiences",
+        "describe"
+      ],
+      "needs": [
+        "both"
+      ]
+    }
+  ]
+}

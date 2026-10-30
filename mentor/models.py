@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
 from typing import Literal
@@ -66,6 +67,17 @@ class ReferenceTemplate:
 
 
 @dataclass
+class MethodsPlan:
+    approach: str = ""
+    chooser_answers: dict[str, str] = field(default_factory=dict)
+    design_id: str = ""
+    test_id: str = ""
+    power: list[dict[str, object]] = field(default_factory=list)
+    results: list[dict[str, object]] = field(default_factory=list)
+    survey: dict[str, object] = field(default_factory=dict)
+
+
+@dataclass
 class Project:
     name: str
     details: ProjectDetails = field(default_factory=ProjectDetails)
@@ -75,6 +87,7 @@ class Project:
     memory_summary: str = ""
     memory_updated_at: str | None = None
     references: list[ReferenceTemplate] = field(default_factory=list)
+    methods: MethodsPlan = field(default_factory=MethodsPlan)
     spelling_dictionary: list[str] = field(default_factory=list)
     requests_since_reset: int = 0
     context_start_index: int = 0
@@ -106,6 +119,7 @@ class Project:
             "memory_summary": self.memory_summary,
             "memory_updated_at": self.memory_updated_at,
             "references": [asdict(reference) for reference in self.references],
+            "methods": asdict(self.methods),
             "spelling_dictionary": list(self.spelling_dictionary),
             "requests_since_reset": self.requests_since_reset,
             "context_start_index": self.context_start_index,
@@ -189,6 +203,8 @@ class Project:
                         _optional_string(item, "venue"),
                     )
                 )
+            raw_methods = data.get("methods", {})
+            methods = _methods_plan(raw_methods)
             spelling_dictionary = data.get("spelling_dictionary", [])
             if (
                 not isinstance(spelling_dictionary, list)
@@ -219,6 +235,7 @@ class Project:
                 memory_summary=_optional_string(data, "memory_summary"),
                 memory_updated_at=_nullable_iso(data.get("memory_updated_at"), "memory_updated_at"),
                 references=references,
+                methods=methods,
                 spelling_dictionary=spelling_dictionary,
                 requests_since_reset=requests,
                 context_start_index=context_start,
@@ -227,6 +244,212 @@ class Project:
             )
         except (KeyError, TypeError, OverflowError) as exc:
             raise ValueError(f"invalid project data: {exc}") from exc
+
+
+def _methods_plan(value: object) -> MethodsPlan:
+    """Load optional lab notes tolerantly so an old or partial plan never blocks a project."""
+    if not isinstance(value, dict):
+        return MethodsPlan()
+    approach = value.get("approach", "")
+    design_id = value.get("design_id", "")
+    test_id = value.get("test_id", "")
+    answers = value.get("chooser_answers", {})
+    approach = (
+        approach
+        if isinstance(approach, str) and approach in {"", "quantitative", "qualitative", "mixed"}
+        else ""
+    )
+    known_designs = {
+        "descriptive_survey",
+        "cross_sectional",
+        "correlational",
+        "randomised_experiment",
+        "quasi_experimental",
+        "single_group_pre_post",
+        "longitudinal_panel",
+        "secondary_data",
+        "case_study",
+        "interview_study",
+        "grounded_theory",
+        "phenomenology",
+        "ethnography",
+        "convergent_mixed",
+        "explanatory_sequential",
+        "exploratory_sequential",
+    }
+    known_tests = {
+        "one_sample_t",
+        "independent_t",
+        "paired_t",
+        "mann_whitney",
+        "wilcoxon",
+        "one_way_anova",
+        "welch_anova",
+        "tukey_hsd",
+        "games_howell",
+        "kruskal_wallis",
+        "dunn_holm",
+        "chi_square_independence",
+        "chi_square_goodness",
+        "fisher_exact",
+        "mcnemar",
+        "pearson",
+        "spearman",
+        "simple_linear_regression",
+        "multiple_linear_regression",
+        "binary_logistic_regression",
+    }
+    design_id = design_id if isinstance(design_id, str) and design_id in known_designs else ""
+    test_id = test_id if isinstance(test_id, str) and test_id in known_tests else ""
+    if not isinstance(answers, dict):
+        answers = {}
+    answer_values = {
+        "aim": {"describe", "compare", "relate", "predict", "experiences", "process_case"},
+        "data": {"numbers", "words", "both"},
+        "time": {"weeks", "months", "year_plus"},
+        "access": {"small", "large", "existing_data"},
+        "intervene": {"yes", "no"},
+    }
+    answers = {
+        k: v
+        for k, v in answers.items()
+        if k in answer_values and isinstance(v, str) and v in answer_values[k]
+    }
+    power = value.get("power", [])
+    results = value.get("results", [])
+    survey = value.get("survey", {})
+    if not isinstance(power, list):
+        power = []
+    if not isinstance(results, list):
+        results = []
+    if not isinstance(survey, dict):
+        survey = {}
+
+    def valid_entry(item: object, allowed: set[str]) -> bool:
+        numeric_fields = {
+            "n_per_group",
+            "n_total",
+            "n_complete",
+            "invitations",
+            "n",
+            "statistic",
+            "p",
+            "effect",
+            "d",
+            "d_z",
+            "ratio",
+            "p1",
+            "p2",
+            "r",
+            "f",
+            "groups",
+            "confidence",
+            "margin",
+            "proportion",
+            "population",
+            "response_rate",
+            "alpha",
+            "power",
+            "tails",
+        }
+        return (
+            isinstance(item, dict)
+            and set(item) <= allowed
+            and all(
+                isinstance(key, str)
+                and (
+                    (
+                        key == "effect"
+                        or key == "statistic" and item.get("test_id") == "fisher_exact"
+                    )
+                    and val is None
+                    and item.get("effect_note") == "infinite"
+                    or
+                    isinstance(val, (int, float))
+                    and not isinstance(val, bool)
+                    and math.isfinite(float(val))
+                    or isinstance(val, str)
+                    and len(val) <= 80
+                    and key not in numeric_fields
+                )
+                for key, val in item.items()
+            )
+        )
+
+    power_keys = {
+        "kind",
+        "n_per_group",
+        "n_total",
+        "n_complete",
+        "d",
+        "d_z",
+        "ratio",
+        "p1",
+        "p2",
+        "r",
+        "f",
+        "groups",
+        "confidence",
+        "margin",
+        "proportion",
+        "population",
+        "response_rate",
+        "invitations",
+        "alpha",
+        "power",
+        "tails",
+    }
+    result_keys = {"test_id", "n", "statistic", "df", "p", "effect", "effect_note"}
+    power_kinds = {
+        "independent_means",
+        "paired_means",
+        "two_proportions",
+        "correlation",
+        "one_way_anova",
+        "survey_proportion",
+    }
+    power = [item for item in power if valid_entry(item, power_keys) and item.get("kind") in power_kinds][
+        -10:
+    ]
+    results = [
+        item for item in results if valid_entry(item, result_keys) and item.get("test_id") in known_tests
+    ][-20:]
+    scale_id = survey.get("scale_id", "")
+    points = survey.get("points", 5)
+    na = survey.get("na", True)
+    items = survey.get("items", [])
+    if not isinstance(scale_id, str) or scale_id not in {
+        "agreement",
+        "frequency",
+        "importance",
+        "satisfaction",
+        "likelihood",
+    }:
+        scale_id = ""
+    if isinstance(points, bool) or not isinstance(points, int) or points not in {5, 7}:
+        points = 5
+    if not isinstance(na, bool):
+        na = True
+    if not isinstance(items, list):
+        items = []
+    clean_items = [
+        {"text": item["text"], "reverse": item["reverse"]}
+        for item in items[:60]
+        if isinstance(item, dict)
+        and set(item) == {"text", "reverse"}
+        and isinstance(item["text"], str)
+        and len(item["text"]) <= 500
+        and isinstance(item["reverse"], bool)
+    ]
+    return MethodsPlan(
+        approach,
+        dict(answers),
+        design_id,
+        test_id,
+        power,
+        results,
+        {"scale_id": scale_id, "points": points, "na": na, "items": clean_items} if survey else {},
+    )
 
 
 def _string(data: dict[str, object], key: str) -> str:

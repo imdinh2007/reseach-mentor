@@ -115,8 +115,7 @@ def test_spelling_dictionary_rejects_invalid_types_and_lengths(value) -> None:
 
 def test_spelling_dictionary_accepts_500_words_and_rejects_501() -> None:
     data = Project.new("Paper").to_dict()
-    data["spelling_dictionary"] = ["w" + chr(97 + index // 26) + chr(97 + index % 26)
-                                   for index in range(500)]
+    data["spelling_dictionary"] = ["w" + chr(97 + index // 26) + chr(97 + index % 26) for index in range(500)]
     assert len(Project.from_dict(data).spelling_dictionary) == 500
     data["spelling_dictionary"].append("extra")
     with pytest.raises(ValueError, match="spelling_dictionary"):
@@ -126,3 +125,51 @@ def test_spelling_dictionary_accepts_500_words_and_rejects_501() -> None:
 def test_stage_progress_counts_include_empty_current_stage_as_active() -> None:
     counts = stage_progress_counts({"topic_gap": 100, "research_questions": 40}, "methodology")
     assert counts == {"done": 1, "in_progress": 2, "not_started": 5}
+
+
+def test_methods_plan_round_trips_and_drops_malformed_nested_fields():
+    project = Project.new("Plan paper")
+    project.methods.approach = "quantitative"
+    project.methods.test_id = "independent_t"
+    project.methods.power = [{"kind": "survey_proportion", "n_total": 278, "n_complete": 278}]
+    project.methods.survey = {
+        "scale_id": "agreement",
+        "points": 5,
+        "na": True,
+        "items": [{"text": "A valid item", "reverse": False}],
+    }
+    restored = Project.from_dict(project.to_dict())
+    assert restored.methods == project.methods
+    malformed = project.to_dict()
+    malformed["methods"] = {
+        "approach": [],
+        "test_id": "unknown",
+        "power": [{"kind": "survey_proportion", "n_total": "278"}],
+        "results": [{"test_id": "independent_t", "p": {"bad": True}}],
+        "survey": {"scale_id": "agreement", "points": "5", "na": "yes", "items": "not-a-list"},
+    }
+    plan = Project.from_dict(malformed).methods
+    assert plan.approach == "" and plan.test_id == ""
+    assert not plan.power and not plan.results
+    assert plan.survey["points"] == 5 and plan.survey["na"] is True and plan.survey["items"] == []
+    old = Project.new("Old schema").to_dict()
+    old.pop("methods")
+    assert Project.from_dict(old).methods.approach == ""
+
+
+def test_infinite_effect_uses_explicit_serializable_marker():
+    project = Project.new("Infinite odds paper")
+    project.methods.results = [
+        {
+            "test_id": "fisher_exact",
+            "n": 4,
+            "statistic": 0.0,
+            "df": "",
+            "p": 0.2,
+            "effect": None,
+            "effect_note": "infinite",
+        }
+    ]
+    restored = Project.from_dict(project.to_dict())
+    assert restored.methods.results[0]["effect"] is None
+    assert restored.methods.results[0]["effect_note"] == "infinite"

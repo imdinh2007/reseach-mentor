@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "agreement",
+      "title": "Agreement",
+      "title_vi": "Mức độ đồng ý",
+      "na": "Not applicable",
+      "na_vi": "Không áp dụng",
+      "points": {
+        "5": {
+          "labels": [
+            "Strongly disagree",
+            "Disagree",
+            "Neither agree nor disagree",
+            "Agree",
+            "Strongly agree"
+          ],
+          "labels_vi": [
+            "Hoàn toàn không đồng ý",
+            "Không đồng ý",
+            "Trung lập",
+            "Đồng ý",
+            "Hoàn toàn đồng ý"
+          ]
+        },
+        "7": {
+          "labels": [
+            "Strongly disagree",
+            "Disagree",
+            "Somewhat disagree",
+            "Neither agree nor disagree",
+            "Somewhat agree",
+            "Agree",
+            "Strongly agree"
+          ],
+          "labels_vi": [
+            "Hoàn toàn không đồng ý",
+            "Không đồng ý",
+            "Hơi không đồng ý",
+            "Trung lập",
+            "Hơi đồng ý",
+            "Đồng ý",
+            "Hoàn toàn đồng ý"
+          ]
+        }
+      }
+    },
+    {
+      "id": "frequency",
+      "title": "Frequency",
+      "title_vi": "Tần suất",
+      "na": "Not applicable",
+      "na_vi": "Không áp dụng",
+      "points": {
+        "5": {
+          "labels": [
+            "Never",
+            "Rarely",
+            "Sometimes",
+            "Often",
+            "Always"
+          ],
+          "labels_vi": [
+            "Không bao giờ",
+            "Hiếm khi",
+            "Thỉnh thoảng",
+            "Thường xuyên",
+            "Luôn luôn"
+          ]
+        },
+        "7": {
+          "labels": [
+            "Never",
+            "Very rarely",
+            "Rarely",
+            "Sometimes",
+            "Often",
+            "Very often",
+            "Always"
+          ],
+          "labels_vi": [
+            "Không bao giờ",
+            "Rất hiếm khi",
+            "Hiếm khi",
+            "Thỉnh thoảng",
+            "Thường xuyên",
+            "Rất thường xuyên",
+            "Luôn luôn"
+          ]
+        }
+      }
+    },
+    {
+      "id": "importance",
+      "title": "Importance",
+      "title_vi": "Mức độ quan trọng",
+      "na": "Not applicable",
+      "na_vi": "Không áp dụng",
+      "points": {
+        "5": {
+          "labels": [
+            "Not at all important",
+            "Slightly important",
+            "Moderately important",
+            "Very important",
+            "Extremely important"
+          ],
+          "labels_vi": [
+            "Hoàn toàn không quan trọng",
+            "Hơi quan trọng",
+            "Quan trọng vừa phải",
+            "Rất quan trọng",
+            "Cực kỳ quan trọng"
+          ]
+        },
+        "7": {
+          "labels": [
+            "Not at all important",
+            "Slightly important",
+            "Somewhat important",
+            "Moderately important",
+            "Very important",
+            "Extremely important",
+            "Critically important"
+          ],
+          "labels_vi": [
+            "Hoàn toàn không quan trọng",
+            "Hơi quan trọng",
+            "Khá quan trọng",
+            "Quan trọng vừa phải",
+            "Rất quan trọng",
+            "Cực kỳ quan trọng",
+            "Vô cùng quan trọng"
+          ]
+        }
+      }
+    },
+    {
+      "id": "satisfaction",
+      "title": "Satisfaction",
+      "title_vi": "Mức độ hài lòng",
+      "na": "Not applicable",
+      "na_vi": "Không áp dụng",
+      "points": {
+        "5": {
+          "labels": [
+            "Very dissatisfied",
+            "Dissatisfied",
+            "Neither satisfied nor dissatisfied",
+            "Satisfied",
+            "Very satisfied"
+          ],
+          "labels_vi": [
+            "Rất không hài lòng",
+            "Không hài lòng",
+            "Bình thường",
+            "Hài lòng",
+            "Rất hài lòng"
+          ]
+        },
+        "7": {
+          "labels": [
+            "Very dissatisfied",
+            "Dissatisfied",
+            "Somewhat dissatisfied",
+            "Neither satisfied nor dissatisfied",
+            "Somewhat satisfied",
+            "Satisfied",
+            "Very satisfied"
+          ],
+          "labels_vi": [
+            "Rất không hài lòng",
+            "Không hài lòng",
+            "Hơi không hài lòng",
+            "Bình thường",
+            "Hơi hài lòng",
+            "Hài lòng",
+            "Rất hài lòng"
+          ]
+        }
+      }
+    },
+    {
+      "id": "likelihood",
+      "title": "Likelihood",
+      "title_vi": "Khả năng",
+      "na": "Not applicable",
+      "na_vi": "Không áp dụng",
+      "points": {
+        "5": {
+          "labels": [
+            "Very unlikely",
+            "Unlikely",
+            "Neither likely nor unlikely",
+            "Likely",
+            "Very likely"
+          ],
+          "labels_vi": [
+            "Rất không có khả năng",
+            "Không có khả năng",
+            "Không nghiêng về bên nào",
+            "Có khả năng",
+            "Rất có khả năng"
+          ]
+        },
+        "7": {
+          "labels": [
+            "Very unlikely",
+            "Unlikely",
+            "Somewhat unlikely",
+            "Neither likely nor unlikely",
+            "Somewhat likely",
+            "Likely",
+            "Very likely"
+          ],
+          "labels_vi": [
+            "Rất không có khả năng",
+            "Không có khả năng",
+            "Hơi không có khả năng",
+            "Không nghiêng về bên nào",
+            "Hơi có khả năng",
+            "Có khả năng",
+            "Rất có khả năng"
+          ]
+        }
+      }
+    }
+  ]
+}

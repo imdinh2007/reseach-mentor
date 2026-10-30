@@ -10,8 +10,422 @@ DEFAULT_LANGUAGE = "en"
 STRINGS: dict[str, dict[str, str]] = {
     "en": {
         "nav.mentor": "Mentor",
+        "nav.methods": "Methods Lab",
         "nav.gym": "Writing Gym",
         "nav.progress": "My progress",
+        "methods.title": "Research Methods Lab",
+        "methods.subtitle": (
+            "Local tools that compute, check and explain. They never write your methods or results prose."
+        ),
+        "methods.mode": "Methods tool",
+        "methods.chooser": "Method chooser",
+        "methods.tests": "Test chooser",
+        "methods.power": "Sample size & power",
+        "methods.analysis": "Data analysis",
+        "methods.survey": "Survey toolkit",
+        "methods.aim": "What do you want to learn?",
+        "methods.data": "What kind of data can you collect?",
+        "methods.time": "How much time do you have?",
+        "methods.access": "What sample access do you have?",
+        "methods.intervene": "Can you assign or change a condition?",
+        "methods.recommend": "Get recommendation",
+        "methods.open": "Open the Methods Lab",
+        "methods.recommendation": "Suggested approach: {approach}",
+        "methods.upload": "Upload CSV or XLSX",
+        "methods.demo": "Use demo dataset",
+        "methods.demo_note": "Demo — synthetic data; no real people or observations.",
+        "methods.dataset": "Dataset",
+        "methods.run": "Run analysis",
+        "methods.saved": "Saved to my plan",
+        "methods.estimate.mean_difference": "mean difference",
+        "methods.estimate.coefficient": "coefficient",
+        "methods.estimate.correlation": "correlation",
+        "methods.posthoc.group_one": "Group 1",
+        "methods.posthoc.group_two": "Group 2",
+        "methods.posthoc.difference": "Difference",
+        "methods.posthoc.adjusted_p": "Adjusted p",
+        "methods.posthoc.ci_low": "95% CI lower",
+        "methods.posthoc.ci_high": "95% CI upper",
+        "methods.posthoc.method": "Method",
+        "methods.posthoc.rank_difference": "Mean rank difference",
+        "methods.posthoc.raw_p": "Raw p",
+        "methods.missing_count": "Missing",
+        "methods.missing_percent": "Missing (%)",
+        "methods.n": "n",
+        "methods.mean": "Mean",
+        "methods.sd": "SD",
+        "methods.median": "Median",
+        "methods.iqr": "IQR",
+        "methods.minimum": "Minimum",
+        "methods.maximum": "Maximum",
+        "methods.category": "Category",
+        "methods.percent": "Percent",
+        "methods.note.fisher_if_expected_small": (
+            "Use Fisher exact for sparse expected counts in a 2×2 table."
+        ),
+        "methods.note.check_assumptions_in_analysis": (
+            "Check assumptions in Data analysis before interpreting this recommendation."
+        ),
+        "methods.note.logistic_not_runnable": (
+            "Binary logistic regression is explained but cannot be run in this tool."
+        ),
+        "methods.result_warning.regression_small_sample": (
+            "The sample is below 10 complete observations per expanded predictor; estimates may be unstable."
+        ),
+        "methods.result_warning.residuals_non_normal": (
+            "Residual Shapiro–Wilk suggests a departure from normality; inspect residual plots too."
+        ),
+        "methods.result_warning.residuals_normal": (
+            "Residual Shapiro–Wilk did not flag a departure from normality."
+        ),
+        "methods.result_warning.zero_discordant_cell": (
+            "One discordant cell is zero; the matched odds ratio is unbounded."
+        ),
+        "methods.reading.one_sample": (
+            "At α = {alpha}, the sample mean was {difference} units {comparison} "
+            "than the reference; this is {significance}. Effect size {effect} = "
+            "{value} ({size}; {size_benchmark})."
+        ),
+        "methods.reading.generic": (
+            "The result is {effect} = {value}; interpret it with the study design and uncertainty."
+        ),
+        "methods.reading.comparison": (
+            "At α = {alpha}, the result gives {significance}. {higher_group} "
+            "had the higher estimate; the difference was {difference}. Effect "
+            "size {effect} = {value} ({size}; {size_benchmark})."
+        ),
+        "methods.reading.correlation": (
+            "The association was {sign} and {size} ({size_benchmark}): {effect} = {value}."
+        ),
+        "methods.reading.association": (
+            "The categorical variables were {association} at α = {alpha}; effect size "
+            "{effect} = {value} ({size}; {size_benchmark}). This does not establish causation."
+        ),
+        "methods.reading.goodness": (
+            "Observed counts {goodness_state} from equal expected proportions at α = {alpha}; "
+            "effect size w = {value} ({size}; {size_benchmark})."
+        ),
+        "methods.reading.mcnemar": (
+            "The proportion {change_state} between the paired measurements at α = {alpha}; "
+            "matched odds ratio = {value}."
+        ),
+        "methods.reading.odds": "The odds ratio is {value}; a zero cell makes it unbounded.",
+        "methods.reading.change_yes": "changed significantly",
+        "methods.reading.change_no": "did not change significantly",
+        "methods.reading.goodness_yes": "differed",
+        "methods.reading.goodness_no": "did not differ significantly",
+        "methods.reading.second_measurement": "second measurement",
+        "methods.reading.first_measurement": "first measurement",
+        "methods.reading.sample_mean": "sample mean",
+        "methods.reading.reference_value": "reference value",
+        "methods.reading.higher_group_placeholder": "the higher group",
+        "methods.same_columns": "Choose two different columns for the outcome and grouping variable.",
+        "methods.binary_cardinality": "This test requires exactly two observed categories in each column.",
+        "methods.expected_equal_proportions": "Equal expected proportions",
+        "methods.reading.regression": (
+            "The overall model test was {model_f}; predictors with significant "
+            "coefficients are shown in the table with their signs and "
+            "intervals."
+        ),
+        "methods.reading.sig_state": "statistically significant",
+        "methods.reading.ns_state": "no evidence of a difference",
+        "methods.reading.assoc_yes": "associated",
+        "methods.reading.assoc_no": "no evidence of association",
+        "methods.reading.size.small": "small",
+        "methods.reading.size.medium": "medium",
+        "methods.reading.size.large": "large",
+        "methods.reading.size.negligible": "negligible",
+        "methods.reading.size_benchmark": "small/medium/large by conventional benchmarks",
+        "methods.reading.association.yes": "associated",
+        "methods.reading.association.no": "no evidence of association",
+        "methods.effect_size": "Effect size",
+        "methods.posthoc_suggestion": "Follow-up: {test}",
+        "methods.estimated_sample": "Estimated sample size",
+        "methods.and": "and",
+        "methods.survey_item_too_long": "Each saved survey item must be 500 characters or fewer.",
+        "methods.per_group": "per group",
+        "methods.total": "total",
+        "methods.pairs": "pairs",
+        "methods.participants": "participants",
+        "methods.complete_responses": "complete responses",
+        "methods.invitations": "invitations",
+        "methods.assumption_power_independent": (
+            "Assumes independent groups, the selected allocation ratio, and a standardized mean difference."
+        ),
+        "methods.assumption_power_paired": (
+            "Assumes paired observations and a standardized mean difference in within-person change."
+        ),
+        "methods.assumption_power_proportions": (
+            "Uses a normal approximation with equal group sizes and Cohen's h."
+        ),
+        "methods.assumption_power_correlation": (
+            "Uses Fisher's z approximation for a two-sided correlation test."
+        ),
+        "methods.assumption_power_anova": (
+            "Assumes independent groups, equal allocation, and a common within-group variance."
+        ),
+        "methods.assumption_power_survey": (
+            "Assumes a proportion estimate, the selected confidence and margin, and the stated response rate."
+        ),
+        "methods.assumption_power_alpha": "The calculation uses the selected significance level.",
+        "methods.assumption_power_effect": (
+            "The result depends on the assumed effect size; justify it from prior evidence or a pilot."
+        ),
+        "methods.save_plan": "Save to my plan",
+        "methods.saved_confirmation": "Saved to my plan.",
+        "methods.column_types": "Column types",
+        "methods.column_name": "Column name",
+        "methods.column_type.numeric": "Numeric",
+        "methods.column_type.likert": "Likert",
+        "methods.column_type.categorical": "Categorical",
+        "methods.column_type.id": "ID",
+        "methods.column_type": "Type",
+        "methods.test_value": "Reference value",
+        "methods.tails": "Test direction",
+        "methods.one_sided": "One-sided",
+        "methods.two_sided": "Two-sided",
+        "methods.prior_means": "Estimate d from a prior study",
+        "methods.prior_mean1": "Prior study mean · group 1",
+        "methods.prior_mean2": "Prior study mean · group 2",
+        "methods.prior_sd1": "Prior study SD · group 1",
+        "methods.prior_sd2": "Prior study SD · group 2",
+        "methods.prior_n1": "Prior study n · group 1",
+        "methods.prior_n2": "Prior study n · group 2",
+        "methods.design_fits": "Fits when",
+        "methods.design_watch": "Watch out",
+        "methods.design_analysis": "Typical analysis",
+        "methods.design_sample": "Sample guidance",
+        "methods.no_effective_pairs": (
+            "All paired differences are zero; there is no effective signed-rank sample."
+        ),
+        "methods.no_discordant_pairs": "No pairs changed category, so McNemar's test is unavailable.",
+        "methods.chi_square_shape": "Chi-square independence needs at least two levels in both variables.",
+        "methods.id_predictor": "ID columns cannot be used as regression predictors.",
+        "methods.regression_levels": "A categorical predictor has more than 20 levels; combine levels first.",
+        "methods.regression_design_too_large": "The expanded regression model exceeds 50 predictor columns.",
+        "methods.simple_regression_predictive_form": (
+            "Use simple linear regression when prediction, rather than association, is the goal."
+        ),
+        "methods.correlation_association_form": (
+            "Correlation is the association-focused form of simple regression."
+        ),
+        "methods.test_value_required": "Enter the reference value for this one-sample comparison.",
+        "methods.repeated_measures_beyond_tool": (
+            "Repeated-measures ANOVA or Friedman is outside this tool; this is the closest available option."
+        ),
+        "methods.count_models_beyond_tool": (
+            "Poisson or negative-binomial count models are outside this tool; "
+            "this is the closest available option."
+        ),
+        "methods.outcome": "Outcome type",
+        "methods.groups": "Number of groups",
+        "methods.paired": "Are observations paired?",
+        "methods.predictors": "Predictors",
+        "methods.normal": "Normality appears reasonable?",
+        "methods.test_result": "Suggested test: {test}",
+        "methods.d": "Standardised mean difference (d)",
+        "methods.alpha": "Significance level (α)",
+        "methods.power_value": "Target power",
+        "methods.calculate": "Calculate sample size",
+        "methods.result": "Estimated sample size: {n}",
+        "methods.items": "Questions, one per line",
+        "methods.scale": "Response scale",
+        "methods.points": "Scale points",
+        "methods.lint": "Check wording",
+        "methods.review": "Review my questions",
+        "methods.export": "Questionnaire export",
+        "methods.template": "Template — fill in the [brackets]",
+        "methods.cta": "Choose a method and try the local tools.",
+        "methods.data_empty": "The dataset is empty or has no header row.",
+        "methods.data_too_large": "The dataset exceeds an upload, row or column limit.",
+        "methods.csv_encoding": "The CSV encoding could not be read.",
+        "methods.csv_invalid": "The CSV file is malformed.",
+        "methods.xlsx_invalid": "The XLSX file could not be read.",
+        "methods.xlsx_too_large": "The uncompressed XLSX workbook is too large.",
+        "methods.constant_or_small": "At least two varying observations are required.",
+        "methods.review_invalid": "The review response could not be validated.",
+        "methods.review_limits": "Add 1–{max} items, each no longer than {chars} characters.",
+        "methods.lint.double_barrelled": "This may ask two things at once.",
+        "methods.lint.negative": "Negative wording can be hard to answer consistently.",
+        "methods.lint.leading": "This wording may suggest a preferred answer.",
+        "methods.lint.absolute": "Absolute wording can make an item difficult to answer.",
+        "methods.lint.too_long": "This item is longer than 25 words.",
+        "methods.lint.jargon": "Explain or replace this acronym.",
+        "methods.lint.needs_na": "Consider adding a Not applicable response option.",
+        "methods.no_key": "Add an API key in the sidebar to review questions.",
+        "methods.none": "No wording flags found by the local heuristic.",
+        "methods.stats_reading": "This result describes the sample and does not prove a cause.",
+        "methods.approach.quantitative": "Quantitative",
+        "methods.approach.qualitative": "Qualitative",
+        "methods.approach.mixed": "Mixed methods",
+        "methods.aim.describe": "Describe patterns",
+        "methods.aim.compare": "Compare groups",
+        "methods.aim.relate": "Examine relationships",
+        "methods.aim.predict": "Predict an outcome",
+        "methods.aim.experiences": "Explore experiences",
+        "methods.aim.process_case": "Understand a process or case",
+        "methods.data.numbers": "Numbers",
+        "methods.data.words": "Words",
+        "methods.data.both": "Both",
+        "methods.time.weeks": "Weeks",
+        "methods.time.months": "Months",
+        "methods.time.year_plus": "A year or more",
+        "methods.access.small": "Small or hard to reach",
+        "methods.access.large": "Large or accessible",
+        "methods.access.existing_data": "Existing data",
+        "methods.yes": "Yes",
+        "methods.no": "No",
+        "methods.allocation": "Allocation ratio (group 2 / group 1)",
+        "methods.power_assumptions": (
+            "Exact noncentral t calculation; independent groups, equal variances, two-sided test."
+        ),
+        "methods.power_type": "Calculation type",
+        "methods.power.independent": "Two independent means",
+        "methods.power.paired": "Paired means",
+        "methods.power.proportions": "Two proportions",
+        "methods.power.correlation": "Correlation",
+        "methods.power.anova": "One-way ANOVA",
+        "methods.power.survey": "Survey proportion",
+        "methods.dz": "Paired standardised effect (d_z)",
+        "methods.p1": "Expected proportion in group 1",
+        "methods.p2": "Expected proportion in group 2",
+        "methods.effect_h": "Cohen's h",
+        "methods.correlation_r": "Expected correlation (r)",
+        "methods.effect_f": "ANOVA effect size (f)",
+        "methods.group_count": "Number of groups",
+        "methods.confidence": "Confidence level",
+        "methods.margin": "Margin of error",
+        "methods.population": "Population size (0 = not known)",
+        "methods.response_rate": "Expected response rate",
+        "methods.effect_note": (
+            "Prefer an effect from prior studies or a pilot; conventions are a last resort."
+        ),
+        "methods.effect_conventions": "Conventional effect-size reference values",
+        "methods.effect_measure": "Measure",
+        "methods.effect_small": "Small",
+        "methods.effect_medium": "Medium",
+        "methods.effect_large": "Large",
+        "methods.outcome_column": "Outcome column",
+        "methods.group_column": "Grouping column",
+        "methods.test": "Test",
+        "methods.second_column": "Second variable",
+        "methods.outcome_type.continuous": "Continuous",
+        "methods.outcome_type.ordinal": "Ordinal",
+        "methods.outcome_type.binary": "Binary",
+        "methods.outcome_type.categorical": "Categorical",
+        "methods.outcome_type.count": "Count",
+        "methods.group_count_option.none": "No groups",
+        "methods.group_count_option.one": "One group",
+        "methods.group_count_option.two": "Two groups",
+        "methods.group_count_option.three_plus": "Three or more groups",
+        "methods.predictor_count.0": "No predictors",
+        "methods.predictor_count.1": "One predictor",
+        "methods.predictor_count.2_plus": "Two or more predictors",
+        "methods.normality.yes": "Yes",
+        "methods.normality.no": "No",
+        "methods.normality.unsure": "Unsure",
+        "methods.alternative": "Alternative: {test}",
+        "methods.stat_summary": (
+            "n = {n} · statistic = {statistic} · {effect} = {value} · rows excluded = {dropped}"
+        ),
+        "methods.p_value": "p-value",
+        "methods.histogram_variable": "Histogram variable",
+        "methods.category_variable": "Category variable",
+        "methods.count_axis": "Count",
+        "methods.assumption_header": "Assumption checks",
+        "methods.assumption_shapiro": "Shapiro–Wilk p = {p}",
+        "methods.assumption_unavailable": (
+            "Shapiro–Wilk skipped for this group size or zero variance; inspect the histogram."
+        ),
+        "methods.assumption_levene": "Median-centred Levene p = {p}",
+        "methods.show_table": "Show table",
+        "methods.reliability_columns": "Likert or numeric items for Cronbach's α",
+        "methods.reverse_items": "Reverse-code selected items",
+        "methods.alpha_value": "Cronbach's α: {value} · complete responses: {n}",
+        "methods.alpha_warning": "Reliability check: {warning}",
+        "methods.alpha_warning.few_items": "Fewer than three items.",
+        "methods.alpha_warning.few_complete_responses": "Fewer than ten complete responses.",
+        "methods.alpha_warning.possible_redundancy": "α above .95 may indicate redundant items.",
+        "methods.alpha_warning.check_reverse_coding_or_item_fit": (
+            "A low or negative item-total correlation needs review."
+        ),
+        "methods.alpha_error": "Select at least two items and provide at least two complete responses.",
+        "methods.item_column": "Item",
+        "methods.item_total_column": "Corrected item-total r",
+        "methods.alpha_deleted_column": "α if item deleted",
+        "methods.reverse_done": "Reverse-coded columns: {columns}",
+        "methods.review_kind.double_barrelled": "Double-barrelled",
+        "methods.review_kind.leading": "Leading",
+        "methods.review_kind.negative": "Negative wording",
+        "methods.review_kind.absolute": "Absolute wording",
+        "methods.review_kind.jargon": "Jargon",
+        "methods.review_kind.ambiguous": "Ambiguous",
+        "methods.review_kind.too_long": "Too long",
+        "methods.review_kind.missing_option": "Missing response option",
+        "methods.review_kind.other": "Other",
+        "methods.review_error": "The question review could not be completed.",
+        "methods.power_invalid": "Check that power is greater than α and the allocation ratio is positive.",
+        "methods.wrong_column": "Choose a valid column with the required data type.",
+        "methods.test_unavailable": "This test is explained in the chooser but is not runnable here.",
+        "methods.two_columns_required": "Select both variables required for this analysis.",
+        "methods.fisher_2x2": "Fisher exact requires a 2×2 table.",
+        "methods.mcnemar_2x2": "McNemar requires two paired binary measurements.",
+        "methods.mcnemar_levels": "Both paired columns must use the same two category labels.",
+        "methods.regression_rank": "The model is rank-deficient or has too few complete observations.",
+        "methods.wrong_group_count": "This test requires exactly two independent groups.",
+        "methods.too_many_levels": (
+            "This grouping column has more than 20 categories; merge or select categories first."
+        ),
+        "methods.result_warning.small_expected_counts": (
+            "Expected counts are sparse; use Fisher exact for a 2×2 table or merge categories."
+        ),
+        "methods.result_warning.zero_cells_fisher": "A zero cell in a 2×2 table suggests Fisher exact.",
+        "methods.result_warning.ties_present": "Many tied ranks are present; scipy applies tie corrections.",
+        "methods.result_warning.infinite_effect_due_to_zero_cell": (
+            "A zero cell makes this odds ratio infinite; consider Fisher exact."
+        ),
+        "methods.result_warning.regression_coefficient_and_model_fit": (
+            "The coefficient table shows each predictor; R² summarizes model fit."
+        ),
+        "methods.coefficient_table": "Regression coefficients",
+        "methods.model_f_summary": "Overall model F({df1}, {df2}) = {f}; p = {p}",
+        "methods.coefficient_name": "Predictor",
+        "methods.coefficient_value": "Coefficient",
+        "methods.coefficient_se": "SE",
+        "methods.coefficient_t": "t",
+        "methods.coefficient_p": "p",
+        "methods.coefficient_low": "95% CI lower",
+        "methods.coefficient_high": "95% CI upper",
+        "methods.regression_zero_residual": (
+            "The model has zero residual variance; coefficient tests are undefined."
+        ),
+        "methods.clear_data": "Clear dataset",
+        "methods.descriptives": "Descriptive summary",
+        "methods.direction.positive": "positive",
+        "methods.direction.negative": "negative",
+        "methods.direction.neutral": "near zero",
+        "methods.direction.higher": "higher",
+        "methods.direction.lower": "lower",
+        "methods.direction.similar": "similar",
+        "methods.review_empty": "Add at least one item before requesting a review.",
+        "methods.use_wording": "Use this wording",
+        "methods.reverse_flag": "Reverse-code item {n}",
+        "methods.secondary_effect": "Additional effect size: {effect} = {value}",
+        "methods.posthoc": "Follow-up comparisons",
+        "methods.estimate_ci": "{estimate} = {value}; 95% CI [{low}, {high}]",
+        "methods.na_option": "Include a Not applicable option",
+        "methods.review_count_limit": "The review supports 1–{max} items; shorten the list before reviewing.",
+        "methods.review_char_limit": "Each reviewed item must be at most {chars} characters.",
+        "methods.reading_sig": (
+            "Statistically significant at α = {alpha}; the estimated effect is {effect} = {value} "
+            "({direction}). This does not prove causation."
+        ),
+        "methods.reading_ns": (
+            "Not statistically significant at α = {alpha}; the estimated effect is {effect} = {value} "
+            "({direction}). This does not prove causation."
+        ),
+        "methods.export_md": "Questionnaire export · Markdown",
+        "methods.export_csv": "Questionnaire export · CSV",
         "gym.title": "Writing Gym",
         "gym.bank_error": "Practice materials could not be loaded. Please contact support.",
         "gym.subtitle": "Build academic writing skills through short, focused practice.",
@@ -380,8 +794,415 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "vi": {
         "nav.mentor": "Cố vấn",
+        "nav.methods": "Phòng phương pháp",
         "nav.gym": "Phòng luyện viết",
         "nav.progress": "Tiến độ của tôi",
+        "methods.title": "Phòng phương pháp nghiên cứu",
+        "methods.subtitle": (
+            "Công cụ cục bộ để tính toán, kiểm tra và giải thích; "
+            "không viết phần phương pháp hay kết quả thay bạn."
+        ),
+        "methods.mode": "Công cụ phương pháp",
+        "methods.chooser": "Chọn phương pháp",
+        "methods.tests": "Chọn kiểm định",
+        "methods.power": "Cỡ mẫu và lực kiểm định",
+        "methods.analysis": "Phân tích dữ liệu",
+        "methods.survey": "Công cụ khảo sát",
+        "methods.aim": "Bạn muốn tìm hiểu điều gì?",
+        "methods.data": "Bạn có thể thu thập loại dữ liệu nào?",
+        "methods.time": "Bạn có bao nhiêu thời gian?",
+        "methods.access": "Bạn tiếp cận mẫu ở mức nào?",
+        "methods.intervene": "Bạn có thể phân bổ hoặc thay đổi điều kiện không?",
+        "methods.recommend": "Nhận gợi ý",
+        "methods.open": "Mở Phòng phương pháp",
+        "methods.recommendation": "Hướng tiếp cận gợi ý: {approach}",
+        "methods.upload": "Tải CSV hoặc XLSX",
+        "methods.demo": "Dùng bộ dữ liệu minh họa",
+        "methods.demo_note": "Minh họa — dữ liệu tổng hợp, không có người hay quan sát thật.",
+        "methods.dataset": "Bộ dữ liệu",
+        "methods.run": "Chạy phân tích",
+        "methods.saved": "Đã lưu vào kế hoạch",
+        "methods.estimate.mean_difference": "chênh lệch trung bình",
+        "methods.estimate.coefficient": "hệ số",
+        "methods.estimate.correlation": "tương quan",
+        "methods.posthoc.group_one": "Nhóm 1",
+        "methods.posthoc.group_two": "Nhóm 2",
+        "methods.posthoc.difference": "Chênh lệch",
+        "methods.posthoc.adjusted_p": "p đã hiệu chỉnh",
+        "methods.posthoc.ci_low": "KTC 95% dưới",
+        "methods.posthoc.ci_high": "KTC 95% trên",
+        "methods.posthoc.method": "Phương pháp",
+        "methods.posthoc.rank_difference": "Chênh lệch thứ hạng trung bình",
+        "methods.posthoc.raw_p": "p thô",
+        "methods.missing_count": "Thiếu",
+        "methods.missing_percent": "Thiếu (%)",
+        "methods.n": "n",
+        "methods.mean": "Trung bình",
+        "methods.sd": "ĐLC",
+        "methods.median": "Trung vị",
+        "methods.iqr": "IQR",
+        "methods.minimum": "Nhỏ nhất",
+        "methods.maximum": "Lớn nhất",
+        "methods.category": "Nhóm",
+        "methods.percent": "Phần trăm",
+        "methods.note.fisher_if_expected_small": "Dùng Fisher exact khi tần số kỳ vọng thấp trong bảng 2×2.",
+        "methods.note.check_assumptions_in_analysis": (
+            "Kiểm tra giả định trong Phân tích dữ liệu trước khi diễn giải gợi ý này."
+        ),
+        "methods.note.logistic_not_runnable": (
+            "Công cụ giải thích hồi quy logistic nhị phân nhưng chưa thể chạy."
+        ),
+        "methods.result_warning.regression_small_sample": (
+            "Mẫu có dưới 10 quan sát đầy đủ cho mỗi biến dự đoán mở rộng; ước lượng có thể thiếu ổn định."
+        ),
+        "methods.result_warning.residuals_non_normal": (
+            "Shapiro–Wilk phần dư cho thấy dấu hiệu lệch chuẩn; hãy xem thêm biểu đồ phần dư."
+        ),
+        "methods.result_warning.residuals_normal": (
+            "Shapiro–Wilk phần dư không phát hiện dấu hiệu lệch chuẩn."
+        ),
+        "methods.result_warning.zero_discordant_cell": (
+            "Một ô bất tương hợp bằng không; tỷ số odds ghép cặp không bị chặn."
+        ),
+        "methods.reading.one_sample": (
+            "Với α = {alpha}, trung bình mẫu {comparison} mốc tham chiếu "
+            "{difference} đơn vị; kết quả {significance}. Kích thước tác động "
+            "{effect} = {value} ({size}; {size_benchmark})."
+        ),
+        "methods.reading.generic": (
+            "Kết quả là {effect} = {value}; hãy diễn giải theo thiết kế và độ bất định của nghiên cứu."
+        ),
+        "methods.reading.comparison": (
+            "Với α = {alpha}, kết quả cho thấy {significance}. {higher_group} "
+            "có ước lượng cao hơn; chênh lệch là {difference}. Kích thước tác "
+            "động {effect} = {value} ({size}; {size_benchmark})."
+        ),
+        "methods.reading.correlation": (
+            "Mối liên hệ có chiều {sign} và mức {size} ({size_benchmark}): {effect} = {value}."
+        ),
+        "methods.reading.association": (
+            "Các biến phân loại {association} ở mức α = {alpha}; kích thước tác động "
+            "{effect} = {value} ({size}; {size_benchmark}). Điều này không chứng minh quan hệ nhân quả."
+        ),
+        "methods.reading.goodness": (
+            "Số lượng quan sát {goodness_state} so với tỷ lệ kỳ vọng bằng nhau ở mức α = {alpha}; "
+            "kích thước tác động w = {value} ({size}; {size_benchmark})."
+        ),
+        "methods.reading.mcnemar": (
+            "Tỷ lệ {change_state} giữa hai phép đo ghép cặp ở mức α = {alpha}; "
+            "tỷ số odds ghép cặp = {value}."
+        ),
+        "methods.reading.odds": "Tỷ số odds là {value}; ô bằng không khiến giá trị không bị chặn.",
+        "methods.reading.change_yes": "thay đổi có ý nghĩa thống kê",
+        "methods.reading.change_no": "không thay đổi có ý nghĩa thống kê",
+        "methods.reading.goodness_yes": "khác biệt",
+        "methods.reading.goodness_no": "không khác biệt có ý nghĩa thống kê",
+        "methods.reading.second_measurement": "phép đo thứ hai",
+        "methods.reading.first_measurement": "phép đo thứ nhất",
+        "methods.reading.sample_mean": "trung bình mẫu",
+        "methods.reading.reference_value": "giá trị tham chiếu",
+        "methods.reading.higher_group_placeholder": "nhóm có ước lượng cao hơn",
+        "methods.same_columns": "Hãy chọn hai cột khác nhau cho kết quả và biến phân nhóm.",
+        "methods.binary_cardinality": "Kiểm định này yêu cầu mỗi cột có đúng hai nhóm quan sát.",
+        "methods.expected_equal_proportions": "Tỷ lệ kỳ vọng bằng nhau",
+        "methods.reading.regression": (
+            "Kiểm định mô hình tổng thể là {model_f}; bảng hệ số cho biết biến "
+            "nào có ý nghĩa, chiều tác động và khoảng tin cậy."
+        ),
+        "methods.reading.sig_state": "có ý nghĩa thống kê",
+        "methods.reading.ns_state": "chưa có bằng chứng về khác biệt",
+        "methods.reading.assoc_yes": "có liên hệ",
+        "methods.reading.assoc_no": "chưa có bằng chứng về liên hệ",
+        "methods.reading.size_benchmark": "nhỏ/vừa/lớn theo quy ước thông dụng",
+        "methods.reading.size.small": "nhỏ",
+        "methods.reading.size.medium": "vừa",
+        "methods.reading.size.large": "lớn",
+        "methods.reading.size.negligible": "không đáng kể",
+        "methods.reading.association.yes": "có liên hệ",
+        "methods.reading.association.no": "chưa có bằng chứng về liên hệ",
+        "methods.effect_size": "Kích thước tác động",
+        "methods.posthoc_suggestion": "Phân tích tiếp: {test}",
+        "methods.estimated_sample": "Cỡ mẫu ước tính",
+        "methods.and": "và",
+        "methods.survey_item_too_long": "Mỗi câu khảo sát được lưu phải có tối đa 500 ký tự.",
+        "methods.per_group": "mỗi nhóm",
+        "methods.total": "tổng cộng",
+        "methods.pairs": "cặp",
+        "methods.participants": "người tham gia",
+        "methods.complete_responses": "phản hồi hoàn chỉnh",
+        "methods.invitations": "lời mời",
+        "methods.assumption_power_independent": (
+            "Giả định các nhóm độc lập, tỷ lệ phân bổ đã chọn và chênh lệch trung bình chuẩn hóa."
+        ),
+        "methods.assumption_power_paired": (
+            "Giả định quan sát ghép cặp và chênh lệch chuẩn hóa trong thay đổi nội cá nhân."
+        ),
+        "methods.assumption_power_proportions": "Dùng xấp xỉ chuẩn, cỡ nhóm bằng nhau và Cohen's h.",
+        "methods.assumption_power_correlation": "Dùng xấp xỉ Fisher z cho kiểm định tương quan hai phía.",
+        "methods.assumption_power_anova": (
+            "Giả định nhóm độc lập, phân bổ đều và phương sai trong nhóm chung."
+        ),
+        "methods.assumption_power_survey": (
+            "Giả định ước lượng tỷ lệ, mức tin cậy, sai số và tỷ lệ phản hồi đã chọn."
+        ),
+        "methods.assumption_power_alpha": "Phép tính dùng mức ý nghĩa đã chọn.",
+        "methods.assumption_power_effect": (
+            "Kết quả phụ thuộc kích thước tác động giả định; hãy biện minh bằng "
+            "nghiên cứu trước hoặc thử nghiệm sơ bộ."
+        ),
+        "methods.save_plan": "Lưu vào kế hoạch",
+        "methods.saved_confirmation": "Đã lưu vào kế hoạch.",
+        "methods.column_types": "Kiểu dữ liệu cột",
+        "methods.column_name": "Tên cột",
+        "methods.column_type.numeric": "Số",
+        "methods.column_type.likert": "Likert",
+        "methods.column_type.categorical": "Phân loại",
+        "methods.column_type.id": "ID",
+        "methods.column_type": "Kiểu dữ liệu",
+        "methods.test_value": "Giá trị tham chiếu",
+        "methods.tails": "Hướng kiểm định",
+        "methods.one_sided": "Một phía",
+        "methods.two_sided": "Hai phía",
+        "methods.prior_means": "Ước tính d từ nghiên cứu trước",
+        "methods.prior_mean1": "Trung bình nhóm 1 trong nghiên cứu trước",
+        "methods.prior_mean2": "Trung bình nhóm 2 trong nghiên cứu trước",
+        "methods.prior_sd1": "Độ lệch chuẩn nhóm 1 trong nghiên cứu trước",
+        "methods.prior_sd2": "Độ lệch chuẩn nhóm 2 trong nghiên cứu trước",
+        "methods.prior_n1": "Cỡ mẫu nhóm 1 trong nghiên cứu trước",
+        "methods.prior_n2": "Cỡ mẫu nhóm 2 trong nghiên cứu trước",
+        "methods.design_fits": "Phù hợp khi",
+        "methods.design_watch": "Cần lưu ý",
+        "methods.design_analysis": "Phân tích thường dùng",
+        "methods.design_sample": "Hướng dẫn cỡ mẫu",
+        "methods.no_effective_pairs": (
+            "Mọi chênh lệch ghép cặp đều bằng không; không có mẫu hiệu dụng cho kiểm định hạng."
+        ),
+        "methods.no_discordant_pairs": "Không có cặp nào đổi nhóm, vì vậy không thể dùng McNemar.",
+        "methods.chi_square_shape": "Chi-square độc lập cần ít nhất hai mức ở cả hai biến.",
+        "methods.id_predictor": "Không thể dùng cột ID làm biến dự đoán hồi quy.",
+        "methods.regression_levels": "Biến phân loại có hơn 20 mức; hãy gộp một số mức.",
+        "methods.regression_design_too_large": "Mô hình hồi quy mở rộng vượt quá 50 cột biến dự đoán.",
+        "methods.simple_regression_predictive_form": (
+            "Dùng hồi quy tuyến tính đơn khi mục tiêu là dự đoán thay vì liên hệ."
+        ),
+        "methods.correlation_association_form": "Tương quan tập trung vào liên hệ giữa hai biến.",
+        "methods.test_value_required": "Nhập giá trị tham chiếu cho so sánh một mẫu.",
+        "methods.repeated_measures_beyond_tool": (
+            "ANOVA lặp lại hoặc Friedman nằm ngoài công cụ; đây là lựa chọn gần nhất hiện có."
+        ),
+        "methods.count_models_beyond_tool": (
+            "Mô hình Poisson hoặc nhị thức âm nằm ngoài công cụ; đây là lựa chọn gần nhất hiện có."
+        ),
+        "methods.outcome": "Loại kết quả",
+        "methods.groups": "Số nhóm",
+        "methods.paired": "Các quan sát có ghép cặp không?",
+        "methods.predictors": "Biến dự đoán",
+        "methods.normal": "Phân phối có vẻ gần chuẩn không?",
+        "methods.test_result": "Kiểm định gợi ý: {test}",
+        "methods.result": "Cỡ mẫu ước tính: {n}",
+        "methods.d": "Chênh lệch trung bình chuẩn hóa (d)",
+        "methods.alpha": "Mức ý nghĩa (α)",
+        "methods.power_value": "Lực kiểm định mục tiêu",
+        "methods.calculate": "Tính cỡ mẫu",
+        "methods.items": "Câu hỏi, mỗi dòng một câu",
+        "methods.scale": "Thang trả lời",
+        "methods.points": "Số mức thang đo",
+        "methods.lint": "Kiểm tra câu chữ",
+        "methods.review": "Nhận xét câu hỏi",
+        "methods.export": "Xuất bảng hỏi",
+        "methods.template": "Mẫu — điền nội dung trong [ngoặc vuông]",
+        "methods.cta": "Chọn phương pháp và thử các công cụ cục bộ.",
+        "methods.data_empty": "Bộ dữ liệu trống hoặc không có hàng tiêu đề.",
+        "methods.data_too_large": "Bộ dữ liệu vượt quá giới hạn dung lượng, số hàng hoặc cột.",
+        "methods.csv_encoding": "Không thể đọc bảng mã của tệp CSV.",
+        "methods.csv_invalid": "Tệp CSV bị lỗi định dạng.",
+        "methods.xlsx_invalid": "Không thể đọc tệp XLSX.",
+        "methods.xlsx_too_large": "Tệp XLSX quá lớn sau khi giải nén.",
+        "methods.constant_or_small": "Cần ít nhất hai quan sát biến thiên.",
+        "methods.review_invalid": "Không thể xác thực phản hồi nhận xét.",
+        "methods.review_limits": "Thêm từ 1 đến {max} câu, mỗi câu tối đa {chars} ký tự.",
+        "methods.lint.double_barrelled": "Câu này có thể hỏi hai ý cùng lúc.",
+        "methods.lint.negative": "Cách diễn đạt phủ định có thể gây khó trả lời nhất quán.",
+        "methods.lint.leading": "Cách diễn đạt có thể gợi ý câu trả lời mong muốn.",
+        "methods.lint.absolute": "Từ ngữ tuyệt đối có thể khiến câu hỏi khó trả lời.",
+        "methods.lint.too_long": "Câu này dài hơn 25 từ.",
+        "methods.lint.jargon": "Hãy giải thích hoặc thay thế từ viết tắt này.",
+        "methods.lint.needs_na": "Cân nhắc thêm lựa chọn Không áp dụng.",
+        "methods.no_key": "Thêm API key ở thanh bên để nhận xét câu hỏi.",
+        "methods.none": "Heuristic cục bộ không phát hiện vấn đề câu chữ.",
+        "methods.stats_reading": "Kết quả mô tả mẫu nghiên cứu và không chứng minh nguyên nhân.",
+        "methods.approach.quantitative": "Định lượng",
+        "methods.approach.qualitative": "Định tính",
+        "methods.approach.mixed": "Hỗn hợp",
+        "methods.aim.describe": "Mô tả mẫu hình",
+        "methods.aim.compare": "So sánh các nhóm",
+        "methods.aim.relate": "Khảo sát mối liên hệ",
+        "methods.aim.predict": "Dự đoán kết quả",
+        "methods.aim.experiences": "Khám phá trải nghiệm",
+        "methods.aim.process_case": "Tìm hiểu tiến trình hoặc trường hợp",
+        "methods.data.numbers": "Số liệu",
+        "methods.data.words": "Văn bản",
+        "methods.data.both": "Cả hai",
+        "methods.time.weeks": "Vài tuần",
+        "methods.time.months": "Vài tháng",
+        "methods.time.year_plus": "Từ một năm trở lên",
+        "methods.access.small": "Nhỏ hoặc khó tiếp cận",
+        "methods.access.large": "Lớn hoặc dễ tiếp cận",
+        "methods.access.existing_data": "Dữ liệu sẵn có",
+        "methods.yes": "Có",
+        "methods.no": "Không",
+        "methods.allocation": "Tỷ lệ phân bổ (nhóm 2 / nhóm 1)",
+        "methods.power_assumptions": (
+            "Tính chính xác bằng phân phối t phi trung tâm; nhóm độc lập, "
+            "phương sai bằng nhau, kiểm định hai phía."
+        ),
+        "methods.power_type": "Loại tính toán",
+        "methods.power.independent": "Hai trung bình độc lập",
+        "methods.power.paired": "Trung bình ghép cặp",
+        "methods.power.proportions": "Hai tỷ lệ",
+        "methods.power.correlation": "Tương quan",
+        "methods.power.anova": "ANOVA một yếu tố",
+        "methods.power.survey": "Tỷ lệ khảo sát",
+        "methods.dz": "Kích thước tác động chuẩn hóa ghép cặp (d_z)",
+        "methods.p1": "Tỷ lệ dự kiến ở nhóm 1",
+        "methods.p2": "Tỷ lệ dự kiến ở nhóm 2",
+        "methods.effect_h": "Cohen's h",
+        "methods.correlation_r": "Tương quan dự kiến (r)",
+        "methods.effect_f": "Kích thước tác động ANOVA (f)",
+        "methods.group_count": "Số nhóm",
+        "methods.confidence": "Mức tin cậy",
+        "methods.margin": "Sai số biên",
+        "methods.population": "Quy mô quần thể (0 = chưa biết)",
+        "methods.response_rate": "Tỷ lệ phản hồi dự kiến",
+        "methods.effect_note": (
+            "Ưu tiên kích thước tác động từ nghiên cứu trước hoặc thử nghiệm; chỉ dùng quy ước khi cần."
+        ),
+        "methods.effect_conventions": "Giá trị quy ước tham khảo cho kích thước tác động",
+        "methods.effect_measure": "Đại lượng",
+        "methods.effect_small": "Nhỏ",
+        "methods.effect_medium": "Vừa",
+        "methods.effect_large": "Lớn",
+        "methods.outcome_column": "Cột kết quả",
+        "methods.group_column": "Cột phân nhóm",
+        "methods.test": "Kiểm định",
+        "methods.second_column": "Biến thứ hai",
+        "methods.outcome_type.continuous": "Liên tục",
+        "methods.outcome_type.ordinal": "Thứ bậc",
+        "methods.outcome_type.binary": "Nhị phân",
+        "methods.outcome_type.categorical": "Phân loại",
+        "methods.outcome_type.count": "Số đếm",
+        "methods.group_count_option.none": "Không có nhóm",
+        "methods.group_count_option.one": "Một nhóm",
+        "methods.group_count_option.two": "Hai nhóm",
+        "methods.group_count_option.three_plus": "Từ ba nhóm trở lên",
+        "methods.predictor_count.0": "Không có biến dự đoán",
+        "methods.predictor_count.1": "Một biến dự đoán",
+        "methods.predictor_count.2_plus": "Từ hai biến dự đoán",
+        "methods.normality.yes": "Có",
+        "methods.normality.no": "Không",
+        "methods.normality.unsure": "Chưa rõ",
+        "methods.alternative": "Phương án thay thế: {test}",
+        "methods.stat_summary": (
+            "n = {n} · thống kê = {statistic} · {effect} = {value} · số hàng loại = {dropped}"
+        ),
+        "methods.p_value": "Giá trị p",
+        "methods.histogram_variable": "Biến biểu đồ tần suất",
+        "methods.category_variable": "Biến phân loại",
+        "methods.count_axis": "Số lượng",
+        "methods.assumption_header": "Kiểm tra giả định",
+        "methods.assumption_shapiro": "Shapiro–Wilk p = {p}",
+        "methods.assumption_unavailable": (
+            "Bỏ qua Shapiro–Wilk do cỡ nhóm hoặc phương sai bằng không; hãy xem biểu đồ."
+        ),
+        "methods.assumption_levene": "Levene lấy trung vị làm tâm p = {p}",
+        "methods.show_table": "Xem bảng",
+        "methods.reliability_columns": "Các câu Likert hoặc số để tính Cronbach's α",
+        "methods.reverse_items": "Đảo mã các câu đã chọn",
+        "methods.alpha_value": "Cronbach's α: {value} · phản hồi đầy đủ: {n}",
+        "methods.alpha_warning": "Kiểm tra độ tin cậy: {warning}",
+        "methods.alpha_warning.few_items": "Có ít hơn ba câu hỏi.",
+        "methods.alpha_warning.few_complete_responses": "Có ít hơn mười phản hồi đầy đủ.",
+        "methods.alpha_warning.possible_redundancy": "α trên .95 có thể cho thấy câu hỏi trùng lặp.",
+        "methods.alpha_warning.check_reverse_coding_or_item_fit": (
+            "Tương quan tổng điểm thấp hoặc âm cần được xem lại."
+        ),
+        "methods.alpha_error": "Chọn ít nhất hai câu hỏi và có tối thiểu hai phản hồi đầy đủ.",
+        "methods.item_column": "Câu hỏi",
+        "methods.item_total_column": "Tương quan tổng điểm đã hiệu chỉnh",
+        "methods.alpha_deleted_column": "α nếu xóa câu hỏi",
+        "methods.reverse_done": "Các cột đã đảo mã: {columns}",
+        "methods.review_kind.double_barrelled": "Hai ý trong một câu",
+        "methods.review_kind.leading": "Gợi ý câu trả lời",
+        "methods.review_kind.negative": "Cách diễn đạt phủ định",
+        "methods.review_kind.absolute": "Từ ngữ tuyệt đối",
+        "methods.review_kind.jargon": "Thuật ngữ khó",
+        "methods.review_kind.ambiguous": "Mơ hồ",
+        "methods.review_kind.too_long": "Quá dài",
+        "methods.review_kind.missing_option": "Thiếu lựa chọn trả lời",
+        "methods.review_kind.other": "Khác",
+        "methods.review_error": "Không thể hoàn tất nhận xét câu hỏi.",
+        "methods.power_invalid": "Hãy kiểm tra lực kiểm định lớn hơn α và tỷ lệ phân bổ dương.",
+        "methods.wrong_column": "Chọn cột hợp lệ với kiểu dữ liệu phù hợp.",
+        "methods.test_unavailable": "Kiểm định này chỉ được giải thích, chưa thể chạy tại đây.",
+        "methods.two_columns_required": "Chọn đủ hai biến cần thiết cho phân tích này.",
+        "methods.fisher_2x2": "Fisher chính xác cần bảng 2×2.",
+        "methods.mcnemar_2x2": "McNemar cần hai phép đo nhị phân ghép cặp.",
+        "methods.mcnemar_levels": "Hai cột ghép cặp phải dùng cùng hai nhãn phân loại.",
+        "methods.regression_rank": "Mô hình thiếu hạng hoặc không đủ quan sát hoàn chỉnh.",
+        "methods.wrong_group_count": "Kiểm định này cần đúng hai nhóm độc lập.",
+        "methods.too_many_levels": "Cột phân nhóm có hơn 20 loại; hãy gộp hoặc chọn loại trước.",
+        "methods.result_warning.small_expected_counts": (
+            "Tần số kỳ vọng thưa; dùng Fisher exact cho bảng 2×2 hoặc gộp nhóm."
+        ),
+        "methods.result_warning.zero_cells_fisher": "Ô bằng không trong bảng 2×2 gợi ý dùng Fisher exact.",
+        "methods.result_warning.ties_present": (
+            "Có nhiều hạng đồng hạng; scipy đã hiệu chỉnh cho trường hợp này."
+        ),
+        "methods.result_warning.infinite_effect_due_to_zero_cell": (
+            "Ô bằng không làm tỷ số odds vô hạn; cân nhắc Fisher exact."
+        ),
+        "methods.result_warning.regression_coefficient_and_model_fit": (
+            "Bảng hệ số hiển thị từng biến dự đoán; R² tóm tắt độ phù hợp mô hình."
+        ),
+        "methods.coefficient_table": "Hệ số hồi quy",
+        "methods.model_f_summary": "Kiểm định mô hình tổng thể F({df1}, {df2}) = {f}; p = {p}",
+        "methods.coefficient_name": "Biến dự đoán",
+        "methods.coefficient_value": "Hệ số",
+        "methods.coefficient_se": "SE",
+        "methods.coefficient_t": "t",
+        "methods.coefficient_p": "p",
+        "methods.coefficient_low": "KTC 95% dưới",
+        "methods.coefficient_high": "KTC 95% trên",
+        "methods.regression_zero_residual": (
+            "Phương sai phần dư bằng không; không xác định được kiểm định hệ số."
+        ),
+        "methods.clear_data": "Xóa bộ dữ liệu",
+        "methods.descriptives": "Thống kê mô tả",
+        "methods.direction.positive": "dương",
+        "methods.direction.negative": "âm",
+        "methods.direction.neutral": "gần bằng không",
+        "methods.direction.higher": "cao",
+        "methods.direction.lower": "thấp",
+        "methods.direction.similar": "tương tự",
+        "methods.review_empty": "Thêm ít nhất một câu trước khi yêu cầu nhận xét.",
+        "methods.use_wording": "Dùng cách diễn đạt này",
+        "methods.reverse_flag": "Đảo mã câu {n}",
+        "methods.secondary_effect": "Kích thước tác động bổ sung: {effect} = {value}",
+        "methods.posthoc": "So sánh hậu nghiệm",
+        "methods.estimate_ci": "{estimate} = {value}; KTC 95% [{low}, {high}]",
+        "methods.na_option": "Thêm lựa chọn Không áp dụng",
+        "methods.review_count_limit": "Có thể nhận xét từ 1 đến {max} câu; hãy rút gọn danh sách.",
+        "methods.review_char_limit": "Mỗi câu được nhận xét tối đa {chars} ký tự.",
+        "methods.reading_sig": (
+            "Có ý nghĩa thống kê tại α = {alpha}; ước lượng tác động là {effect} = {value} "
+            "({direction}). Kết quả không chứng minh quan hệ nhân quả."
+        ),
+        "methods.reading_ns": (
+            "Chưa có ý nghĩa thống kê tại α = {alpha}; ước lượng tác động là {effect} = {value} "
+            "({direction}). Kết quả không chứng minh quan hệ nhân quả."
+        ),
+        "methods.export_md": "Xuất bảng hỏi · Markdown",
+        "methods.export_csv": "Xuất bảng hỏi · CSV",
         "gym.title": "Phòng luyện viết",
         "gym.bank_error": "Không thể tải tài liệu luyện tập. Vui lòng liên hệ hỗ trợ.",
         "gym.subtitle": "Rèn kỹ năng viết học thuật qua các bài luyện ngắn, tập trung.",

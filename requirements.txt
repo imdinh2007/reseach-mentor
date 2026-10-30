@@ -7,3 +7,5 @@ pypdf
 python-docx
 python-dotenv
 pyspellchecker>=0.9,<1
+scipy>=1.15,<2
+openpyxl>=3.1,<4

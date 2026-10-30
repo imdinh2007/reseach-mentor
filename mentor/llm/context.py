@@ -52,6 +52,32 @@ def build_messages(
     stage = stage_by_id(project.current_stage_id)
     sections.append(f"## Current stage: {stage.number} of 8 — {stage.title}\n{stage.summary}")
 
+    plan = project.methods
+    if plan.approach or plan.design_id or plan.test_id or plan.power:
+        from mentor.methods.content import load_designs, load_tests
+
+        designs = {item.id: item.title for item in load_designs()}
+        tests = {item.id: item.title for item in load_tests()}
+        parts = [f"Approach: {plan.approach}" if plan.approach else ""]
+        if plan.design_id:
+            parts.append(f"design: {designs.get(plan.design_id, plan.design_id)}")
+        if plan.test_id:
+            parts.append(f"test: {tests.get(plan.test_id, plan.test_id)}")
+        if plan.power:
+            latest = plan.power[-1]
+            sample = (
+                latest.get("n_complete")
+                if latest.get("kind") == "survey_proportion"
+                else latest.get("n_total") or latest.get("n_per_group")
+            )
+            if isinstance(sample, int) and not isinstance(sample, bool):
+                parts.append(f"planned sample: {sample}")
+        line = "; ".join(part for part in parts if part)
+        cap = cfg.methods.context_chars
+        if len(line) > cap:
+            line = line[: max(0, cap - 1)].rstrip() + "…"
+        sections.append("## Methods Lab plan\n" + line)
+
     if project.references:
         ref_lines = [
             "Use for structure, style and rhetorical moves only — never as facts or wording to copy."

@@ -398,6 +398,10 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6c: after 2 luna fix loops, 2 targeted luna fixes for sol blockers (Wilcoxon tie term, Arrow log leak of uploaded
+  cells → `_display_frame`, regression width before `get_dummies`, crash paths, Fisher ∞ OR, McNemar reading, hidden
+  power result); sol-verified. Spec error caught by sol: two-proportion n = 2(zα/2+zβ)²/h² (h .2 → 393, not 197).
+  Cosmetic: "p = < .001" in assumption lines, survey items as st.code, unrounded percents; GOF equal proportions only.
 - S6b: luna's 2 fix loops + content redone in 40-item batches (luna) + orchestrator merged sol's 77 content
   replacements and set `initial_sidebar_state="auto"`; 2 targeted luna UI fixes; sol-verified. Some gap-fill items
   became easy after correction; streak tile / empty CSV button cosmetics; DeepSeek JSON grading untested live.

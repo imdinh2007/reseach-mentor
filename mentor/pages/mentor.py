@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from mentor.i18n import t
 from mentor.ui.assistant_panel import render_assistant_card
 from mentor.ui.cards import render_header, render_progress_card, render_stage_progress_card
 from mentor.ui.chat import render_chat_card
@@ -11,6 +12,11 @@ from mentor.ui.upload import render_draft_card
 
 project = st.session_state.project
 config = st.session_state["_app_config"]
+if project.current_stage_id == "methodology":
+    with st.container(border=True):
+        st.caption(t("methods.cta"))
+        if st.button(t("methods.open"), key="open-methods-lab", type="primary"):
+            st.switch_page("mentor/pages/methods.py")
 render_header(project)
 progress_col, summary_col = st.columns([1, 1], gap="medium")
 with progress_col:

@@ -138,6 +138,22 @@ class GymConfig:
 
 
 @dataclass(frozen=True)
+class MethodsConfig:
+    max_upload_bytes: int = 10_000_000
+    max_xlsx_unzipped_bytes: int = 60_000_000
+    max_rows: int = 50_000
+    max_columns: int = 100
+    alpha: float = 0.05
+    shapiro_max_n: int = 5_000
+    review_max_tokens: int = 600
+    review_max_items: int = 30
+    review_item_chars: int = 300
+    cache_entries: int = 50
+    context_chars: int = 300
+    max_survey_items: int = 60
+
+
+@dataclass(frozen=True)
 class AppConfig:
     llm: LLMConfig
     anthropic: AnthropicConfig
@@ -148,6 +164,7 @@ class AppConfig:
     assistant: AssistantConfig
     upload: UploadConfig
     gym: GymConfig
+    methods: MethodsConfig
     root: Path
 
 
@@ -161,6 +178,7 @@ _DEFAULTS = {
     "assistant": AssistantConfig,
     "upload": UploadConfig,
     "gym": GymConfig,
+    "methods": MethodsConfig,
 }
 _KEYS = {
     "llm": {
@@ -204,9 +222,21 @@ _KEYS = {
         "live_max_marks",
     },
     "upload": {"max_bytes", "max_pdf_pages", "max_docx_unzipped_bytes", "feedback_part_chars"},
-    "gym": {"pass_score", "grade_max_tokens", "topic_max_tokens", "topic_sentences", "max_paraphrase_chars",
-            "near_copy_ratio", "max_issues", "example_after_tries", "cache_entries", "daily_mix_size",
-            "new_cards_per_day", "topic_field_chars"},
+    "gym": {
+        "pass_score",
+        "grade_max_tokens",
+        "topic_max_tokens",
+        "topic_sentences",
+        "max_paraphrase_chars",
+        "near_copy_ratio",
+        "max_issues",
+        "example_after_tries",
+        "cache_entries",
+        "daily_mix_size",
+        "new_cards_per_day",
+        "topic_field_chars",
+    },
+    "methods": set(MethodsConfig.__dataclass_fields__),
 }
 
 
@@ -312,13 +342,16 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                         config_path, "[anthropic].effort must be low, medium, high, xhigh, or max"
                     )
                 parsed[key] = value
-            elif key in {"temperature", "near_copy_ratio"}:
+            elif key in {"temperature", "near_copy_ratio", "alpha"}:
                 if isinstance(value, bool) or not isinstance(value, (int, float)):
                     raise _config_error(config_path, f"[{section}].temperature must be a number")
                 maximum = 1 if key == "near_copy_ratio" else 2
-                if not 0 <= value <= maximum:
+                valid = (0 < value < 0.5) if key == "alpha" else (0 <= value <= maximum)
+                if not valid:
                     if key == "near_copy_ratio":
                         raise _config_error(config_path, "[gym].near_copy_ratio must be between 0 and 1")
+                    if key == "alpha":
+                        raise _config_error(config_path, "[methods].alpha must be between 0 and 0.5")
                     raise _config_error(config_path, f"[{section}].temperature must be between 0 and 2")
                 parsed[key] = float(value)
             else:
@@ -382,6 +415,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         assistant=configs["assistant"],
         upload=configs["upload"],
         gym=configs["gym"],
+        methods=configs["methods"],
         root=config_path.parent,
     )
 

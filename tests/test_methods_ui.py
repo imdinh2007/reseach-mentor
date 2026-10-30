@@ -1,0 +1,347 @@
+import hashlib
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
+
+
+def test_methods_page_loads_in_both_languages_without_a_model_call():
+    for language in ("en", "vi"):
+        app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+        app.session_state["ui_language"] = language
+        app.run()
+        app.switch_page("mentor/pages/methods.py").run()
+        assert not app.exception
+        assert any(
+            "Methods" in str(element.value) or "phương pháp" in str(element.value) for element in app.title
+        )
+        assert not app.session_state.get("methods_dataset")
+
+
+def test_each_mode_renders_without_exceptions():
+    for language in ("en", "vi"):
+        for mode in ("chooser", "tests", "power", "analysis", "survey"):
+            app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+            app.session_state["ui_language"] = language
+            app.session_state["methods-mode"] = mode
+            app.run()
+            app.switch_page("mentor/pages/methods.py").run()
+            assert not app.exception
+
+
+def test_methodology_stage_shows_the_lab_cta_only_on_mentor():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
+    assert any(button.key == "open-methods-lab" for button in app.button)
+    app.session_state.project.current_stage_id = "topic_gap"
+    app.run()
+    assert not any(button.key == "open-methods-lab" for button in app.button)
+
+
+def test_demo_loads_and_runs_a_local_test():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.segmented_control(key="methods-mode").set_value("analysis").run()
+    app.button(key="methods-demo").click().run()
+    assert not app.exception
+    app.button(key="methods-run").click().run()
+    assert not app.exception
+    assert app.session_state.methods_last_result.n > 100
+
+
+def test_recommendations_and_power_results_can_be_saved_after_reruns():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.button(key="methods-recommend").click().run()
+    app.button(key="save-design-descriptive_survey").click().run()
+    assert app.session_state.project.methods.design_id == "descriptive_survey"
+    app.segmented_control(key="methods-mode").set_value("power").run()
+    app.button(key="methods-calculate").click().run()
+    app.button(key="save-power-plan").click().run()
+    assert app.session_state.project.methods.power[-1]["n_per_group"] == 64
+
+
+def test_survey_items_persist_across_mode_switch_and_clear_resets_dataset():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.segmented_control(key="methods-mode").set_value("survey").run()
+    app.text_area(key="methods-items").set_value("How clear was the course?").run()
+    app.button(key="save-survey-plan").click().run()
+    assert app.session_state.project.methods.survey["items"][0]["text"] == "How clear was the course?"
+    app.segmented_control(key="methods-mode").set_value("analysis").run()
+    app.segmented_control(key="methods-mode").set_value("survey").run()
+    assert app.text_area(key="methods-items").value == "How clear was the course?"
+    app.segmented_control(key="methods-mode").set_value("analysis").run()
+    app.button(key="methods-demo").click().run()
+    generation = app.session_state.methods_upload_gen
+    app.button(key="methods-clear-data").click().run()
+    assert "methods_dataset" not in app.session_state
+    assert app.session_state.methods_upload_gen == generation + 1
+
+
+def test_review_findings_are_invalidated_when_survey_text_changes():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.segmented_control(key="methods-mode").set_value("survey").run()
+    old_text = "How clear was the course?"
+    app.text_area(key="methods-items").set_value(old_text).run()
+    digest = hashlib.sha256(old_text.encode()).hexdigest()
+    app.session_state["methods_review_findings"] = [
+        {"n": 1, "kind": "leading", "fix": "Clear?", "reason": "test"}
+    ]
+    app.session_state["methods_review_items_hash"] = digest
+    app.text_area(key="methods-items").set_value("How useful was the course?").run()
+    assert app.session_state.methods_review_findings == []
+
+
+def test_duplicate_survey_items_have_stable_keys_and_restore_each_saved_reverse_flag():
+    item = "The same item?"
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.run()
+    app.session_state.project.methods.survey = {
+        "scale_id": "agreement",
+        "points": 5,
+        "na": True,
+        "items": [{"text": item, "reverse": True}, {"text": item, "reverse": False}],
+    }
+    app.session_state["methods-mode"] = "survey"
+    app.run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.text_area(key="methods-items").set_value(f"{item}\n{item}").run()
+    import json
+
+    first = hashlib.sha256(json.dumps([item, 0]).encode()).hexdigest()[:12]
+    second = hashlib.sha256(json.dumps([item, 1]).encode()).hexdigest()[:12]
+    assert app.session_state[f"methods-survey-reverse-{first}"] is True
+    assert app.session_state[f"methods-survey-reverse-{second}"] is False
+    app.segmented_control(key="methods-mode").set_value("analysis").run()
+    app.segmented_control(key="methods-mode").set_value("survey").run()
+    assert app.session_state[f"methods-survey-reverse-{first}"] is True
+
+
+def test_dataset_state_survives_mode_widget_recreation():
+    import pandas as pd
+
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["methods-mode"] = "analysis"
+    app.session_state.methods_dataset = pd.DataFrame({"score": [1, 2, 3]})
+    app.session_state.methods_dataset_hash = "test-hash"
+    app.session_state.methods_column_types = {"score": "numeric"}
+    app.session_state.methods_upload_active = True
+    app.run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.segmented_control(key="methods-mode").set_value("chooser").run()
+    app.segmented_control(key="methods-mode").set_value("analysis").run()
+    assert app.session_state.methods_dataset_hash == "test-hash"
+    assert app.session_state.methods_dataset.iloc[0, 0] == 1
+
+
+def test_categorical_columns_named_count_and_percent_render_safely():
+    import pandas as pd
+
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.session_state["methods-mode"] = "analysis"
+    app.session_state.methods_dataset = pd.DataFrame(
+        {"Count": ["one", "two", "one"], "Percent": ["low", "high", "low"],
+         "Score": [1.0, 2.0, 3.0]}
+    )
+    app.session_state.methods_dataset_hash = "safe-names"
+    app.session_state.methods_column_types = {
+        "Count": "categorical", "Percent": "categorical", "Score": "numeric"
+    }
+    app.run()
+    app.switch_page("mentor/pages/methods.py").run()
+    assert not app.exception
+    assert any("Count" in str(frame.value) for frame in app.dataframe)
+    assert any("Percent" in str(frame.value) for frame in app.dataframe)
+
+
+def test_no_llm_factory_calls_on_load_and_review_path_keeps_output_safe(monkeypatch):
+    import json
+
+    import mentor.ui.llm_session as llm_session
+    import mentor.ui.methods as methods_ui
+    from mentor.llm.client import LLMError
+
+    secret = "fake-private-key-9281"
+    monkeypatch.setenv("DEEPSEEK_API_KEY", secret)
+    calls = []
+
+    class FakeClient:
+        def complete_json(self, messages, **kwargs):
+            calls.append((messages, kwargs))
+            return {
+                "items": [
+                    {"n": 1, "kind": "leading", "fix": '"How clear was it?"', "reason": "Direct wording"}
+                ]
+            }
+
+    monkeypatch.setattr(llm_session, "get_session_client", lambda cfg: FakeClient())
+    monkeypatch.setattr(methods_ui, "has_api_key", lambda cfg, provider=None: True)
+    for language in ("en", "vi"):
+        for mode in ("chooser", "tests", "power", "analysis", "survey"):
+            app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+            app.session_state["ui_language"] = language
+            app.session_state["methods-mode"] = mode
+            app.run()
+            app.switch_page("mentor/pages/methods.py").run()
+            assert not app.exception
+    assert calls == []
+
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.segmented_control(key="methods-mode").set_value("survey").run()
+    app.text_area(key="methods-items").set_value("How clear was the course?").run()
+    app.button(key="methods-review").click().run()
+    assert not app.exception and len(calls) == 1
+    sent = str(calls[0][0])
+    assert "How clear was the course?" in sent
+    assert "private-project-name" not in sent
+    assert secret not in sent
+    rendered = " ".join(str(item.value) for item in [*app.code, *app.error, *app.caption])
+    assert secret not in rendered
+    assert secret not in repr(app)
+    assert secret not in json.dumps(app.session_state.project.to_dict())
+
+    class FailingClient:
+        def complete_json(self, *args, **kwargs):
+            raise LLMError("error.rate_limit")
+
+    monkeypatch.setattr(llm_session, "get_session_client", lambda cfg: FailingClient())
+    app.text_area(key="methods-items").set_value("How useful was the course?").run()
+    app.button(key="methods-review").click().run()
+    assert not app.exception
+    rendered_error = " ".join(str(item.value) for item in app.error)
+    assert secret not in rendered_error
+    assert secret not in repr(app)
+    assert secret not in json.dumps(app.session_state.project.to_dict())
+
+
+def test_demo_runs_group_tests_chi_square_and_regression_through_ui():
+    cases = [
+        ("independent_t", "post_score"),
+        ("one_way_anova", "post_score"),
+        ("chi_square_independence", "passed"),
+        ("simple_linear_regression", "post_score"),
+    ]
+    for test_id, outcome in cases:
+        app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+        app.session_state["methods-mode"] = "analysis"
+        app.session_state["methods_selected_test"] = test_id
+        app.session_state["methods-run-outcome"] = outcome
+        app.session_state["methods-run-group"] = "group"
+        app.run()
+        app.switch_page("mentor/pages/methods.py").run()
+        app.button(key="methods-demo").click().run()
+        app.button(key="methods-run").click().run()
+        assert not app.exception
+        assert app.session_state.methods_last_result.test_id == test_id
+
+
+def test_fisher_zero_cell_renders_and_saves_through_complete_ui_path():
+    import pandas as pd
+
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["methods-mode"] = "analysis"
+    app.session_state.methods_selected_test = "fisher_exact"
+    app.session_state.methods_dataset = pd.DataFrame(
+        {"Treatment": ["yes"] * 4 + ["no"] * 4, "Outcome": ["yes"] * 4 + ["no"] * 4}
+    )
+    app.session_state.methods_dataset_hash = "fisher-zero-cell"
+    app.session_state.methods_column_types = {"Treatment": "categorical", "Outcome": "categorical"}
+    app.run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.button(key="methods-run").click().run()
+
+    assert not app.exception
+    assert app.session_state.methods_last_result.statistic is None
+    assert any("∞ (zero cell)" in str(item.value) for item in app.text)
+    markdown = "\n".join(str(item.value) for item in app.code)
+    assert "∞ (zero cell)" in markdown
+    assert any("∞ (zero cell)" in line for line in markdown.splitlines())
+
+    app.button(key="save-analysis-result").click().run()
+    saved = app.session_state.project.methods.results[-1]
+    assert saved["test_id"] == "fisher_exact"
+    assert saved["statistic"] is None
+    assert saved["effect"] is None
+    assert saved["effect_note"] == "infinite"
+
+
+def test_mcnemar_paired_binary_reading_renders_in_english_and_vietnamese():
+    import pandas as pd
+
+    frame = pd.DataFrame(
+        {"Before": ["yes", "yes", "no", "no", "yes"],
+         "After": ["no", "yes", "yes", "no", "no"]}
+    )
+    for language, expected in (
+        ("en", "The proportion did not change significantly between the paired measurements"),
+        ("vi", "Tỷ lệ không thay đổi có ý nghĩa thống kê giữa hai phép đo ghép cặp"),
+    ):
+        app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+        app.session_state["ui_language"] = language
+        app.session_state["methods-mode"] = "analysis"
+        app.session_state.methods_selected_test = "mcnemar"
+        app.session_state.methods_dataset = frame.copy()
+        app.session_state.methods_dataset_hash = f"mcnemar-{language}"
+        app.session_state.methods_column_types = {"Before": "categorical", "After": "categorical"}
+        app.run()
+        app.switch_page("mentor/pages/methods.py").run()
+        app.button(key="methods-run").click().run()
+
+        assert not app.exception
+        assert app.session_state.methods_last_result.test_id == "mcnemar"
+        rendered = " ".join(str(item.value) for item in app.text)
+        assert expected in rendered
+        assert "association" not in rendered.lower()
+        assert "mối liên hệ" not in rendered.lower()
+
+
+def test_mixed_xlsx_like_frame_display_does_not_log_uploaded_values_or_column_names(caplog):
+    import logging
+
+    import pandas as pd
+
+    secret_value = "CELL_VALUE_PRIVATE_9482"
+    secret_column = "COLUMN_NAME_PRIVATE_5821"
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["methods-mode"] = "analysis"
+    app.session_state.methods_dataset = pd.DataFrame({secret_column: [1, secret_value, None]})
+    app.session_state.methods_dataset_hash = "mixed-frame"
+    app.session_state.methods_column_types = {secret_column: "categorical"}
+    with caplog.at_level(logging.INFO, logger="streamlit"):
+        app.run()
+        app.switch_page("mentor/pages/methods.py").run()
+    assert not app.exception
+    logs = "\n".join(record.getMessage() for record in caplog.records if record.name.startswith("streamlit"))
+    assert secret_value not in logs
+    assert secret_column not in logs
+
+
+def test_estimated_sample_is_rendered_for_every_power_kind():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["methods-mode"] = "power"
+    app.run()
+    app.switch_page("mentor/pages/methods.py").run()
+    for kind in ("independent", "paired", "anova", "proportions", "correlation", "survey"):
+        app.selectbox(key="methods-power-type").set_value(kind).run()
+        app.button(key="methods-calculate").click().run()
+        assert not app.exception
+        sample_lines = [str(item.value) for item in app.text if "Estimated sample size:" in str(item.value)]
+        assert len(sample_lines) == 1
+        assert sample_lines[0].split(":", maxsplit=1)[1].strip()
+
+
+def test_survey_item_over_500_characters_shows_error_and_does_not_save():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app.switch_page("mentor/pages/methods.py").run()
+    app.segmented_control(key="methods-mode").set_value("survey").run()
+    app.session_state.project.methods.survey = {
+        "scale_id": "agreement", "points": 5, "na": True,
+        "items": [{"text": "Keep this", "reverse": False}],
+    }
+    app.text_area(key="methods-items").set_value("x" * 501).run()
+    app.button(key="save-survey-plan").click().run()
+    assert any("500 characters" in str(item.value) for item in app.error)
+    assert app.session_state.project.methods.survey["items"][0]["text"] == "Keep this"
