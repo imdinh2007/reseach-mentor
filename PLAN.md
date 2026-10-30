@@ -161,7 +161,7 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    Design (2026-10-30): Streamlit-free `scholar/` adapters + `search_all` (merge on any id, ≤ 7 requests) + local
    `rank` + SSRF-guarded `fetch_fulltext` + `structure.py` (JATS / arXiv HTML / HTML / PDF → Outline → Structure →
    capped English summary); 0 LLM calls; optional OpenAlex/CORE/Semantic Scholar keys from env (headers only).
-5c. **Compact Markdown conversion (user, 2026-10-30)** — own converter (no markitdown: 83 MB deps, weak PDF output):
+5c. ~~**Compact Markdown conversion (user, 2026-10-30)**~~ — built, then removed by user decision (reverted); — own converter (no markitdown: 83 MB deps, weak PDF output):
    `files/markdown.py::to_markdown` for txt/md/pdf/docx/html (font-aware PDF headings, header/footer removal,
    compact tables), uploads become Markdown, `markdown_to_plain` for the assistant, stage 6 PDF/HTML outlines from
    Markdown headings, CLI `scripts/to_markdown.py` reporting char/token savings.
@@ -277,6 +277,7 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S5c: converter + CLI built (47d566d) and reverted by user decision, 2026-10-30; Stage 6 parsing unchanged.
 - S6: after 2 luna fix loops, 2 targeted luna fixes for sol blockers (Markdown autolink injection → all remote text
   via `st.html` + `html.escape`; license chosen with its copy; `PyPdfError` fallback); sol-verified. PDF/generic-HTML
   outlines heuristic until 5c; DOAJ fallback-license pill green (should be grey); S2 keyless 429, CORE needs key.

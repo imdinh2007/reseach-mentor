@@ -98,13 +98,15 @@ mentor/llm/context.py mentor/ui/theme.py tests/test_{config,llm_context,models}.
 - Browser screenshots: no Playwright lib; this session drove the cached Chromium
   (`~/.cache/ms-playwright/chromium-1248/*/chrome`) via CDP with the `websockets` package already in `.venv`.
 
-## Next: Stage 5c — compact Markdown conversion (user request, 2026-10-30)
-User: "implement a script that changes the pdf/txt/docx/... file to markdown so the LLM uses less token but can still
-read the content and the elements of the file clearly" (markitdown as reference). Orchestrator measured markitdown
-0.1.9: ~83 MB deps (onnxruntime, numpy, magika), PDF output has no headings + scrambled columns, padded tables waste
-tokens; DOCX output good → write our own on pypdf + python-docx + html.parser (no new deps). Spec (ready, give to
-luna as is): `mentor/files/markdown.py::to_markdown` (txt/md/pdf/docx/html; font-size PDF headings, header/footer +
-page-number removal, compact pipe tables, hyphenation), uploads send Markdown (assistant gets plain text via
-`markdown_to_plain`), stage 6 PDF/HTML structure reads Markdown headings, CLI `scripts/to_markdown.py` with
-char/token savings line. Full luna prompt kept in this session's scratchpad as `luna_md_prompt.md`; if it is gone,
-rebuild it from this paragraph + PLAN "Token budget rules". Then 6b, 7, 7b, 8. All new UI strings en + vi.
+## Decision: Stage 5c removed (user, 2026-10-30)
+Stage 5c (compact Markdown converter + `scripts/to_markdown.py`, commit 47d566d) was built, then reverted by user
+decision (revert commit after 47d566d): uploads and reference-paper parsing stay on the Stage 5/6 plain-text
+extraction. Do not re-add a converter unless the user asks. Its lessons, if it ever returns: markitdown 0.1.9 adds
+~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
+was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
+
+## Next: Stage 6b — Writing Gym + My progress (spec in PLAN.md stage 6b; follow "Token budget rules")
+Multi-page app via `st.navigation` (Mentor · Writing Gym · My progress), paraphrase drill (local near-copy check + one
+compact grader call), vocab cards/quizzes from NAWL 1.2 (CC BY-SA; orchestrator downloads the csv first — the coder
+sandbox has no network — and records its sha256 in `data/vocab/SOURCE.md`), phrases, weak words, daily mix, SRS,
+report page. Then 7, 7b, 8. All new UI strings en + vi.
