@@ -62,3 +62,17 @@ max_bytes = 10000000
 max_pdf_pages = 80
 max_docx_unzipped_bytes = 60000000
 feedback_part_chars = 6000
+
+[gym]
+pass_score = 80
+grade_max_tokens = 400
+topic_max_tokens = 1200
+topic_sentences = 10
+max_paraphrase_chars = 600
+near_copy_ratio = 0.9
+max_issues = 5
+example_after_tries = 3
+cache_entries = 50
+daily_mix_size = 10
+new_cards_per_day = 10
+topic_field_chars = 200

@@ -101,7 +101,7 @@ def _is_word_char(char: str) -> bool:
     return char.isalnum() or char == "_" or unicodedata.category(char).startswith("M")
 
 
-def _locate(original: str, sentence: str) -> tuple[int, int] | None:
+def locate_span(original: str, sentence: str) -> tuple[int, int] | None:
     """Find original (whitespace-insensitive, edge spaces kept) without starting or ending inside a word."""
     parts = original.split()
     if not parts:
@@ -123,6 +123,10 @@ def _locate(original: str, sentence: str) -> tuple[int, int] | None:
             continue
         return start, end
     return None
+
+
+# Keep the private name for callers and tests written before Stage 6b.
+_locate = locate_span
 
 
 def parse_live_reply(raw: str, sentences: list[str]) -> dict[int, list[LiveItem]]:
@@ -152,11 +156,11 @@ def parse_live_reply(raw: str, sentences: list[str]) -> dict[int, list[LiveItem]
                        for value in (original, replacement, reason))
                 or original == replacement):
             continue
-        span = _locate(original, sentences[identifier - 1]) if identifier in result else None
+        span = locate_span(original, sentences[identifier - 1]) if identifier in result else None
         if span is None:
             # Models sometimes number items instead of sentences; accept one unambiguous sentence.
             found = [(index, located) for index, text in enumerate(sentences, 1)
-                     if (located := _locate(original, text)) is not None]
+                     if (located := locate_span(original, text)) is not None]
             if len(found) != 1:
                 continue
             identifier, span = found[0]
@@ -289,7 +293,7 @@ def compute_marks(text: str, cache: dict, scope: str, *, ignored: set[str], igno
                 item = LiveItem(**raw)
             except (TypeError, ValueError):
                 continue
-            span = _locate(item.original, sentence.text)
+            span = locate_span(item.original, sentence.text)
             if span is None:
                 continue
             start, end = span
@@ -348,7 +352,7 @@ def carry_over(cache: dict, scope: str, old_text: str, new_text: str, mark: Live
     buckets: dict[int, list[dict]] = {index: [] for index in range(len(new_sentences))}
     for item, raw in remaining:
         for index, sentence in enumerate(new_sentences):
-            if _locate(item.original, sentence.text) is not None:
+            if locate_span(item.original, sentence.text) is not None:
                 buckets[index].append(raw)
                 break
     current_keys = {sentence_key(scope, item.text) for item in new_all}

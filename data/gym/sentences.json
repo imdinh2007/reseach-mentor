@@ -1,0 +1,1083 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "s001",
+      "text": "The survey doesn't cover students who study part-time.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "The survey does not include students who study part-time."
+    },
+    {
+      "id": "s002",
+      "text": "We can't tell whether the difference is meaningful.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The available evidence does not establish whether the difference is meaningful."
+    },
+    {
+      "id": "s003",
+      "text": "The interviews weren't long enough to explore that issue.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "The interviews were not long enough to explore that issue."
+    },
+    {
+      "id": "s004",
+      "text": "This result isn't consistent with the earlier trial.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "This result is not consistent with the earlier trial."
+    },
+    {
+      "id": "s005",
+      "text": "The model won't work when several values are missing.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The model will not function correctly when several values are missing."
+    },
+    {
+      "id": "s006",
+      "text": "We haven't checked the samples from the second site.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "The samples from the second site have not been examined."
+    },
+    {
+      "id": "s007",
+      "text": "The policy doesn't explain how complaints are handled.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "The policy does not specify how complaints are handled."
+    },
+    {
+      "id": "s008",
+      "text": "The device can't measure temperature below zero.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The device cannot measure temperatures below zero."
+    },
+    {
+      "id": "s009",
+      "text": "The data aren't detailed enough to compare every group.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "The data do not provide enough detail to compare every group."
+    },
+    {
+      "id": "s010",
+      "text": "The analysis hasn't accounted for seasonal changes.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "The analysis does not account for seasonal changes."
+    },
+    {
+      "id": "s011",
+      "text": "The findings don't show what happened after graduation.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The findings do not indicate what happened after graduation."
+    },
+    {
+      "id": "s012",
+      "text": "We didn't include people who had changed jobs recently.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "People who had recently changed jobs were not included."
+    },
+    {
+      "id": "s013",
+      "text": "The treatment isn't suitable for every patient.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "The treatment is not suitable for every patient."
+    },
+    {
+      "id": "s014",
+      "text": "The figures don't distinguish planned from completed work.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The figures do not distinguish planned work from completed work."
+    },
+    {
+      "id": "s015",
+      "text": "The sample wasn't large enough to detect small effects.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "The sample was not large enough to detect small effects."
+    },
+    {
+      "id": "s016",
+      "text": "The report doesn't say how missing responses were treated.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "The report does not state how missing responses were treated."
+    },
+    {
+      "id": "s017",
+      "text": "The results aren't comparable across all regions.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The results are not comparable across all regions."
+    },
+    {
+      "id": "s018",
+      "text": "The authors couldn't verify every entry in the archive.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "The authors were unable to verify every entry in the archive."
+    },
+    {
+      "id": "s019",
+      "text": "The revised form hasn't been tested with older adults.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "The revised form has not been tested with older adults."
+    },
+    {
+      "id": "s020",
+      "text": "The evidence doesn't support a firm conclusion yet.",
+      "skill": "contractions",
+      "difficulty": 2,
+      "example": "The evidence does not yet support a firm conclusion."
+    },
+    {
+      "id": "s021",
+      "text": "We found some things that may affect the crop yield.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "We identified factors that may affect crop yield."
+    },
+    {
+      "id": "s022",
+      "text": "A lot of participants said the instructions were unclear.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "Many participants reported that the instructions were unclear."
+    },
+    {
+      "id": "s023",
+      "text": "The numbers changed quite a bit between visits.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "The measurements varied substantially between visits."
+    },
+    {
+      "id": "s024",
+      "text": "This method gives us a good idea of household spending.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "This method provides an estimate of household spending."
+    },
+    {
+      "id": "s025",
+      "text": "The app had a big effect on how often users checked messages.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "The app substantially changed how often users checked messages."
+    },
+    {
+      "id": "s026",
+      "text": "There were some problems with the sensor readings.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "Several issues affected the sensor readings."
+    },
+    {
+      "id": "s027",
+      "text": "The results were kind of different in rural areas.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "The results differed somewhat in rural areas."
+    },
+    {
+      "id": "s028",
+      "text": "We looked at lots of posts from the public forum.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "We analysed numerous posts from the public forum."
+    },
+    {
+      "id": "s029",
+      "text": "This is a really important part of the treatment process.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "This is an important component of the treatment process."
+    },
+    {
+      "id": "s030",
+      "text": "The interviews gave us stuff about how teachers plan lessons.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "The interviews provided information about how teachers plan lessons."
+    },
+    {
+      "id": "s031",
+      "text": "The effect was pretty small in the younger group.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "The effect was modest in the younger group."
+    },
+    {
+      "id": "s032",
+      "text": "We used a few measures to describe air quality.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "We used several measures to characterise air quality."
+    },
+    {
+      "id": "s033",
+      "text": "There was a lot of noise in the recordings.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "The recordings contained substantial background noise."
+    },
+    {
+      "id": "s034",
+      "text": "The policy made things better for new businesses.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "The policy improved conditions for new businesses."
+    },
+    {
+      "id": "s035",
+      "text": "The patients had some changes after the programme.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "Patients experienced changes after the programme."
+    },
+    {
+      "id": "s036",
+      "text": "We got a bunch of comments about the new timetable.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "We received numerous comments about the new timetable."
+    },
+    {
+      "id": "s037",
+      "text": "The pattern was pretty clear in the last two years.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "The pattern was apparent in the final two years."
+    },
+    {
+      "id": "s038",
+      "text": "This tool does a nice job of finding duplicate records.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "This tool effectively identifies duplicate records."
+    },
+    {
+      "id": "s039",
+      "text": "The team spent a lot of time fixing the database.",
+      "skill": "vague_words",
+      "difficulty": 1,
+      "example": "The team devoted considerable time to correcting the database."
+    },
+    {
+      "id": "s040",
+      "text": "These are the main things that explain the delay.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "These factors primarily account for the delay."
+    },
+    {
+      "id": "s041",
+      "text": "We looked at how clinics handled missed appointments.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "We examined how clinics managed missed appointments."
+    },
+    {
+      "id": "s042",
+      "text": "The team came up with a short coding guide.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "The team developed a concise coding guide."
+    },
+    {
+      "id": "s043",
+      "text": "We carried out the tests in a temperature-controlled room.",
+      "skill": "phrasal_verbs",
+      "difficulty": 3,
+      "example": "We conducted the tests in a temperature-controlled room."
+    },
+    {
+      "id": "s044",
+      "text": "The authors found out that the labels were inconsistent.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "The authors discovered that the labels were inconsistent."
+    },
+    {
+      "id": "s045",
+      "text": "We set up a second sensor near the entrance.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "We installed a second sensor near the entrance."
+    },
+    {
+      "id": "s046",
+      "text": "The study points out a gap in access to local services.",
+      "skill": "phrasal_verbs",
+      "difficulty": 3,
+      "example": "The study identifies a gap in access to local services."
+    },
+    {
+      "id": "s047",
+      "text": "We left out records with no collection date.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "We excluded records with no collection date."
+    },
+    {
+      "id": "s048",
+      "text": "The group went over each transcript twice.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "The group reviewed each transcript twice."
+    },
+    {
+      "id": "s049",
+      "text": "Researchers picked up a change in soil acidity.",
+      "skill": "phrasal_verbs",
+      "difficulty": 3,
+      "example": "Researchers detected a change in soil acidity."
+    },
+    {
+      "id": "s050",
+      "text": "We put together a dataset from four public sources.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "We compiled a dataset from four public sources."
+    },
+    {
+      "id": "s051",
+      "text": "The team dealt with missing values using a fixed rule.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "The team addressed missing values using a fixed rule."
+    },
+    {
+      "id": "s052",
+      "text": "We broke down the responses by age and region.",
+      "skill": "phrasal_verbs",
+      "difficulty": 3,
+      "example": "We disaggregated the responses by age and region."
+    },
+    {
+      "id": "s053",
+      "text": "The paper brings up a question about consent.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "The paper raises a question about consent."
+    },
+    {
+      "id": "s054",
+      "text": "We checked out whether the coating reduced corrosion.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "We assessed whether the coating reduced corrosion."
+    },
+    {
+      "id": "s055",
+      "text": "The interview notes back up the survey results.",
+      "skill": "phrasal_verbs",
+      "difficulty": 3,
+      "example": "The interview notes support the survey results."
+    },
+    {
+      "id": "s056",
+      "text": "We ran into delays during sample transport.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "We encountered delays during sample transport."
+    },
+    {
+      "id": "s057",
+      "text": "The authors built on earlier work about food access.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "The authors extended earlier work on food access."
+    },
+    {
+      "id": "s058",
+      "text": "The device shuts down when the battery gets too warm.",
+      "skill": "phrasal_verbs",
+      "difficulty": 3,
+      "example": "The device shuts down when its battery becomes too warm."
+    },
+    {
+      "id": "s059",
+      "text": "We sorted out duplicate entries before analysis.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "We resolved duplicate entries before analysis."
+    },
+    {
+      "id": "s060",
+      "text": "The report sums up the key changes in attendance.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "The report summarises the key changes in attendance."
+    },
+    {
+      "id": "s061",
+      "text": "The new schedule caused staff absence to fall.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "The new schedule may have contributed to lower staff absence."
+    },
+    {
+      "id": "s062",
+      "text": "This result proves that the material is safe.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "This result suggests that the material may be safe under the tested conditions."
+    },
+    {
+      "id": "s063",
+      "text": "The intervention will improve every patient's recovery.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The intervention may improve recovery."
+    },
+    {
+      "id": "s064",
+      "text": "Our estimate shows that the policy reduced costs.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "Our estimate is consistent with a possible reduction in costs under the policy."
+    },
+    {
+      "id": "s065",
+      "text": "These results mean that all schools need smaller classes.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "These results may support smaller classes in similar school settings."
+    },
+    {
+      "id": "s066",
+      "text": "The difference is due to the training programme.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The difference may be associated with the training programme."
+    },
+    {
+      "id": "s067",
+      "text": "The model predicts demand accurately for all regions.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "The model appears to predict demand accurately in the regions studied."
+    },
+    {
+      "id": "s068",
+      "text": "The interviews demonstrate that parents prefer online forms.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "The interviews may suggest that parents prefer online forms."
+    },
+    {
+      "id": "s069",
+      "text": "The treatment prevents infection after surgery.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The treatment may reduce infection risk after surgery."
+    },
+    {
+      "id": "s070",
+      "text": "This finding confirms the role of sleep in memory.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "This finding is consistent with a role for sleep in memory."
+    },
+    {
+      "id": "s071",
+      "text": "The results show that remote work increases productivity.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "The results suggest that remote work may be linked to higher productivity."
+    },
+    {
+      "id": "s072",
+      "text": "The device detects every leak in the pipeline.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The device may detect leaks in the pipeline."
+    },
+    {
+      "id": "s073",
+      "text": "Our analysis proves that income determines course choice.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "Our analysis suggests an association between income and course choice."
+    },
+    {
+      "id": "s074",
+      "text": "The programme eliminated food waste at the school.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "The programme may have reduced food waste at the school."
+    },
+    {
+      "id": "s075",
+      "text": "The survey establishes that residents support the plan.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The survey suggests that residents may support the plan."
+    },
+    {
+      "id": "s076",
+      "text": "This approach is the best way to assess water quality.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "This approach may be useful for assessing water quality."
+    },
+    {
+      "id": "s077",
+      "text": "The findings show why employees leave their jobs.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "The findings offer possible explanations for employee departures."
+    },
+    {
+      "id": "s078",
+      "text": "The policy ensures that all families receive assistance.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The policy may help families access assistance."
+    },
+    {
+      "id": "s079",
+      "text": "The data prove that the species is declining.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "The data are consistent with a decline in the species."
+    },
+    {
+      "id": "s080",
+      "text": "The intervention always leads to better test scores.",
+      "skill": "hedging",
+      "difficulty": 2,
+      "example": "The intervention may lead to better test scores."
+    },
+    {
+      "id": "s081",
+      "text": "We measured how quickly the coating wore away.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "We measured the rate of coating degradation."
+    },
+    {
+      "id": "s082",
+      "text": "The team decided to include older records.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "The team made the decision to include older records."
+    },
+    {
+      "id": "s083",
+      "text": "We compared how households used heating before and after renovation.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "We compared household heating use before and after renovation."
+    },
+    {
+      "id": "s084",
+      "text": "Researchers analysed how the network performed during outages.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "Researchers analysed network performance during outages."
+    },
+    {
+      "id": "s085",
+      "text": "The group discussed whether the coding rules were consistent.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "The group discussed the consistency of the coding rules."
+    },
+    {
+      "id": "s086",
+      "text": "We observed how participants responded to the reminder.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "We observed participant responses to the reminder."
+    },
+    {
+      "id": "s087",
+      "text": "The study examined how firms adopted digital invoices.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "The study examined firms' adoption of digital invoices."
+    },
+    {
+      "id": "s088",
+      "text": "We assessed whether the bridge moved under load.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "We assessed bridge movement under load."
+    },
+    {
+      "id": "s089",
+      "text": "The survey recorded how residents perceived safety.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "The survey recorded residents' perceptions of safety."
+    },
+    {
+      "id": "s090",
+      "text": "The authors evaluated how well the tool classified images.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "The authors evaluated the tool's classification performance."
+    },
+    {
+      "id": "s091",
+      "text": "The team estimated how much water the filter removed.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "The team estimated the amount of water removed by the filter."
+    },
+    {
+      "id": "s092",
+      "text": "We tested whether the labels improved recall.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "We tested the effect of the labels on recall."
+    },
+    {
+      "id": "s093",
+      "text": "The analysis tracked how prices changed each month.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "The analysis tracked monthly price changes."
+    },
+    {
+      "id": "s094",
+      "text": "Researchers reviewed how hospitals reported infections.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "Researchers reviewed hospital infection reporting."
+    },
+    {
+      "id": "s095",
+      "text": "We recorded how long each task took.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "We recorded task duration."
+    },
+    {
+      "id": "s096",
+      "text": "The study measured how many seedlings survived.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "The study measured the number of surviving seedlings."
+    },
+    {
+      "id": "s097",
+      "text": "The team examined whether staff followed the protocol.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "The team examined staff adherence to the protocol."
+    },
+    {
+      "id": "s098",
+      "text": "We documented how the committee reached its decision.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "We documented the committee's decision-making process."
+    },
+    {
+      "id": "s099",
+      "text": "The test checked whether the pump leaked.",
+      "skill": "nominalisation",
+      "difficulty": 1,
+      "example": "The test assessed pump leakage."
+    },
+    {
+      "id": "s100",
+      "text": "Researchers explored how users understood the warning.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "Researchers explored users' interpretation of the warning."
+    },
+    {
+      "id": "s101",
+      "text": "Our survey proves that all commuters want more buses.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "Our survey suggests that commuters may favor additional bus services."
+    },
+    {
+      "id": "s102",
+      "text": "The intervention completely solved the attendance problem.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "The intervention may have improved attendance."
+    },
+    {
+      "id": "s103",
+      "text": "These data show that the policy works everywhere.",
+      "skill": "overclaiming",
+      "difficulty": 3,
+      "example": "These data may support the policy in the locations studied."
+    },
+    {
+      "id": "s104",
+      "text": "The small trial confirms that the drug is harmless.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "The small trial suggests that the drug may be safe."
+    },
+    {
+      "id": "s105",
+      "text": "The model guarantees accurate forecasts in the future.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "The model may provide accurate forecasts in the future."
+    },
+    {
+      "id": "s106",
+      "text": "Every participant preferred the redesigned interface.",
+      "skill": "overclaiming",
+      "difficulty": 3,
+      "example": "Participants may have preferred the redesigned interface."
+    },
+    {
+      "id": "s107",
+      "text": "The findings settle the debate about remote learning.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "The findings may inform the debate about remote learning."
+    },
+    {
+      "id": "s108",
+      "text": "Our results prove that the two variables are identical.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "Our results suggest that the two variables may be similar."
+    },
+    {
+      "id": "s109",
+      "text": "The programme will end poverty in the district.",
+      "skill": "overclaiming",
+      "difficulty": 3,
+      "example": "The programme may help address poverty in the district."
+    },
+    {
+      "id": "s110",
+      "text": "This study gives the final answer on teacher retention.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "This study may inform understanding of teacher retention."
+    },
+    {
+      "id": "s111",
+      "text": "The supplement prevents disease in older adults.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "The supplement may reduce disease risk in older adults."
+    },
+    {
+      "id": "s112",
+      "text": "The experiment proves the material never degrades.",
+      "skill": "overclaiming",
+      "difficulty": 3,
+      "example": "The experiment suggests that the material may not degrade."
+    },
+    {
+      "id": "s113",
+      "text": "The results apply to every hospital in the country.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "The results may apply to hospitals in the country."
+    },
+    {
+      "id": "s114",
+      "text": "All users found the instructions easy to follow.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "Users may have found the instructions easy to follow."
+    },
+    {
+      "id": "s115",
+      "text": "The new rule eliminated discrimination in hiring.",
+      "skill": "overclaiming",
+      "difficulty": 3,
+      "example": "The new rule may have helped reduce discrimination in hiring."
+    },
+    {
+      "id": "s116",
+      "text": "This analysis confirms that cost is the only barrier.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "This analysis suggests that cost may be a barrier."
+    },
+    {
+      "id": "s117",
+      "text": "The data establish that the treatment is superior.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "The data suggest that the treatment may be superior."
+    },
+    {
+      "id": "s118",
+      "text": "Our framework solves the problem of biased estimates.",
+      "skill": "overclaiming",
+      "difficulty": 3,
+      "example": "Our framework may help reduce bias in estimates."
+    },
+    {
+      "id": "s119",
+      "text": "The findings prove that exercise prevents depression.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "The findings suggest that exercise may help prevent depression."
+    },
+    {
+      "id": "s120",
+      "text": "The sensor detects every fault before failure.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "The sensor may detect faults before failure."
+    },
+    {
+      "id": "s121",
+      "text": "The sample was small, so we treated the results as exploratory.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "Because the sample was small, we treated the results as exploratory."
+    },
+    {
+      "id": "s122",
+      "text": "The clinic changed its hours. And patient attendance increased.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "The clinic changed its hours, and patient attendance increased."
+    },
+    {
+      "id": "s123",
+      "text": "The tool is inexpensive. Plus, it can run offline.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "The tool is inexpensive; moreover, it can run offline."
+    },
+    {
+      "id": "s124",
+      "text": "The first method was faster, but the second was more accurate.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "Although the first method was faster, the second was more accurate."
+    },
+    {
+      "id": "s125",
+      "text": "We removed duplicate files. Then we checked the remaining records.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "After removing duplicate files, we checked the remaining records."
+    },
+    {
+      "id": "s126",
+      "text": "The groups had similar ages. But their baseline scores differed.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "The groups had similar ages; however, their baseline scores differed."
+    },
+    {
+      "id": "s127",
+      "text": "The pilot had few sites, so the team added two more.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "Because the pilot included few sites, the team added two more."
+    },
+    {
+      "id": "s128",
+      "text": "The battery was drained. That is why the final test was delayed.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "The final test was delayed because the battery had been depleted."
+    },
+    {
+      "id": "s129",
+      "text": "The policy was introduced in May. Also, reporting rules changed.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "The policy was introduced in May; in addition, reporting rules changed."
+    },
+    {
+      "id": "s130",
+      "text": "The interview group was small. Still, the themes were consistent.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "Although the interview group was small, the themes were consistent."
+    },
+    {
+      "id": "s131",
+      "text": "The labels were hard to read. So we increased their contrast.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "We increased the labels' contrast because they were difficult to read."
+    },
+    {
+      "id": "s132",
+      "text": "The results were mixed. Anyway, the team retained both measures.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "Despite the mixed results, the team retained both measures."
+    },
+    {
+      "id": "s133",
+      "text": "The old units were unreliable. On the other hand, they covered more sites.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "The old units were unreliable; nevertheless, they covered more sites."
+    },
+    {
+      "id": "s134",
+      "text": "The first model fit well. And the simpler model performed similarly.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "The first model fit well, while the simpler model performed similarly."
+    },
+    {
+      "id": "s135",
+      "text": "There were few responses. So we extended the survey period.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "Because responses were limited, we extended the survey period."
+    },
+    {
+      "id": "s136",
+      "text": "The sample covered cities. Plus, it included rural households.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "The sample covered cities and also included rural households."
+    },
+    {
+      "id": "s137",
+      "text": "The sensor was stable indoors. But outdoors it drifted.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "The sensor was stable indoors, whereas it drifted outdoors."
+    },
+    {
+      "id": "s138",
+      "text": "We repeated the extraction. Then we compared the yields.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "We compared the yields after repeating the extraction."
+    },
+    {
+      "id": "s139",
+      "text": "The interviews were short. Still, participants raised this issue.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "Although the interviews were brief, participants raised this issue."
+    },
+    {
+      "id": "s140",
+      "text": "Costs rose during winter. So the team analysed seasons separately.",
+      "skill": "informal_connectors",
+      "difficulty": 2,
+      "example": "The team analysed seasons separately because costs rose during winter."
+    },
+    {
+      "id": "s141",
+      "text": "The dataset doesn't include observations from the winter months.",
+      "skill": "contractions",
+      "difficulty": 3,
+      "example": "The dataset does not include observations from the winter months."
+    },
+    {
+      "id": "s142",
+      "text": "We couldn't confirm the date on several archived forms.",
+      "skill": "contractions",
+      "difficulty": 1,
+      "example": "We were unable to confirm the date on several archived forms."
+    },
+    {
+      "id": "s143",
+      "text": "The revised checklist had a pretty big impact on inspection time.",
+      "skill": "vague_words",
+      "difficulty": 2,
+      "example": "The revised checklist substantially changed inspection time."
+    },
+    {
+      "id": "s144",
+      "text": "We noticed some differences in how the two teams stored samples.",
+      "skill": "vague_words",
+      "difficulty": 3,
+      "example": "We observed differences in how the two teams stored samples."
+    },
+    {
+      "id": "s145",
+      "text": "The researchers went through the consent forms before recruitment.",
+      "skill": "phrasal_verbs",
+      "difficulty": 1,
+      "example": "The researchers reviewed the consent forms before recruitment."
+    },
+    {
+      "id": "s146",
+      "text": "The new tool brings together records from three clinics.",
+      "skill": "phrasal_verbs",
+      "difficulty": 2,
+      "example": "The new tool integrates records from three clinics."
+    },
+    {
+      "id": "s147",
+      "text": "The findings prove that the revised timetable improves retention.",
+      "skill": "hedging",
+      "difficulty": 3,
+      "example": "The findings suggest that the revised timetable may be associated with higher retention."
+    },
+    {
+      "id": "s148",
+      "text": "The observed pattern means that the policy will work in every district.",
+      "skill": "hedging",
+      "difficulty": 1,
+      "example": "The observed pattern may indicate that the policy could be useful in similar districts."
+    },
+    {
+      "id": "s149",
+      "text": "We measured how often the pump stopped during each shift.",
+      "skill": "nominalisation",
+      "difficulty": 2,
+      "example": "We measured the frequency of pump stoppages during each shift."
+    },
+    {
+      "id": "s150",
+      "text": "The study examined whether participants followed the advice.",
+      "skill": "nominalisation",
+      "difficulty": 3,
+      "example": "The study examined participant adherence to the advice."
+    },
+    {
+      "id": "s151",
+      "text": "The new filter removes every contaminant from drinking water.",
+      "skill": "overclaiming",
+      "difficulty": 1,
+      "example": "The new filter may remove contaminants from drinking water."
+    },
+    {
+      "id": "s152",
+      "text": "Our survey proves that every resident supports the proposed route.",
+      "skill": "overclaiming",
+      "difficulty": 2,
+      "example": "Our survey suggests that residents may support the proposed route."
+    },
+    {
+      "id": "s153",
+      "text": "The trial included two sites. But the control group came from one site.",
+      "skill": "informal_connectors",
+      "difficulty": 3,
+      "example": "Although the trial included two sites, the control group came from one site."
+    },
+    {
+      "id": "s154",
+      "text": "The first batch was delayed. So we extended the collection window.",
+      "skill": "informal_connectors",
+      "difficulty": 1,
+      "example": "Because the first batch was delayed, we extended the collection window."
+    }
+  ]
+}

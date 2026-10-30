@@ -34,8 +34,15 @@ mentor/
                             project_form.py · assistant_panel.py · upload.py · references.py
   gym/                      (6b) bank.py (load/validate data/gym/*.json + NAWL csv) · drill.py (paraphrase grading) ·
                             srs.py (Leitner boxes) · quiz.py (gap-fill / collocation / phrase items) · stats.py (report)
-  pages/                    (6b) mentor.py (today's dashboard) · gym.py (Writing Gym) · progress.py (My progress)
-data/gym/                   (6b) sentences.json · upgrades.json · collocations.json · phrases.json (our own content)
+  pages/                    (6b) mentor.py (today's dashboard) · gym.py (Writing Gym) · progress.py (My progress) ·
+                            (6c) methods.py (Methods Lab)
+  ui/guide.py               (6e) Guide page: topic list, section links, example mocks, steps + notes
+  methods/                  (6c) chooser.py · power.py · analysis.py · survey.py (linter, α) · review.py (optional call) ·
+                            (6d) qual.py (segments, anonymiser, codes, κ, saturation) · planner.py
+data/methods/               (6c) designs.json · tests.json · scales.json · demo.csv · (6d) approaches.json ·
+                            interview_bank.json · planner.json (our own content)
+data/guide/                 (6e) guide.json (en + vi how-to content)
+data/gym/                   (6b) sentences.json · upgrades.json · gapfill.json · phrases.json (our own content)
 data/vocab/                 (6b) NAWL_12_with_en_definitions.csv + SOURCE.md (CC BY-SA 4.0 attribution)
 tests/                      one test module per mentor module; no network (fakes / monkeypatch)
 ```
@@ -200,7 +207,7 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
      is **CC BY-SA 4.0** → ship `NAWL_12_with_en_definitions.csv` unmodified in `data/vocab/` with `SOURCE.md`
      (attribution, licence link, download date) and an in-app credit line on the Gym page; derived files stay CC BY-SA.
      **Not usable:** Pearson Academic Collocation List ("© Pearson. All rights reserved"), Manchester Academic
-     Phrasebank (copyrighted), Coxhead AWL copies marked CC BY-NC-ND. So `upgrades.json`, `collocations.json`,
+     Phrasebank (copyrighted), Coxhead AWL copies marked CC BY-NC-ND. So `upgrades.json`, `gapfill.json`,
      `phrases.json`, `sentences.json` are written for this project (luna drafts, orchestrator + sol review for accuracy
      and natural academic English; ~250 upgrades, ~150 phrases, ~150 sentences, ~200 gap-fill items). The orchestrator
      downloads the NAWL csv at the start of 6b (the coder sandbox has no network) and records its sha256 in SOURCE.md.
@@ -214,6 +221,118 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    makes 0 LLM calls; Next gating; example reveal rule; Leitner transitions; daily-mix selection deterministic with a
    seed; stats functions on fixture attempts; AppTest for all three pages in en + vi; key-leak test on the drill path;
    screenshots 1440/390.
+6c. **Research Methods Lab — chooser + quantitative toolkit (user asked 2026-10-30; orchestrator chose the tools)** —
+   a fourth nav page **Methods Lab** (vi "Phòng phương pháp"), order Mentor · Methods Lab · Writing Gym · My progress.
+   The Mentor page's stage 4 "Methodology" shows a CTA to it. Principle: the tools *compute, check and explain*; they
+   never write the student's methods/results prose (mentor ethos) — report lines are fill-in templates marked as such.
+   **0 tokens by default.** Datasets stay in the session, are never sent to an LLM and are never persisted (only the
+   plan + result summaries are). New deps: `scipy` (distributions, tests, noncentral t/F for power — no hand-rolled
+   stats) and `openpyxl` (xlsx upload); numpy/pandas come with Streamlit. Mode switch = `st.segmented_control` as in 6b.
+   - **Method chooser** (shared with 6d): 4–5 questions (aim: describe / compare groups / relationships / predict /
+     explore experiences / understand a process or case; data you can get; time; sample access) → approach
+     (quantitative / qualitative / mixed) + 2–3 design cards (fits when · watch out · typical analysis · sample guide).
+     Rules + content in `data/methods/designs.json` (our own, en + vi notes). Choice saved to `Project.methods`.
+   - **Statistical test chooser:** outcome type (continuous / ordinal / binary / categorical / count), groups (1/2/3+),
+     paired?, predictors, normality → test + assumptions + non-parametric alternative + effect size + reporting
+     template + a "why this test" line. `data/methods/tests.json`. Covers one-sample/independent (Welch default)/
+     paired t, Mann-Whitney, Wilcoxon, one-way ANOVA / Welch ANOVA + Games-Howell or Tukey, Kruskal-Wallis + Dunn,
+     chi-square / Fisher exact, McNemar, Pearson / Spearman, simple + multiple linear regression, binary logistic
+     regression (explained in the chooser; not run until a later stage).
+   - **Sample size & power** (`mentor/methods/power.py`, scipy): two independent means (d, α, power, allocation ratio;
+     exact noncentral t), paired means, two proportions (Cohen's h), correlation (Fisher z), one-way ANOVA (f;
+     noncentral F), survey proportion (margin of error, confidence, finite-population correction, expected response
+     rate → invitations needed). Effect-size helper (small/medium/large conventions with a "prefer prior studies"
+     note). Shows inputs, result, assumptions and a methods-section template line. Validated against published
+     reference values (e.g. d = 0.5, α = .05, power = .80 → 64 per group).
+   - **Data analysis** (`mentor/methods/analysis.py`): upload CSV/XLSX (caps in `[methods]`: bytes, rows 50 000,
+     columns 100; first sheet; formula cells read as values) or use a demo dataset; column types auto-detected and
+     editable (numeric / categorical / Likert / id-ignored); missing-value report; descriptives (n, mean, SD, median,
+     IQR, min/max; counts + % for categorical); histogram / box / bar charts per the dataviz rules; Shapiro-Wilk
+     (n ≤ 5000) + Levene; runs every test in the chooser except logistic regression with statistic, df, p, effect size
+     (+ 95 % CI where standard), assumption warnings, plain-language reading (en + vi) and an APA-style fill-in line;
+     results table copyable as Markdown. p shown as "< .001" / three decimals; never "p = 0".
+   - **Survey toolkit:** Likert templates (agreement / frequency / importance / satisfaction / likelihood, 5- and
+     7-point, en + vi anchors); local item linter (double-barrelled "and/or", negations and double negatives, leading
+     wording, absolutes "always/never", > 25 words, jargon/acronyms, missing "Not applicable" when needed);
+     reverse-coding helper; Cronbach's α + item-total correlations + α-if-item-deleted (+ warning for < 3 items or
+     α > .95 redundancy); questionnaire export (Markdown / CSV).
+     Optional **Review my questions** = ONE user-triggered `complete_json` call (fixed instruction first, only the item
+     texts, compact JSON `{items:[{n, problem kind, fix "...", reason ≤ 12 words}]}`, `[methods].review_max_tokens`,
+     cached by hash; reason in UI language, fixes English) — shared with 6d's interview guide.
+   - **Mentor context:** `build_messages` adds one capped line (≤ `[methods].context_chars` = 300) with the chosen
+     approach / design / test / sample size so the mentor knows the method; nothing else from the Lab is sent.
+   AC: power results match reference values (tolerance ±1 participant); every test function checked against scipy /
+   textbook fixtures incl. edge cases (constant column, n < 3, all missing, zero cell counts → Fisher suggestion,
+   ties); upload caps + malformed files → safe errors; linter fixtures; α on a known dataset; chooser rules table-
+   tested; review call = 1 call, no project/history, size ceiling, `max_tokens`; context line capped; 0 LLM calls on
+   load; AppTest en + vi; screenshots 1440/390.
+6d. **Research Methods Lab — qualitative + mixed toolkit + methods planner** — same page, 0 tokens by default.
+   - **Approach guide:** reflexive thematic analysis (Braun & Clarke's six phases), grounded theory, interpretative
+     phenomenological analysis, case study, narrative inquiry, qualitative content analysis, ethnography — fits when ·
+     data · sample guidance (information power / saturation, not magic numbers) · steps · outputs · common mistakes.
+     `data/methods/approaches.json`, our own wording.
+   - **Interview / focus-group guide builder:** sections (opening, main, probes, closing) from a question bank by
+     purpose (our own), local linter (closed yes/no openers, leading, double-barrelled, "why" questions that sound
+     accusatory, jargon), timing estimate, export Markdown / .txt; uses 6c's optional Review call.
+   - **Transcript workspace:** paste or upload .txt/.docx (reuse `files/extract.py` caps); **anonymisation check**
+     before coding (local flags: emails, phones, URLs, ID-like numbers, capitalised-name candidates → replace with
+     placeholders like [P1], [Org]); segments by paragraph or speaker turn (`Name:` prefixes).
+   - **Coding:** codebook (name, definition, include / exclude, example quote), assign codes to segments, memos,
+     group codes into candidate themes (name, definition, codes), views: code frequency per transcript, code
+     co-occurrence table, saturation curve (new codes per transcript), quotes-per-theme export (Markdown), codebook
+     CSV export / import.
+   - **Inter-coder agreement:** import a second coder's segment × code CSV → percent agreement + Cohen's κ per code and
+     overall, with the "discuss disagreements, don't just chase κ" note.
+   - **Trustworthiness + reflexivity:** Lincoln & Guba checklist (credibility, transferability, dependability,
+     confirmability) with what to report; dated reflexive journal entries.
+   - **Mixed methods:** convergent / explanatory sequential / exploratory sequential / embedded — when, sequence
+     diagram, integration point, joint-display table template.
+   - **Methods section planner** (quant / qual / mixed): checklist of what the section must report (design,
+     participants + sampling, instruments + reliability, procedure, analysis, ethics, positionality /
+     trustworthiness for qual), each item ticked automatically when a Lab tool produced it (e.g. power analysis done);
+     links to reporting guidelines (CONSORT, STROBE, COREQ, SRQR, GRAMMS) — names + links only, no copied checklists;
+     ethics: our own consent-form template (en + vi) + data-management checklist. Export as a Markdown outline.
+   - Privacy: transcripts never go to an LLM; stage 7 persists codebook / codes / memos with the project; transcript
+     text is saved in local mode and, in hosted mode, only if the student ticks "Save transcripts to my account"
+     (default off).
+   AC: anonymiser fixtures (no false negatives on emails/phones in fixtures); segmenter; κ against a textbook example;
+   saturation + frequency stats; codebook CSV round-trip; planner auto-ticks; AppTest en + vi; screenshots 1440/390.
+6e. **Guide page — how to use the app, step by step (user, 2026-10-30)** — fifth nav page **Guide** (vi "Hướng dẫn"),
+   last in the nav; the Mentor page shows a dismissible "New here? Start with the guide" link until the student opens
+   it. 0 tokens, static content. **Organisation copied from the user's reference** (`guide-reference.png`, a
+   docs-site style guide; layout pattern only — visual style stays ours, PLAN "Design tokens"):
+   - **Left topic list** inside the page (a white card, one row per topic, active row = solid accent pill like the
+     stage sidebar); on ≤ 640 px it becomes a selectbox above the content. Selected topic kept in the URL
+     (`st.query_params["topic"]`) so a topic can be linked.
+   - **Topic header:** 28px semibold title + one muted line on what this part is for.
+   - **Section link row** under the title: one text link per section (anchors), muted, accent on hover, hairline
+     border below — like "Buttons · Select · Inputs …" in the reference.
+   - **Each section:** italic 20px heading → **Example** block (a small non-interactive mock of the real UI element
+     built from our CSS — pills, cards, a chat bubble, an underlined sentence — plus a **Try it** button that
+     `st.switch_page`s to the real page and preselects the mode/stage) → hairline → **two columns**: left a numbered
+     **Steps** panel (card with a muted line-number gutter like the reference's code block; one action per line),
+     right **Notes** (tips, common mistakes, and a cost badge: "Free — runs on your computer" / "1 AI call" /
+     "AI chat"). Columns stack on narrow screens.
+   - **Topics (en + vi, our own wording):** 1 Start here (the 10-minute path: language → model + key → project
+     details → stage → first question) · 2 Project & stages · 3 Mentor chat (good questions, context refresh,
+     Retry) · 4 Writing assistant (paragraph check, live check, accept / ignore / dictionary) · 5 Draft upload &
+     feedback · 6 Reference articles (search, structure, templates; licences; Q1 not claimed) · 7 Methods Lab (chooser,
+     power, data analysis, survey, qualitative coding, planner) · 8 Writing Gym (drill, cards, gap-fill, phrases,
+     weak words, daily mix) · 9 My progress · 10 Save AI costs (what is free, what costs a call, caching, why the
+     20 s live delay) · 11 Privacy & academic integrity (what is sent to the AI, what is stored, the mentor guides
+     but never writes the paper) · 12 Troubleshooting / FAQ (no key, rate limits, no underlines in old browsers,
+     upload limits). Plus a "Suggested routine" section in topic 1 (each work session: chat on the current stage →
+     check paragraphs → 10-minute daily mix).
+   - Content lives in `data/guide/guide.json` — `{topics:[{id, icon, title{en,vi}, lead{en,vi}, sections:[{id,
+     title{en,vi}, example (mock id), steps{en:[…],vi:[…]}, notes{en:[…],vi:[…]}, cost free|call|chat, try {page,
+     mode?, stage?}}]}]}`; mock ids map to small render functions in `mentor/ui/guide.py`. Markdown not used for
+     content (escaped HTML), so text can't inject links.
+   - **Keeping it true:** every later stage that adds or changes a feature updates its guide topic in the same stage
+     (7: saving & export; 7b: signing in, keys in hosted mode, one device at a time; 8: install/run). sol checks the
+     guide against the feature as part of the review.
+   AC: guide.json validated (unique ids, en + vi present and non-empty for every field, every `try` target is a real
+   page + mode/stage, every mock id has a renderer, cost enum); topic selection + query param; Try it switches page
+   and preselects; AppTest en + vi with no untranslated keys; screenshots 1440/390 (topic list → selectbox).
 7. **Save & export (storage backend)** — projects save/load/list, memory text alongside, Markdown export download.
    **Hosted change (user chose option B, 2026-10-30):** Community Cloud disk is wiped on restart, so storage goes behind
    `mentor/storage/backend.py` `ProjectStore` protocol with two implementations: `FileStore` (local mode: JSON + memory.md
@@ -224,6 +343,8 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    **+ Practice history (6b):** `PracticeStore` (same two backends) persists gym attempts, SRS state, weak words and
    streak per user: tables `practice_attempts(email, ts, mode, item_id, skill, score, passed, issue_kinds)` (no free
    text by default) and `practice_state(email, srs_json, weak_words_json, streak, updated_at)`.
+   **+ Methods Lab (6c/6d):** `Project.methods` (approach, design, test, power results, survey items, codebook, codes,
+   memos, themes, journal) is saved with the project; uploaded datasets never; transcripts per the 6d privacy rule.
    AC: same store contract tests run against FileStore and SqlStore (SQLite URL in tests); cross-user access test.
 7b. **Accounts, hosting & admin dashboard (user chose option B, 2026-10-30)** — the app is hosted on **Streamlit Community
    Cloud** (free) from a **private GitHub repo**; students never get the code. Only people the owner allows can use it.
@@ -262,7 +383,7 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    AC: AppTest with a mocked `st.user` for: signed-out, not allowed, suspended, expired, student, admin; second-session
    takeover; quota enforcement; hosted key box never touches disk; admin actions denied for students even when the
    admin page function is called directly; usage rows contain no message text; SQLite-backed tests; sol reviews auth.
-8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card and the Writing Gym / My progress pages in en + vi (no untranslated UI keys), sol final review.
+8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card and the Methods Lab / Writing Gym / My progress / Guide pages in en + vi (no untranslated UI keys), sol final review.
    **Packaging (user, 2026-10-30): no .exe / PyInstaller / bundling.** Ship `run.sh` (POSIX sh, executable) that: checks
    python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
    `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
@@ -277,6 +398,9 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6b: luna's 2 fix loops + content redone in 40-item batches (luna) + orchestrator merged sol's 77 content
+  replacements and set `initial_sidebar_state="auto"`; 2 targeted luna UI fixes; sol-verified. Some gap-fill items
+  became easy after correction; streak tile / empty CSV button cosmetics; DeepSeek JSON grading untested live.
 - S5c: converter + CLI built (47d566d) and reverted by user decision, 2026-10-30; Stage 6 parsing unchanged.
 - S6: after 2 luna fix loops, 2 targeted luna fixes for sol blockers (Markdown autolink injection → all remote text
   via `st.html` + `html.escape`; license chosen with its copy; `PyPdfError` fallback); sol-verified. PDF/generic-HTML
@@ -291,6 +415,9 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
   Uploader hint text is Streamlit's own (not translatable). Live JSON check mode untested against real APIs.
 - S4: orchestrator made 3 small edits after luna's loop 1 (stage-nav gap selector, h1 padding + summary label nowrap,
   markdown error list); sol-verified. Cosmetic: key-help caption has 16px top margin; "(no key)" ellipsized in dropdown.
+- Plan (user, 2026-10-30): added stage 6e Guide page (layout pattern from the user's guide-reference.png, our style).
+- Plan (user, 2026-10-30): added stages 6c/6d Research Methods Lab (quant + qual tools chosen by the orchestrator;
+  scipy + openpyxl; 0 tokens by default, one optional question-review call).
 - Plan (user, 2026-10-30): added stage 6b Writing Gym + My progress (paraphrase drill, vocab cards/quizzes/phrases/
   weak words/daily mix, report page); NAWL CC BY-SA ok, Pearson ACL + Manchester Phrasebank not usable.
 - S3b: orchestrator applied 2 small fixes after luna's 2 fix loops (BOM + whitespace-only lines kept in `.env` rewrite;

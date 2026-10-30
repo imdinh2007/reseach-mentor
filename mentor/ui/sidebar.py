@@ -39,23 +39,28 @@ def _clear_chat_client() -> None:
     st.session_state.chat_error = None
 
 
-def render_sidebar(project: Project, cfg: AppConfig) -> None:
+def _save_language() -> None:
+    st.session_state._ui_language_canonical = st.session_state.ui_language
+
+
+def render_sidebar(project: Project, cfg: AppConfig, show_stages: bool = True) -> None:
     """Render stage navigation and rerun after a selection changes."""
     with st.sidebar:
         st.markdown(
             f'<div class="mentor-brand"><span>✦</span> {t("brand.name")}</div>', unsafe_allow_html=True
         )
-        st.caption(t("sidebar.workflow"))
-        with st.container(key="stage-nav"):
-            for stage in STAGES:
-                if st.button(
-                    f":material/{stage.icon}: {stage_title(stage)}",
-                    key=f"stage-{stage.id}",
-                    type="primary" if project.current_stage_id == stage.id else "secondary",
-                    use_container_width=True,
-                ):
-                    project.current_stage_id = stage.id
-                    st.rerun()
+        if show_stages:
+            st.caption(t("sidebar.workflow"))
+            with st.container(key="stage-nav"):
+                for stage in STAGES:
+                    if st.button(
+                        f":material/{stage.icon}: {stage_title(stage)}",
+                        key=f"stage-{stage.id}",
+                        type="primary" if project.current_stage_id == stage.id else "secondary",
+                        use_container_width=True,
+                    ):
+                        project.current_stage_id = stage.id
+                        st.rerun()
 
         st.caption(t("sidebar.model"))
         st.session_state.setdefault("llm_provider", cfg.llm.provider)
@@ -122,4 +127,5 @@ def render_sidebar(project: Project, cfg: AppConfig) -> None:
             options=list(LANGUAGES),
             format_func=LANGUAGES.get,
             key="ui_language",
+            on_change=_save_language,
         )

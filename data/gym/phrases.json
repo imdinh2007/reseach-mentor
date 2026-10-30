@@ -1,0 +1,985 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "p001",
+      "section": "hedging",
+      "phrase": "may indicate X",
+      "use": "expresses a cautious interpretation",
+      "use_vi": "diễn đạt cách diễn giải thận trọng"
+    },
+    {
+      "id": "p002",
+      "section": "hedging",
+      "phrase": "appears to be associated with X",
+      "use": "signals an observed association",
+      "use_vi": "nêu mối liên hệ quan sát được"
+    },
+    {
+      "id": "p003",
+      "section": "hedging",
+      "phrase": "could reflect X",
+      "use": "offers a tentative explanation",
+      "use_vi": "đưa ra lời giải thích dè dặt"
+    },
+    {
+      "id": "p004",
+      "section": "hedging",
+      "phrase": "is consistent with X",
+      "use": "relates a result to a possible account",
+      "use_vi": "liên hệ kết quả với một cách giải thích"
+    },
+    {
+      "id": "p005",
+      "section": "hedging",
+      "phrase": "may contribute to X",
+      "use": "suggests a possible contributing role",
+      "use_vi": "gợi ý vai trò đóng góp có thể có"
+    },
+    {
+      "id": "p006",
+      "section": "hedging",
+      "phrase": "might partly explain X",
+      "use": "presents a partial explanation",
+      "use_vi": "đưa ra giải thích một phần"
+    },
+    {
+      "id": "p007",
+      "section": "hedging",
+      "phrase": "within the conditions examined",
+      "use": "limits a claim to tested conditions",
+      "use_vi": "giới hạn khẳng định ở điều kiện đã thử"
+    },
+    {
+      "id": "p008",
+      "section": "hedging",
+      "phrase": "in this sample",
+      "use": "limits interpretation to participants studied",
+      "use_vi": "giới hạn diễn giải trong mẫu nghiên cứu"
+    },
+    {
+      "id": "p009",
+      "section": "hedging",
+      "phrase": "the evidence suggests that X",
+      "use": "introduces a cautious conclusion",
+      "use_vi": "mở đầu kết luận thận trọng"
+    },
+    {
+      "id": "p010",
+      "section": "hedging",
+      "phrase": "cannot be ruled out",
+      "use": "acknowledges a remaining possibility",
+      "use_vi": "thừa nhận khả năng chưa loại trừ"
+    },
+    {
+      "id": "p011",
+      "section": "hedging",
+      "phrase": "is likely to vary by X",
+      "use": "qualifies a claim across contexts",
+      "use_vi": "giới hạn khẳng định theo bối cảnh"
+    },
+    {
+      "id": "p012",
+      "section": "hedging",
+      "phrase": "may be partly attributable to X",
+      "use": "offers a qualified attribution",
+      "use_vi": "đưa ra quy kết có điều kiện"
+    },
+    {
+      "id": "p013",
+      "section": "hedging",
+      "phrase": "provides preliminary evidence for X",
+      "use": "marks evidence as early-stage",
+      "use_vi": "đánh dấu bằng chứng ban đầu"
+    },
+    {
+      "id": "p014",
+      "section": "hedging",
+      "phrase": "does not necessarily imply X",
+      "use": "blocks an unwarranted inference",
+      "use_vi": "ngăn suy luận chưa đủ căn cứ"
+    },
+    {
+      "id": "p015",
+      "section": "hedging",
+      "phrase": "could be interpreted as X",
+      "use": "frames an interpretation cautiously",
+      "use_vi": "trình bày diễn giải thận trọng"
+    },
+    {
+      "id": "p016",
+      "section": "signposting",
+      "phrase": "This section outlines X",
+      "use": "previews the section content",
+      "use_vi": "giới thiệu nội dung phần"
+    },
+    {
+      "id": "p017",
+      "section": "signposting",
+      "phrase": "The analysis proceeds in three steps",
+      "use": "previews an analytical sequence",
+      "use_vi": "giới thiệu trình tự phân tích"
+    },
+    {
+      "id": "p018",
+      "section": "signposting",
+      "phrase": "We first describe X, then examine Y",
+      "use": "signals order between topics",
+      "use_vi": "báo hiệu thứ tự chủ đề"
+    },
+    {
+      "id": "p019",
+      "section": "signposting",
+      "phrase": "The next section considers X",
+      "use": "directs readers to the next topic",
+      "use_vi": "dẫn người đọc đến chủ đề tiếp theo"
+    },
+    {
+      "id": "p020",
+      "section": "signposting",
+      "phrase": "For clarity, we distinguish X from Y",
+      "use": "signals a useful distinction",
+      "use_vi": "báo hiệu sự phân biệt cần thiết"
+    },
+    {
+      "id": "p021",
+      "section": "signposting",
+      "phrase": "The discussion is organised around X",
+      "use": "explains the discussion structure",
+      "use_vi": "giải thích cấu trúc thảo luận"
+    },
+    {
+      "id": "p022",
+      "section": "signposting",
+      "phrase": "We begin by summarising X",
+      "use": "signals the opening move",
+      "use_vi": "báo hiệu bước mở đầu"
+    },
+    {
+      "id": "p023",
+      "section": "signposting",
+      "phrase": "Attention then turns to X",
+      "use": "marks a transition in focus",
+      "use_vi": "đánh dấu chuyển trọng tâm"
+    },
+    {
+      "id": "p024",
+      "section": "signposting",
+      "phrase": "Taken together, these sections show X",
+      "use": "connects preceding sections",
+      "use_vi": "kết nối các phần trước"
+    },
+    {
+      "id": "p025",
+      "section": "signposting",
+      "phrase": "The following subsection describes X",
+      "use": "introduces a subsection",
+      "use_vi": "giới thiệu tiểu mục"
+    },
+    {
+      "id": "p026",
+      "section": "signposting",
+      "phrase": "We next compare X across Y",
+      "use": "previews a comparison",
+      "use_vi": "giới thiệu phép so sánh"
+    },
+    {
+      "id": "p027",
+      "section": "signposting",
+      "phrase": "This section addresses X in turn",
+      "use": "signals a focused treatment",
+      "use_vi": "báo hiệu xử lý lần lượt"
+    },
+    {
+      "id": "p028",
+      "section": "signposting",
+      "phrase": "Before discussing X, we define Y",
+      "use": "previews a prerequisite definition",
+      "use_vi": "giới thiệu định nghĩa cần trước"
+    },
+    {
+      "id": "p029",
+      "section": "signposting",
+      "phrase": "The final part examines X",
+      "use": "signals the closing section topic",
+      "use_vi": "báo hiệu chủ đề phần cuối"
+    },
+    {
+      "id": "p030",
+      "section": "signposting",
+      "phrase": "To situate the analysis, we review X",
+      "use": "introduces relevant context",
+      "use_vi": "giới thiệu bối cảnh liên quan"
+    },
+    {
+      "id": "p031",
+      "section": "gap",
+      "phrase": "Few studies have examined X in Y",
+      "use": "states a setting-specific gap",
+      "use_vi": "nêu khoảng trống theo bối cảnh"
+    },
+    {
+      "id": "p032",
+      "section": "gap",
+      "phrase": "Evidence remains limited regarding X",
+      "use": "identifies an evidence gap",
+      "use_vi": "xác định khoảng trống bằng chứng"
+    },
+    {
+      "id": "p033",
+      "section": "gap",
+      "phrase": "Prior work has focused mainly on X",
+      "use": "summarises an emphasis in earlier work",
+      "use_vi": "tóm tắt trọng tâm nghiên cứu trước"
+    },
+    {
+      "id": "p034",
+      "section": "gap",
+      "phrase": "It remains unclear whether X",
+      "use": "states an unresolved question",
+      "use_vi": "nêu câu hỏi chưa được giải đáp"
+    },
+    {
+      "id": "p035",
+      "section": "gap",
+      "phrase": "Research has yet to compare X and Y",
+      "use": "identifies a missing comparison",
+      "use_vi": "nêu phép so sánh còn thiếu"
+    },
+    {
+      "id": "p036",
+      "section": "gap",
+      "phrase": "Existing measures do not capture X",
+      "use": "points to a measurement gap",
+      "use_vi": "chỉ ra khoảng trống đo lường"
+    },
+    {
+      "id": "p037",
+      "section": "gap",
+      "phrase": "Less attention has been paid to X",
+      "use": "describes an underexamined topic",
+      "use_vi": "mô tả chủ đề chưa được nghiên cứu nhiều"
+    },
+    {
+      "id": "p038",
+      "section": "gap",
+      "phrase": "The role of X is not well understood",
+      "use": "states a knowledge gap",
+      "use_vi": "nêu khoảng trống hiểu biết"
+    },
+    {
+      "id": "p039",
+      "section": "gap",
+      "phrase": "Studies have rarely considered X alongside Y",
+      "use": "identifies a missing combination",
+      "use_vi": "nêu sự kết hợp còn thiếu"
+    },
+    {
+      "id": "p040",
+      "section": "gap",
+      "phrase": "The available evidence comes largely from X",
+      "use": "qualifies the evidence base",
+      "use_vi": "giới hạn nền tảng bằng chứng"
+    },
+    {
+      "id": "p041",
+      "section": "gap",
+      "phrase": "Few data are available for X",
+      "use": "identifies a data shortage",
+      "use_vi": "nêu thiếu hụt dữ liệu"
+    },
+    {
+      "id": "p042",
+      "section": "gap",
+      "phrase": "Prior findings are mixed on X",
+      "use": "signals disagreement in prior evidence",
+      "use_vi": "nêu bằng chứng trước đây chưa thống nhất"
+    },
+    {
+      "id": "p043",
+      "section": "gap",
+      "phrase": "The process linking X to Y remains uncertain",
+      "use": "identifies an unresolved mechanism",
+      "use_vi": "nêu cơ chế chưa rõ"
+    },
+    {
+      "id": "p044",
+      "section": "gap",
+      "phrase": "This question has received limited empirical attention",
+      "use": "states limited empirical coverage",
+      "use_vi": "nêu mức độ kiểm chứng thực nghiệm hạn chế"
+    },
+    {
+      "id": "p045",
+      "section": "gap",
+      "phrase": "Comparative evidence across X is scarce",
+      "use": "states a cross-context gap",
+      "use_vi": "nêu khoảng trống so sánh giữa bối cảnh"
+    },
+    {
+      "id": "p046",
+      "section": "methods",
+      "phrase": "We recruited participants from X",
+      "use": "describes recruitment source",
+      "use_vi": "mô tả nguồn tuyển người tham gia"
+    },
+    {
+      "id": "p047",
+      "section": "methods",
+      "phrase": "Data were collected using X",
+      "use": "describes a collection instrument",
+      "use_vi": "mô tả công cụ thu thập dữ liệu"
+    },
+    {
+      "id": "p048",
+      "section": "methods",
+      "phrase": "The sample was stratified by X",
+      "use": "describes a sampling procedure",
+      "use_vi": "mô tả quy trình lấy mẫu phân tầng"
+    },
+    {
+      "id": "p049",
+      "section": "methods",
+      "phrase": "We excluded records that met X",
+      "use": "states an exclusion rule",
+      "use_vi": "nêu tiêu chí loại trừ"
+    },
+    {
+      "id": "p050",
+      "section": "methods",
+      "phrase": "Measurements were repeated at X",
+      "use": "describes repeated measurement timing",
+      "use_vi": "mô tả thời điểm đo lặp lại"
+    },
+    {
+      "id": "p051",
+      "section": "methods",
+      "phrase": "Two reviewers independently coded X",
+      "use": "describes independent coding",
+      "use_vi": "mô tả mã hóa độc lập"
+    },
+    {
+      "id": "p052",
+      "section": "methods",
+      "phrase": "We estimated X using Y",
+      "use": "describes an estimation approach",
+      "use_vi": "mô tả phương pháp ước tính"
+    },
+    {
+      "id": "p053",
+      "section": "methods",
+      "phrase": "Missing values were handled by X",
+      "use": "explains missing-data treatment",
+      "use_vi": "giải thích cách xử lý dữ liệu thiếu"
+    },
+    {
+      "id": "p054",
+      "section": "methods",
+      "phrase": "The protocol was approved by X",
+      "use": "reports oversight approval",
+      "use_vi": "báo cáo phê duyệt đạo đức"
+    },
+    {
+      "id": "p055",
+      "section": "methods",
+      "phrase": "We assessed reliability with X",
+      "use": "describes a reliability check",
+      "use_vi": "mô tả kiểm tra độ tin cậy"
+    },
+    {
+      "id": "p056",
+      "section": "methods",
+      "phrase": "To test robustness, we repeated X",
+      "use": "introduces a robustness check",
+      "use_vi": "giới thiệu kiểm tra độ vững"
+    },
+    {
+      "id": "p057",
+      "section": "methods",
+      "phrase": "The primary outcome was defined as X",
+      "use": "defines the main outcome",
+      "use_vi": "định nghĩa kết quả chính"
+    },
+    {
+      "id": "p058",
+      "section": "methods",
+      "phrase": "We adjusted the model for X",
+      "use": "describes model adjustment",
+      "use_vi": "mô tả điều chỉnh mô hình"
+    },
+    {
+      "id": "p059",
+      "section": "methods",
+      "phrase": "Interviews lasted approximately X",
+      "use": "reports interview duration",
+      "use_vi": "báo cáo thời lượng phỏng vấn"
+    },
+    {
+      "id": "p060",
+      "section": "methods",
+      "phrase": "All analyses were conducted using X",
+      "use": "reports analytical software",
+      "use_vi": "báo cáo phần mềm phân tích"
+    },
+    {
+      "id": "p061",
+      "section": "results",
+      "phrase": "The analysis identified X",
+      "use": "reports an analytical finding",
+      "use_vi": "báo cáo phát hiện phân tích"
+    },
+    {
+      "id": "p062",
+      "section": "results",
+      "phrase": "X was higher in group A than group B",
+      "use": "states a group comparison",
+      "use_vi": "nêu so sánh giữa các nhóm"
+    },
+    {
+      "id": "p063",
+      "section": "results",
+      "phrase": "We observed a decline in X",
+      "use": "reports a downward pattern",
+      "use_vi": "báo cáo xu hướng giảm"
+    },
+    {
+      "id": "p064",
+      "section": "results",
+      "phrase": "The estimate was X (95% CI …)",
+      "use": "reports an estimate with uncertainty",
+      "use_vi": "báo cáo ước lượng kèm độ bất định"
+    },
+    {
+      "id": "p065",
+      "section": "results",
+      "phrase": "Responses varied across X",
+      "use": "reports variation across groups",
+      "use_vi": "báo cáo khác biệt giữa các nhóm"
+    },
+    {
+      "id": "p066",
+      "section": "results",
+      "phrase": "No clear difference was detected in X",
+      "use": "reports an inconclusive comparison",
+      "use_vi": "báo cáo so sánh chưa rõ"
+    },
+    {
+      "id": "p067",
+      "section": "results",
+      "phrase": "The strongest association involved X",
+      "use": "identifies the largest observed association",
+      "use_vi": "xác định mối liên hệ quan sát mạnh nhất"
+    },
+    {
+      "id": "p068",
+      "section": "results",
+      "phrase": "Results were similar after adjustment for X",
+      "use": "reports adjusted consistency",
+      "use_vi": "báo cáo tính nhất quán sau điều chỉnh"
+    },
+    {
+      "id": "p069",
+      "section": "results",
+      "phrase": "Figure X shows the distribution of Y",
+      "use": "directs readers to a figure",
+      "use_vi": "dẫn người đọc đến hình"
+    },
+    {
+      "id": "p070",
+      "section": "results",
+      "phrase": "The median value increased from X to Y",
+      "use": "reports a change in medians",
+      "use_vi": "báo cáo thay đổi trung vị"
+    },
+    {
+      "id": "p071",
+      "section": "results",
+      "phrase": "Participants most often reported X",
+      "use": "reports the most frequent response",
+      "use_vi": "báo cáo câu trả lời phổ biến nhất"
+    },
+    {
+      "id": "p072",
+      "section": "results",
+      "phrase": "The model explained X of the variation",
+      "use": "reports model fit cautiously",
+      "use_vi": "báo cáo mức độ giải thích của mô hình"
+    },
+    {
+      "id": "p073",
+      "section": "results",
+      "phrase": "Few cases met the criterion for X",
+      "use": "reports a low count without overclaim",
+      "use_vi": "báo cáo số trường hợp ít"
+    },
+    {
+      "id": "p074",
+      "section": "results",
+      "phrase": "The pattern was concentrated in X",
+      "use": "reports where a pattern appeared",
+      "use_vi": "báo cáo nơi tập trung xu hướng"
+    },
+    {
+      "id": "p075",
+      "section": "results",
+      "phrase": "Table X summarises the estimates for Y",
+      "use": "points to a results table",
+      "use_vi": "dẫn đến bảng kết quả"
+    },
+    {
+      "id": "p076",
+      "section": "limitations",
+      "phrase": "Several limitations should be considered",
+      "use": "introduces study limitations",
+      "use_vi": "giới thiệu hạn chế nghiên cứu"
+    },
+    {
+      "id": "p077",
+      "section": "limitations",
+      "phrase": "The sample was drawn from X",
+      "use": "qualifies sample representativeness",
+      "use_vi": "giới hạn tính đại diện của mẫu"
+    },
+    {
+      "id": "p078",
+      "section": "limitations",
+      "phrase": "Self-reported data may be subject to X",
+      "use": "notes a possible reporting limitation",
+      "use_vi": "nêu hạn chế tự báo cáo"
+    },
+    {
+      "id": "p079",
+      "section": "limitations",
+      "phrase": "The observation period was too short to assess X",
+      "use": "notes a time-window limitation",
+      "use_vi": "nêu hạn chế thời gian quan sát"
+    },
+    {
+      "id": "p080",
+      "section": "limitations",
+      "phrase": "Some records lacked information on X",
+      "use": "notes incomplete source data",
+      "use_vi": "nêu dữ liệu nguồn chưa đầy đủ"
+    },
+    {
+      "id": "p081",
+      "section": "limitations",
+      "phrase": "The measure does not capture X",
+      "use": "notes a measurement limitation",
+      "use_vi": "nêu hạn chế đo lường"
+    },
+    {
+      "id": "p082",
+      "section": "limitations",
+      "phrase": "Results may not generalise beyond X",
+      "use": "qualifies transferability",
+      "use_vi": "giới hạn khả năng khái quát"
+    },
+    {
+      "id": "p083",
+      "section": "limitations",
+      "phrase": "Unmeasured factors could influence X",
+      "use": "acknowledges possible confounding",
+      "use_vi": "thừa nhận yếu tố gây nhiễu có thể có"
+    },
+    {
+      "id": "p084",
+      "section": "limitations",
+      "phrase": "The study was not designed to establish X",
+      "use": "states a design limitation",
+      "use_vi": "nêu giới hạn thiết kế"
+    },
+    {
+      "id": "p085",
+      "section": "limitations",
+      "phrase": "A small number of sites limits X",
+      "use": "notes limited site coverage",
+      "use_vi": "nêu phạm vi địa điểm hạn chế"
+    },
+    {
+      "id": "p086",
+      "section": "limitations",
+      "phrase": "Missing observations may have affected X",
+      "use": "notes possible missing-data effects",
+      "use_vi": "nêu ảnh hưởng có thể của dữ liệu thiếu"
+    },
+    {
+      "id": "p087",
+      "section": "limitations",
+      "phrase": "The comparison relied on available records",
+      "use": "qualifies the comparison data",
+      "use_vi": "giới hạn dữ liệu so sánh"
+    },
+    {
+      "id": "p088",
+      "section": "limitations",
+      "phrase": "We could not verify X independently",
+      "use": "notes a verification constraint",
+      "use_vi": "nêu hạn chế xác minh độc lập"
+    },
+    {
+      "id": "p089",
+      "section": "limitations",
+      "phrase": "The findings reflect conditions during X",
+      "use": "limits the temporal context",
+      "use_vi": "giới hạn bối cảnh thời gian"
+    },
+    {
+      "id": "p090",
+      "section": "limitations",
+      "phrase": "Further work is needed to assess X",
+      "use": "identifies a next research need",
+      "use_vi": "xác định nhu cầu nghiên cứu tiếp"
+    },
+    {
+      "id": "p091",
+      "section": "conclusions",
+      "phrase": "These findings provide evidence that X",
+      "use": "summarises the main evidence",
+      "use_vi": "tóm tắt bằng chứng chính"
+    },
+    {
+      "id": "p092",
+      "section": "conclusions",
+      "phrase": "The results support further evaluation of X",
+      "use": "suggests a next evaluation step",
+      "use_vi": "gợi ý bước đánh giá tiếp"
+    },
+    {
+      "id": "p093",
+      "section": "conclusions",
+      "phrase": "Overall, the analysis indicates X",
+      "use": "offers a concise synthesis",
+      "use_vi": "đưa ra tổng hợp ngắn gọn"
+    },
+    {
+      "id": "p094",
+      "section": "conclusions",
+      "phrase": "In this setting, X was associated with Y",
+      "use": "summarises a setting-bound association",
+      "use_vi": "tóm tắt mối liên hệ theo bối cảnh"
+    },
+    {
+      "id": "p095",
+      "section": "conclusions",
+      "phrase": "The study contributes evidence on X",
+      "use": "states the study contribution",
+      "use_vi": "nêu đóng góp bằng chứng"
+    },
+    {
+      "id": "p096",
+      "section": "conclusions",
+      "phrase": "Taken together, the findings suggest X",
+      "use": "synthesises findings cautiously",
+      "use_vi": "tổng hợp phát hiện thận trọng"
+    },
+    {
+      "id": "p097",
+      "section": "conclusions",
+      "phrase": "These results may inform future work on X",
+      "use": "connects results to future research",
+      "use_vi": "liên hệ kết quả với nghiên cứu tương lai"
+    },
+    {
+      "id": "p098",
+      "section": "conclusions",
+      "phrase": "The approach offers a basis for examining X",
+      "use": "states a methodological implication",
+      "use_vi": "nêu hàm ý phương pháp"
+    },
+    {
+      "id": "p099",
+      "section": "conclusions",
+      "phrase": "The evidence highlights the need to assess X",
+      "use": "states a cautious practical implication",
+      "use_vi": "nêu hàm ý thực tiễn thận trọng"
+    },
+    {
+      "id": "p100",
+      "section": "conclusions",
+      "phrase": "Further research could compare X across Y",
+      "use": "proposes a focused next comparison",
+      "use_vi": "đề xuất phép so sánh tiếp theo"
+    },
+    {
+      "id": "p101",
+      "section": "conclusions",
+      "phrase": "The findings should be interpreted within X",
+      "use": "restates an interpretation boundary",
+      "use_vi": "nhắc lại giới hạn diễn giải"
+    },
+    {
+      "id": "p102",
+      "section": "conclusions",
+      "phrase": "The analysis clarifies how X relates to Y",
+      "use": "summarises an analytical contribution",
+      "use_vi": "tóm tắt đóng góp phân tích"
+    },
+    {
+      "id": "p103",
+      "section": "conclusions",
+      "phrase": "The study extends evidence from X to Y",
+      "use": "states the scope of evidence extension",
+      "use_vi": "nêu phạm vi mở rộng bằng chứng"
+    },
+    {
+      "id": "p104",
+      "section": "conclusions",
+      "phrase": "In summary, X varied with Y in this sample",
+      "use": "summarises the observed pattern",
+      "use_vi": "tóm tắt xu hướng quan sát được"
+    },
+    {
+      "id": "p105",
+      "section": "conclusions",
+      "phrase": "These observations motivate a larger study of X",
+      "use": "suggests a next study scale",
+      "use_vi": "gợi ý quy mô nghiên cứu tiếp"
+    },
+    {
+      "section": "hedging",
+      "phrase": "The pattern may be limited to X",
+      "use": "bounds an interpretation to an observed pattern",
+      "use_vi": "giới hạn diễn giải trong một xu hướng quan sát được",
+      "id": "p106"
+    },
+    {
+      "section": "hedging",
+      "phrase": "One possible reading is that X",
+      "use": "introduces one tentative interpretation",
+      "use_vi": "đưa ra một cách diễn giải có thể có",
+      "id": "p107"
+    },
+    {
+      "section": "hedging",
+      "phrase": "This estimate should be treated with caution",
+      "use": "signals uncertainty around an estimate",
+      "use_vi": "báo hiệu cần thận trọng với một ước tính",
+      "id": "p108"
+    },
+    {
+      "section": "hedging",
+      "phrase": "X may partly account for the difference",
+      "use": "suggests a partial explanation",
+      "use_vi": "gợi ý một phần giải thích cho khác biệt",
+      "id": "p109"
+    },
+    {
+      "section": "hedging",
+      "phrase": "The available evidence points toward X",
+      "use": "states a cautious direction of evidence",
+      "use_vi": "nêu hướng gợi ý thận trọng từ bằng chứng hiện có",
+      "id": "p110"
+    },
+    {
+      "section": "signposting",
+      "phrase": "The next section turns to X",
+      "use": "announces the following section's focus",
+      "use_vi": "giới thiệu trọng tâm của phần tiếp theo",
+      "id": "p111"
+    },
+    {
+      "section": "signposting",
+      "phrase": "Before comparing the groups, we describe X",
+      "use": "previews a step before comparison",
+      "use_vi": "báo trước nội dung cần mô tả trước khi so sánh",
+      "id": "p112"
+    },
+    {
+      "section": "signposting",
+      "phrase": "The analysis proceeds in two stages",
+      "use": "summarizes the order of analysis",
+      "use_vi": "tóm tắt trình tự phân tích gồm hai bước",
+      "id": "p113"
+    },
+    {
+      "section": "signposting",
+      "phrase": "We first establish X, then examine Y",
+      "use": "outlines a sequence of analytical steps",
+      "use_vi": "nêu trình tự các bước phân tích",
+      "id": "p114"
+    },
+    {
+      "section": "signposting",
+      "phrase": "This distinction guides the discussion below",
+      "use": "links a distinction to later discussion",
+      "use_vi": "liên kết một phân biệt với phần thảo luận sau",
+      "id": "p115"
+    },
+    {
+      "section": "gap",
+      "phrase": "Few studies have tested X under Y conditions",
+      "use": "identifies an underexamined combination",
+      "use_vi": "nêu sự kết hợp điều kiện còn ít được nghiên cứu",
+      "id": "p116"
+    },
+    {
+      "section": "gap",
+      "phrase": "Evidence remains sparse for X in Y settings",
+      "use": "points to limited evidence in a setting",
+      "use_vi": "chỉ ra bằng chứng còn ít trong một bối cảnh",
+      "id": "p117"
+    },
+    {
+      "section": "gap",
+      "phrase": "Prior work has rarely compared X with Y",
+      "use": "identifies a missing comparison",
+      "use_vi": "nêu phép so sánh còn hiếm trong nghiên cứu trước",
+      "id": "p118"
+    },
+    {
+      "section": "gap",
+      "phrase": "It is unclear whether X extends to Y",
+      "use": "states an unresolved transfer question",
+      "use_vi": "nêu câu hỏi chưa rõ về khả năng áp dụng sang bối cảnh khác",
+      "id": "p119"
+    },
+    {
+      "section": "gap",
+      "phrase": "The role of X has received little attention in Y",
+      "use": "identifies a neglected factor",
+      "use_vi": "nêu yếu tố chưa được chú ý nhiều trong nghiên cứu",
+      "id": "p120"
+    },
+    {
+      "section": "methods",
+      "phrase": "We recruited participants through X",
+      "use": "describes a recruitment route",
+      "use_vi": "mô tả cách tuyển người tham gia",
+      "id": "p121"
+    },
+    {
+      "section": "methods",
+      "phrase": "Each record was checked against X",
+      "use": "describes a verification procedure",
+      "use_vi": "mô tả quy trình đối chiếu từng hồ sơ",
+      "id": "p122"
+    },
+    {
+      "section": "methods",
+      "phrase": "To limit variation, we held X constant",
+      "use": "describes a control decision",
+      "use_vi": "mô tả quyết định giữ một yếu tố không đổi",
+      "id": "p123"
+    },
+    {
+      "section": "methods",
+      "phrase": "Measurements were repeated at X intervals",
+      "use": "describes measurement timing",
+      "use_vi": "mô tả khoảng thời gian giữa các lần đo",
+      "id": "p124"
+    },
+    {
+      "section": "methods",
+      "phrase": "We coded responses using a scheme based on X",
+      "use": "describes a coding framework",
+      "use_vi": "mô tả khung dùng để mã hóa câu trả lời",
+      "id": "p125"
+    },
+    {
+      "section": "results",
+      "phrase": "The largest difference appeared in X",
+      "use": "highlights where a difference was greatest",
+      "use_vi": "nêu nơi xuất hiện khác biệt lớn nhất",
+      "id": "p126"
+    },
+    {
+      "section": "results",
+      "phrase": "Values varied across the three sites",
+      "use": "reports variation between sites",
+      "use_vi": "báo cáo sự khác biệt giữa các địa điểm",
+      "id": "p127"
+    },
+    {
+      "section": "results",
+      "phrase": "The subgroup analysis yielded a similar pattern",
+      "use": "reports a repeated subgroup pattern",
+      "use_vi": "báo cáo xu hướng tương tự trong phân tích nhóm phụ",
+      "id": "p128"
+    },
+    {
+      "section": "results",
+      "phrase": "No clear separation was observed between X and Y",
+      "use": "reports an absence of clear group separation",
+      "use_vi": "báo cáo chưa thấy sự tách biệt rõ giữa hai nhóm",
+      "id": "p129"
+    },
+    {
+      "section": "results",
+      "phrase": "Responses clustered around X",
+      "use": "describes concentration near a value",
+      "use_vi": "mô tả câu trả lời tập trung quanh một giá trị",
+      "id": "p130"
+    },
+    {
+      "section": "limitations",
+      "phrase": "The analysis did not capture changes after X",
+      "use": "states a limit on temporal coverage",
+      "use_vi": "nêu giới hạn về khoảng thời gian được phân tích",
+      "id": "p131"
+    },
+    {
+      "section": "limitations",
+      "phrase": "Interpretation is constrained by the use of X",
+      "use": "links interpretation limits to a measure",
+      "use_vi": "liên hệ giới hạn diễn giải với một phép đo",
+      "id": "p132"
+    },
+    {
+      "section": "limitations",
+      "phrase": "We could not verify X independently",
+      "use": "identifies an unverified element",
+      "use_vi": "nêu yếu tố chưa thể xác minh độc lập",
+      "id": "p133"
+    },
+    {
+      "section": "limitations",
+      "phrase": "The sample may underrepresent people who X",
+      "use": "notes a possible sampling imbalance",
+      "use_vi": "nêu khả năng mẫu chưa đại diện đủ cho một nhóm",
+      "id": "p134"
+    },
+    {
+      "section": "limitations",
+      "phrase": "These findings do not address outcomes beyond X",
+      "use": "sets a boundary on outcomes covered",
+      "use_vi": "giới hạn kết quả mà nghiên cứu đề cập",
+      "id": "p135"
+    },
+    {
+      "section": "conclusions",
+      "phrase": "Taken together, the findings suggest X",
+      "use": "summarizes findings cautiously",
+      "use_vi": "tóm tắt kết quả theo cách thận trọng",
+      "id": "p136"
+    },
+    {
+      "section": "conclusions",
+      "phrase": "The results support further examination of X",
+      "use": "recommends a focused next inquiry",
+      "use_vi": "đề xuất tiếp tục xem xét một chủ đề cụ thể",
+      "id": "p137"
+    },
+    {
+      "section": "conclusions",
+      "phrase": "These observations offer a basis for X",
+      "use": "connects observations to a next step",
+      "use_vi": "liên kết quan sát với một bước tiếp theo",
+      "id": "p138"
+    },
+    {
+      "section": "conclusions",
+      "phrase": "Further work could assess X across Y settings",
+      "use": "suggests a broader follow-up study",
+      "use_vi": "đề xuất nghiên cứu tiếp theo ở nhiều bối cảnh",
+      "id": "p139"
+    },
+    {
+      "section": "conclusions",
+      "phrase": "The present analysis clarifies how X relates to Y",
+      "use": "states a bounded contribution",
+      "use_vi": "nêu đóng góp cụ thể về mối liên hệ giữa hai yếu tố",
+      "id": "p140"
+    }
+  ]
+}

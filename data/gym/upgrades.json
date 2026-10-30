@@ -1,0 +1,1805 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "u001",
+      "informal": "get",
+      "academic": [
+        "obtain"
+      ],
+      "collocation": "obtain consent",
+      "example": "The team obtained written consent before the interviews.",
+      "vi": "thu được, có được"
+    },
+    {
+      "id": "u002",
+      "informal": "show",
+      "academic": [
+        "demonstrate"
+      ],
+      "collocation": "demonstrate an association",
+      "example": "The analysis demonstrates an association between sleep and recall.",
+      "vi": "cho thấy, chứng minh"
+    },
+    {
+      "id": "u003",
+      "informal": "look at",
+      "academic": [
+        "examine"
+      ],
+      "collocation": "examine the evidence",
+      "example": "The review examines evidence from regional studies.",
+      "vi": "nghiên cứu, xem xét"
+    },
+    {
+      "id": "u004",
+      "informal": "find out",
+      "academic": [
+        "determine"
+      ],
+      "collocation": "determine the concentration",
+      "example": "We determined the concentration using a calibrated assay.",
+      "vi": "xác định, đo lường"
+    },
+    {
+      "id": "u005",
+      "informal": "set up",
+      "academic": [
+        "establish"
+      ],
+      "collocation": "establish a monitoring system",
+      "example": "The team established a monitoring system at each site.",
+      "vi": "thiết lập, xây dựng"
+    },
+    {
+      "id": "u006",
+      "informal": "do",
+      "academic": [
+        "conduct"
+      ],
+      "collocation": "conduct an interview",
+      "example": "Researchers conducted interviews with local residents.",
+      "vi": "thực hiện, tiến hành"
+    },
+    {
+      "id": "u007",
+      "informal": "make",
+      "academic": [
+        "develop"
+      ],
+      "collocation": "develop a framework",
+      "example": "The project developed a framework for comparing services.",
+      "vi": "phát triển, xây dựng"
+    },
+    {
+      "id": "u008",
+      "informal": "use",
+      "academic": [
+        "employ"
+      ],
+      "collocation": "employ a sampling strategy",
+      "example": "The study employed a stratified sampling strategy.",
+      "vi": "sử dụng, áp dụng"
+    },
+    {
+      "id": "u009",
+      "informal": "help",
+      "academic": [
+        "facilitate"
+      ],
+      "collocation": "facilitate communication",
+      "example": "The shared record facilitated communication among clinics.",
+      "vi": "hỗ trợ; tạo thuận lợi"
+    },
+    {
+      "id": "u010",
+      "informal": "keep",
+      "academic": [
+        "retain"
+      ],
+      "collocation": "retain the original sample",
+      "example": "The analysis retained the original sample for comparison.",
+      "vi": "giữ lại"
+    },
+    {
+      "id": "u011",
+      "informal": "leave out",
+      "academic": [
+        "exclude"
+      ],
+      "collocation": "exclude incomplete records",
+      "example": "We excluded incomplete records before modelling.",
+      "vi": "loại trừ"
+    },
+    {
+      "id": "u012",
+      "informal": "go up",
+      "academic": [
+        "increase"
+      ],
+      "collocation": "increase the response rate",
+      "example": "The reminder increased the response rate in two districts.",
+      "vi": "tăng"
+    },
+    {
+      "id": "u013",
+      "informal": "go down",
+      "academic": [
+        "decline"
+      ],
+      "collocation": "decline over time",
+      "example": "Reported symptoms declined over the observation period.",
+      "vi": "giảm"
+    },
+    {
+      "id": "u014",
+      "informal": "find",
+      "academic": [
+        "identify"
+      ],
+      "collocation": "identify a common pattern",
+      "example": "The interviews identified a common pattern in referral decisions.",
+      "vi": "xác định"
+    },
+    {
+      "id": "u015",
+      "informal": "talk about",
+      "academic": [
+        "discuss"
+      ],
+      "collocation": "discuss the implications",
+      "example": "The final section discusses the implications for practice.",
+      "vi": "thảo luận"
+    },
+    {
+      "id": "u016",
+      "informal": "think about",
+      "academic": [
+        "consider"
+      ],
+      "collocation": "consider alternative explanations",
+      "example": "The analysis considers alternative explanations for the trend.",
+      "vi": "xem xét"
+    },
+    {
+      "id": "u017",
+      "informal": "point out",
+      "academic": [
+        "highlight"
+      ],
+      "collocation": "highlight a limitation",
+      "example": "The comparison highlights a limitation of the earlier measure.",
+      "vi": "nêu bật"
+    },
+    {
+      "id": "u018",
+      "informal": "put together",
+      "academic": [
+        "compile"
+      ],
+      "collocation": "compile a dataset",
+      "example": "The team compiled a dataset from municipal records.",
+      "vi": "tổng hợp"
+    },
+    {
+      "id": "u019",
+      "informal": "check",
+      "academic": [
+        "verify"
+      ],
+      "collocation": "verify the measurements",
+      "example": "A second researcher verified the measurements.",
+      "vi": "xác minh"
+    },
+    {
+      "id": "u020",
+      "informal": "fix",
+      "academic": [
+        "address"
+      ],
+      "collocation": "address missing values",
+      "example": "The procedure addressed missing values before estimation.",
+      "vi": "xử lý"
+    },
+    {
+      "id": "u021",
+      "informal": "deal with",
+      "academic": [
+        "manage"
+      ],
+      "collocation": "manage the workload",
+      "example": "The revised rota helped staff manage the workload.",
+      "vi": "quản lý"
+    },
+    {
+      "id": "u022",
+      "informal": "come from",
+      "academic": [
+        "derive from"
+      ],
+      "collocation": "derive estimates from records",
+      "example": "We derived estimates from the archived records.",
+      "vi": "bắt nguồn từ"
+    },
+    {
+      "id": "u023",
+      "informal": "carry out",
+      "academic": [
+        "perform"
+      ],
+      "collocation": "perform a sensitivity analysis",
+      "example": "We performed a sensitivity analysis with wider thresholds.",
+      "vi": "thực hiện"
+    },
+    {
+      "id": "u024",
+      "informal": "give",
+      "academic": [
+        "provide"
+      ],
+      "collocation": "provide an estimate",
+      "example": "The model provides an estimate of annual demand.",
+      "vi": "cung cấp"
+    },
+    {
+      "id": "u025",
+      "informal": "get better",
+      "academic": [
+        "improve"
+      ],
+      "collocation": "improve measurement accuracy",
+      "example": "The calibration procedure improved measurement accuracy.",
+      "vi": "cải thiện"
+    },
+    {
+      "id": "u026",
+      "informal": "get worse",
+      "academic": [
+        "deteriorate"
+      ],
+      "collocation": "deteriorate under heat",
+      "example": "The polymer deteriorated under prolonged heat exposure.",
+      "vi": "xấu đi"
+    },
+    {
+      "id": "u027",
+      "informal": "a lot of",
+      "academic": [
+        "substantial"
+      ],
+      "collocation": "substantial variation",
+      "example": "The sample showed substantial variation in travel time.",
+      "vi": "đáng kể"
+    },
+    {
+      "id": "u028",
+      "informal": "big",
+      "academic": [
+        "considerable"
+      ],
+      "collocation": "considerable uncertainty",
+      "example": "Considerable uncertainty remained around the cost estimate.",
+      "vi": "đáng kể"
+    },
+    {
+      "id": "u029",
+      "informal": "small",
+      "academic": [
+        "modest"
+      ],
+      "collocation": "a modest increase",
+      "example": "The second phase produced a modest increase in uptake.",
+      "vi": "nhỏ; khiêm tốn"
+    },
+    {
+      "id": "u030",
+      "informal": "good",
+      "academic": [
+        "effective"
+      ],
+      "collocation": "an effective intervention",
+      "example": "The effective intervention reduced missed appointments in the pilot.",
+      "vi": "hiệu quả"
+    },
+    {
+      "id": "u031",
+      "informal": "bad",
+      "academic": [
+        "adverse"
+      ],
+      "collocation": "adverse effects",
+      "example": "No adverse effects were reported during follow-up.",
+      "vi": "bất lợi"
+    },
+    {
+      "id": "u032",
+      "informal": "important",
+      "academic": [
+        "key"
+      ],
+      "collocation": "a key determinant",
+      "example": "Access to transport was a key determinant of attendance.",
+      "vi": "quan trọng"
+    },
+    {
+      "id": "u033",
+      "informal": "clear",
+      "academic": [
+        "evident"
+      ],
+      "collocation": "an evident pattern",
+      "example": "An evident pattern emerged across the three age groups.",
+      "vi": "rõ ràng"
+    },
+    {
+      "id": "u034",
+      "informal": "different",
+      "academic": [
+        "distinct"
+      ],
+      "collocation": "distinct response patterns",
+      "example": "The groups showed distinct response patterns after training.",
+      "vi": "khác biệt"
+    },
+    {
+      "id": "u035",
+      "informal": "similar enough to compare",
+      "academic": [
+        "comparable"
+      ],
+      "collocation": "comparable outcomes",
+      "example": "Both sites reported comparable outcomes at six months.",
+      "vi": "tương đồng, có thể so sánh"
+    },
+    {
+      "id": "u036",
+      "informal": "about",
+      "academic": [
+        "approximately"
+      ],
+      "collocation": "approximately 40 participants",
+      "example": "Approximately 40 participants completed both visits.",
+      "vi": "xấp xỉ"
+    },
+    {
+      "id": "u037",
+      "informal": "enough",
+      "academic": [
+        "sufficient"
+      ],
+      "collocation": "sufficient evidence",
+      "example": "The review found sufficient evidence to support further evaluation.",
+      "vi": "đủ"
+    },
+    {
+      "id": "u038",
+      "informal": "a way to",
+      "academic": [
+        "an approach to"
+      ],
+      "collocation": "an approach to screening",
+      "example": "The team tested an approach to screening archived images.",
+      "vi": "cách tiếp cận"
+    },
+    {
+      "id": "u039",
+      "informal": "find a link",
+      "academic": [
+        "identify an association"
+      ],
+      "collocation": "identify an association",
+      "example": "The survey identified an association between shift length and fatigue.",
+      "vi": "xác định mối liên hệ"
+    },
+    {
+      "id": "u040",
+      "informal": "start",
+      "academic": [
+        "initiate"
+      ],
+      "collocation": "initiate data collection",
+      "example": "The team initiated data collection after ethics approval.",
+      "vi": "bắt đầu"
+    },
+    {
+      "id": "u041",
+      "informal": "end",
+      "academic": [
+        "conclude"
+      ],
+      "collocation": "conclude the observation period",
+      "example": "We concluded the observation period in late autumn.",
+      "vi": "kết thúc"
+    },
+    {
+      "id": "u042",
+      "informal": "show up",
+      "academic": [
+        "occur"
+      ],
+      "collocation": "occur at higher temperatures",
+      "example": "Surface cracks occurred at higher temperatures.",
+      "vi": "xảy ra"
+    },
+    {
+      "id": "u043",
+      "informal": "come up with",
+      "academic": [
+        "formulate"
+      ],
+      "collocation": "formulate a research question",
+      "example": "The group formulated a research question before selecting measures.",
+      "vi": "xây dựng"
+    },
+    {
+      "id": "u044",
+      "informal": "write down",
+      "academic": [
+        "record"
+      ],
+      "collocation": "record participant responses",
+      "example": "Interviewers recorded participant responses after each task.",
+      "vi": "ghi lại"
+    },
+    {
+      "id": "u045",
+      "informal": "look into",
+      "academic": [
+        "investigate"
+      ],
+      "collocation": "investigate regional variation",
+      "example": "The study investigated regional variation in service use.",
+      "vi": "điều tra"
+    },
+    {
+      "id": "u046",
+      "informal": "go through",
+      "academic": [
+        "review"
+      ],
+      "collocation": "review each application",
+      "example": "Two reviewers reviewed each application independently, with disagreements resolved by discussion.",
+      "vi": "xem xét"
+    },
+    {
+      "id": "u047",
+      "informal": "bring together",
+      "academic": [
+        "integrate"
+      ],
+      "collocation": "integrate multiple data sources",
+      "example": "The analysis integrated multiple data sources at the district level.",
+      "vi": "tích hợp"
+    },
+    {
+      "id": "u048",
+      "informal": "cut down",
+      "academic": [
+        "reduce"
+      ],
+      "collocation": "reduce processing time",
+      "example": "The revised workflow reduced image-processing time.",
+      "vi": "giảm"
+    },
+    {
+      "id": "u049",
+      "informal": "make sure",
+      "academic": [
+        "ensure"
+      ],
+      "collocation": "ensure consistent coding",
+      "example": "A shared guide helped ensure consistent coding across reviewers.",
+      "vi": "đảm bảo"
+    },
+    {
+      "id": "u050",
+      "informal": "work out",
+      "academic": [
+        "estimate"
+      ],
+      "collocation": "estimate the rate",
+      "example": "We estimated the rate using monthly service records.",
+      "vi": "ước tính"
+    },
+    {
+      "id": "u051",
+      "informal": "get a permit",
+      "academic": [
+        "secure"
+      ],
+      "collocation": "secure a permit",
+      "example": "Before installing the sensors, the engineers secured a permit from the river authority.",
+      "vi": "đạt được, xin được"
+    },
+    {
+      "id": "u052",
+      "informal": "find out why",
+      "academic": [
+        "ascertain"
+      ],
+      "collocation": "ascertain the cause",
+      "example": "Thermal imaging helped technicians ascertain the cause of the intermittent fault.",
+      "vi": "xác định, làm rõ"
+    },
+    {
+      "id": "u053",
+      "informal": "look over",
+      "academic": [
+        "inspect"
+      ],
+      "collocation": "inspect the specimens",
+      "example": "A botanist inspected each specimen for signs of fungal damage.",
+      "vi": "kiểm tra, thanh tra"
+    },
+    {
+      "id": "u054",
+      "informal": "put in place",
+      "academic": [
+        "implement"
+      ],
+      "collocation": "implement a referral protocol",
+      "example": "Clinics implemented a referral protocol after the waiting list expanded.",
+      "vi": "thực hiện, triển khai"
+    },
+    {
+      "id": "u055",
+      "informal": "bring about",
+      "academic": [
+        "induce"
+      ],
+      "collocation": "induce a response",
+      "example": "The acoustic cue induced a brief orienting response in most participants.",
+      "vi": "gây ra, tạo nên"
+    },
+    {
+      "id": "u056",
+      "informal": "come across",
+      "academic": [
+        "encounter"
+      ],
+      "collocation": "encounter an obstacle",
+      "example": "Fieldworkers encountered an obstacle when seasonal flooding cut off the northern villages.",
+      "vi": "gặp phải"
+    },
+    {
+      "id": "u057",
+      "informal": "put off",
+      "academic": [
+        "postpone"
+      ],
+      "collocation": "postpone the assessment",
+      "example": "Heavy snowfall forced the school district to postpone the assessment until March.",
+      "vi": "hoãn lại"
+    },
+    {
+      "id": "u058",
+      "informal": "carry on",
+      "academic": [
+        "continue"
+      ],
+      "collocation": "continue data collection",
+      "example": "Data collection continued through the summer despite the staff transition.",
+      "vi": "tiếp tục"
+    },
+    {
+      "id": "u059",
+      "informal": "produce a result",
+      "academic": [
+        "yield"
+      ],
+      "collocation": "yield a lower estimate",
+      "example": "Applying the stricter threshold yielded a lower estimate of household exposure.",
+      "vi": "tạo ra, cho kết quả"
+    },
+    {
+      "id": "u060",
+      "informal": "make up",
+      "academic": [
+        "constitute"
+      ],
+      "collocation": "constitute the majority",
+      "example": "Women constituted the majority of respondents in the coastal survey.",
+      "vi": "cấu thành, chiếm"
+    },
+    {
+      "id": "u061",
+      "informal": "get rid of",
+      "academic": [
+        "eliminate"
+      ],
+      "collocation": "eliminate redundant variables",
+      "example": "The selection procedure eliminated redundant variables before model fitting.",
+      "vi": "loại bỏ"
+    },
+    {
+      "id": "u062",
+      "informal": "put back",
+      "academic": [
+        "restore"
+      ],
+      "collocation": "restore the original setting",
+      "example": "After each trial, the operator restored the original setting on the pressure valve.",
+      "vi": "khôi phục"
+    },
+    {
+      "id": "u063",
+      "informal": "go with",
+      "academic": [
+        "select"
+      ],
+      "collocation": "select a comparison group",
+      "example": "The evaluators selected a comparison group from schools with similar enrolment patterns.",
+      "vi": "lựa chọn"
+    },
+    {
+      "id": "u064",
+      "informal": "come up against",
+      "academic": [
+        "confront"
+      ],
+      "collocation": "confront a constraint",
+      "example": "Small island councils confront a constraint in maintaining year-round bus services.",
+      "vi": "đối mặt, đương đầu"
+    },
+    {
+      "id": "u065",
+      "informal": "get around",
+      "academic": [
+        "circumvent"
+      ],
+      "collocation": "circumvent the access restriction",
+      "example": "The archive team used a local mirror to circumvent the access restriction during the outage.",
+      "vi": "vượt qua, tránh"
+    },
+    {
+      "id": "u066",
+      "informal": "put across",
+      "academic": [
+        "convey"
+      ],
+      "collocation": "convey uncertainty",
+      "example": "The revised chart conveys uncertainty without obscuring the seasonal pattern.",
+      "vi": "truyền đạt, thể hiện"
+    },
+    {
+      "id": "u067",
+      "informal": "go over",
+      "academic": [
+        "summarize"
+      ],
+      "collocation": "summarize the findings",
+      "example": "At the public meeting, the epidemiologist summarized the findings in plain language.",
+      "vi": "tóm tắt"
+    },
+    {
+      "id": "u068",
+      "informal": "bring up",
+      "academic": [
+        "raise"
+      ],
+      "collocation": "raise a concern",
+      "example": "Several apprentices raised a concern about the unguarded cutting station.",
+      "vi": "nêu ra"
+    },
+    {
+      "id": "u069",
+      "informal": "come down to",
+      "academic": [
+        "depend"
+      ],
+      "collocation": "depend on local conditions",
+      "example": "Whether the wetland retains water may depend on local soil permeability.",
+      "vi": "phụ thuộc vào"
+    },
+    {
+      "id": "u070",
+      "informal": "get through",
+      "academic": [
+        "complete"
+      ],
+      "collocation": "complete the questionnaire",
+      "example": "Most older adults completed the questionnaire with assistance from a trained interviewer.",
+      "vi": "hoàn thành"
+    },
+    {
+      "id": "u071",
+      "informal": "take part",
+      "academic": [
+        "participate"
+      ],
+      "collocation": "participate in the trial",
+      "example": "Residents could participate in the trial after attending an information session.",
+      "vi": "tham gia"
+    },
+    {
+      "id": "u072",
+      "informal": "ask for",
+      "academic": [
+        "request"
+      ],
+      "collocation": "request an extension",
+      "example": "The contractor requested an extension after two weeks of equipment delays.",
+      "vi": "yêu cầu, đề nghị"
+    },
+    {
+      "id": "u073",
+      "informal": "bring in",
+      "academic": [
+        "introduce"
+      ],
+      "collocation": "introduce a revised curriculum",
+      "example": "The ministry introduced a revised curriculum for vocational colleges in 2024.",
+      "vi": "đưa vào, giới thiệu"
+    },
+    {
+      "id": "u074",
+      "informal": "put out",
+      "academic": [
+        "disseminate"
+      ],
+      "collocation": "disseminate safety guidance",
+      "example": "Local agencies disseminated safety guidance through community radio and text alerts.",
+      "vi": "phổ biến, truyền bá"
+    },
+    {
+      "id": "u075",
+      "informal": "get across",
+      "academic": [
+        "communicate"
+      ],
+      "collocation": "communicate the procedure",
+      "example": "A diagram communicated the procedure more clearly than the original paragraph.",
+      "vi": "truyền đạt"
+    },
+    {
+      "id": "u076",
+      "informal": "look for",
+      "academic": [
+        "seek"
+      ],
+      "collocation": "seek an explanation",
+      "example": "The linguists sought an explanation for the shift in vowel length across age groups.",
+      "vi": "tìm kiếm"
+    },
+    {
+      "id": "u077",
+      "informal": "put forward",
+      "academic": [
+        "propose"
+      ],
+      "collocation": "propose a mechanism",
+      "example": "The authors proposed a mechanism linking canopy loss to warmer stream temperatures.",
+      "vi": "đề xuất"
+    },
+    {
+      "id": "u078",
+      "informal": "come up with an answer",
+      "academic": [
+        "devise"
+      ],
+      "collocation": "devise a coding scheme",
+      "example": "The research team devised a coding scheme for ambiguous handwritten responses.",
+      "vi": "nghĩ ra, thiết kế"
+    },
+    {
+      "id": "u079",
+      "informal": "figure out",
+      "academic": [
+        "resolve"
+      ],
+      "collocation": "resolve the discrepancy",
+      "example": "A comparison with the raw logs resolved the discrepancy in reported energy use.",
+      "vi": "giải quyết, làm rõ"
+    },
+    {
+      "id": "u080",
+      "informal": "sort out",
+      "academic": [
+        "reconcile"
+      ],
+      "collocation": "reconcile conflicting accounts",
+      "example": "Oral histories were reconciled with shipping records to reconstruct the port closure.",
+      "vi": "đối chiếu, dung hòa"
+    },
+    {
+      "id": "u081",
+      "informal": "make up for",
+      "academic": [
+        "compensate"
+      ],
+      "collocation": "compensate for missing observations",
+      "example": "Inverse weighting compensated for missing observations in the household panel.",
+      "vi": "bù đắp"
+    },
+    {
+      "id": "u082",
+      "informal": "cut down on",
+      "academic": [
+        "curtail"
+      ],
+      "collocation": "curtail unnecessary testing",
+      "example": "The new triage guidance may curtail unnecessary testing in low-risk cases.",
+      "vi": "cắt giảm, hạn chế"
+    },
+    {
+      "id": "u083",
+      "informal": "keep up",
+      "academic": [
+        "maintain"
+      ],
+      "collocation": "maintain a constant flow",
+      "example": "The pump maintained a constant flow during all three filtration runs.",
+      "vi": "duy trì"
+    },
+    {
+      "id": "u084",
+      "informal": "leave behind",
+      "academic": [
+        "abandon"
+      ],
+      "collocation": "abandon the initial assumption",
+      "example": "The panel abandoned its initial assumption after reviewing the updated census figures.",
+      "vi": "từ bỏ"
+    },
+    {
+      "id": "u085",
+      "informal": "hold on to",
+      "academic": [
+        "preserve"
+      ],
+      "collocation": "preserve cultural knowledge",
+      "example": "The island archive preserves cultural knowledge about drought-resistant crops.",
+      "vi": "bảo tồn, gìn giữ"
+    },
+    {
+      "id": "u086",
+      "informal": "put up with",
+      "academic": [
+        "tolerate"
+      ],
+      "collocation": "tolerate brief interruptions",
+      "example": "The wireless link tolerated brief interruptions without losing the stored measurements.",
+      "vi": "chịu đựng, chấp nhận"
+    },
+    {
+      "id": "u087",
+      "informal": "use up",
+      "academic": [
+        "consume"
+      ],
+      "collocation": "consume less energy",
+      "example": "The revised server configuration consumed less energy during overnight processing.",
+      "vi": "tiêu thụ, sử dụng"
+    },
+    {
+      "id": "u088",
+      "informal": "give back",
+      "academic": [
+        "return"
+      ],
+      "collocation": "return the borrowed equipment",
+      "example": "All participating laboratories returned the borrowed equipment within ten days.",
+      "vi": "trả lại"
+    },
+    {
+      "id": "u089",
+      "informal": "pay back",
+      "academic": [
+        "reimburse"
+      ],
+      "collocation": "reimburse travel expenses",
+      "example": "The fellowship reimbursed travel expenses for students attending the rural placement.",
+      "vi": "hoàn trả, bồi hoàn"
+    },
+    {
+      "id": "u090",
+      "informal": "pay someone for work",
+      "academic": [
+        "remunerate"
+      ],
+      "collocation": "remunerate peer advisers",
+      "example": "The programme remunerated peer advisers for their monthly consultation hours.",
+      "vi": "trả công, thù lao"
+    },
+    {
+      "id": "u091",
+      "informal": "give out",
+      "academic": [
+        "distribute"
+      ],
+      "collocation": "distribute seed packets",
+      "example": "Extension officers distributed seed packets before the start of the rainy season.",
+      "vi": "phân phát"
+    },
+    {
+      "id": "u092",
+      "informal": "send in",
+      "academic": [
+        "submit"
+      ],
+      "collocation": "submit a revised design",
+      "example": "Each engineering team submitted a revised design after the load test failed.",
+      "vi": "nộp, trình"
+    },
+    {
+      "id": "u093",
+      "informal": "put down",
+      "academic": [
+        "document"
+      ],
+      "collocation": "document maintenance decisions",
+      "example": "Technicians documented maintenance decisions in a shared incident register.",
+      "vi": "ghi chép, lập hồ sơ"
+    },
+    {
+      "id": "u094",
+      "informal": "write up",
+      "academic": [
+        "compile"
+      ],
+      "collocation": "compile a case report",
+      "example": "The clinicians compiled a case report after obtaining permission from the family.",
+      "vi": "biên soạn, tổng hợp"
+    },
+    {
+      "id": "u095",
+      "informal": "go into",
+      "academic": [
+        "address"
+      ],
+      "collocation": "address implementation barriers",
+      "example": "The policy brief addresses implementation barriers in remote health centres.",
+      "vi": "đề cập, giải quyết"
+    },
+    {
+      "id": "u096",
+      "informal": "make it bigger",
+      "academic": [
+        "expand"
+      ],
+      "collocation": "expand the survey area",
+      "example": "The ecologists expanded the survey area to include two upstream tributaries.",
+      "vi": "mở rộng"
+    },
+    {
+      "id": "u097",
+      "informal": "make smaller",
+      "academic": [
+        "diminish"
+      ],
+      "collocation": "diminish measurement error",
+      "example": "Repeated calibration diminished measurement error in the low-temperature range.",
+      "vi": "làm giảm, thu nhỏ"
+    },
+    {
+      "id": "u098",
+      "informal": "make something happen",
+      "academic": [
+        "trigger"
+      ],
+      "collocation": "trigger a chain reaction",
+      "example": "A sudden voltage spike triggered a chain reaction in the prototype battery.",
+      "vi": "kích hoạt, gây ra"
+    },
+    {
+      "id": "u099",
+      "informal": "make people do",
+      "academic": [
+        "prompt"
+      ],
+      "collocation": "prompt a change in behaviour",
+      "example": "The reminder prompted a change in medication-taking behaviour among some participants.",
+      "vi": "thúc đẩy, khiến"
+    },
+    {
+      "id": "u100",
+      "informal": "make people believe",
+      "academic": [
+        "persuade"
+      ],
+      "collocation": "persuade residents to evacuate",
+      "example": "Emergency staff persuaded residents to evacuate before the levee inspection began.",
+      "vi": "thuyết phục"
+    },
+    {
+      "id": "u101",
+      "informal": "make a rule",
+      "academic": [
+        "enact"
+      ],
+      "collocation": "enact a licensing requirement",
+      "example": "The council enacted a licensing requirement for commercial groundwater wells.",
+      "vi": "ban hành"
+    },
+    {
+      "id": "u102",
+      "informal": "say officially",
+      "academic": [
+        "declare"
+      ],
+      "collocation": "declare a public health emergency",
+      "example": "The governor declared a public health emergency after the water tests confirmed contamination.",
+      "vi": "tuyên bố"
+    },
+    {
+      "id": "u103",
+      "informal": "say that something is true",
+      "academic": [
+        "assert"
+      ],
+      "collocation": "assert a causal link",
+      "example": "The report asserts a causal link, although its observational design cannot establish one.",
+      "vi": "khẳng định"
+    },
+    {
+      "id": "u104",
+      "informal": "say no",
+      "academic": [
+        "reject"
+      ],
+      "collocation": "reject the null hypothesis",
+      "example": "The analysis rejected the null hypothesis at the prespecified significance level.",
+      "vi": "bác bỏ, từ chối"
+    },
+    {
+      "id": "u105",
+      "informal": "say yes to",
+      "academic": [
+        "approve"
+      ],
+      "collocation": "approve the revised protocol",
+      "example": "The institutional board approved the revised protocol in early September.",
+      "vi": "chấp thuận, phê duyệt"
+    },
+    {
+      "id": "u106",
+      "informal": "say sorry for",
+      "academic": [
+        "apologize"
+      ],
+      "collocation": "apologize for the delay",
+      "example": "The supplier apologized for the delay and provided a new delivery schedule.",
+      "vi": "xin lỗi"
+    },
+    {
+      "id": "u107",
+      "informal": "say something again",
+      "academic": [
+        "reiterate"
+      ],
+      "collocation": "reiterate the eligibility criteria",
+      "example": "The coordinator reiterated the eligibility criteria before enrolment opened.",
+      "vi": "nhắc lại, tái khẳng định"
+    },
+    {
+      "id": "u108",
+      "informal": "say what happened",
+      "academic": [
+        "narrate"
+      ],
+      "collocation": "narrate the evacuation",
+      "example": "Survivors narrated the evacuation sequence during follow-up interviews.",
+      "vi": "thuật lại, kể lại"
+    },
+    {
+      "id": "u109",
+      "informal": "say how much",
+      "academic": [
+        "quantify"
+      ],
+      "collocation": "quantify carbon emissions",
+      "example": "The inventory quantified carbon emissions from municipal buildings and vehicle fleets.",
+      "vi": "định lượng"
+    },
+    {
+      "id": "u110",
+      "informal": "say what something means",
+      "academic": [
+        "interpret"
+      ],
+      "collocation": "interpret the coefficient",
+      "example": "Readers should interpret the coefficient cautiously because the confidence interval is wide.",
+      "vi": "diễn giải"
+    },
+    {
+      "id": "u111",
+      "informal": "say what might happen",
+      "academic": [
+        "predict"
+      ],
+      "collocation": "predict future demand",
+      "example": "The demand model predicted future use under three population-growth scenarios.",
+      "vi": "dự đoán"
+    },
+    {
+      "id": "u112",
+      "informal": "show that something is real",
+      "academic": [
+        "confirm"
+      ],
+      "collocation": "confirm the diagnosis",
+      "example": "A second blood test confirmed the diagnosis in 18 of the 22 suspected cases.",
+      "vi": "xác nhận"
+    },
+    {
+      "id": "u113",
+      "informal": "show that something is wrong",
+      "academic": [
+        "contradict"
+      ],
+      "collocation": "contradict the earlier account",
+      "example": "Newly digitized letters contradict the earlier account of when the station closed.",
+      "vi": "mâu thuẫn, bác bỏ"
+    },
+    {
+      "id": "u114",
+      "informal": "show how two things differ",
+      "academic": [
+        "contrast"
+      ],
+      "collocation": "contrast rural and urban access",
+      "example": "The authors contrasted rural and urban access to specialist appointments.",
+      "vi": "đối chiếu, làm nổi bật khác biệt"
+    },
+    {
+      "id": "u115",
+      "informal": "be similar to",
+      "academic": [
+        "resemble"
+      ],
+      "collocation": "resemble the reference profile",
+      "example": "The mineral trace resembled the reference profile collected from the eastern ridge.",
+      "vi": "tương tự, giống"
+    },
+    {
+      "id": "u116",
+      "informal": "perform better than",
+      "academic": [
+        "outperform"
+      ],
+      "collocation": "outperform the baseline model",
+      "example": "The compact classifier outperformed the baseline model on the held-out images.",
+      "vi": "đạt kết quả tốt hơn"
+    },
+    {
+      "id": "u117",
+      "informal": "make worse",
+      "academic": [
+        "exacerbate"
+      ],
+      "collocation": "exacerbate existing inequalities",
+      "example": "Long travel times may exacerbate existing inequalities in access to prenatal care.",
+      "vi": "làm trầm trọng thêm"
+    },
+    {
+      "id": "u118",
+      "informal": "make something less bad",
+      "academic": [
+        "alleviate"
+      ],
+      "collocation": "alleviate financial strain",
+      "example": "A temporary fare subsidy alleviated financial strain for low-income commuters.",
+      "vi": "làm dịu, giảm nhẹ"
+    },
+    {
+      "id": "u119",
+      "informal": "make a problem less serious",
+      "academic": [
+        "mitigate"
+      ],
+      "collocation": "mitigate flood risk",
+      "example": "Restoring the upper marsh could mitigate flood risk in the neighbouring settlement.",
+      "vi": "giảm nhẹ, hạn chế"
+    },
+    {
+      "id": "u120",
+      "informal": "make it stronger",
+      "academic": [
+        "reinforce"
+      ],
+      "collocation": "reinforce the support structure",
+      "example": "Steel cross-braces reinforced the support structure beneath the pedestrian bridge.",
+      "vi": "gia cố, củng cố"
+    },
+    {
+      "id": "u121",
+      "informal": "make something last longer",
+      "academic": [
+        "prolong"
+      ],
+      "collocation": "prolong battery life",
+      "example": "Lower screen brightness prolonged battery life during the field mapping exercise.",
+      "vi": "kéo dài"
+    },
+    {
+      "id": "u122",
+      "informal": "make something shorter",
+      "academic": [
+        "shorten"
+      ],
+      "collocation": "shorten the recovery period",
+      "example": "Early mobilisation shortened the recovery period for patients after uncomplicated surgery.",
+      "vi": "rút ngắn"
+    },
+    {
+      "id": "u123",
+      "informal": "make something happen sooner",
+      "academic": [
+        "accelerate"
+      ],
+      "collocation": "accelerate species recovery",
+      "example": "The planting programme may accelerate species recovery on degraded slopes.",
+      "vi": "đẩy nhanh"
+    },
+    {
+      "id": "u124",
+      "informal": "make it slower",
+      "academic": [
+        "decelerate"
+      ],
+      "collocation": "decelerate the cooling rate",
+      "example": "The insulating layer decelerated the cooling rate of the ceramic samples.",
+      "vi": "làm chậm lại"
+    },
+    {
+      "id": "u125",
+      "informal": "make it easier",
+      "academic": [
+        "simplify"
+      ],
+      "collocation": "simplify the application process",
+      "example": "A single online form simplified the application process for small community grants.",
+      "vi": "đơn giản hóa"
+    },
+    {
+      "id": "u126",
+      "informal": "make it harder",
+      "academic": [
+        "complicate"
+      ],
+      "collocation": "complicate clinical interpretation",
+      "example": "Coexisting infections can complicate clinical interpretation of the antibody results.",
+      "vi": "làm phức tạp"
+    },
+    {
+      "id": "u127",
+      "informal": "make it possible",
+      "academic": [
+        "enable"
+      ],
+      "collocation": "enable remote participation",
+      "example": "The captioning system enabled remote participation by deaf and hard-of-hearing students.",
+      "vi": "cho phép, tạo điều kiện"
+    },
+    {
+      "id": "u128",
+      "informal": "make it impossible",
+      "academic": [
+        "preclude"
+      ],
+      "collocation": "preclude direct comparison",
+      "example": "Changes in the instrument preclude direct comparison with measurements from 2012.",
+      "vi": "ngăn cản, loại trừ khả năng"
+    },
+    {
+      "id": "u129",
+      "informal": "make someone do something",
+      "academic": [
+        "compel"
+      ],
+      "collocation": "compel firms to disclose fees",
+      "example": "The proposed ordinance would compel firms to disclose all service fees before enrolment.",
+      "vi": "buộc, cưỡng chế"
+    },
+    {
+      "id": "u130",
+      "informal": "make it clear",
+      "academic": [
+        "clarify"
+      ],
+      "collocation": "clarify the reporting requirements",
+      "example": "The guidance note clarifies the reporting requirements for subcontractors.",
+      "vi": "làm rõ"
+    },
+    {
+      "id": "u131",
+      "informal": "make sure something is correct",
+      "academic": [
+        "validate"
+      ],
+      "collocation": "validate the scoring instrument",
+      "example": "A separate cohort validated the scoring instrument in two outpatient departments.",
+      "vi": "thẩm định, xác nhận giá trị"
+    },
+    {
+      "id": "u132",
+      "informal": "provide evidence for a claim",
+      "academic": [
+        "substantiate"
+      ],
+      "collocation": "substantiate the allegation",
+      "example": "The audit found insufficient documentation to substantiate the allegation of duplicate billing.",
+      "vi": "chứng minh, củng cố"
+    },
+    {
+      "id": "u133",
+      "informal": "become liable for costs",
+      "academic": [
+        "incur"
+      ],
+      "collocation": "incur additional costs",
+      "example": "Replacing the damaged turbine incurred additional costs for the cooperative.",
+      "vi": "chịu, phát sinh"
+    },
+    {
+      "id": "u134",
+      "informal": "make something happen over time",
+      "academic": [
+        "foster"
+      ],
+      "collocation": "foster collaboration across departments",
+      "example": "The shared workshop fostered collaboration across departments that rarely exchanged data.",
+      "vi": "thúc đẩy, nuôi dưỡng"
+    },
+    {
+      "id": "u135",
+      "informal": "make people interested",
+      "academic": [
+        "engage"
+      ],
+      "collocation": "engage young readers",
+      "example": "The museum's audio trail engaged young readers with local migration histories.",
+      "vi": "thu hút, khuyến khích tham gia"
+    },
+    {
+      "id": "u136",
+      "informal": "make something fit",
+      "academic": [
+        "adapt"
+      ],
+      "collocation": "adapt the intervention for adolescents",
+      "example": "Counsellors adapted the intervention for adolescents in residential care.",
+      "vi": "điều chỉnh, thích nghi"
+    },
+    {
+      "id": "u137",
+      "informal": "make a system work with another",
+      "academic": [
+        "align"
+      ],
+      "collocation": "align the indicators with policy goals",
+      "example": "The agency aligned its performance indicators with the revised climate goals.",
+      "vi": "điều chỉnh cho phù hợp"
+    },
+    {
+      "id": "u138",
+      "informal": "make things work together",
+      "academic": [
+        "coordinate"
+      ],
+      "collocation": "coordinate emergency responses",
+      "example": "Regional dispatch centres coordinated emergency responses during the windstorm.",
+      "vi": "điều phối, phối hợp"
+    },
+    {
+      "id": "u139",
+      "informal": "make events happen at the same time",
+      "academic": [
+        "synchronize"
+      ],
+      "collocation": "synchronize the sensor clocks",
+      "example": "Researchers synchronized the sensor clocks before comparing the two river stations.",
+      "vi": "đồng bộ hóa"
+    },
+    {
+      "id": "u140",
+      "informal": "make one thing happen after another",
+      "academic": [
+        "sequence"
+      ],
+      "collocation": "sequence the learning activities",
+      "example": "Teachers sequenced the learning activities from basic classification to open-ended inquiry.",
+      "vi": "sắp xếp theo trình tự"
+    },
+    {
+      "id": "u141",
+      "informal": "huge",
+      "academic": [
+        "immense"
+      ],
+      "collocation": "immense pressure on wetlands",
+      "example": "Rapid housing growth placed immense pressure on wetlands near the estuary.",
+      "vi": "to lớn, khổng lồ"
+    },
+    {
+      "id": "u142",
+      "informal": "really useful",
+      "academic": [
+        "valuable"
+      ],
+      "collocation": "valuable guidance for clinicians",
+      "example": "The checklist offers valuable guidance for clinicians assessing suspected stroke.",
+      "vi": "có giá trị, hữu ích"
+    },
+    {
+      "id": "u143",
+      "informal": "pretty common",
+      "academic": [
+        "prevalent"
+      ],
+      "collocation": "prevalent among first-year students",
+      "example": "Sleep disruption was prevalent among first-year students during the examination period.",
+      "vi": "phổ biến, thịnh hành"
+    },
+    {
+      "id": "u144",
+      "informal": "kind of similar",
+      "academic": [
+        "analogous"
+      ],
+      "collocation": "an analogous process",
+      "example": "An analogous process occurs when coastal dunes trap airborne sediment.",
+      "vi": "tương tự, tương đồng"
+    },
+    {
+      "id": "u145",
+      "informal": "a whole lot of",
+      "academic": [
+        "numerous"
+      ],
+      "collocation": "numerous local initiatives",
+      "example": "Numerous local initiatives emerged after the regional food network was established.",
+      "vi": "nhiều, đông đảo"
+    },
+    {
+      "id": "u146",
+      "informal": "a little bit",
+      "academic": [
+        "slightly"
+      ],
+      "collocation": "slightly elevated levels",
+      "example": "Water samples showed slightly elevated nitrate levels downstream of the farms.",
+      "vi": "hơi, một chút"
+    },
+    {
+      "id": "u147",
+      "informal": "super fast",
+      "academic": [
+        "rapid"
+      ],
+      "collocation": "rapid population growth",
+      "example": "Rapid population growth has increased demand for affordable rental housing.",
+      "vi": "nhanh chóng"
+    },
+    {
+      "id": "u148",
+      "informal": "really slow",
+      "academic": [
+        "gradual"
+      ],
+      "collocation": "a gradual decline",
+      "example": "A gradual decline in soil moisture was observed over the dry season.",
+      "vi": "từ từ, dần dần"
+    },
+    {
+      "id": "u149",
+      "informal": "not very often",
+      "academic": [
+        "infrequently"
+      ],
+      "collocation": "infrequently reported symptoms",
+      "example": "Infrequently reported symptoms were reviewed separately during the safety analysis.",
+      "vi": "không thường xuyên"
+    },
+    {
+      "id": "u150",
+      "informal": "all the time",
+      "academic": [
+        "consistently"
+      ],
+      "collocation": "consistently high readings",
+      "example": "The southern gauge recorded consistently high readings throughout the storm.",
+      "vi": "liên tục, nhất quán"
+    },
+    {
+      "id": "u151",
+      "informal": "a lot higher",
+      "academic": [
+        "markedly higher"
+      ],
+      "collocation": "markedly higher retention",
+      "example": "Markedly higher retention was recorded at centres that offered evening classes.",
+      "vi": "cao hơn rõ rệt"
+    },
+    {
+      "id": "u152",
+      "informal": "a lot lower",
+      "academic": [
+        "substantially lower"
+      ],
+      "collocation": "substantially lower emissions",
+      "example": "Substantially lower emissions followed the switch from diesel to electric buses.",
+      "vi": "thấp hơn đáng kể"
+    },
+    {
+      "id": "u153",
+      "informal": "for sure",
+      "academic": [
+        "certainly"
+      ],
+      "collocation": "certainly warrants further study",
+      "example": "The unusual migration route certainly warrants further study with satellite tracking.",
+      "vi": "chắc chắn"
+    },
+    {
+      "id": "u154",
+      "informal": "maybe",
+      "academic": [
+        "possibly"
+      ],
+      "collocation": "possibly attributable to rainfall",
+      "example": "The short-lived increase was possibly attributable to rainfall during the sampling week.",
+      "vi": "có thể, có lẽ"
+    },
+    {
+      "id": "u155",
+      "informal": "basically the same",
+      "academic": [
+        "equivalent"
+      ],
+      "collocation": "equivalent in function",
+      "example": "The two low-cost filters were equivalent in function under laboratory conditions.",
+      "vi": "tương đương"
+    },
+    {
+      "id": "u156",
+      "informal": "totally different",
+      "academic": [
+        "disparate"
+      ],
+      "collocation": "disparate policy approaches",
+      "example": "The review compared disparate policy approaches to regulating short-term rentals.",
+      "vi": "khác biệt, không đồng nhất"
+    },
+    {
+      "id": "u157",
+      "informal": "harmful",
+      "academic": [
+        "detrimental"
+      ],
+      "collocation": "detrimental effects on memory",
+      "example": "Extended screen exposure may have detrimental effects on memory consolidation.",
+      "vi": "có hại, bất lợi"
+    },
+    {
+      "id": "u158",
+      "informal": "having a good effect",
+      "academic": [
+        "beneficial"
+      ],
+      "collocation": "beneficial effects on wellbeing",
+      "example": "Regular contact with green space had beneficial effects on reported wellbeing.",
+      "vi": "có lợi"
+    },
+    {
+      "id": "u159",
+      "informal": "positive or advantageous",
+      "academic": [
+        "favourable"
+      ],
+      "collocation": "favourable working conditions",
+      "example": "The revised contract established more favourable working conditions for seasonal staff.",
+      "vi": "thuận lợi, có lợi"
+    },
+    {
+      "id": "u160",
+      "informal": "hard to do",
+      "academic": [
+        "challenging"
+      ],
+      "collocation": "a challenging task",
+      "example": "Distinguishing the two dialects remains a challenging task for automated speech systems.",
+      "vi": "khó khăn, đầy thử thách"
+    },
+    {
+      "id": "u161",
+      "informal": "easy to use",
+      "academic": [
+        "user-friendly"
+      ],
+      "collocation": "a user-friendly interface",
+      "example": "Participants completed the booking through a user-friendly interface on a mobile phone.",
+      "vi": "dễ sử dụng"
+    },
+    {
+      "id": "u162",
+      "informal": "not clear",
+      "academic": [
+        "ambiguous"
+      ],
+      "collocation": "an ambiguous instruction",
+      "example": "An ambiguous instruction led some pupils to classify the diagram as a map.",
+      "vi": "mơ hồ, không rõ ràng"
+    },
+    {
+      "id": "u163",
+      "informal": "easy to see",
+      "academic": [
+        "apparent"
+      ],
+      "collocation": "an apparent difference",
+      "example": "An apparent difference in crop height disappeared after adjustment for soil type.",
+      "vi": "rõ ràng, hiển nhiên"
+    },
+    {
+      "id": "u164",
+      "informal": "not enough",
+      "academic": [
+        "inadequate"
+      ],
+      "collocation": "inadequate ventilation",
+      "example": "Inadequate ventilation was reported in several rooms at the older facility.",
+      "vi": "không đầy đủ, thiếu"
+    },
+    {
+      "id": "u165",
+      "informal": "more than enough",
+      "academic": [
+        "ample"
+      ],
+      "collocation": "ample evidence of adaptation",
+      "example": "The fossil record provides ample evidence of adaptation to cooler conditions.",
+      "vi": "dồi dào, đầy đủ"
+    },
+    {
+      "id": "u166",
+      "informal": "a really big amount",
+      "academic": [
+        "considerable"
+      ],
+      "collocation": "considerable expenditure",
+      "example": "Considerable expenditure was required to replace the damaged drainage network.",
+      "vi": "đáng kể, lớn"
+    },
+    {
+      "id": "u167",
+      "informal": "a small amount",
+      "academic": [
+        "minimal"
+      ],
+      "collocation": "minimal disruption to classes",
+      "example": "The repairs caused minimal disruption to classes because work took place at weekends.",
+      "vi": "tối thiểu, rất ít"
+    },
+    {
+      "id": "u168",
+      "informal": "a big chance",
+      "academic": [
+        "a high likelihood"
+      ],
+      "collocation": "a high likelihood of recurrence",
+      "example": "The clinical team estimated a high likelihood of recurrence in the absence of treatment.",
+      "vi": "khả năng cao"
+    },
+    {
+      "id": "u169",
+      "informal": "a good chance",
+      "academic": [
+        "a high probability"
+      ],
+      "collocation": "a high probability of detection",
+      "example": "The method achieved a high probability of detection, above 0.9, for the larger particles.",
+      "vi": "xác suất cao"
+    },
+    {
+      "id": "u170",
+      "informal": "a bad situation",
+      "academic": [
+        "adversity"
+      ],
+      "collocation": "prolonged economic adversity",
+      "example": "Prolonged economic adversity was associated with lower school attendance in the district.",
+      "vi": "hoàn cảnh khó khăn, nghịch cảnh"
+    },
+    {
+      "id": "u171",
+      "informal": "a problem",
+      "academic": [
+        "issue"
+      ],
+      "collocation": "an unresolved issue",
+      "example": "An unresolved issue concerns how informal carers should be represented in the registry.",
+      "vi": "vấn đề"
+    },
+    {
+      "id": "u172",
+      "informal": "a thing",
+      "academic": [
+        "factor"
+      ],
+      "collocation": "a contributing factor",
+      "example": "Road gradient was a contributing factor in the elevated fuel use observed on this route.",
+      "vi": "yếu tố, nhân tố"
+    },
+    {
+      "id": "u173",
+      "informal": "stuff",
+      "academic": [
+        "material"
+      ],
+      "collocation": "organic material in the sediment",
+      "example": "Organic material in the sediment was analysed for carbon and nitrogen content.",
+      "vi": "vật chất, nguyên liệu"
+    },
+    {
+      "id": "u174",
+      "informal": "the way something works",
+      "academic": [
+        "mechanism"
+      ],
+      "collocation": "a plausible mechanism",
+      "example": "A plausible mechanism involves reduced heat transfer across the coated surface.",
+      "vi": "cơ chế"
+    },
+    {
+      "id": "u175",
+      "informal": "an idea",
+      "academic": [
+        "notion"
+      ],
+      "collocation": "the notion of procedural fairness",
+      "example": "The interviews examined the notion of procedural fairness in benefit assessments.",
+      "vi": "khái niệm, quan niệm"
+    },
+    {
+      "id": "u176",
+      "informal": "people in general",
+      "academic": [
+        "population"
+      ],
+      "collocation": "the target population",
+      "example": "The target population included adults who had moved to the city within the previous year.",
+      "vi": "dân số, nhóm dân cư"
+    },
+    {
+      "id": "u177",
+      "informal": "kids",
+      "academic": [
+        "children"
+      ],
+      "collocation": "children with hearing loss",
+      "example": "Children with hearing loss were offered classroom microphones in the pilot programme.",
+      "vi": "trẻ em"
+    },
+    {
+      "id": "u178",
+      "informal": "money",
+      "academic": [
+        "funding"
+      ],
+      "collocation": "public funding for libraries",
+      "example": "Public funding for libraries declined in four of the six municipalities examined.",
+      "vi": "kinh phí, nguồn tài trợ"
+    },
+    {
+      "id": "u179",
+      "informal": "a part of a larger whole",
+      "academic": [
+        "component"
+      ],
+      "collocation": "a critical component of the protocol",
+      "example": "Secure storage is a critical component of the protocol for handling genetic data.",
+      "vi": "thành phần, bộ phận"
+    },
+    {
+      "id": "u180",
+      "informal": "the end result",
+      "academic": [
+        "outcome"
+      ],
+      "collocation": "a measurable outcome",
+      "example": "Course completion was selected as a measurable outcome for the adult literacy programme.",
+      "vi": "kết quả"
+    }
+  ]
+}

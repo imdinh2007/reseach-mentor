@@ -38,6 +38,17 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.assistant.live_cache_entries == 300
     assert cfg.assistant.live_max_marks == 40
     assert cfg.upload.max_bytes == 10_000_000
+    assert cfg.gym.grade_max_tokens == 400
+    assert cfg.gym.daily_mix_size == 10
+
+
+@pytest.mark.parametrize(
+    "setting", ["pass_score=0", "pass_score=101", "cache_entries=0", "near_copy_ratio=1.1",
+                "topic_field_chars=0", "unknown_setting=1"]
+)
+def test_gym_config_rejects_invalid_values(tmp_path: Path, setting: str) -> None:
+    with pytest.raises(ConfigError):
+        load_config(write_config(tmp_path, f"[gym]\n{setting}"))
 
 
 def test_scholar_defaults_and_custom_values(tmp_path: Path) -> None:

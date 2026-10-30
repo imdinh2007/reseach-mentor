@@ -122,6 +122,22 @@ class UploadConfig:
 
 
 @dataclass(frozen=True)
+class GymConfig:
+    pass_score: int = 80
+    grade_max_tokens: int = 400
+    topic_max_tokens: int = 1200
+    topic_sentences: int = 10
+    max_paraphrase_chars: int = 600
+    near_copy_ratio: float = 0.9
+    max_issues: int = 5
+    example_after_tries: int = 3
+    cache_entries: int = 50
+    daily_mix_size: int = 10
+    new_cards_per_day: int = 10
+    topic_field_chars: int = 200
+
+
+@dataclass(frozen=True)
 class AppConfig:
     llm: LLMConfig
     anthropic: AnthropicConfig
@@ -131,6 +147,7 @@ class AppConfig:
     scholar: ScholarConfig
     assistant: AssistantConfig
     upload: UploadConfig
+    gym: GymConfig
     root: Path
 
 
@@ -143,6 +160,7 @@ _DEFAULTS = {
     "scholar": ScholarConfig,
     "assistant": AssistantConfig,
     "upload": UploadConfig,
+    "gym": GymConfig,
 }
 _KEYS = {
     "llm": {
@@ -186,6 +204,9 @@ _KEYS = {
         "live_max_marks",
     },
     "upload": {"max_bytes", "max_pdf_pages", "max_docx_unzipped_bytes", "feedback_part_chars"},
+    "gym": {"pass_score", "grade_max_tokens", "topic_max_tokens", "topic_sentences", "max_paraphrase_chars",
+            "near_copy_ratio", "max_issues", "example_after_tries", "cache_entries", "daily_mix_size",
+            "new_cards_per_day", "topic_field_chars"},
 }
 
 
@@ -291,10 +312,13 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                         config_path, "[anthropic].effort must be low, medium, high, xhigh, or max"
                     )
                 parsed[key] = value
-            elif key == "temperature":
+            elif key in {"temperature", "near_copy_ratio"}:
                 if isinstance(value, bool) or not isinstance(value, (int, float)):
                     raise _config_error(config_path, f"[{section}].temperature must be a number")
-                if not 0 <= value <= 2:
+                maximum = 1 if key == "near_copy_ratio" else 2
+                if not 0 <= value <= maximum:
+                    if key == "near_copy_ratio":
+                        raise _config_error(config_path, "[gym].near_copy_ratio must be between 0 and 1")
                     raise _config_error(config_path, f"[{section}].temperature must be between 0 and 2")
                 parsed[key] = float(value)
             else:
@@ -313,6 +337,8 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                     minimum = 500
                 if section == "anthropic" and key == "max_output_tokens":
                     minimum = 16000
+                if section == "gym" and key == "pass_score" and value > 100:
+                    raise _config_error(config_path, "[gym].pass_score must be between 1 and 100")
                 if section == "scholar" and key == "max_results":
                     minimum = 1
                     if value > 50:
@@ -355,6 +381,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         scholar=configs["scholar"],
         assistant=configs["assistant"],
         upload=configs["upload"],
+        gym=configs["gym"],
         root=config_path.parent,
     )
 

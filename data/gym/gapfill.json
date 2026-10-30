@@ -1,0 +1,2245 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "g001",
+      "sentence": "At each clinic visit, the team ___ saliva samples from participants using sterile tubes.",
+      "options": [
+        "obtained",
+        "got",
+        "grabbed",
+        "picked up"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Obtained” suits formal sample collection; “got” is conversational and less precise in a methods section.",
+      "why_vi": "“Obtained” phù hợp với cách diễn đạt trang trọng về việc thu mẫu; “got” mang tính khẩu ngữ và kém chính xác trong phần phương pháp."
+    },
+    {
+      "id": "g002",
+      "sentence": "In this small cross-sectional survey, the pattern linking higher caffeine intake to shorter reported sleep duration ___.",
+      "options": [
+        "proves causation",
+        "suggests an association",
+        "guarantees an effect",
+        "establishes a cause"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Suggests an association” fits a small cross-sectional survey; “proves causation” claims a direction this design cannot establish.",
+      "why_vi": "“Suggests an association” phù hợp với khảo sát cắt ngang quy mô nhỏ; “proves causation” khẳng định quan hệ nhân quả mà thiết kế này không thể xác lập."
+    },
+    {
+      "id": "g003",
+      "sentence": "At the coastal field station, the team ___ research on how mangrove seedlings tolerate saltwater intrusion.",
+      "options": [
+        "made",
+        "conducted",
+        "did",
+        "produced"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Conducted” pairs with research; “made research” is a word-for-word translation and sounds unidiomatic.",
+      "why_vi": "“Conducted” đi với research; “made research” là cách dịch từng chữ và không tự nhiên."
+    },
+    {
+      "id": "g004",
+      "sentence": "The interview protocol was piloted with six nurses; ___, several questions were revised before recruitment began.",
+      "options": [
+        "consequently",
+        "nevertheless",
+        "similarly",
+        "for instance"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Consequently” links the pilot to revisions made afterward; “nevertheless” would signal contrast rather than this result.",
+      "why_vi": "“Consequently” nối việc thử nghiệm với các chỉnh sửa sau đó; “nevertheless” báo hiệu tương phản thay vì kết quả này."
+    },
+    {
+      "id": "g005",
+      "sentence": "During the audit, the reviewer ___ each consent form for missing signatures.",
+      "options": [
+        "examined",
+        "looked at",
+        "checked out",
+        "had a look at"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Examined” is appropriate for a systematic review; “had a look at” sounds casual rather than methodical.",
+      "why_vi": "“Examined” phù hợp với việc rà soát có hệ thống; “had a look at” nghe thân mật, không thể hiện tính bài bản."
+    },
+    {
+      "id": "g006",
+      "sentence": "Because only 18 patients were observed at one clinic, these preliminary results ___ that the dosing schedule is feasible.",
+      "options": [
+        "prove",
+        "guarantee",
+        "confirm",
+        "suggest"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“Suggest” suits a small preliminary sample; “confirm” implies stronger, more conclusive evidence than these observations provide.",
+      "why_vi": "“Suggest” phù hợp với mẫu nhỏ và kết quả sơ bộ; “confirm” hàm ý bằng chứng chắc chắn hơn những quan sát này."
+    },
+    {
+      "id": "g007",
+      "sentence": "Using archived satellite records, the analysts ___ research into changes in wetland cover between 1995 and 2020.",
+      "options": [
+        "carried out",
+        "carried",
+        "made",
+        "did"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Carried out research” is the standard phrase; “carried research” lacks the particle needed in this expression.",
+      "why_vi": "“Carried out research” là cụm chuẩn; “carried research” thiếu tiểu từ cần có trong cách diễn đạt này."
+    },
+    {
+      "id": "g008",
+      "sentence": "The northern catchments received above-average rainfall; ___, the southern sites remained unusually dry.",
+      "options": [
+        "therefore",
+        "in contrast",
+        "furthermore",
+        "for example"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“In contrast” marks the opposing rainfall patterns; “therefore” incorrectly presents dryness as a result of northern rainfall.",
+      "why_vi": "“In contrast” đánh dấu hai kiểu lượng mưa trái ngược; “therefore” lại sai khi xem tình trạng khô hạn là kết quả của mưa ở phía bắc."
+    },
+    {
+      "id": "g009",
+      "sentence": "To explain the unexpected delay, the case study ___ how local procurement rules affected equipment delivery.",
+      "options": [
+        "looked into",
+        "investigated",
+        "checked out",
+        "dug into"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Investigated” is the formal choice for systematic inquiry; “dug into” is an informal phrasal verb.",
+      "why_vi": "“Investigated” là lựa chọn trang trọng cho việc tìm hiểu có hệ thống; “dug into” là cụm động từ thân mật."
+    },
+    {
+      "id": "g010",
+      "sentence": "Despite the consistent effect in this randomized trial, improvement in other clinics remains only a possibility: the intervention ___ improve adherence there.",
+      "options": [
+        "might",
+        "must",
+        "should",
+        "will"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Might expresses possibility; a replicated trial does not guarantee results in other clinics.",
+      "why_vi": "Might diễn đạt khả năng; kết quả thử nghiệm được lặp lại không bảo đảm hiệu quả ở các phòng khám khác."
+    },
+    {
+      "id": "g011",
+      "sentence": "Because the interview sample was small, the authors ___ a tentative conclusion about the nurses’ workload.",
+      "options": [
+        "made",
+        "drew",
+        "took",
+        "did"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Drew a conclusion” is the conventional pairing; “took a conclusion” is not used for interpreting evidence.",
+      "why_vi": "“Drew a conclusion” là kết hợp quen dùng; “took a conclusion” không dùng để diễn giải bằng chứng."
+    },
+    {
+      "id": "g012",
+      "sentence": "The archive contains letters from 12 participants; ___, three were written during the first evacuation.",
+      "options": [
+        "nevertheless",
+        "therefore",
+        "for instance",
+        "namely"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "For instance introduces illustrative letters; namely would identify the complete set rather than a subset.",
+      "why_vi": "For instance giới thiệu một số bức thư làm ví dụ; namely dùng để nêu cụ thể toàn bộ tập hợp."
+    },
+    {
+      "id": "g013",
+      "sentence": "After the software update, the median processing time ___. Its recorded value was 3.8 seconds, compared with 3.2 in the first run.",
+      "options": [
+        "went up",
+        "increased",
+        "got higher",
+        "went higher"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Increased” reports the measured change neutrally; “got higher” is conversational and less suited to a results statement.",
+      "why_vi": "“Increased” mô tả trung tính mức thay đổi đã đo; “got higher” mang tính khẩu ngữ và kém phù hợp với câu trình bày kết quả."
+    },
+    {
+      "id": "g014",
+      "sentence": "The microscopy images reveal a previously unreported arrangement of vesicles, which ___ represent a distinct transport pattern.",
+      "options": [
+        "will",
+        "must",
+        "may",
+        "does"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“May” marks the interpretation as tentative; “must” overstates what images alone can establish about the pattern.",
+      "why_vi": "“May” cho thấy đây là cách diễn giải còn dè dặt; “must” khẳng định quá mức điều mà riêng ảnh hiển vi có thể chứng minh."
+    },
+    {
+      "id": "g015",
+      "sentence": "The unexpected difference in migration timing ___ a question about the reliability of the older tracking tags.",
+      "options": [
+        "made",
+        "put",
+        "took",
+        "raised"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "“Raised a question” means prompted an inquiry; “made a question” is not the idiomatic academic pairing.",
+      "why_vi": "“Raised a question” nghĩa là gợi ra vấn đề cần tìm hiểu; “made a question” không phải kết hợp tự nhiên."
+    },
+    {
+      "id": "g016",
+      "sentence": "The two clinics adopted different triage protocols, ___ their patient populations were similar in age and diagnosis.",
+      "options": [
+        "because",
+        "if",
+        "although",
+        "unless"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Although” concedes the population similarity; “because” would wrongly present that similarity as the reason for different protocols.",
+      "why_vi": "“Although” nhượng bộ rằng dân số bệnh nhân tương tự; “because” sẽ gán sai sự tương đồng ấy là lý do khiến quy trình khác nhau."
+    },
+    {
+      "id": "g017",
+      "sentence": "Before fitting the model, the analyst ___ duplicate entries from the household survey.",
+      "options": [
+        "eliminated",
+        "got rid of",
+        "ditched",
+        "threw out"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Eliminated” is suitable for a data-cleaning procedure; “ditched” is too casual for reporting analysis.",
+      "why_vi": "“Eliminated” phù hợp khi mô tả quy trình làm sạch dữ liệu; “ditched” quá thân mật trong phần phân tích."
+    },
+    {
+      "id": "g018",
+      "sentence": "In the adjusted observational analysis, baseline housing instability ___ missed appointments during the two-year follow-up.",
+      "options": [
+        "was associated with",
+        "was caused by",
+        "was prevented by",
+        "was identical to"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Was associated with reports a relationship without asserting causation, prevention, or identity.",
+      "why_vi": "Was associated with nêu mối liên hệ mà không khẳng định quan hệ nhân quả, sự ngăn ngừa hay sự đồng nhất."
+    },
+    {
+      "id": "g019",
+      "sentence": "In the discussion, the authors note that missing land records ___ a challenge for reconstructing neighborhood boundaries.",
+      "options": [
+        "give",
+        "pose",
+        "raise",
+        "put"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Pose a challenge” is the established phrase; “put a challenge” does not fit this meaning.",
+      "why_vi": "“Pose a challenge” là cụm cố định; “put a challenge” không phù hợp với nghĩa này."
+    },
+    {
+      "id": "g020",
+      "sentence": "The revised scale showed high test–retest reliability; ___, its items covered only two of the five proposed domains.",
+      "options": [
+        "nevertheless",
+        "therefore",
+        "similarly",
+        "consequently"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Nevertheless” signals a limitation that holds despite the reliability result; “therefore” would falsely make narrow coverage its consequence.",
+      "why_vi": "“Nevertheless” báo hiệu hạn chế vẫn tồn tại dù độ tin cậy cao; “therefore” sẽ gán sai phạm vi hẹp là hệ quả của kết quả ấy."
+    },
+    {
+      "id": "g021",
+      "sentence": "Most respondents ___ minor discomfort while wearing the wrist monitor overnight.",
+      "options": [
+        "tolerated",
+        "put up with",
+        "lived with",
+        "stuck with"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Tolerated” describes enduring discomfort in a formal report; “put up with” is conversational.",
+      "why_vi": "“Tolerated” diễn tả việc chịu đựng cảm giác khó chịu trong văn phong trang trọng; “put up with” mang tính khẩu ngữ."
+    },
+    {
+      "id": "g022",
+      "sentence": "In the laboratory, exposure to the solvent ___ membrane permeability in the cultured cells, although the pathway remains unknown.",
+      "options": [
+        "effected",
+        "affected",
+        "caused",
+        "proved"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Affected” means altered permeability; “effected” means brought something about, a different claim not supported here.",
+      "why_vi": "“Affected” nghĩa là làm thay đổi tính thấm; “effected” nghĩa là tạo ra một kết quả, một khẳng định khác chưa được chứng minh ở đây."
+    },
+    {
+      "id": "g023",
+      "sentence": "In the trial’s monitoring plan, a community advisory board ___ an important role in reviewing recruitment materials.",
+      "options": [
+        "plays",
+        "makes",
+        "does",
+        "gives"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Plays a role” is the natural pairing; “makes a role” is a common but unsuitable verb choice.",
+      "why_vi": "“Plays a role” là kết hợp tự nhiên; “makes a role” là lựa chọn động từ thường gặp nhưng không phù hợp."
+    },
+    {
+      "id": "g024",
+      "sentence": "The laboratory used a colorimetric assay; ___, the field team relied on direct observation to identify the same behavior.",
+      "options": [
+        "moreover",
+        "in contrast",
+        "for example",
+        "as a result"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“In contrast” distinguishes the laboratory and field methods; “moreover” would imply the second method supplements the first.",
+      "why_vi": "“In contrast” phân biệt phương pháp trong phòng thí nghiệm với phương pháp thực địa; “moreover” hàm ý phương pháp sau bổ sung cho phương pháp trước."
+    },
+    {
+      "id": "g025",
+      "sentence": "The collection yielded ___ archived soil cores for the regional comparison.",
+      "options": [
+        "a lot of",
+        "lots of",
+        "loads of",
+        "a substantial number of"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“A substantial number of” is formal and clear for countable cores; “loads of” is an informal quantity expression.",
+      "why_vi": "“A substantial number of” trang trọng và rõ nghĩa với mẫu đếm được; “loads of” là cách nói số lượng thân mật."
+    },
+    {
+      "id": "g026",
+      "sentence": "The mean mass was ___ 2.4 milligrams; its unrounded value was 2.37 milligrams.",
+      "options": [
+        "exactly",
+        "strictly",
+        "identically",
+        "approximately"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Approximately marks rounding from 2.37 to 2.4; exactly would misstate the unrounded value.",
+      "why_vi": "Approximately cho biết 2,37 đã được làm tròn thành 2,4; exactly sẽ mô tả sai giá trị chưa làm tròn."
+    },
+    {
+      "id": "g027",
+      "sentence": "By sampling small island communities, this survey helps ___ a gap in evidence on access to dialysis.",
+      "options": [
+        "build",
+        "make",
+        "complete",
+        "fill"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "“Fill a gap” is the usual research phrase; “make a gap” would mean create one instead.",
+      "why_vi": "“Fill a gap” là cụm thường dùng trong nghiên cứu; “make a gap” lại có nghĩa tạo ra khoảng trống."
+    },
+    {
+      "id": "g028",
+      "sentence": "The interviews were conducted in Khmer, ___ the consent forms were available in both Khmer and Vietnamese.",
+      "options": [
+        "whereas",
+        "because",
+        "unless",
+        "if"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Whereas contrasts the languages used; the sentence states neither a cause nor a condition.",
+      "why_vi": "Whereas đối chiếu ngôn ngữ được sử dụng; câu không nêu nguyên nhân hay điều kiện."
+    },
+    {
+      "id": "g029",
+      "sentence": "The archival review required a ___ investment of staff time across three municipal offices.",
+      "options": [
+        "huge",
+        "big",
+        "humongous",
+        "considerable"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Considerable” conveys a large amount in academic prose; “big” is understandable but too conversational here.",
+      "why_vi": "“Considerable” diễn đạt mức độ lớn trong văn phong học thuật; “big” dễ hiểu nhưng quá khẩu ngữ trong ngữ cảnh này."
+    },
+    {
+      "id": "g030",
+      "sentence": "The mean reaction times for the novice and experienced groups were 620 and 480 milliseconds, ___ .",
+      "options": [
+        "in sequence",
+        "in order",
+        "respectively",
+        "accordingly"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Respectively” maps each value to the groups in the stated order; “accordingly” signals consequence, not correspondence.",
+      "why_vi": "“Respectively” ghép từng giá trị với nhóm theo đúng thứ tự nêu ra; “accordingly” chỉ kết quả, không diễn tả sự tương ứng."
+    },
+    {
+      "id": "g031",
+      "sentence": "By halving transit delays, the revised protocol directly ___ the problem of delayed specimen transport from remote clinics.",
+      "options": [
+        "exacerbates",
+        "addresses",
+        "conceals",
+        "overlooks"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "Addresses means deals with the problem; the other verbs contradict the stated reduction in delays.",
+      "why_vi": "Addresses nghĩa là xử lý vấn đề; các động từ còn lại không phù hợp với việc thời gian chậm trễ đã giảm."
+    },
+    {
+      "id": "g032",
+      "sentence": "The database was encrypted at rest; ___, access logs were reviewed weekly by the university security office.",
+      "options": [
+        "consequently",
+        "nevertheless",
+        "furthermore",
+        "in contrast"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Furthermore” adds a separate safeguard to encryption; “consequently” wrongly presents weekly reviews as caused by encryption.",
+      "why_vi": "“Furthermore” bổ sung một biện pháp bảo vệ riêng bên cạnh mã hóa; “consequently” sai khi xem việc rà soát hằng tuần là do mã hóa gây ra."
+    },
+    {
+      "id": "g033",
+      "sentence": "The revised questionnaire added ___ items on household energy use.",
+      "options": [
+        "numerous",
+        "tons of",
+        "loads of",
+        "a ton of"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Numerous” is concise and formal before a count noun; “tons of” is an informal way to say many.",
+      "why_vi": "“Numerous” ngắn gọn và trang trọng khi đứng trước danh từ đếm được; “tons of” là cách nói thân mật của “many”."
+    },
+    {
+      "id": "g034",
+      "sentence": "___ the rural sites, the urban sites recorded higher particulate concentrations during the same monitoring period.",
+      "options": [
+        "Because of",
+        "Compared with",
+        "Despite",
+        "According to"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Compared with” introduces the reference group; “According to” would attribute the concentration report to the rural sites.",
+      "why_vi": "“Compared with” giới thiệu nhóm dùng để đối chiếu; “According to” sẽ gán thông tin về nồng độ cho các địa điểm nông thôn."
+    },
+    {
+      "id": "g035",
+      "sentence": "After three rounds of consultation, the regional laboratories ___ consensus on a shared storage protocol.",
+      "options": [
+        "made",
+        "arrived",
+        "took",
+        "reached"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "“Reached consensus” is the standard expression; “made consensus” is not the verb used with consensus.",
+      "why_vi": "“Reached consensus” là cách nói chuẩn; “made consensus” không dùng động từ này với consensus."
+    },
+    {
+      "id": "g036",
+      "sentence": "The second survey wave had a lower response rate than the first; ___, its age distribution was nearly identical.",
+      "options": [
+        "as a result",
+        "similarly",
+        "however",
+        "for example"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“However” marks the unexpected difference between response rates and similar age profiles; “as a result” asserts an unsupported causal link.",
+      "why_vi": "“However” nêu sự tương phản giữa tỷ lệ phản hồi thấp hơn và phân bố tuổi gần như giống nhau; “as a result” khẳng định quan hệ nhân quả chưa có căn cứ."
+    },
+    {
+      "id": "g037",
+      "sentence": "The reported mean particle diameter was ___ 14 micrometers, rounded from an unrounded mean of 13.96 micrometers.",
+      "options": [
+        "exactly",
+        "approximately",
+        "invariably",
+        "exclusively"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Approximately identifies a rounded value; the unrounded mean is not exactly 14.",
+      "why_vi": "Approximately cho biết đây là giá trị làm tròn; trung bình chưa làm tròn không bằng đúng 14."
+    },
+    {
+      "id": "g038",
+      "sentence": "The revised questionnaire contained ___ items about household income than the original version.",
+      "options": [
+        "less",
+        "lower",
+        "smaller",
+        "fewer"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“Fewer” modifies countable items; “less” is the tempting choice but normally modifies an amount rather than a count.",
+      "why_vi": "“Fewer” bổ nghĩa cho danh từ đếm được như items; “less” dễ bị chọn nhưng thường chỉ lượng, không phải số lượng đếm được."
+    },
+    {
+      "id": "g039",
+      "sentence": "The paired interviews gave the team a chance to ___ insight into how first-generation students seek advising.",
+      "options": [
+        "gain",
+        "win",
+        "take",
+        "make"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Gain insight” is the idiomatic pairing; “win insight” sounds as if insight were a prize.",
+      "why_vi": "“Gain insight” là kết hợp tự nhiên; “win insight” nghe như thể insight là một giải thưởng."
+    },
+    {
+      "id": "g040",
+      "sentence": "The protocol specified two primary outcomes, ___, 30-day readmission and medication adherence.",
+      "options": [
+        "for instance",
+        "namely",
+        "nevertheless",
+        "whereas"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Namely” identifies the two outcomes precisely; “for instance” would suggest these are examples among other unspecified outcomes.",
+      "why_vi": "“Namely” nêu chính xác hai kết quả chính; “for instance” lại gợi ý đây chỉ là ví dụ trong số các kết quả khác chưa nêu."
+    },
+    {
+      "id": "g041",
+      "sentence": "The clinic recruited 86 ___ aged between six and ten for the language assessment.",
+      "options": [
+        "children",
+        "kids",
+        "kiddos",
+        "youngsters"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Children” is neutral and suitable for research participants; “kids” is an informal label.",
+      "why_vi": "“Children” trung tính và phù hợp để gọi người tham gia nghiên cứu; “kids” là cách gọi thân mật."
+    },
+    {
+      "id": "g042",
+      "sentence": "Pairwise contrasts were estimated ___ the two treatment arms in each prespecified pair.",
+      "options": [
+        "within",
+        "throughout",
+        "beyond",
+        "between"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Between identifies the two arms being contrasted in each pair.",
+      "why_vi": "Between chỉ hai nhánh điều trị được đối chiếu trong từng cặp."
+    },
+    {
+      "id": "g043",
+      "sentence": "In the methods section, the authors ___ emphasis on calibration checks performed before each scan.",
+      "options": [
+        "made",
+        "placed",
+        "set",
+        "gave"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Placed emphasis on” is the formal collocation; “set emphasis on” is not the conventional pairing.",
+      "why_vi": "“Placed emphasis on” là kết hợp trang trọng; “set emphasis on” không phải cách kết hợp quen dùng."
+    },
+    {
+      "id": "g044",
+      "sentence": "The plant samples were stored at 4°C; ___, the fungal cultures were maintained at 25°C to support growth.",
+      "options": [
+        "moreover",
+        "therefore",
+        "in contrast",
+        "similarly"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“In contrast” highlights the different storage temperatures; “similarly” would incorrectly claim that the conditions matched.",
+      "why_vi": "“In contrast” nhấn mạnh nhiệt độ bảo quản khác nhau; “similarly” sẽ khẳng định sai rằng các điều kiện giống nhau."
+    },
+    {
+      "id": "g045",
+      "sentence": "The discussion addresses several ___ related to remote supervision: feedback timing, access to equipment, and instructor availability.",
+      "options": [
+        "things",
+        "bits",
+        "pieces",
+        "aspects"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Aspects” names dimensions of a topic in academic prose; “things” is vague and conversational here.",
+      "why_vi": "“Aspects” gọi tên các khía cạnh của chủ đề trong văn phong học thuật; “things” mơ hồ và mang tính khẩu ngữ ở đây."
+    },
+    {
+      "id": "g046",
+      "sentence": "The team's guiding ___ was to report uncertainty alongside every point estimate.",
+      "options": [
+        "principal",
+        "criterion",
+        "principle",
+        "phenomenon"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Principle” means a guiding rule; “principal” is usually an adjective or a person in charge, not the rule itself.",
+      "why_vi": "“Principle” nghĩa là nguyên tắc chỉ đạo; “principal” thường là tính từ hoặc người đứng đầu, không phải bản thân nguyên tắc."
+    },
+    {
+      "id": "g047",
+      "sentence": "The comparison of pollen records may ___ light on why flowering dates shifted at higher elevations.",
+      "options": [
+        "give",
+        "hide",
+        "make",
+        "shed"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "Shed light on is the conventional expression meaning clarify or help explain.",
+      "why_vi": "Shed light on là cách diễn đạt quen dùng, nghĩa là làm sáng tỏ hoặc giúp giải thích."
+    },
+    {
+      "id": "g048",
+      "sentence": "___ the maps were drawn from the same satellite archive, their road classifications differed because the teams used separate coding manuals.",
+      "options": [
+        "Although",
+        "Because",
+        "If",
+        "Unless"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Although” presents the shared archive as a concession to the differences; “because” would wrongly make it their cause.",
+      "why_vi": "“Although” xem kho ảnh chung là thông tin nhượng bộ trước sự khác biệt; “because” sẽ gán sai kho ảnh là nguyên nhân của khác biệt đó."
+    },
+    {
+      "id": "g049",
+      "sentence": "The interviews covered only two neighborhoods. ___, they revealed a recurring concern about nighttime transport.",
+      "options": [
+        "However",
+        "Similarly",
+        "All the same",
+        "Anyhow"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "However marks contrast in formal prose; all the same and anyhow are more conversational.",
+      "why_vi": "However thể hiện sự tương phản trong văn phong trang trọng; all the same và anyhow thiên về khẩu ngữ hơn."
+    },
+    {
+      "id": "g050",
+      "sentence": "The complete archive ___ three interview transcripts, two field diaries, and the coding manual.",
+      "options": [
+        "contains",
+        "revises",
+        "evaluates",
+        "summarizes"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Contains identifies materials held in an archive; the other verbs describe different activities.",
+      "why_vi": "Contains chỉ những tài liệu có trong kho lưu trữ; các động từ còn lại mô tả những hoạt động khác."
+    },
+    {
+      "id": "g051",
+      "sentence": "When interpreting the subgroup results, readers should ___ in mind the fact that only 18 participants were over age 70.",
+      "options": [
+        "fix",
+        "bear",
+        "store",
+        "put"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Bear in mind” is the established expression; “store in mind” is not the idiomatic way to flag a caveat.",
+      "why_vi": "“Bear in mind” là cách diễn đạt cố định; “store in mind” không phải cách tự nhiên để lưu ý một điểm cần cân nhắc."
+    },
+    {
+      "id": "g052",
+      "sentence": "___ the unusually high humidity, several paper forms became difficult to scan, according to the field notes.",
+      "options": [
+        "In addition to",
+        "As a result of",
+        "In contrast to",
+        "In spite of"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“As a result of” links humidity to the scanning problem; “in spite of” wrongly signals a contrast.",
+      "why_vi": "“As a result of” nối độ ẩm với vấn đề quét tài liệu được ghi nhận; “in spite of” lại hàm ý khó quét xảy ra bất chấp độ ẩm."
+    },
+    {
+      "id": "g053",
+      "sentence": "The calibration checks showed no systematic drift. ___ the instrument was retained for the second phase.",
+      "options": [
+        "So",
+        "And so",
+        "That is why",
+        "Therefore"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Therefore” states the consequence formally; “so” is the more conversational linker in this report.",
+      "why_vi": "“Therefore” nêu hệ quả theo cách trang trọng; “so” là từ nối thiên về khẩu ngữ hơn trong báo cáo này."
+    },
+    {
+      "id": "g054",
+      "sentence": "For this participant-level analysis, the team used one record per person; the unit of analysis was the ___.",
+      "options": [
+        "household",
+        "clinic",
+        "district",
+        "individual"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Individual matches the explicitly stated participant-level unit, with one record per person.",
+      "why_vi": "Individual phù hợp với đơn vị phân tích là từng người tham gia, mỗi người có một bản ghi."
+    },
+    {
+      "id": "g055",
+      "sentence": "The cost analysis did not ___ account the extra refrigeration required during transport.",
+      "options": [
+        "take into",
+        "make into",
+        "bring to",
+        "put in"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Take into account” is the correct phrase; “make into account” is not used to mean consider.",
+      "why_vi": "“Take into account” là cụm đúng; “make into account” không dùng với nghĩa cân nhắc."
+    },
+    {
+      "id": "g056",
+      "sentence": "___ the absence of a national registry, the team had to assemble case counts from hospital records and district reports.",
+      "options": [
+        "Due to",
+        "Along with",
+        "Instead of",
+        "Prior to"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Due to” gives the registry gap as the reason; “instead of” wrongly suggests a replacement.",
+      "why_vi": "“Due to” nêu việc thiếu cơ sở dữ liệu là lý do tổng hợp số liệu; “instead of” sẽ mô tả sai các hồ sơ như một lựa chọn thay thế."
+    },
+    {
+      "id": "g057",
+      "sentence": "Applicants were asked to ___ a written permit from their department before accessing the archive.",
+      "options": [
+        "get",
+        "obtain",
+        "snag",
+        "pick up"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Obtain” is the formal verb for a permit; “get” is common in speech but less polished in instructions.",
+      "why_vi": "“Obtain” là động từ trang trọng đi với “permit”; “get” phổ biến trong lời nói nhưng kém trau chuốt trong hướng dẫn."
+    },
+    {
+      "id": "g058",
+      "sentence": "The acoustic ___ under investigation occurs when reflected sound arrives shortly after the original signal.",
+      "options": [
+        "phenomena",
+        "criterion",
+        "phenomenon",
+        "data"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Phenomenon” is singular for the one acoustic event; “phenomena” is its plural form and would imply multiple events.",
+      "why_vi": "“Phenomenon” là dạng số ít cho một hiện tượng âm học; “phenomena” là số nhiều và hàm ý có nhiều hiện tượng."
+    },
+    {
+      "id": "g059",
+      "sentence": "Before enrollment began, each translated questionnaire was checked to ensure that it would ___ the ethics committee’s criteria.",
+      "options": [
+        "reach",
+        "answer",
+        "make",
+        "meet"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "“Meet criteria” is the conventional pairing; “answer criteria” wrongly treats requirements as questions.",
+      "why_vi": "“Meet criteria” là kết hợp quen dùng; “answer criteria” nhầm tiêu chí với câu hỏi cần trả lời."
+    },
+    {
+      "id": "g060",
+      "sentence": "The test results were reported in the order of enrollment; scores of 18, 21, and 24 corresponded to Sites A, B, and C, ___ .",
+      "options": [
+        "similarly",
+        "respectively",
+        "consequently",
+        "namely"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Respectively” maps each score to its site in order; “namely” introduces a restatement instead.",
+      "why_vi": "“Respectively” ghép từng điểm số với địa điểm ở cùng vị trí; “namely” dùng để diễn đạt lại, không biểu thị cách ghép hai danh sách."
+    },
+    {
+      "id": "g061",
+      "sentence": "In the final section, we ___ the relationship between rainfall variability and reservoir storage.",
+      "options": [
+        "look at",
+        "check out",
+        "examine",
+        "take a look at"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Examine” fits a focused analytical discussion; “check out” sounds like casual conversation.",
+      "why_vi": "“Examine” phù hợp với phần phân tích tập trung; “check out” nghe như lời trò chuyện thân mật."
+    },
+    {
+      "id": "g062",
+      "sentence": "A minimum inter-rater agreement of 0.80 was the primary ___ for retaining a coding category.",
+      "options": [
+        "criteria",
+        "criterion",
+        "principle",
+        "phenomenon"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Criterion” is the singular benchmark; “criteria” is plural, although it is often mistakenly used after “a.”",
+      "why_vi": "“Criterion” là một tiêu chuẩn số ít; “criteria” là số nhiều dù thường bị dùng nhầm sau mạo từ “a”."
+    },
+    {
+      "id": "g063",
+      "sentence": "For the sensitivity analysis, the researchers ___ a model with age, income, and clinic distance as predictors.",
+      "options": [
+        "did",
+        "ran",
+        "drove",
+        "made"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Ran a model” is standard statistical wording; “did a model” is an overly literal learner construction.",
+      "why_vi": "“Ran a model” là cách diễn đạt thống kê chuẩn; “did a model” là cách ghép từ quá sát nghĩa từng chữ."
+    },
+    {
+      "id": "g064",
+      "sentence": "The estimate changed little when the team excluded incomplete records, suggesting that the result was ___ to this data-cleaning decision.",
+      "options": [
+        "robust",
+        "sensitive",
+        "relevant",
+        "equivalent"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Robust to” describes stability across analytic choices; “sensitive to” would mean the estimate changed when records were excluded.",
+      "why_vi": "“Robust to” mô tả độ ổn định qua các lựa chọn phân tích; “sensitive to” có nghĩa là ước lượng thay đổi khi loại hồ sơ."
+    },
+    {
+      "id": "g065",
+      "sentence": "The proportion of households using induction cookers ___ between surveys, with the estimate moving from 24% to 30%.",
+      "options": [
+        "went up",
+        "got higher",
+        "increased",
+        "went higher"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Increased” reports the percentage change neutrally; “went up” is conversational in a formal results section.",
+      "why_vi": "“Increased” trình bày mức thay đổi phần trăm một cách trung tính; “went up” mang tính khẩu ngữ trong phần kết quả trang trọng."
+    },
+    {
+      "id": "g066",
+      "sentence": "The blinded replication produced the same ordering of group means, which ___ the original ranking but does not establish the proposed mechanism.",
+      "options": [
+        "confirms",
+        "proves",
+        "guarantees",
+        "causes"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Confirms supports the replicated ranking; proves and guarantees imply excessive certainty.",
+      "why_vi": "Confirms xác nhận thứ hạng qua nghiên cứu lặp lại; proves và guarantees hàm ý mức độ chắc chắn quá cao."
+    },
+    {
+      "id": "g067",
+      "sentence": "A nonlinear curve ___ the observed growth pattern better than the straight-line model in the supplement.",
+      "options": [
+        "fits",
+        "contradicts",
+        "conceals",
+        "distorts"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "Fits describes agreement between a model and an observed pattern.",
+      "why_vi": "Fits diễn tả sự phù hợp giữa mô hình và mẫu hình quan sát được."
+    },
+    {
+      "id": "g068",
+      "sentence": "Participants gave matching answers about the same sleep episodes in repeated interviews; their reports were ___.",
+      "options": [
+        "contradictory",
+        "consistent",
+        "incomplete",
+        "unintelligible"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Consistent describes agreement across repeated reports; completing the same questionnaire alone would not establish this.",
+      "why_vi": "Consistent mô tả sự thống nhất giữa các lần báo cáo; chỉ dùng cùng một bảng hỏi chưa đủ để kết luận như vậy."
+    },
+    {
+      "id": "g069",
+      "sentence": "The laboratory protocol ___ residual solvent before the samples entered the mass spectrometer.",
+      "options": [
+        "got rid of",
+        "eliminated",
+        "ditched",
+        "chucked out"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Eliminated” describes solvent removal in technical prose; “got rid of” is an informal phrasal verb.",
+      "why_vi": "“Eliminated” mô tả việc loại bỏ dung môi trong văn bản chuyên môn; “got rid of” là cụm động từ thân mật."
+    },
+    {
+      "id": "g070",
+      "sentence": "Across the four cohorts, the adjusted risk estimates were similar, a pattern that ___ the stability of the association.",
+      "options": [
+        "demonstrates",
+        "guarantees",
+        "proves",
+        "forces"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Demonstrates” reports a clear pattern across cohorts; “guarantees” promises stability beyond the observed samples.",
+      "why_vi": "“Demonstrates” mô tả mẫu hình rõ ràng qua các nhóm; “guarantees” hứa hẹn độ ổn định vượt quá những mẫu đã quan sát."
+    },
+    {
+      "id": "g071",
+      "sentence": "The investigators had to ___ approval from the hospital board before accessing archived pathology slides.",
+      "options": [
+        "make",
+        "get",
+        "obtain",
+        "take"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "“Obtain approval” is the formal research collocation; “make approval” does not mean receive authorization.",
+      "why_vi": "“Obtain approval” là kết hợp trang trọng trong nghiên cứu; “make approval” không có nghĩa nhận được chấp thuận."
+    },
+    {
+      "id": "g072",
+      "sentence": "With only 14 specimens analyzed, the team described the genomic patterns as ___ and reserved interpretation for a larger cohort.",
+      "options": [
+        "conclusive",
+        "established",
+        "preliminary",
+        "definitive"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Preliminary” fits findings from a small initial sample; “definitive” claims a level of certainty the 14 specimens cannot support.",
+      "why_vi": "“Preliminary” phù hợp với phát hiện ban đầu từ mẫu nhỏ; “definitive” khẳng định mức độ chắc chắn mà 14 mẫu vật không thể bảo đảm."
+    },
+    {
+      "id": "g073",
+      "sentence": "The ceramic coating ___ repeated heating to 450 °C without visible cracking.",
+      "options": [
+        "put up with",
+        "handled",
+        "tolerated",
+        "dealt with"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Tolerated” is the formal verb for withstanding test conditions; “put up with” personifies the material casually.",
+      "why_vi": "“Tolerated” là động từ trang trọng chỉ khả năng chịu điều kiện thử nghiệm; “put up with” nhân hóa vật liệu theo cách thân mật."
+    },
+    {
+      "id": "g074",
+      "sentence": "The confidence interval includes both a small benefit and no effect, so the trial ___ a modest improvement in mobility.",
+      "options": [
+        "establishes",
+        "proves",
+        "rules out",
+        "suggests"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“Suggests” preserves the uncertainty in the interval; “establishes” would present the improvement as settled.",
+      "why_vi": "“Suggests” giữ được mức độ bất định của khoảng tin cậy; “establishes” sẽ trình bày cải thiện như một kết luận chắc chắn."
+    },
+    {
+      "id": "g075",
+      "sentence": "Each caregiver was asked to ___ consent after the study procedures had been explained in plain language.",
+      "options": [
+        "make",
+        "perform",
+        "reach",
+        "give"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "“Give consent” is the accepted phrase; “make consent” is not idiomatic English.",
+      "why_vi": "“Give consent” là cụm được chấp nhận; “make consent” không tự nhiên trong tiếng Anh."
+    },
+    {
+      "id": "g076",
+      "sentence": "A search of four databases found no prior report of this dye-based dating method; the team therefore describes it as ___.",
+      "options": [
+        "familiar",
+        "established",
+        "novel",
+        "prevalent"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Novel” follows from the absence of prior reports; “established” would imply an existing method with a track record.",
+      "why_vi": "“Novel” phù hợp vì chưa có báo cáo trước đó; “established” lại hàm ý phương pháp đã tồn tại và có lịch sử sử dụng."
+    },
+    {
+      "id": "g077",
+      "sentence": "___ patients reported using the mobile reminder at least five days each week.",
+      "options": [
+        "A lot of",
+        "Loads of",
+        "Tons of",
+        "A substantial proportion of"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“A substantial proportion of” precisely identifies a share of patients; “A lot of” is informal and less specific.",
+      "why_vi": "“A substantial proportion of” diễn đạt chính xác một tỷ lệ bệnh nhân; “A lot of” thân mật và kém cụ thể hơn."
+    },
+    {
+      "id": "g078",
+      "sentence": "A laboratory validation using certified reference samples ___ that the sensor can detect nitrate within the stated concentration range.",
+      "options": [
+        "suggested",
+        "hinted",
+        "speculated",
+        "showed"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“Showed” states the direct validation result; “hinted” is too weak for testing against certified reference samples.",
+      "why_vi": "“Showed” nêu kết quả kiểm định trực tiếp; “hinted” quá dè dặt khi thử nghiệm dùng mẫu chuẩn đã được chứng nhận."
+    },
+    {
+      "id": "g079",
+      "sentence": "The researchers observed a ___ correlation between weekly screen time and bedtime (r = .42, p = .01; α = .05).",
+      "options": [
+        "negative",
+        "zero",
+        "significant",
+        "perfect"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "Significant follows from p being below the stated alpha; r excludes negative, zero, and perfect correlations.",
+      "why_vi": "Significant phù hợp vì p nhỏ hơn mức alpha đã nêu; r loại trừ tương quan âm, bằng không và hoàn hảo."
+    },
+    {
+      "id": "g080",
+      "sentence": "The study classified increases below two percentage points as small; the rise in food insecurity from 8% to 9% was therefore ___.",
+      "options": [
+        "substantial",
+        "dramatic",
+        "large",
+        "modest"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Modest matches the study's predefined small-change category rather than an assumed universal threshold.",
+      "why_vi": "Modest phù hợp với nhóm thay đổi nhỏ mà nghiên cứu đã quy định trước, thay vì dựa vào một ngưỡng chung giả định."
+    },
+    {
+      "id": "g081",
+      "sentence": "The field team faced ___ logistical challenges during the monsoon survey.",
+      "options": [
+        "big",
+        "considerable",
+        "huge",
+        "humongous"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Considerable” describes the scale formally; “huge” is vivid but conversational in this research account.",
+      "why_vi": "“Considerable” mô tả quy mô theo cách trang trọng; “huge” giàu sắc thái nhưng mang tính khẩu ngữ trong báo cáo nghiên cứu này."
+    },
+    {
+      "id": "g082",
+      "sentence": "Given the absence of a randomized comparison group, the observed change in attendance ___ reflect seasonal variation as well as the outreach programme.",
+      "options": [
+        "will",
+        "must",
+        "may",
+        "cannot"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“May” identifies a plausible alternative explanation; “must” wrongly treats seasonal variation as certain.",
+      "why_vi": "“May” nêu một cách giải thích thay thế có thể xảy ra; “must” sai vì xem biến động theo mùa là điều chắc chắn."
+    },
+    {
+      "id": "g083",
+      "sentence": "Across the two language groups, the sensor readings had a ___ correlation with manual counts, although some outliers remained.",
+      "options": [
+        "strong",
+        "powerful",
+        "tall",
+        "heavy"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Strong correlation” is the usual phrase; “powerful correlation” is an unnatural transfer from descriptions of effects.",
+      "why_vi": "“Strong correlation” là cụm thường dùng; “powerful correlation” là cách chuyển không tự nhiên từ mô tả tác động."
+    },
+    {
+      "id": "g084",
+      "sentence": "The treatment and control arms differed by 6.2 points on the symptom scale (p = .03), a statistically ___ difference under the prespecified test.",
+      "options": [
+        "significant",
+        "important",
+        "substantial",
+        "meaningful"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Significant” is the statistical term supported by the reported p-value; “important” concerns practical value, which that value does not show.",
+      "why_vi": "“Significant” là thuật ngữ thống kê phù hợp với giá trị p được báo cáo; “important” nói về ý nghĩa thực tiễn, điều mà giá trị p không chứng minh."
+    },
+    {
+      "id": "g085",
+      "sentence": "The repository contains ___ records from community health surveys conducted since 1998.",
+      "options": [
+        "numerous",
+        "loads of",
+        "tons of",
+        "a bunch of"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Numerous” is the academic adjective for many records; “a bunch of” is casual and imprecise.",
+      "why_vi": "“Numerous” là tính từ học thuật chỉ số lượng nhiều hồ sơ; “a bunch of” thân mật và thiếu chính xác."
+    },
+    {
+      "id": "g086",
+      "sentence": "Under the protocol, every specimen ___ be stored at −80 °C until RNA extraction to preserve the target material.",
+      "options": [
+        "may",
+        "must",
+        "might",
+        "would"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Must” expresses the protocol requirement; “may” makes required storage sound optional.",
+      "why_vi": "“Must” diễn đạt yêu cầu của quy trình; “may” khiến việc bảo quản bắt buộc nghe như tùy chọn."
+    },
+    {
+      "id": "g087",
+      "sentence": "New studies are published each year, forming a ___ body of literature on neighborhood tree cover and thermal comfort.",
+      "options": [
+        "shrinking",
+        "static",
+        "vanishing",
+        "growing"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "Growing describes a literature base that expands as new studies are published.",
+      "why_vi": "Growing mô tả hệ thống tài liệu ngày càng mở rộng khi có thêm nghiên cứu được công bố."
+    },
+    {
+      "id": "g088",
+      "sentence": "The team considered the rise from 7 to 10 black-stork sightings worth reporting, calling it a ___ increase without claiming statistical significance.",
+      "options": [
+        "negative",
+        "negligible",
+        "notable",
+        "constant"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "Notable means worth attention; it does not assert statistical significance.",
+      "why_vi": "Notable nghĩa là đáng chú ý; từ này không khẳng định mức tăng có ý nghĩa thống kê."
+    },
+    {
+      "id": "g089",
+      "sentence": "Estimated annual household water use was ___ 52 cubic meters per person, rounded from 51.7.",
+      "options": [
+        "exactly",
+        "consistently",
+        "uniformly",
+        "approximately"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Approximately marks the rounding of 51.7 to 52.",
+      "why_vi": "Approximately cho biết giá trị 51,7 đã được làm tròn thành 52."
+    },
+    {
+      "id": "g090",
+      "sentence": "In an observational analysis, daily screen time ___ higher odds of reported eye strain; this finding does not establish causation.",
+      "options": [
+        "was identical to",
+        "was replaced by",
+        "was associated with",
+        "was prevented by"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "Was associated with reports the observed relationship without making a causal claim.",
+      "why_vi": "Was associated with nêu mối liên hệ quan sát được mà không khẳng định quan hệ nhân quả."
+    },
+    {
+      "id": "g091",
+      "sentence": "The detection limit changed tenfold as the reagent aged, showing that it was ___ dependent on reagent age.",
+      "options": [
+        "minimally",
+        "loosely",
+        "heavily",
+        "weakly"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "Heavily dependent expresses the strong dependence indicated by the tenfold change.",
+      "why_vi": "Heavily dependent diễn đạt mức phụ thuộc mạnh, phù hợp với thay đổi gấp mười lần."
+    },
+    {
+      "id": "g092",
+      "sentence": "In the three districts surveyed, dengue remained ___ during the rainy season, with weekly case reports from every clinic.",
+      "options": [
+        "frequent",
+        "common",
+        "prevalent",
+        "popular"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Prevalent” describes how widespread a disease is in a population; “popular” is inappropriate for a health condition.",
+      "why_vi": "“Prevalent” mô tả mức độ phổ biến của bệnh trong dân số; “popular” không phù hợp để nói về một tình trạng sức khỏe."
+    },
+    {
+      "id": "g093",
+      "sentence": "The pediatric clinic recruited 214 ___ with hearing loss for a language assessment.",
+      "options": [
+        "children",
+        "kids",
+        "kiddos",
+        "youngsters"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Children” is neutral terminology for the pediatric sample; “kids” is a casual label in a research report.",
+      "why_vi": "“Children” là cách gọi trung tính cho mẫu nhi khoa; “kids” là cách gọi thân mật trong báo cáo nghiên cứu."
+    },
+    {
+      "id": "g094",
+      "sentence": "The weighted survey estimate was ___ 31%, rounded from 30.64%; the unweighted proportion was 29.6%.",
+      "options": [
+        "exactly",
+        "uniformly",
+        "invariably",
+        "approximately"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Approximately reflects the explicitly stated rounding; the unrounded weighted estimate is 30.64%.",
+      "why_vi": "Approximately phù hợp với việc làm tròn đã nêu rõ; ước lượng có trọng số chưa làm tròn là 30,64%."
+    },
+    {
+      "id": "g095",
+      "sentence": "The source scale directly measures sleep disruption, making it ___ related to the study's target construct.",
+      "options": [
+        "closely",
+        "loosely",
+        "distantly",
+        "tangentially"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "Closely related matches the direct overlap between the scale's content and the target construct.",
+      "why_vi": "Closely related phù hợp với sự trùng khớp trực tiếp giữa nội dung thang đo và khái niệm cần nghiên cứu."
+    },
+    {
+      "id": "g096",
+      "sentence": "The tracer validation was ___ to the project because all subsequent estimates of groundwater flow depended on its recovery rate.",
+      "options": [
+        "pivotal",
+        "helpful",
+        "incidental",
+        "useful"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Pivotal” conveys that later analyses depended on this validation; “helpful” understates that essential role.",
+      "why_vi": "“Pivotal” cho thấy các phân tích sau phụ thuộc vào bước kiểm định này; “helpful” diễn đạt nhẹ hơn vai trò thiết yếu ấy."
+    },
+    {
+      "id": "g097",
+      "sentence": "The appendix lists the main ___ addressed by the interview guide, from family history to access to care.",
+      "options": [
+        "things",
+        "stuff",
+        "bits",
+        "aspects"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Aspects” refers clearly to parts of the guide’s content; “stuff” is vague and markedly informal.",
+      "why_vi": "“Aspects” chỉ rõ các phần nội dung của bộ câu hỏi; “stuff” mơ hồ và rất thân mật."
+    },
+    {
+      "id": "g098",
+      "sentence": "For the low-threshold and high-threshold models, sensitivity was 0.91 and 0.84, ___ .",
+      "options": [
+        "similarly",
+        "respectively",
+        "therefore",
+        "nevertheless"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Respectively assigns 0.91 to the first model and 0.84 to the second.",
+      "why_vi": "Respectively ghép 0,91 với mô hình thứ nhất và 0,84 với mô hình thứ hai."
+    },
+    {
+      "id": "g099",
+      "sentence": "Used by 78% of the ecology laboratories surveyed, this open-source package is ___ used to estimate canopy density.",
+      "options": [
+        "rarely",
+        "seldom",
+        "infrequently",
+        "widely"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "Widely used describes the broad adoption documented by the survey.",
+      "why_vi": "Widely used diễn tả mức độ sử dụng rộng rãi được ghi nhận trong khảo sát."
+    },
+    {
+      "id": "g100",
+      "sentence": "The authors sampled one remote fishing community and identify limited transferability as a study ___.",
+      "options": [
+        "hypothesis",
+        "limitation",
+        "intervention",
+        "outcome"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Limitation identifies a boundary on transferring the findings to other settings.",
+      "why_vi": "Limitation chỉ giới hạn trong việc áp dụng kết quả sang những bối cảnh khác."
+    },
+    {
+      "id": "g101",
+      "sentence": "The model performed well on the validation set. ___, its estimates varied across rural districts.",
+      "options": [
+        "Consequently",
+        "All the same",
+        "However",
+        "Anyhow"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "However introduces a formal qualification; all the same and anyhow are more conversational.",
+      "why_vi": "However đưa ra ý hạn định trong văn phong trang trọng; all the same và anyhow thiên về khẩu ngữ hơn."
+    },
+    {
+      "id": "g102",
+      "sentence": "When measured with the same assay, the median concentration was higher in the exposed group ___ the unexposed group.",
+      "options": [
+        "compared with",
+        "as a result of",
+        "in response to",
+        "on behalf of"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Compared with” marks the group used as a reference; “as a result of” wrongly turns group membership into a cause.",
+      "why_vi": "“Compared with” đánh dấu nhóm làm mốc đối chiếu; “as a result of” sai vì biến việc thuộc nhóm thành nguyên nhân."
+    },
+    {
+      "id": "g103",
+      "sentence": "The difference in calibration error between the two devices was ___ significant after adjustment for room temperature.",
+      "options": [
+        "greatly",
+        "strongly",
+        "highly",
+        "deeply"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "“Highly significant” is the accepted academic pairing; “strongly significant” is not standard statistical phrasing.",
+      "why_vi": "“Highly significant” là kết hợp học thuật được chấp nhận; “strongly significant” không phải cách diễn đạt thống kê chuẩn."
+    },
+    {
+      "id": "g104",
+      "sentence": "A practical ___ of the wearable monitor is that its battery must be replaced after every 10-hour shift, increasing operating costs.",
+      "options": [
+        "benefit",
+        "objective",
+        "drawback",
+        "improvement"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "Drawback identifies the practical disadvantage described by repeated replacement and increased costs.",
+      "why_vi": "Drawback chỉ bất lợi thực tế do phải thay pin thường xuyên và tăng chi phí vận hành."
+    },
+    {
+      "id": "g105",
+      "sentence": "No eligible sites were available within the target radius. ___ recruitment expanded to neighboring districts.",
+      "options": [
+        "So",
+        "And so",
+        "That is why",
+        "Therefore"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Therefore” links the recruitment decision to its stated reason; “so” sounds conversational in this account.",
+      "why_vi": "“Therefore” nối quyết định tuyển mẫu với lý do đã nêu; “so” nghe khẩu ngữ trong phần tường thuật này."
+    },
+    {
+      "id": "g106",
+      "sentence": "Participants in the intervention arm reported ___ adverse events than participants receiving standard care.",
+      "options": [
+        "less",
+        "fewer",
+        "lower",
+        "little"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Fewer” counts adverse events; “less” is common in speech but is less precise with this count noun.",
+      "why_vi": "“Fewer” dùng để đếm các biến cố bất lợi; “less” thường gặp trong lời nói nhưng kém chính xác với danh từ đếm được này."
+    },
+    {
+      "id": "g107",
+      "sentence": "Adoption rose from 20% to 80% within one year; the ___ expanding use of these sensors created new monitoring opportunities.",
+      "options": [
+        "slowly",
+        "gradually",
+        "rapidly",
+        "barely"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "Rapidly matches the large increase in adoption within a short period.",
+      "why_vi": "Rapidly phù hợp với mức tăng lớn về tỷ lệ sử dụng trong một khoảng thời gian ngắn."
+    },
+    {
+      "id": "g108",
+      "sentence": "Omitting informal settlements left the poorest households underrepresented, exposing a ___ in the sampling design.",
+      "options": [
+        "weakness",
+        "safeguard",
+        "strength",
+        "improvement"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Weakness identifies the coverage flaw; the other options describe protective or positive features.",
+      "why_vi": "Weakness chỉ khiếm khuyết về độ bao phủ của mẫu; các lựa chọn còn lại mô tả yếu tố bảo vệ hoặc tích cực."
+    },
+    {
+      "id": "g109",
+      "sentence": "For the toxicity assay, technicians ___ a certified reference solution from the national standards laboratory.",
+      "options": [
+        "got",
+        "obtained",
+        "snagged",
+        "picked up"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Obtained” is appropriate for sourcing a certified solution; “picked up” suggests an informal errand.",
+      "why_vi": "“Obtained” phù hợp khi nói về việc nhận dung dịch chuẩn được chứng nhận; “picked up” gợi một việc vặt thân mật."
+    },
+    {
+      "id": "g110",
+      "sentence": "The estimated coefficients for sites A, B, and C were compared ___ one another using the same reference category.",
+      "options": [
+        "with",
+        "within",
+        "between",
+        "inside"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Compared with one another is grammatical; compared between one another is not.",
+      "why_vi": "Compared with one another là cấu trúc đúng; compared between one another không đúng ngữ pháp."
+    },
+    {
+      "id": "g111",
+      "sentence": "The final section will ___ on practical barriers to installing heat pumps in older apartment blocks.",
+      "options": [
+        "rely",
+        "insist",
+        "decide",
+        "focus"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "Focus on identifies the section's topic; the other verbs express dependence, insistence, or a decision.",
+      "why_vi": "Focus on chỉ chủ đề của phần viết; các động từ còn lại diễn đạt sự phụ thuộc, khăng khăng hoặc quyết định."
+    },
+    {
+      "id": "g112",
+      "sentence": "The household interviews independently identified the same main concern as the village-level estimates, providing ___ evidence.",
+      "options": [
+        "conflicting",
+        "corroborating",
+        "contradictory",
+        "inconclusive"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Corroborating describes independent evidence that supports an existing finding.",
+      "why_vi": "Corroborating mô tả bằng chứng độc lập củng cố một phát hiện đã có."
+    },
+    {
+      "id": "g113",
+      "sentence": "The ecologists ___ photographs of the marsh edge to classify vegetation cover at each plot.",
+      "options": [
+        "looked at",
+        "checked out",
+        "inspected",
+        "had a look at"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Inspected” conveys careful assessment of the photographs; “checked out” is too casual for the procedure.",
+      "why_vi": "“Inspected” thể hiện việc đánh giá ảnh cẩn thận; “checked out” quá thân mật để mô tả quy trình."
+    },
+    {
+      "id": "g114",
+      "sentence": "The ___ investigator at each hospital reviewed the consent forms and resolved protocol questions.",
+      "options": [
+        "principle",
+        "leading",
+        "principal",
+        "primary"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Principal investigator” is the established research role; “principle investigator” confuses the role with a guiding rule.",
+      "why_vi": "“Principal investigator” là chức danh nghiên cứu chuẩn; “principle investigator” nhầm chức danh với một nguyên tắc chỉ đạo."
+    },
+    {
+      "id": "g115",
+      "sentence": "The limitations section ___ the recruitment difficulty in detail rather than attempting to solve it.",
+      "options": [
+        "resolves",
+        "discusses",
+        "eliminates",
+        "prevents"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "Discusses means examines the issue in writing; the other verbs imply resolving or preventing it.",
+      "why_vi": "Discusses nghĩa là xem xét vấn đề trong bài viết; các động từ còn lại hàm ý giải quyết hoặc ngăn ngừa vấn đề."
+    },
+    {
+      "id": "g116",
+      "sentence": "The budget and staffing review confirmed that clinics could assemble the prototype safely with existing resources; implementation was therefore ___.",
+      "options": [
+        "mandatory",
+        "completed",
+        "prohibited",
+        "feasible"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Feasible means practically achievable with available resources; it does not mean required or already completed.",
+      "why_vi": "Feasible nghĩa là có thể thực hiện với nguồn lực hiện có, không có nghĩa là bắt buộc hay đã hoàn thành."
+    },
+    {
+      "id": "g117",
+      "sentence": "At follow-up, the intervention group's average daily step count was 6,540, compared with 5,800 at baseline; it ___ over the eight-week period.",
+      "options": [
+        "increased",
+        "went up",
+        "moved up",
+        "got higher"
+      ],
+      "answer": 0,
+      "focus": "register",
+      "why": "“Increased” neutrally reports the observed difference; “went up” is conversational for a measured outcome.",
+      "why_vi": "“Increased” trình bày trung tính chênh lệch quan sát được; “went up” mang tính khẩu ngữ khi nói về kết quả đo lường."
+    },
+    {
+      "id": "g118",
+      "sentence": "The six-item scale ___ exactly the six questions listed as its complete contents in Appendix B.",
+      "options": [
+        "comprises",
+        "excludes",
+        "replaces",
+        "modifies"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Comprises introduces the components making up the scale and takes a direct object.",
+      "why_vi": "Comprises giới thiệu các thành phần tạo nên thang đo và nhận tân ngữ trực tiếp."
+    },
+    {
+      "id": "g119",
+      "sentence": "The final dataset ___ 842 digitized maps and 63 handwritten field notebooks; these are its only components.",
+      "options": [
+        "results from",
+        "consists of",
+        "depends on",
+        "contributes to"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "Consists of introduces a complete list of components.",
+      "why_vi": "Consists of giới thiệu danh sách đầy đủ các thành phần."
+    },
+    {
+      "id": "g120",
+      "sentence": "The wetland’s boundary shifted by up to 40 meters between annual images; ___, area comparisons were calculated only for zones with stable shorelines.",
+      "options": [
+        "however",
+        "therefore",
+        "similarly",
+        "moreover"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Therefore” links boundary uncertainty to restricting comparisons; “however” would mark opposition instead of the stated methodological response.",
+      "why_vi": "“Therefore” nối độ bất định của ranh giới với việc giới hạn so sánh; “however” biểu thị đối lập thay vì phản ứng phương pháp được nêu."
+    },
+    {
+      "id": "g121",
+      "sentence": "The conservation plan aims to ___ invasive seedlings before they reach the riverbank.",
+      "options": [
+        "get rid of",
+        "eliminate",
+        "pull out",
+        "clear out"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Eliminate” states the management aim formally; “get rid of” is a conversational phrasal verb.",
+      "why_vi": "“Eliminate” nêu mục tiêu quản lý theo cách trang trọng; “get rid of” là cụm động từ khẩu ngữ."
+    },
+    {
+      "id": "g122",
+      "sentence": "The database retains separate station-level observations rather than a single regional total; the records are ___.",
+      "options": [
+        "anonymized",
+        "disaggregated",
+        "imputed",
+        "aggregated"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Disaggregated means retained at a detailed level rather than combined into a total.",
+      "why_vi": "Disaggregated nghĩa là dữ liệu được giữ ở mức chi tiết thay vì gộp thành một tổng chung."
+    },
+    {
+      "id": "g123",
+      "sentence": "Whether the assay detects trace pesticide residues ___ on the storage temperature of the samples.",
+      "options": [
+        "comments",
+        "insists",
+        "focuses",
+        "depends"
+      ],
+      "answer": 3,
+      "focus": "collocation",
+      "why": "Depends on expresses conditional dependence; on already appears in the sentence.",
+      "why_vi": "Depends on diễn đạt sự phụ thuộc vào điều kiện; giới từ on đã có sẵn trong câu."
+    },
+    {
+      "id": "g124",
+      "sentence": "The trial excluded adults unable to read either study language; ___, its findings may not generalize to patients needing translation assistance.",
+      "options": [
+        "conversely",
+        "similarly",
+        "for instance",
+        "consequently"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Consequently links the language-based exclusion to the resulting limit on generalizability.",
+      "why_vi": "Consequently nối việc loại người tham gia theo khả năng ngôn ngữ với giới hạn về khả năng khái quát hóa kết quả."
+    },
+    {
+      "id": "g125",
+      "sentence": "The alloy ___ moderate vibration during transport, according to the bench test.",
+      "options": [
+        "put up with",
+        "lived with",
+        "tolerated",
+        "went along with"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Tolerated” reports resistance to vibration in technical language; “lived with” is conversational and human-centered.",
+      "why_vi": "“Tolerated” báo cáo khả năng chịu rung bằng ngôn ngữ chuyên môn; “lived with” mang tính khẩu ngữ và thường nói về con người."
+    },
+    {
+      "id": "g126",
+      "sentence": "The two independently replicated ___ were observed at both temperatures: crystal branching and surface pitting.",
+      "options": [
+        "phenomenon",
+        "criteria",
+        "data",
+        "phenomena"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“Phenomena” is the plural form needed for two observations; “phenomenon” would refer to only one.",
+      "why_vi": "“Phenomena” là dạng số nhiều cần dùng cho hai hiện tượng; “phenomenon” chỉ một hiện tượng."
+    },
+    {
+      "id": "g127",
+      "sentence": "In the adjusted analysis, regional income differences ___ part of the observed variation in vaccination rates.",
+      "options": [
+        "compensate for",
+        "allow for",
+        "account for",
+        "make up for"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "Account for means explain variation; compensate for and make up for mean offset a disadvantage.",
+      "why_vi": "Account for nghĩa là giải thích biến thiên; compensate for và make up for nghĩa là bù đắp một bất lợi."
+    },
+    {
+      "id": "g128",
+      "sentence": "The museum’s catalog labels the pigment as azurite; ___, the X-ray fluorescence results indicate a mixture of azurite and malachite.",
+      "options": [
+        "similarly",
+        "for example",
+        "therefore",
+        "however"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“However” signals that the instrument results qualify the catalog’s single-pigment label; “therefore” would present the mixture as its consequence.",
+      "why_vi": "“However” báo hiệu kết quả thiết bị điều chỉnh nhãn chỉ có một sắc tố trong danh mục; “therefore” sẽ trình bày hỗn hợp như hệ quả của nhãn đó."
+    },
+    {
+      "id": "g129",
+      "sentence": "___ of the interviewees had worked in the fishing industry for more than a decade.",
+      "options": [
+        "A lot",
+        "A substantial number",
+        "Loads",
+        "Lots"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“A substantial number” is formal and appropriate for countable interviewees; “lots” is conversational.",
+      "why_vi": "“A substantial number” trang trọng và phù hợp với số người được phỏng vấn; “lots” mang tính khẩu ngữ."
+    },
+    {
+      "id": "g130",
+      "sentence": "To qualify for the advanced coding workshop, applicants had to meet all three eligibility ___ listed in Table 2.",
+      "options": [
+        "outcomes",
+        "estimates",
+        "criteria",
+        "findings"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "Criteria are requirements used to judge eligibility; the other nouns describe results or estimates.",
+      "why_vi": "Criteria là các yêu cầu dùng để xét điều kiện tham gia; các danh từ còn lại chỉ kết quả hoặc ước lượng."
+    },
+    {
+      "id": "g131",
+      "sentence": "To compare the two treatment schedules, the statistician ___ a model for repeated measurements across six visits.",
+      "options": [
+        "ran",
+        "made",
+        "did",
+        "operated"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Ran a model” is idiomatic for statistical analysis; “operated a model” suggests controlling a device instead.",
+      "why_vi": "“Ran a model” là cách nói tự nhiên về phân tích thống kê; “operated a model” gợi ý điều khiển thiết bị."
+    },
+    {
+      "id": "g132",
+      "sentence": "The first coding team classified 82% of passages as recommendations, ___ the second team classified 76% that way before reconciliation.",
+      "options": [
+        "because",
+        "unless",
+        "if",
+        "whereas"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Whereas compares the teams' proportions without asserting a cause or condition.",
+      "why_vi": "Whereas đối chiếu tỷ lệ của hai nhóm mà không khẳng định nguyên nhân hay điều kiện."
+    },
+    {
+      "id": "g133",
+      "sentence": "The redesigned ventilation system produced a ___ reduction in airborne dust during the pilot.",
+      "options": [
+        "big",
+        "huge",
+        "massive",
+        "considerable"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Considerable” describes the reduction in measured, formal terms; “massive” is emphatic and conversational here.",
+      "why_vi": "“Considerable” mô tả mức giảm bằng cách diễn đạt trang trọng, có chừng mực; “massive” nhấn mạnh quá mức và thiên về khẩu ngữ ở đây."
+    },
+    {
+      "id": "g134",
+      "sentence": "In a preregistered analysis of 1,200 records, the association remained after adjustment for specified confounders, which ___ the robustness of the result.",
+      "options": [
+        "suggests",
+        "undermines",
+        "guarantees",
+        "disproves"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Suggests cautiously supports robustness; adjustment does not guarantee it.",
+      "why_vi": "Suggests thận trọng nêu bằng chứng ủng hộ độ vững của kết quả; việc hiệu chỉnh không bảo đảm điều đó."
+    },
+    {
+      "id": "g135",
+      "sentence": "The revised dose-response curve ___ the measurements more closely once the two outlying batches were excluded.",
+      "options": [
+        "contradicted",
+        "fit",
+        "distorted",
+        "obscured"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "Fit describes agreement between the curve and measurements; the other verbs describe disagreement or loss of clarity.",
+      "why_vi": "Fit diễn tả đường cong khớp với số liệu; các động từ còn lại chỉ sự mâu thuẫn hoặc làm mất tính rõ ràng."
+    },
+    {
+      "id": "g136",
+      "sentence": "___ repeated reminders by text message, 19% of participants missed the final follow-up appointment, according to the attendance log.",
+      "options": [
+        "Because of",
+        "As a result of",
+        "In addition to",
+        "In spite of"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“In spite of” marks missed appointments despite the reminders; “because of” would attribute the absences to the reminders.",
+      "why_vi": "“In spite of” cho thấy người tham gia vẫn vắng mặt dù đã được nhắc; “because of” lại quy việc vắng mặt cho các tin nhắn nhắc nhở."
+    },
+    {
+      "id": "g137",
+      "sentence": "The microscopy archive includes ___ images of pollen grains from 42 plant species.",
+      "options": [
+        "a bunch of",
+        "loads of",
+        "numerous",
+        "tons of"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Numerous” is precise academic wording for many images; “loads of” is informal and imprecise.",
+      "why_vi": "“Numerous” là cách diễn đạt học thuật chính xác cho nhiều hình ảnh; “loads of” thân mật và thiếu chính xác."
+    },
+    {
+      "id": "g138",
+      "sentence": "The assay's detection limit was verified using blanks and five known concentrations, so the validation ___ that the instrument detects the target above 0.5 μg/L.",
+      "options": [
+        "hints",
+        "confirms",
+        "guesses",
+        "suspects"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "“Confirms” fits a direct validation against known concentrations; “hints” understates this targeted test.",
+      "why_vi": "“Confirms” phù hợp với phép kiểm định trực tiếp bằng các nồng độ đã biết; “hints” đánh giá thấp phép thử có mục tiêu này."
+    },
+    {
+      "id": "g139",
+      "sentence": "The study coordinator ___ approval from the university’s animal care committee before ordering the fish larvae.",
+      "options": [
+        "made",
+        "obtained",
+        "gave",
+        "reached"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "“Obtained approval” is formal and precise; “reached approval” incorrectly treats authorization as a consensus.",
+      "why_vi": "“Obtained approval” trang trọng và chính xác; “reached approval” nhầm sự chấp thuận với đồng thuận."
+    },
+    {
+      "id": "g140",
+      "sentence": "The microscopy images were first assessed independently by two reviewers; ___, disagreements were resolved in a consensus meeting.",
+      "options": [
+        "similarly",
+        "subsequently",
+        "instead",
+        "otherwise"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Subsequently marks the next procedural step without claiming that independent assessment caused disagreements.",
+      "why_vi": "Subsequently chỉ bước tiếp theo trong quy trình, không khẳng định rằng việc đánh giá độc lập gây ra bất đồng."
+    },
+    {
+      "id": "g141",
+      "sentence": "Each transect was ___ 80 meters long; the measured length before rounding was 79.8 meters.",
+      "options": [
+        "uniformly",
+        "exactly",
+        "approximately",
+        "invariably"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "Approximately marks rounding from 79.8 to 80 meters.",
+      "why_vi": "Approximately cho biết độ dài 79,8 mét đã được làm tròn thành 80 mét."
+    },
+    {
+      "id": "g142",
+      "sentence": "Given the broad confidence interval and substantial attrition, the pilot findings ___ inform the design of a larger trial.",
+      "options": [
+        "will",
+        "must",
+        "may",
+        "cannot"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“May” presents a cautious possibility; “will” predicts a definite contribution despite the pilot's uncertainty.",
+      "why_vi": "“May” diễn đạt một khả năng thận trọng; “will” dự đoán chắc chắn về đóng góp dù nghiên cứu thí điểm còn nhiều bất định."
+    },
+    {
+      "id": "g143",
+      "sentence": "After receiving a written explanation in Khmer, every participant ___ consent before the blood draw.",
+      "options": [
+        "gave",
+        "made",
+        "performed",
+        "took"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“Gave consent” is the established research phrase; “made consent” is not idiomatic English.",
+      "why_vi": "“Gave consent” là cụm quen dùng trong nghiên cứu; “made consent” không tự nhiên trong tiếng Anh."
+    },
+    {
+      "id": "g144",
+      "sentence": "The pilot interviews took place in person, ___ the main study relied on telephone calls because travel was restricted.",
+      "options": [
+        "similarly",
+        "moreover",
+        "therefore",
+        "whereas"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "“Whereas” contrasts the pilot and main-study interview modes; “therefore” would make the main mode a result of the pilot interviews.",
+      "why_vi": "“Whereas” đối chiếu hình thức phỏng vấn ở giai đoạn thử nghiệm và nghiên cứu chính; “therefore” sẽ xem hình thức chính là kết quả của phỏng vấn thử."
+    },
+    {
+      "id": "g145",
+      "sentence": "The project examined how bilingual ___ use public library services in two coastal cities.",
+      "options": [
+        "kids",
+        "youngsters",
+        "children",
+        "kiddos"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "“Children” is neutral terminology for the population studied; “kiddos” is affectionate and informal.",
+      "why_vi": "“Children” là thuật ngữ trung tính cho nhóm dân số được nghiên cứu; “kiddos” mang sắc thái trìu mến và thân mật."
+    },
+    {
+      "id": "g146",
+      "sentence": "The ethics approval specifies that identifiable recordings ___ be encrypted before transfer to the university server.",
+      "options": [
+        "might",
+        "could",
+        "must",
+        "may"
+      ],
+      "answer": 2,
+      "focus": "precision",
+      "why": "“Must” conveys the mandatory ethics condition; “may” would make encryption sound permitted rather than required.",
+      "why_vi": "“Must” diễn đạt điều kiện bắt buộc của phê duyệt đạo đức; “may” khiến việc mã hóa nghe như được phép chứ không phải bắt buộc."
+    },
+    {
+      "id": "g147",
+      "sentence": "In the pooled sample, the researchers observed a ___ correlation between soil moisture and seedling survival (p = .02).",
+      "options": [
+        "heavy",
+        "meaningful",
+        "significant",
+        "important"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "“Significant correlation” is the statistical pairing; “important correlation” makes a broader evaluative claim.",
+      "why_vi": "“Significant correlation” là kết hợp thống kê; “important correlation” đưa ra nhận định đánh giá rộng hơn."
+    },
+    {
+      "id": "g148",
+      "sentence": "Earlier studies examined adult commuters; ___, the present analysis focuses on travel choices among secondary-school students.",
+      "options": [
+        "in contrast",
+        "for instance",
+        "as a result",
+        "moreover"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“In contrast” sets the present population against earlier adult samples; “moreover” would suggest the populations are an added topic.",
+      "why_vi": "“In contrast” đối chiếu nhóm hiện tại với mẫu người lớn trong các nghiên cứu trước; “moreover” sẽ hàm ý nhóm này chỉ là chủ đề bổ sung."
+    },
+    {
+      "id": "g149",
+      "sentence": "The policy brief addresses practical ___ of urban heat planning, including shade provision and cooling centers.",
+      "options": [
+        "things",
+        "aspects",
+        "bits",
+        "pieces"
+      ],
+      "answer": 1,
+      "focus": "register",
+      "why": "“Aspects” is the formal term for dimensions of planning; “things” leaves the categories unspecified.",
+      "why_vi": "“Aspects” là từ trang trọng chỉ các khía cạnh của quy hoạch; “things” không xác định rõ các nhóm nội dung."
+    },
+    {
+      "id": "g150",
+      "sentence": "In this observational analysis, prior antibiotic use ___ detection of a resistant isolate; the adjusted association was imprecise.",
+      "options": [
+        "was associated with",
+        "was caused by",
+        "was prevented by",
+        "was substituted for"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "Was associated with reports the observational relationship without implying that antibiotic use caused resistance.",
+      "why_vi": "Was associated with nêu mối liên hệ trong nghiên cứu quan sát mà không hàm ý việc dùng kháng sinh gây ra tình trạng kháng thuốc."
+    },
+    {
+      "id": "g151",
+      "sentence": "The paper adds to a ___ body of literature on bilingual science instruction in rural secondary schools.",
+      "options": [
+        "growing",
+        "rising",
+        "raising",
+        "increased"
+      ],
+      "answer": 0,
+      "focus": "collocation",
+      "why": "“A growing body of literature” is the natural phrase; “a raising body” uses the wrong form of the verb.",
+      "why_vi": "“A growing body of literature” là cụm tự nhiên; “a raising body” dùng sai dạng của động từ."
+    },
+    {
+      "id": "g152",
+      "sentence": "A majority of the coded comments concerned waiting times; ___, 11 participants reported waiting more than two hours to be seen.",
+      "options": [
+        "namely",
+        "therefore",
+        "nevertheless",
+        "for instance"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "For instance introduces a specific example of the waiting-time concern.",
+      "why_vi": "For instance giới thiệu một ví dụ cụ thể về vấn đề thời gian chờ."
+    },
+    {
+      "id": "g153",
+      "sentence": "The microscopy protocol reduced glare on the slides. ___, it did not improve image resolution.",
+      "options": [
+        "Consequently",
+        "All the same",
+        "However",
+        "Anyhow"
+      ],
+      "answer": 2,
+      "focus": "register",
+      "why": "However formally qualifies the benefit; all the same and anyhow are more conversational.",
+      "why_vi": "However nêu giới hạn của lợi ích trong văn phong trang trọng; all the same và anyhow thiên về khẩu ngữ hơn."
+    },
+    {
+      "id": "g154",
+      "sentence": "The calibrated temperature was ___ 18.0 °C; the unrounded value was 18.04 °C.",
+      "options": [
+        "precisely",
+        "approximately",
+        "exactly",
+        "exclusively"
+      ],
+      "answer": 1,
+      "focus": "precision",
+      "why": "Approximately reflects the known rounding from 18.04 to 18.0.",
+      "why_vi": "Approximately phù hợp với việc làm tròn giá trị đã biết từ 18,04 thành 18,0."
+    },
+    {
+      "id": "g155",
+      "sentence": "Forecast accuracy drops sharply when continuous river-level records are unavailable; the forecast is ___ dependent on those records.",
+      "options": [
+        "minimally",
+        "loosely",
+        "heavily",
+        "weakly"
+      ],
+      "answer": 2,
+      "focus": "collocation",
+      "why": "Heavily dependent matches the sharp loss of accuracy when the records are unavailable.",
+      "why_vi": "Heavily dependent phù hợp với việc độ chính xác giảm mạnh khi thiếu các bản ghi."
+    },
+    {
+      "id": "g156",
+      "sentence": "The classifier was tested on two independent hospital systems; ___, the team evaluated it at a rural clinic as an additional validation site.",
+      "options": [
+        "instead",
+        "conversely",
+        "otherwise",
+        "furthermore"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Furthermore adds another validation site; the second evaluation supplements rather than replaces the first.",
+      "why_vi": "Furthermore bổ sung một địa điểm kiểm định; lần đánh giá sau bổ sung chứ không thay thế lần trước."
+    },
+    {
+      "id": "g157",
+      "sentence": "The first analysis excluded incomplete questionnaires. ___ the reported denominator differs from the enrollment total.",
+      "options": [
+        "So",
+        "And so",
+        "That is why",
+        "Therefore"
+      ],
+      "answer": 3,
+      "focus": "register",
+      "why": "“Therefore” presents the denominator difference as a consequence; “so” expresses the same link more conversationally.",
+      "why_vi": "“Therefore” trình bày sự khác biệt về mẫu số như một hệ quả; “so” thể hiện cùng mối liên hệ theo cách khẩu ngữ hơn."
+    },
+    {
+      "id": "g158",
+      "sentence": "For the early and late sampling windows, median cortisol concentrations were 4.8 and 3.9 nmol/L, ___ .",
+      "options": [
+        "respectively",
+        "therefore",
+        "equally",
+        "in contrast"
+      ],
+      "answer": 0,
+      "focus": "precision",
+      "why": "“Respectively” assigns each median to its sampling window in order; “therefore” would imply an unsupported inference.",
+      "why_vi": "“Respectively” gán từng trung vị cho khoảng lấy mẫu theo thứ tự; “therefore” sẽ hàm ý một suy luận chưa được chứng minh."
+    },
+    {
+      "id": "g159",
+      "sentence": "The two subscales measure overlapping aspects of caregiver burden and correlate at r = .96; they are ___ related.",
+      "options": [
+        "distantly",
+        "closely",
+        "loosely",
+        "indirectly"
+      ],
+      "answer": 1,
+      "focus": "collocation",
+      "why": "Closely related matches the overlapping content and strong correlation.",
+      "why_vi": "Closely related phù hợp với nội dung có phần trùng nhau và mức tương quan cao."
+    },
+    {
+      "id": "g160",
+      "sentence": "The reviewers assigned different median quality scores, 3 and 4; ___, they reached the same accept-or-reject decision in 94% of cases.",
+      "options": [
+        "therefore",
+        "similarly",
+        "for instance",
+        "nevertheless"
+      ],
+      "answer": 3,
+      "focus": "precision",
+      "why": "Nevertheless contrasts differing score summaries with high agreement on decisions.",
+      "why_vi": "Nevertheless đối chiếu sự khác biệt về điểm tổng hợp với mức đồng thuận cao trong quyết định."
+    }
+  ]
+}

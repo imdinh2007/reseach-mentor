@@ -1,26 +1,16 @@
-"""Streamlit entry point for the Research Paper Mentor dashboard."""
+"""Streamlit entry point and navigation shell for the Research Paper Mentor."""
 
 from pathlib import Path
 
 import streamlit as st
 
 from mentor.config import ConfigError, config_path_override, load_config, load_env_file
-from mentor.i18n import level_label
+from mentor.i18n import level_label, t
 from mentor.models import LEVELS, Project
-from mentor.ui.assistant_panel import render_assistant_card
-from mentor.ui.cards import (
-    render_header,
-    render_progress_card,
-    render_stage_progress_card,
-)
-from mentor.ui.chat import render_chat_card
-from mentor.ui.project_form import render_project_form
-from mentor.ui.references import render_references_card
 from mentor.ui.sidebar import render_sidebar
 from mentor.ui.theme import inject_css
-from mentor.ui.upload import render_draft_card
 
-st.set_page_config(page_title="Research Paper Mentor", layout="wide")
+st.set_page_config(page_title="Research Paper Mentor", layout="wide", initial_sidebar_state="auto")
 
 try:
     config_path = config_path_override()
@@ -30,6 +20,7 @@ except ConfigError as error:
     st.stop()
 
 load_env_file(config)
+st.session_state["_app_config"] = config
 st.session_state.setdefault("ui_language", "en")
 selected_language = st.session_state.ui_language
 previous_language = st.session_state.get("_rendered_ui_language")
@@ -48,24 +39,11 @@ if "project" not in st.session_state:
     st.session_state.project = Project.new("My research paper")
 
 inject_css()
-project = st.session_state.project
-render_sidebar(project, config)
-render_header(project)
-
-progress_col, summary_col = st.columns([1, 1], gap="medium")
-with progress_col:
-    render_progress_card(project)
-with summary_col:
-    render_project_form(project)
-
-render_stage_progress_card(project)
-
-chat_col, assistant_col = st.columns([2, 1], gap="medium")
-with chat_col:
-    render_chat_card(project, config)
-with assistant_col:
-    render_assistant_card(project, config)
-
-render_draft_card(project, config)
-
-render_references_card(project, config)
+pages = [
+    st.Page("mentor/pages/mentor.py", title=t("nav.mentor"), icon=":material/school:", default=True),
+    st.Page("mentor/pages/gym.py", title=t("nav.gym"), icon=":material/edit_note:"),
+    st.Page("mentor/pages/progress.py", title=t("nav.progress"), icon=":material/monitoring:"),
+]
+current_page = st.navigation(pages, position="top")
+render_sidebar(st.session_state.project, config, show_stages=current_page.title == t("nav.mentor"))
+current_page.run()

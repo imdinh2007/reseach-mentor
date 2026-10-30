@@ -14,9 +14,9 @@ def inject_css() -> None:
         html, body, [class*="css"] { font-family: Inter, system-ui, sans-serif; }
         .stApp { background:var(--mentor-bg); color:var(--mentor-text); }
         [data-testid="stMainBlockContainer"] { padding-top:24px; }
-        [data-testid="stHeader"] { min-height:2rem; }
+        [data-testid="stHeader"] { min-height:2rem; height:auto; }
         [data-testid="stSidebar"] { background:#fff; border-right:1px solid var(--mentor-border);
-          min-width:240px; max-width:240px; }
+          min-width:240px !important; max-width:240px !important; width:240px !important; }
         [data-testid="stSidebarContent"] { padding-top:0; }
         [data-testid="stSidebarHeader"] { min-height:0; height:0; padding:0; }
         [data-testid="stSidebarUserContent"] { padding-top:8px; }
@@ -24,6 +24,10 @@ def inject_css() -> None:
         [data-testid="stSidebar"] .st-key-stage-nav { gap:4px; }
         [class*="st-key-card-"] { background:var(--mentor-card); border:1px solid var(--mentor-border);
           border-radius:16px; box-shadow:0 2px 12px rgba(30,34,51,.06); padding:20px 22px; }
+        [class*="st-key-card-progress-"] h3, [class*="st-key-card-gym-"] h3 {
+          font-size:16px; line-height:1.3; font-weight:600; letter-spacing:-.02em; }
+        [data-testid="stMain"] h1 { font-size:28px; line-height:1.2; font-weight:650;
+          letter-spacing:-.035em; }
         [data-testid="stSidebar"] .stButton { margin-bottom:0; }
         [data-testid="stSidebar"] [data-testid="stElementContainer"] { margin-bottom:0; }
         [data-testid="stSidebar"] .stButton > button { width:100%; justify-content:flex-start;
@@ -90,6 +94,9 @@ def inject_css() -> None:
         .mentor-header { display:flex; justify-content:space-between; align-items:center;
           gap:16px; margin:0 0 20px; }
         .mentor-header h1 { margin:0; padding:0; font-size:28px; font-weight:650; letter-spacing:-.035em; }
+        .mentor-page-header { margin:0 0 20px; }
+        .mentor-page-header h1 { margin:0; font-size:28px; line-height:1.2; font-weight:650;
+          letter-spacing:-.035em; }
         .mentor-subline { margin-top:6px; color:var(--mentor-muted); font-size:14px; }
         .mentor-stage-pill { display:inline-flex; white-space:nowrap; border-radius:999px;
           background:var(--mentor-soft);
@@ -124,6 +131,19 @@ def inject_css() -> None:
         .mentor-summary-row > span { color:var(--mentor-muted); white-space:nowrap; }
         .mentor-summary-row strong { text-align:right; font-weight:500; }
         .mentor-muted, .mentor-empty { color:var(--mentor-muted); font-size:14px; line-height:1.5; }
+        .mentor-kpi-label { color:var(--mentor-muted); font-size:13px; line-height:1.35; }
+        .mentor-kpi-value { color:var(--mentor-text); font-size:28px; line-height:1.2;
+          font-weight:650; margin-top:8px; }
+        [data-testid="stMain"] .st-key-card-gym-drill + div { margin-top:0; }
+        [data-testid="stMain"] [class*="st-key-card-gym-"] { min-width:0; overflow-wrap:anywhere; }
+        [data-testid="stMain"] [class*="st-key-card-gym-"] h3 { font-size:16px; }
+        [data-testid="stMain"] .st-key-card-gym-word h3 { font-size:20px; font-weight:600; }
+        [data-testid="stMain"] .st-key-card-progress-focus .stButton button,
+        [data-testid="stMain"] .st-key-card-progress-focus [data-testid="stDownloadButton"] button {
+          width:auto; border-radius:999px; padding:6px 12px; min-height:32px; }
+        [data-testid="stMain"] .st-key-card-progress-focus .stButton { display:inline-block;
+          margin:0 6px 6px 0; }
+        [data-testid="stMain"] .st-key-card-progress-focus .stDownloadButton { margin-top:8px; }
         .mentor-key-hint { margin-bottom:8px; }
         [class*="st-key-card-"] [data-testid="stTextInput"] input,
         [class*="st-key-card-"] [data-testid="stTextArea"] textarea,
@@ -192,6 +212,12 @@ def inject_css() -> None:
         [class*="st-key-card-assistant"] [data-testid="stVerticalBlock"] { min-width:0; }
         @media (max-width:640px) {
           [class*="st-key-chatmsg-"] { max-width:100%; }
+          [data-testid="stSidebar"] { min-width:min(240px, 82vw) !important;
+            max-width:min(240px, 82vw) !important; width:min(240px, 82vw) !important; }
+          [data-testid="stMain"] [data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:10px; }
+          [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+            min-width:min(100%, 260px) !important; flex:1 1 100% !important; }
+          [data-testid="stMain"] [class*="st-key-card-progress-kpi-"] { padding:14px 16px; }
         }
         @media (max-width:640px) { .mentor-header { align-items:flex-start; flex-direction:column; gap:10px; }
           .mentor-header h1 { font-size:25px; } }
