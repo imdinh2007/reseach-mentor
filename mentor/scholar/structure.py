@@ -12,8 +12,6 @@ from defusedxml.common import DefusedXmlException
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError, PdfStreamError, PyPdfError
 
-from mentor.files.extract import UploadError
-
 BACK = {
     "references",
     "bibliography",
@@ -74,7 +72,6 @@ class Structure:
     methods: str = ""
     contribution: str = "not found"
     back_matter: list[str] | None = None
-    note: str = ""
 
 
 def _tag(tag):
@@ -364,64 +361,6 @@ def parse_pdf_text(text: str) -> Outline:
     return Outline(sections, back)
 
 
-def parse_markdown(text: str, title: str = "") -> Outline:
-    """Read an outline from converter headings while retaining paragraph text."""
-    sections = []
-    back = []
-    current = None
-    active = False
-    has_document_title = False
-    saw_heading = False
-    paper_title = title
-    title_words = {word.casefold() for word in re.findall(r"[\w'-]+", paper_title) if len(word) > 2}
-    from mentor.files.markdown import iter_blocks
-
-    for item in iter_blocks(text):
-        block = item.text
-        heading = re.match(r"^(#{1,6})\s+(.+)$", block.strip()) if item.kind == "heading" else None
-        if heading:
-            saw_heading = True
-            title = heading.group(2).strip()
-            heading_words = {word.casefold() for word in re.findall(r"[\w'-]+", title) if len(word) > 2}
-            if title_words and heading_words and len(heading_words & title_words) / len(title_words) >= .8:
-                # Repeated paper titles are running heads, regardless of Markdown level.
-                has_document_title = True
-                continue
-            if title.casefold().strip(" .") == "abstract":
-                current = None
-                active = False
-                continue
-            if _back(title):
-                back.append(title)
-                active = False
-                continue
-            level = len(heading.group(1))
-            if not sections and level == 1 and _role(title) not in {"introduction", "background"}:
-                has_document_title = True
-                current = None
-                continue
-            if _role(title) in {"introduction", "background"} or not sections:
-                active = True
-            current = Section(title, max(1, level - int(has_document_title)), 0, []) if active else None
-            if current:
-                sections.append(current)
-            continue
-        paragraph = " ".join(block.split())
-        if current and paragraph and not paragraph.startswith(("|", "```", "- ", "1. ")):
-            current.paragraphs.append(paragraph)
-            current.words += _words(paragraph)
-        elif not sections and paragraph and not saw_heading:
-            active = True
-            current = Section("Introduction", 1, _words(paragraph), [paragraph])
-            sections.append(current)
-    sections = [
-        section for index, section in enumerate(sections)
-        if section.words > 0 or any(child.level > section.level for child in sections[index + 1:])
-    ]
-    _aggregate_descendant_words(sections)
-    return Outline(sections, back)
-
-
 def _role(title):
     lower = title.casefold()
     return next((role for role, words in ROLE_WORDS.items() if any(word in lower for word in words)), "other")
@@ -592,8 +531,6 @@ def summarise(structure: Structure, limit: int) -> str:
             + structure.contribution
             + "."
         )
-    if structure.note:
-        text += " " + structure.note + "."
     return text[: max(0, limit)]
 
 
@@ -607,42 +544,16 @@ def structure_for(paper, cfg, client) -> Structure:
         if full and full.kind == "jats":
             data = full.data if isinstance(full.data, bytes) else full.data.encode("utf-8")
             outline = parse_jats(data)
-        elif full and full.kind == "arxiv":
+        elif full and full.kind in {"html", "arxiv"}:
             text = full.data.decode("utf-8") if isinstance(full.data, bytes) else full.data
             outline = parse_html(text)
-        elif full and full.kind in {"pdf", "html"}:
-            from dataclasses import replace
-
-            from mentor.files.markdown import to_markdown
-
-            raw = full.data if isinstance(full.data, bytes) else full.data.encode("utf-8")
-            conversion_cfg = replace(
-                cfg,
-                upload=replace(
-                    cfg.upload,
-                    max_bytes=max(cfg.upload.max_bytes, len(raw)),
-                    max_pdf_pages=cfg.scholar.fulltext_max_pages,
-                ),
+        elif full and full.kind == "pdf":
+            reader = PdfReader(BytesIO(full.data))
+            text = "\n".join(
+                page.extract_text() or "" for page in reader.pages[: cfg.scholar.fulltext_max_pages]
             )
-            if full.kind == "pdf":
-                markdown = to_markdown("reference.pdf", raw, conversion_cfg).text
-                outline = parse_markdown(markdown, paper.title)
-                if len(outline.sections) < 3:
-                    reader = PdfReader(BytesIO(raw))
-                    plain_text = "\n".join(
-                        page.extract_text() or ""
-                        for page in reader.pages[:cfg.scholar.fulltext_max_pages]
-                    )
-                    plain_outline = parse_pdf_text(plain_text)
-                    markdown_roles = {_role(section.title) for section in outline.sections}
-                    plain_roles = {_role(section.title) for section in plain_outline.sections}
-                    if len(plain_roles & set(ROLE_WORDS)) > len(markdown_roles & set(ROLE_WORDS)):
-                        outline = plain_outline
-            else:
-                outline = parse_markdown(to_markdown("reference.html", raw, conversion_cfg).text,
-                                         paper.title)
+            outline = parse_pdf_text(text)
     except (
-        UploadError,
         PyPdfError,
         PdfReadError,
         PdfStreamError,
@@ -652,12 +563,4 @@ def structure_for(paper, cfg, client) -> Structure:
         ValueError,
     ):
         outline = None
-    if outline and outline.sections:
-        roles = {_role(section.title) for section in outline.sections if section.words > 0}
-        has_intro = "introduction" in roles or "background" in roles
-        has_body = bool(roles & {"methods", "results", "discussion"})
-        if not (has_intro and has_body):
-            fallback = analyse(None, paper.abstract)
-            fallback.note = "full text could not be outlined"
-            return fallback
     return analyse(outline, paper.abstract)

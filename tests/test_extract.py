@@ -8,7 +8,7 @@ from docx import Document
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
-import mentor.files.markdown as markdown_module
+import mentor.files.extract as extract_module
 from mentor.config import load_config
 from mentor.files.extract import UploadError, extract_text, split_paragraphs, split_parts
 
@@ -55,7 +55,7 @@ def test_empty_unsupported_large_and_nul():
 def test_pdf_size_cap_runs_before_pdf_parser(monkeypatch):
     config = cfg(Path("."))
     called = []
-    monkeypatch.setattr(markdown_module, "PdfReader", lambda *_: called.append(True))
+    monkeypatch.setattr(extract_module, "PdfReader", lambda *_: called.append(True))
     with pytest.raises(UploadError) as caught:
         extract_text("large.pdf", b"%PDF-" + b"x" * 101, config)
     assert caught.value.message_key == "upload.error.too_large"
@@ -91,7 +91,7 @@ def test_docx_high_compression_ratio_is_rejected_before_parser(monkeypatch):
         archive.writestr("word/document.xml", "0" * 20_000)
     config = replace_config(cfg(Path(".")), 1000)
     called = []
-    monkeypatch.setattr(markdown_module, "Document", lambda *_: called.append(True))
+    monkeypatch.setattr(extract_module, "Document", lambda *_: called.append(True))
     with pytest.raises(UploadError) as caught:
         extract_text("compressed.docx", archive_data.getvalue(), config)
     assert caught.value.message_key == "upload.error.too_large"
@@ -156,16 +156,6 @@ def test_pdf_text_and_page_limit():
     assert "Page 2" not in two_pages.text
 
 
-def test_uppercase_hyphenated_pdf_line_continuations_keep_hyphen():
-    from mentor.files.extract import _pdf_paragraphs
-    from mentor.files.markdown import _join_pdf_pages
-
-    assert _pdf_paragraphs("self-\nDetermination") == "self-Determination"
-    assert _join_pdf_pages(["self-", "Determination theory applies."]) == (
-        "self-Determination theory applies."
-    )
-
-
 def test_multiline_pdf_preserves_short_punctuated_paragraph_break(monkeypatch):
     config = replace_config(cfg(Path(".")), 1000)
     body = (
@@ -180,7 +170,7 @@ def test_multiline_pdf_preserves_short_punctuated_paragraph_break(monkeypatch):
         is_encrypted = False
         pages = [Page()]
 
-    monkeypatch.setattr(markdown_module, "PdfReader", lambda *_: Reader())
+    monkeypatch.setattr(extract_module, "PdfReader", lambda *_: Reader())
     result = extract_text("paragraphs.pdf", b"%PDF-test", config)
     assert (
         "This is a wrapped opening line with enough words to establish the typical length. "
@@ -194,48 +184,6 @@ def test_paragraph_splitting_and_parts_are_bounded():
     parts = split_parts(["one two three four five six seven", "short"], 12)
     assert parts and all(len(part.text) <= 12 for part in parts)
     assert parts[0].first_paragraph == 1
-
-
-def test_large_lists_are_partitioned_under_feedback_cap():
-    text = "\n".join(f"{number}. Verified item {number} remains complete." for number in range(200))
-    parts = split_parts([text], 6000)
-    assert len(parts) > 1
-    assert all(len(part.text) <= 6000 for part in parts)
-    rebuilt = "\n".join(part.text for part in parts)
-    assert all(f"Verified item {number} remains complete." in rebuilt for number in range(200))
-
-
-def test_oversized_list_items_and_tables_are_split_without_exceeding_cap():
-    list_text = "- First sentence is complete. Second sentence is also complete."
-    list_parts = split_parts([list_text], 36)
-    assert all(len(part.text) <= 36 for part in list_parts)
-    assert "First sentence is complete." in " ".join(part.text for part in list_parts)
-    assert "Second sentence is also complete." in " ".join(part.text for part in list_parts)
-    table = "| Name | Value |\n| --- | --- |\n" + "\n".join(
-        f"| row {number} | value {number} |" for number in range(8)
-    )
-    table_parts = split_parts([table], 55)
-    assert all(len(part.text) <= 55 for part in table_parts)
-    assert all("| Name | Value |\n| --- | --- |" in part.text for part in table_parts)
-
-
-def test_oversized_single_table_row_splits_at_words_and_repeats_header():
-    table = "| Header |\n| --- |\n| " + "word " * 1300 + "|"
-    parts = split_parts([table], 6000)
-    assert len(parts) > 1
-    assert all(len(part.text) <= 6000 for part in parts)
-    assert all("| Header |\n| --- |" in part.text for part in parts)
-    assert sum(part.text.count("word") for part in parts) == 1300
-
-
-def test_oversized_code_fences_are_rebalanced_under_feedback_cap():
-    code = "~~~python\nfirst line\nsecond line\nthird line\n~~~"
-    parts = split_parts([code], 25)
-    assert len(parts) > 1
-    assert all(len(part.text) <= 25 for part in parts)
-    assert all(part.text.startswith("~~~python") and part.text.endswith("~~~") for part in parts)
-    assert all(line in "\n".join(part.text for part in parts) for line in
-               ("first line", "second line", "third line"))
 
 
 def test_corrupt_parser_errors_are_safe_and_have_no_exception_details(monkeypatch):
@@ -253,7 +201,7 @@ def test_corrupt_parser_errors_are_safe_and_have_no_exception_details(monkeypatc
     def sensitive_parser_error(_):
         raise RuntimeError("private student content and /home/student/draft.docx")
 
-    monkeypatch.setattr(markdown_module, "Document", sensitive_parser_error)
+    monkeypatch.setattr(extract_module, "Document", sensitive_parser_error)
     with pytest.raises(UploadError) as caught:
         extract_text("bad.docx", payload_buffer.getvalue(), config)
     assert caught.value.message_key == "upload.error.unreadable"

@@ -4,7 +4,7 @@ Research Paper Mentor is a Streamlit workspace for guiding students through the 
 
 ## Build status
 
-Stages 1–6 of 8 are complete: the project dashboard, mentor chat, local file conversion and feedback, and scholarly search/structure are in place. Persistence and export are planned for later stages.
+Stages 1–3b of 8 are complete: the project dashboard, configuration, project data models, research mentor chat, and Claude model option are in place. Scholarly search, file analysis, persistence, and export are planned for later stages.
 
 ## Setup
 
@@ -23,18 +23,6 @@ Edit `.env` and replace `your-key-here` with your DeepSeek API key. Keep `.env` 
 ```
 
 The dashboard opens without an API key. Configure the key to start chatting.
-
-### Convert a document to Markdown
-
-The local converter supports PDF, TXT, Markdown, DOCX, and HTML without network access:
-
-```bash
-.venv/bin/python scripts/to_markdown.py paper.pdf
-.venv/bin/python scripts/to_markdown.py draft.docx --stdout
-.venv/bin/python scripts/to_markdown.py paper.pdf --out-dir converted --force
-```
-
-By default it writes a `.md` file beside each input and refuses to overwrite an existing file. Use `--force` to replace it, `-o OUT.md` for one explicit output path, `--out-dir DIR` for a batch, `--stdout` to print one input's Markdown, and `--config PATH` to select a config file. Conversion is local; no model or network call is made.
 
 ### Choosing the mentor model
 

@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 5c (compact Markdown conversion; Stage 6 done before it)
+# HANDOFF — after Stage 6 (reference article search)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -9,30 +9,6 @@ An interrupted luna run can be continued with `codex exec resume <session id> -m
 Stage new files with `git add -N` before sol reviews (read-only sandbox can't; it also can't run pytest).
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
-
-## Done (Stage 5c — user request 2026-10-30; 2 luna fix loops + 4 targeted luna runs; last run verified by the
-orchestrator only, committed by user decision)
-- `mentor/files/markdown.py::to_markdown(filename, data, cfg, *, max_chars=…, drop_references=False)` →
-  `MarkdownResult(text, kind, page_limited, stats)` for .txt .md .pdf .docx .html .htm on existing deps (markitdown
-  rejected: ~83 MB deps, no PDF headings, padded tables). PDF: text from plain `extract_text()` (good spacing), the
-  `visitor_text` pass only builds a font map for headings (size ≥ 1.15 × body or bold numbered/caps; numbering depth
-  sets `##`/`###`); per page, leading/trailing lines made only of top/bottom-8 % band text and lines repeated on
-  ≥ 50 % of pages are dropped before page joining; metadata lines (whole-line anchored) only in the PDF front-matter
-  zone. DOCX: headings, nested lists, compact pipe tables (nested tables, Office Math kept), run merging. HTML: main/
-  article preference, chrome dropped, inline siblings kept. One fence-aware block scanner (`iter_blocks`) serves
-  truncation, picker, `--drop-references`, `markdown_to_plain`, `split_paragraphs`.
-- Uploads accept .md/.html/.htm and store Markdown (`ExtractedDraft.format`); feedback parts keep every block and
-  never exceed `feedback_part_chars` (lists split between items, huge table rows split with repeated header); the
-  paragraph picker offers prose only; "Copy to assistant" sends `markdown_to_plain` text (stage 5/5b unchanged).
-- Stage 6: PDF/generic-HTML outlines come from the converter's headings; quality gate — an outline without an
-  introduction + methods/results/discussion falls back to the abstract-level structure ("full text could not be
-  outlined"); abstract / repeated title / empty placeholders are never sections.
-- CLI `scripts/to_markdown.py INPUT… [-o OUT | --out-dir DIR] [--stdout] [--force] [--max-chars N]
-  [--drop-references] [--config PATH]`. Real 13-page two-column journal PDF: correct `#`/`##`/`###` headings, 0
-  header/footer remnants, page-break sentences joined; `66,004 → 64,626 chars (~16.2k tokens, −2 %)` full,
-  ≈ −39 % with `--drop-references` (references ≈ 37 % of the paper). Prose itself barely shrinks: the win is
-  structure + clutter removal; the big lever is back matter.
-- 451 tests green, ruff clean.
 
 ## Done (Stage 6 — sol: APPROVE after 2 luna fix loops + 2 targeted luna blocker fixes, sol-verified)
 - Zero LLM calls: search, dedupe, ranking, full-text parsing and structure analysis are local; requests are
@@ -86,14 +62,9 @@ mentor/llm/context.py mentor/ui/theme.py tests/test_{config,llm_context,models}.
 - Stage 6 live API facts (checked 2026-10-30): OpenAlex keyless = shared $0.10/day per IP (~100 searches; free key
   $1/day) — matters for hosted mode (one IP); Semantic Scholar keyless usually 429 (skipped cleanly); CORE refuses
   keyless calls (skipped, "needs free key"); arXiv ≤ 1 req / 3 s, one connection; DOAJ 2 req/s.
-- Stage 5c leftovers: the final targeted luna run (5 sol blockers: PDF metadata only in front matter, oversized
-  table rows split, band lines removed by position, list continuations across blank lines, HTML inline whitespace)
-  was verified by the orchestrator (tests + real PDF + fixtures) but NOT re-reviewed by sol — the user chose to
-  commit; a sol pass at the start of the next stage is cheap insurance. PDF heading detection is font-based and
-  approximate on unusual layouts; .docx sample grows slightly (+29 % on a 170-char file — Markdown markers).
-- Stage 6 structure quality: messy PDFs/HTML now fall back to abstract-level structures (quality gate); some pages
-  still show figure/table captions as methods subsections or a duplicated "Introduction" (PMC HTML). JATS (Europe
-  PMC) and arXiv HTML are good.
+- Stage 6 structure quality: PDF and generic-HTML outlines are heuristic (PDF paragraphs ≈ lines, broken lines or
+  figure/table captions can appear as headings/methods subsections, site chrome like "Citation Manager Formats" on
+  some pages). Next stage's Markdown converter replaces these heuristics. JATS (Europe PMC) and arXiv HTML are good.
 - Stage 6 cosmetic: the DOAJ "check license on the page" pill is success-green though no license is stated (should be
   grey). pypdf prints "fontTools is required…" warnings to stderr on some PDFs.
 - Real-API run 2026-10-30, `claude-haiku-5-5` (key in repo `.env`): chat stream, stage 5 paragraph check and 5b
@@ -127,8 +98,13 @@ mentor/llm/context.py mentor/ui/theme.py tests/test_{config,llm_context,models}.
 - Browser screenshots: no Playwright lib; this session drove the cached Chromium
   (`~/.cache/ms-playwright/chromium-1248/*/chrome`) via CDP with the `websockets` package already in `.venv`.
 
-## Next: Stage 6b — Writing Gym + My progress (spec in PLAN.md stage 6b; follow "Token budget rules")
-Multi-page app via `st.navigation` (Mentor · Writing Gym · My progress), paraphrase drill (local near-copy check + one
-compact grader call), vocab cards/quizzes from NAWL 1.2 (CC BY-SA; orchestrator downloads the csv first — the coder
-sandbox has no network — and records its sha256 in `data/vocab/SOURCE.md`), phrases, weak words, daily mix, SRS,
-report page. Then 7, 7b, 8. All new UI strings en + vi.
+## Next: Stage 5c — compact Markdown conversion (user request, 2026-10-30)
+User: "implement a script that changes the pdf/txt/docx/... file to markdown so the LLM uses less token but can still
+read the content and the elements of the file clearly" (markitdown as reference). Orchestrator measured markitdown
+0.1.9: ~83 MB deps (onnxruntime, numpy, magika), PDF output has no headings + scrambled columns, padded tables waste
+tokens; DOCX output good → write our own on pypdf + python-docx + html.parser (no new deps). Spec (ready, give to
+luna as is): `mentor/files/markdown.py::to_markdown` (txt/md/pdf/docx/html; font-size PDF headings, header/footer +
+page-number removal, compact pipe tables, hyphenation), uploads send Markdown (assistant gets plain text via
+`markdown_to_plain`), stage 6 PDF/HTML structure reads Markdown headings, CLI `scripts/to_markdown.py` with
+char/token savings line. Full luna prompt kept in this session's scratchpad as `luna_md_prompt.md`; if it is gone,
+rebuild it from this paragraph + PLAN "Token budget rules". Then 6b, 7, 7b, 8. All new UI strings en + vi.

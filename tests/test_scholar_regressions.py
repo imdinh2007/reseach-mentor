@@ -770,9 +770,7 @@ def test_structure_for_dispatches_with_fake_fetch_and_expected_parse_failure(mon
     monkeypatch.setattr(fulltext, "fetch_fulltext", lambda *args: fulltext.FullText(
         "html", "<h2>Introduction</h2><p>Invented paragraph.</p>"
     ))
-    fallback = structure_for(paper, load_config(), object())
-    assert fallback.level == "abstract"
-    assert fallback.note == "full text could not be outlined"
+    assert structure_for(paper, load_config(), object()).level == "full"
 
 
 def test_structure_pdf_pypdf_limit_error_falls_back_to_abstract(monkeypatch):
