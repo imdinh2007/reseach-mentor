@@ -14,7 +14,7 @@ from typing import Any
 from mentor.config import AppConfig, MissingAPIKeyError
 from mentor.llm.client import LLMError
 from mentor.models import Project
-from mentor.writing.assistant import CheckError, _clean_reason, _normalised_span, protected_tokens
+from mentor.writing.assistant import CheckError, _clean_reason, protected_tokens
 from mentor.writing.sentences import Sentence, sentence_key, split_sentences
 from mentor.writing.spelling import find_spelling_issues
 
@@ -26,7 +26,8 @@ LIVE_SYSTEM_INSTRUCTION = (
     "report misspelled non-words, style, tone, word choice, or rephrasing. Make minimal fixes. original is "
     "the shortest exact substring containing the error (at most 6 words); replacement is the corrected form. "
     "Never change meaning, facts, numbers, names, quotations, or citations such as (Smith, 2020) or [3]. "
-    "reason is at most 8 words. Reply with JSON only: "
+    "reason is at most 8 words. id is the [n] number of the sentence that contains original. "
+    "Reply with JSON only: "
     '{"items":[{"id":1,"original":"…","replacement":"…","kind":"grammar|punctuation","reason":"…"}]}. '
     '{"items":[]} when there are no errors.'
 )
@@ -96,6 +97,34 @@ def build_live_messages(sentences: list[str]) -> list[dict[str, str]]:
             {"role": "user", "content": f"Sentences:\n<<<\n{numbered}\n>>>"}]
 
 
+def _is_word_char(char: str) -> bool:
+    return char.isalnum() or char == "_" or unicodedata.category(char).startswith("M")
+
+
+def _locate(original: str, sentence: str) -> tuple[int, int] | None:
+    """Find original (whitespace-insensitive, edge spaces kept) without starting or ending inside a word."""
+    parts = original.split()
+    if not parts:
+        return None
+    pattern = r"\s+".join(re.escape(part) for part in parts)
+    if original[0].isspace():
+        pattern = r"\s+" + pattern
+    if original[-1].isspace():
+        pattern += r"\s+"
+    compiled = re.compile(pattern)
+    position = 0
+    while match := compiled.search(sentence, position):
+        start, end = match.span()
+        if 0 < start and _is_word_char(sentence[start - 1]) and _is_word_char(sentence[start]):
+            position = start + 1
+            continue
+        if end < len(sentence) and _is_word_char(sentence[end]) and _is_word_char(sentence[end - 1]):
+            position = start + 1
+            continue
+        return start, end
+    return None
+
+
 def parse_live_reply(raw: str, sentences: list[str]) -> dict[int, list[LiveItem]]:
     """Validate model spans against their own sentence and discard unsafe items."""
     if not isinstance(raw, str):
@@ -117,21 +146,23 @@ def parse_live_reply(raw: str, sentences: list[str]) -> dict[int, list[LiveItem]
         identifier = item.get("id")
         original, replacement = item.get("original"), item.get("replacement")
         kind, reason = item.get("kind"), item.get("reason")
-        if (isinstance(identifier, bool) or not isinstance(identifier, int) or identifier not in result
+        if (isinstance(identifier, bool) or not isinstance(identifier, int)
                 or not isinstance(kind, str) or kind not in LIVE_KINDS
                 or any(not isinstance(value, str) or not value.strip()
                        for value in (original, replacement, reason))
                 or original == replacement):
             continue
-        sentence = sentences[identifier - 1]
-        start = sentence.find(original)
-        end = start + len(original) if start >= 0 else -1
-        if start < 0:
-            span = _normalised_span(original, sentence)
-            if span is None:
+        span = _locate(original, sentences[identifier - 1]) if identifier in result else None
+        if span is None:
+            # Models sometimes number items instead of sentences; accept one unambiguous sentence.
+            found = [(index, located) for index, text in enumerate(sentences, 1)
+                     if (located := _locate(original, text)) is not None]
+            if len(found) != 1:
                 continue
-            start, end = span
-            original = sentence[start:end]
+            identifier, span = found[0]
+        sentence = sentences[identifier - 1]
+        start, end = span
+        original = sentence[start:end]
         if original == replacement:
             continue
         if (len(original) > 80 or len(original.split()) > 8 or len(replacement) > 120
@@ -258,13 +289,10 @@ def compute_marks(text: str, cache: dict, scope: str, *, ignored: set[str], igno
                 item = LiveItem(**raw)
             except (TypeError, ValueError):
                 continue
-            exact_start = sentence.text.find(item.original)
-            span = (exact_start, exact_start + len(item.original)) if exact_start >= 0 else None
+            span = _locate(item.original, sentence.text)
             if span is None:
-                span = _normalised_span(item.original, sentence.text) or (-1, -1)
-            start, end = span
-            if start < 0:
                 continue
+            start, end = span
             occurrence_key = (item.kind, key, item.original, item.replacement)
             grammar_occurrences[occurrence_key] += 1
             mark = LiveMark(_stable_id(item.kind, key, item.original, item.replacement,
@@ -320,7 +348,7 @@ def carry_over(cache: dict, scope: str, old_text: str, new_text: str, mark: Live
     buckets: dict[int, list[dict]] = {index: [] for index in range(len(new_sentences))}
     for item, raw in remaining:
         for index, sentence in enumerate(new_sentences):
-            if _normalised_span(item.original, sentence.text) is not None:
+            if _locate(item.original, sentence.text) is not None:
                 buckets[index].append(raw)
                 break
     current_keys = {sentence_key(scope, item.text) for item in new_all}

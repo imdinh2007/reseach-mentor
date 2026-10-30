@@ -130,6 +130,95 @@ def test_parse_failure_is_cached_and_only_edit_resubmits(cfg):
     assert run_grammar_check(client, text.replace('very', 'quite'), cfg, cache, 'scope').calls == 1
 
 
+def _grammar_item(identifier, original, replacement):
+    return {"id": identifier, "original": original, "replacement": replacement,
+            "kind": "grammar", "reason": "Agreement"}
+
+
+def test_parser_recovers_items_numbered_by_item_instead_of_sentence():
+    # Real Claude Haiku 5.5 reply (2026-10-30): ids counted items, not sentences.
+    sentences = ['Sleep are important.', 'GPA rose in 2021.', 'This effect were larger.']
+    parsed = parse_live_reply(json.dumps({"items": [
+        _grammar_item(1, "Sleep are", "Sleep is"),
+        _grammar_item(2, "effect were", "effect was"),
+    ]}), sentences)
+    assert [entry.original for entry in parsed[1]] == ['Sleep are']
+    assert parsed[2] == []
+    assert [entry.replacement for entry in parsed[3]] == ['effect was']
+    out_of_range = parse_live_reply(json.dumps({"items": [_grammar_item(9, "effect were", "effect was")]}),
+                                    sentences)
+    assert [entry.original for entry in out_of_range[3]] == ['effect were']
+
+
+def test_parser_fallback_drops_ambiguous_and_partial_word_matches(cfg):
+    ambiguous = parse_live_reply(json.dumps({"items": [_grammar_item(9, "effect", "result")]}),
+                                 ['This effect is new.', 'The effect is large.'])
+    assert ambiguous == {1: [], 2: []}
+    # "he are" occurs inside "The area"; it must not become "The isa is stable."
+    partial = parse_live_reply(json.dumps({"items": [_grammar_item(1, "he are", "he is")]}),
+                               ['He are ready.', 'The area is stable.'])
+    assert partial == {1: [], 2: []}
+    named = parse_live_reply(json.dumps({"items": [_grammar_item(1, "he are", "he is")]}),
+                             ['The area he are in.'])
+    assert [(entry.original, entry.replacement) for entry in named[1]] == [('he are', 'he is')]
+    cache = {sentence_key('scope', 'The area he are in.'): {
+        "status": "ok", "items": [{"original": "he are", "replacement": "he is", "kind": "grammar",
+                                   "reason": "Agreement"}]}}
+    marks = compute_marks('The area he are in.', cache, 'scope', ignored=set(), ignore_words=frozenset(),
+                          cfg=cfg)
+    assert [(mark.start, mark.end) for mark in marks if mark.kind == 'grammar'] == [(9, 15)]
+
+
+def test_locate_respects_combining_marks_and_keeps_edge_spaces(cfg):
+    decomposed = 'The word a\u0301nh is Vietnamese.'
+    parsed = parse_live_reply(json.dumps({"items": [_grammar_item(1, "a", "an")]}),
+                              ['A model is useful.', decomposed])
+    assert parsed == {1: [], 2: []}
+    cache = {sentence_key('scope', decomposed): {"status": "ok", "items": [
+        {"original": "a", "replacement": "an", "kind": "grammar", "reason": "Article"}]}}
+    marks = compute_marks(decomposed, cache, 'scope', ignored=set(), ignore_words=frozenset(), cfg=cfg)
+    assert [mark for mark in marks if mark.kind == 'grammar'] == []
+    text = 'We found results . Then we stopped , briefly.'
+    sentences = [sentence.text for sentence in split_sentences(text)]
+    punctuation = parse_live_reply(json.dumps({"items": [
+        {"id": 1, "original": " .", "replacement": ".", "kind": "punctuation", "reason": "Extra space"},
+        {"id": 2, "original": " ,", "replacement": ",", "kind": "punctuation", "reason": "Extra space"},
+    ]}), sentences)
+    assert [(item.original, item.replacement) for index in punctuation for item in punctuation[index]] == [
+        (' .', '.'), (' ,', ',')]
+    cache = {sentence_key('scope', sentence): {"status": "ok", "items": [
+        {"original": item.original, "replacement": item.replacement, "kind": item.kind, "reason": item.reason}
+        for item in punctuation[index]]} for index, sentence in enumerate(sentences, 1)}
+    marks = [mark for mark in compute_marks(text, cache, 'scope', ignored=set(), ignore_words=frozenset(),
+                                            cfg=cfg) if mark.kind == 'punctuation']
+    assert [text[mark.start:mark.end] for mark in marks] == [' .', ' ,']
+    assert apply_mark(text, marks[0], marks[0].replacement) == 'We found results. Then we stopped , briefly.'
+
+
+def test_parser_keeps_repeated_word_fix_in_its_valid_sentence():
+    sentences = ['This is is useful.', 'The phrase "is is" was printed.']
+    reply = json.dumps({"items": [_grammar_item(1, 'is is', 'is')]})
+
+    parsed = parse_live_reply(reply, sentences)
+
+    assert [(item.original, item.replacement) for item in parsed[1]] == [('is is', 'is')]
+    assert parsed[2] == []
+
+
+def test_compute_marks_locates_repeated_word_fix_after_partial_match(cfg):
+    sentence = 'This is is useful.'
+    text = f'{sentence} The phrase "is is" was printed.'
+    key = sentence_key('scope', sentence)
+    cache = {key: {"status": "ok", "items": [{
+        "original": "is is", "replacement": "is", "kind": "grammar", "reason": "Repeated word",
+    }]}}
+
+    marks = compute_marks(text, cache, 'scope', ignored=set(), ignore_words=frozenset(), cfg=cfg)
+
+    grammar = [mark for mark in marks if mark.kind == 'grammar']
+    assert [(mark.start, mark.end, text[mark.start:mark.end]) for mark in grammar] == [(5, 10, 'is is')]
+
+
 def test_parser_drops_invalid_protected_overlapping_and_excess_items():
     sentence = 'Smith (Jones, 2020) found several results and a clear outcome.'
     items = [
@@ -141,7 +230,6 @@ def test_parser_drops_invalid_protected_overlapping_and_excess_items():
          "kind": "grammar", "reason": "Add emphasis"},
         {"id": 1, "original": "outcome", "replacement": "outcome", "kind": "grammar", "reason": "Same"},
         {"id": True, "original": "found", "replacement": "finds", "kind": "grammar", "reason": "Bad id"},
-        {"id": 2, "original": "found", "replacement": "finds", "kind": "grammar", "reason": "Bad range"},
         {"id": 1, "original": "outcome", "replacement": "result", "kind": "tone", "reason": "Bad kind"},
     ]
     parsed = parse_live_reply('```json\n' + json.dumps({"items": items}) + '\n```', [sentence])

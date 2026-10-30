@@ -34,7 +34,7 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
 - UI: assistant card body is an `@st.fragment`; "Live check" toggle (default on; off → stage-5 text area). Status line
   in the component (`_status()`); caption explains cost. `Project.spelling_dictionary` (≤ 500 words) holds
   "Add to dictionary" words. All new strings en + vi.
-- 274 tests green (incl. `node --test` via `tests/test_live_editor_js.py`), ruff clean. Chromium at 1440/390, en/vi:
+- 279 tests green (incl. `node --test` via `tests/test_live_editor_js.py`), ruff clean. Chromium at 1440/390, en/vi:
   underlines, one-call check, popover position/hide, Accept, candidates, stage-5 Apply → editor, draft copy, toggle —
   no console errors, no horizontal scroll.
 
@@ -58,8 +58,14 @@ Changed: `README.md config.toml requirements.txt mentor/{config,i18n,models}.py 
 upload}.py mentor/writing/assistant.py (protected_tokens public) tests/test_{chat,config,models}.py`.
 
 ## Open issues
-- Neither `deepseek-flash` nor `claude-haiku-5-5` has been exercised against the live API — incl. the JSON check
-  modes (stage 5 paragraph check and the 5b live batch). Try one real check per provider when a key is available.
+- Real-API run 2026-10-30, `claude-haiku-5-5` (key in repo `.env`): chat stream, stage 5 paragraph check and 5b
+  live batch all work (≈3 s each, one call). Found + fixed: Haiku numbered live items 1,2,3 instead of by sentence,
+  so fixes were dropped — the prompt now defines `id`, and `parse_live_reply` falls back to the one sentence containing
+  `original` (ambiguous → dropped). `_locate` (whole-word, combining-mark aware, edge spaces kept, overlapping
+  search) is shared by parse/compute_marks/carry_over. sol: APPROVE after 2 orchestrator + 1 luna fix loops.
+- Stage 5 `tone` suggestions can add claims (real run: "very good" → "statistically significant") — SPEC §7 risk;
+  consider tightening the check prompt. Results vary run to run (Haiku takes no temperature).
+- `deepseek-flash` still not exercised against the live API (no key yet).
 - Live check needs the CSS Custom Highlight API (Chrome 105+, Safari 17.2+, Firefox 140+); older browsers get no
   underlines (status counts still show).
 - Spelling heuristics are English-only and approximate (names at sentence start can be flagged; "Add to dictionary").

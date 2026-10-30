@@ -270,6 +270,8 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S5b real-API (2026-10-30, Haiku 5.5): live parser recovered items numbered by item, not sentence;
+  whole-word `_locate`; sol-approved. Stage 5 `tone` can add claims (open).
 - S5b: orchestrator fixed `carry_over` after luna's 2 fix loops (accepting a full stop that splits a sentence now
   carries remaining items into every resulting sentence; regression test); sol-verified. Live check needs the CSS
   Custom Highlight API; spelling heuristics approximate. Live JSON modes still untested against real APIs.
