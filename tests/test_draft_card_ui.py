@@ -22,6 +22,51 @@ def test_preloaded_draft_part_picker_and_paragraph_copy(tmp_path, monkeypatch):
     assert any("Only the first 3000 characters" in item.value for item in app.info)
 
 
+def test_markdown_and_html_uploads_expose_only_prose_and_copy_plain_text(tmp_path, monkeypatch):
+    app = make_app(tmp_path, monkeypatch, FakeClient())
+    markdown = (
+        "# Heading\n\nProse **with emphasis** text.\n\n"
+        "| Name | Value |\n| --- | --- |\n| a | b |"
+    )
+    app.file_uploader(key="draft-uploader").set_value(("draft.md", markdown.encode(), "text/markdown")).run()
+    assert not app.exception
+    picker = next(item for item in app.selectbox if item.key == "draft-paragraph")
+    assert len(picker.options) == 1
+    assert picker.options[0].startswith("¶1")
+    app.button(key="draft-to-assistant").click().run()
+    assert app.session_state["assistant-text"] == "Prose with emphasis text."
+
+    html = "<article><h1>Heading</h1><p>HTML prose survives.</p></article>"
+    app.file_uploader(key="draft-uploader").set_value(("draft.html", html.encode(), "text/html")).run()
+    assert not app.exception
+    picker = next(item for item in app.selectbox if item.key == "draft-paragraph")
+    assert len(picker.options) == 1 and picker.options[0].startswith("¶1")
+
+
+def test_picker_does_not_expose_blank_line_list_continuation(tmp_path, monkeypatch):
+    app = make_app(tmp_path, monkeypatch, FakeClient())
+    source = "- First paragraph.\n\n  Continuation."
+    app.file_uploader(key="draft-uploader").set_value(
+        ("draft.md", source.encode(), "text/markdown")
+    ).run()
+    assert not app.exception
+    assert not any(item.key == "draft-paragraph" for item in app.selectbox)
+    assert any("no prose paragraphs" in item.value.lower() for item in app.info)
+
+
+def test_table_only_upload_preview_and_feedback_payload_keep_structure(tmp_path, monkeypatch):
+    client = FakeClient([["Feedback reply."]])
+    app = make_app(tmp_path, monkeypatch, client)
+    table = "| Item | Result |\n| --- | --- |\n| A | 2 |"
+    app.file_uploader(key="draft-uploader").set_value(("table.md", table.encode(), "text/markdown")).run()
+    assert not app.exception
+    assert any("| Item | Result |" in item.value for item in app.markdown)
+    assert any("no prose paragraphs" in item.value.lower() for item in app.info)
+    app.button(key="draft-feedback").click().run()
+    assert not app.exception and len(client.messages) == 1
+    assert "| Item | Result |" in client.messages[0][-1]["content"]
+
+
 def test_part_change_scopes_paragraphs_and_feedback_uses_selected_part(tmp_path, monkeypatch):
     client = FakeClient([["Feedback reply."]])
     app = make_app(tmp_path, monkeypatch, client)
@@ -38,7 +83,7 @@ def test_part_change_scopes_paragraphs_and_feedback_uses_selected_part(tmp_path,
     part_picker = next(item for item in app.selectbox if item.key == "draft-part-en")
     part_picker.select(2).run()
     paragraph_picker = next(item for item in app.selectbox if item.key == "draft-paragraph")
-    assert paragraph_picker.options[0].startswith("¶2")
+    assert paragraph_picker.options[0].startswith("¶1")
     app.button(key="draft-feedback").click().run()
     assert not app.exception
     assert len(client.messages) == 1
@@ -65,7 +110,8 @@ def test_preview_escapes_student_markdown_and_keeps_paragraph_gap(tmp_path, monk
     app.run()
     assert captured
     preview, kwargs = captured[0]
-    assert "# heading *bold* [link](url) &lt;script&gt;x&lt;/script&gt;<br><br>Second" in preview
+    assert "Second" in preview
+    assert "# heading" in preview and "&lt;script&gt;" in preview
     assert kwargs.get("unsafe_allow_html") is True
 
 

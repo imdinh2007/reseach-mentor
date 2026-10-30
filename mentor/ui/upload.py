@@ -14,6 +14,7 @@ from mentor.files.extract import (
     split_paragraphs,
     split_parts,
 )
+from mentor.files.markdown import iter_blocks, markdown_to_plain
 from mentor.i18n import current_language, t
 from mentor.models import Project
 from mentor.ui.assistant_panel import set_assistant_text
@@ -66,7 +67,7 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
     with st.container(key="card-draft"):
         render_heading("upload_file", t("draft.title"))
         upload = st.file_uploader(
-            t("draft.upload"), type=["docx", "pdf", "txt"], key="draft-uploader",
+            t("draft.upload"), type=["docx", "pdf", "txt", "md", "html", "htm"], key="draft-uploader",
             max_upload_size=mb, help=t("draft.upload_help", mb=str(mb)),
         )
         if upload is None:
@@ -114,6 +115,9 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
             st.warning(t("draft.truncated", chars=str(draft.char_count)))
         if draft.page_limited:
             st.warning(t("draft.page_limited", pages=str(cfg.upload.max_pdf_pages)))
+        if not parts:
+            st.info(t("draft.no_blocks"))
+            return
         part_options = list(range(1, len(parts) + 1))
         part_key = f"draft-part-{lang}"
         current_part = st.session_state.get("draft_part", 1)
@@ -151,9 +155,15 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
                 st.rerun()
 
         paragraph_key = "draft-paragraph"
-        paragraph_options = list(enumerate(paragraphs, 1))[
-            part.first_paragraph - 1:part.last_paragraph
-        ]
+        paragraph_options = []
+        paragraph_number = 0
+        for index, block in enumerate(paragraphs, 1):
+            if index not in range(part.first_paragraph, part.last_paragraph + 1):
+                continue
+            scanned = iter_blocks(block)
+            if scanned and scanned[0].kind in {"paragraph", "quote"}:
+                paragraph_number += 1
+                paragraph_options.append((paragraph_number, block))
         if paragraph_options:
             if st.session_state.get(paragraph_key) not in paragraph_options:
                 st.session_state[paragraph_key] = paragraph_options[0]
@@ -163,7 +173,10 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
             )
             st.button(
                 t("draft.to_assistant"), key="draft-to-assistant", type="secondary",
-                on_click=_copy_paragraph, args=(selected[1], cfg.assistant.max_paragraph_chars),
+                on_click=_copy_paragraph,
+                args=(markdown_to_plain(selected[1]), cfg.assistant.max_paragraph_chars),
             )
+        else:
+            st.info(t("draft.no_prose"))
         if notice := st.session_state.get("draft_copy_notice"):
             st.info(t(notice["key"], **notice["params"]))

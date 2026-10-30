@@ -172,7 +172,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "live.aria": "Paragraph editor with live spelling and grammar check",
         "live.error.parse": "The grammar check returned an unreadable reply. Edit the text to try again.",
         "draft.title": "Your draft",
-        "draft.upload": "Upload your draft (.docx, .pdf, .txt)",
+        "draft.upload": "Upload your draft (.docx, .pdf, .txt, .md, .html)",
         "draft.upload_help": "Max {mb} MB. Only the part you choose is sent to the model.",
         "draft.empty": (
             "Upload a draft to get mentor feedback on one part at a time, or send a paragraph "
@@ -183,6 +183,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "draft.page_limited": "Only the first {pages} pages were read.",
         "draft.part": "Part {part} of {total} · paragraphs {first}–{last}",
         "draft.preview": "Selected part preview",
+        "draft.no_blocks": "No readable content blocks were found in this upload.",
+        "draft.no_prose": "This upload has no prose paragraphs to send to the writing assistant.",
         "draft.feedback": "Ask the mentor about this part",
         "draft.feedback_caption": (
             "Sends this part (about {chars} characters) once; later messages only refer to it."
@@ -195,7 +197,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "draft.paragraph_option": "¶{n} · {text}…",
         "draft.to_assistant": "Check in writing assistant",
         "draft.copied": "Only the first {limit} characters were copied.",
-        "upload.error.unsupported": "Use a .docx, .pdf, or .txt file.",
+        "upload.error.unsupported": "Use a .docx, .pdf, .txt, .md, or .html file.",
         "upload.error.empty": "The selected file is empty.",
         "upload.error.too_large": "This file is too large. The limit is {limit_mb} MB.",
         "upload.error.unreadable": "This file could not be read. Please check the file and try again.",
@@ -420,7 +422,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "live.aria": "Trình soạn đoạn văn có kiểm tra chính tả và ngữ pháp trực tiếp",
         "live.error.parse": "Không đọc được kết quả kiểm tra ngữ pháp. Hãy sửa văn bản để thử lại.",
         "draft.title": "Bản nháp của bạn",
-        "draft.upload": "Tải bản nháp (.docx, .pdf, .txt)",
+        "draft.upload": "Tải bản nháp (.docx, .pdf, .txt, .md, .html)",
         "draft.upload_help": "Tối đa {mb} MB. Chỉ phần bạn chọn mới được gửi cho mô hình.",
         "draft.empty": "Tải bản nháp để nhận góp ý theo từng phần, hoặc gửi một đoạn cho trợ lý viết.",
         "draft.summary": "{name} · {words} từ · {parts} phần",
@@ -428,6 +430,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "draft.page_limited": "Chỉ đọc {pages} trang đầu tiên.",
         "draft.part": "Phần {part}/{total} · đoạn {first}–{last}",
         "draft.preview": "Xem trước phần đã chọn",
+        "draft.no_blocks": "Không tìm thấy khối nội dung có thể đọc trong tệp tải lên này.",
+        "draft.no_prose": "Tệp tải lên này không có đoạn văn xuôi để gửi cho trợ lý viết.",
         "draft.feedback": "Hỏi cố vấn về phần này",
         "draft.feedback_caption": (
             "Gửi phần này (khoảng {chars} ký tự) một lần; các tin nhắn sau chỉ nhắc đến phần đó."
@@ -439,7 +443,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "draft.paragraph_option": "¶{n} · {text}…",
         "draft.to_assistant": "Kiểm tra bằng trợ lý viết",
         "draft.copied": "Chỉ sao chép {limit} ký tự đầu tiên.",
-        "upload.error.unsupported": "Hãy dùng tệp .docx, .pdf hoặc .txt.",
+        "upload.error.unsupported": "Hãy dùng tệp .docx, .pdf, .txt, .md hoặc .html.",
         "upload.error.empty": "Tệp đã chọn trống.",
         "upload.error.too_large": "Tệp quá lớn. Giới hạn là {limit_mb} MB.",
         "upload.error.unreadable": "Không thể đọc tệp này. Hãy kiểm tra rồi thử lại.",

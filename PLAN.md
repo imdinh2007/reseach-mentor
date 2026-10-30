@@ -277,6 +277,10 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S5c: 2 luna fix loops + 4 targeted luna runs (PDF running-header regression traced by the orchestrator to fragment
+  stripping before the repeat check → replaced by a position-based whole-line band rule). Final 5-blocker run
+  verified by the orchestrator only (user chose to commit). Savings on a real paper: −2 % full, −39 % without
+  references; markitdown not used (deps, weak PDF output).
 - S6: after 2 luna fix loops, 2 targeted luna fixes for sol blockers (Markdown autolink injection → all remote text
   via `st.html` + `html.escape`; license chosen with its copy; `PyPdfError` fallback); sol-verified. PDF/generic-HTML
   outlines heuristic until 5c; DOAJ fallback-license pill green (should be grey); S2 keyless 429, CORE needs key.
