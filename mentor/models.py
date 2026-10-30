@@ -72,6 +72,7 @@ class Project:
     memory_summary: str = ""
     memory_updated_at: str | None = None
     references: list[ReferenceTemplate] = field(default_factory=list)
+    spelling_dictionary: list[str] = field(default_factory=list)
     requests_since_reset: int = 0
     context_start_index: int = 0
     created_at: str = field(default_factory=_now)
@@ -102,6 +103,7 @@ class Project:
             "memory_summary": self.memory_summary,
             "memory_updated_at": self.memory_updated_at,
             "references": [asdict(reference) for reference in self.references],
+            "spelling_dictionary": list(self.spelling_dictionary),
             "requests_since_reset": self.requests_since_reset,
             "context_start_index": self.context_start_index,
             "created_at": self.created_at,
@@ -178,6 +180,13 @@ class Project:
                         )
                     )
                 )
+            spelling_dictionary = data.get("spelling_dictionary", [])
+            if (not isinstance(spelling_dictionary, list) or len(spelling_dictionary) > 500
+                    or any(not isinstance(word, str) or not 1 <= len(word) <= 40
+                           or not all(char.isalpha() or char in "'-" for char in word)
+                           for word in spelling_dictionary)):
+                raise ValueError("spelling_dictionary must contain at most 500 valid words")
+            spelling_dictionary = sorted(set(word.lower() for word in spelling_dictionary))
             requests = data.get("requests_since_reset", 0)
             if isinstance(requests, bool) or not isinstance(requests, int) or requests < 0:
                 raise ValueError("requests_since_reset must be a non-negative integer")
@@ -195,6 +204,7 @@ class Project:
                 memory_summary=_optional_string(data, "memory_summary"),
                 memory_updated_at=_nullable_iso(data.get("memory_updated_at"), "memory_updated_at"),
                 references=references,
+                spelling_dictionary=spelling_dictionary,
                 requests_since_reset=requests,
                 context_start_index=context_start,
                 created_at=_iso_string(data, "created_at"),

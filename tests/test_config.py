@@ -31,6 +31,12 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.anthropic.max_output_tokens == 16000
     assert cfg.assistant.max_paragraph_chars == 3000
     assert cfg.assistant.check_max_tokens == 1200
+    assert cfg.assistant.live_check_seconds == 20
+    assert cfg.assistant.live_max_tokens == 800
+    assert cfg.assistant.live_batch_sentences == 20
+    assert cfg.assistant.live_batch_chars == 3000
+    assert cfg.assistant.live_cache_entries == 300
+    assert cfg.assistant.live_max_marks == 40
     assert cfg.upload.max_bytes == 10_000_000
 
 
@@ -81,6 +87,18 @@ def test_invalid_utf8_is_a_config_error(tmp_path: Path) -> None:
         "[llm]\nmax_retries=-1",
         "[context]\nrecent_messages=true",
         "[assistant]\ncheck_max_tokens=199",
+        "[assistant]\nlive_check_seconds=4",
+        "[assistant]\nlive_check_seconds=true",
+        "[assistant]\nlive_max_tokens=199",
+        "[assistant]\nlive_max_tokens=true",
+        "[assistant]\nlive_batch_chars=199",
+        "[assistant]\nlive_batch_chars=true",
+        "[assistant]\nlive_batch_sentences=0",
+        "[assistant]\nlive_batch_sentences=true",
+        "[assistant]\nlive_cache_entries=0",
+        "[assistant]\nlive_cache_entries=true",
+        "[assistant]\nlive_max_marks=0",
+        "[assistant]\nlive_max_marks=true",
         "[assistant]\ntemperature=2.1",
         "[upload]\nfeedback_part_chars=499",
         "[upload]\nmax_pdf_pages=0",

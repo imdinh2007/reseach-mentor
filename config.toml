@@ -43,6 +43,12 @@ check_max_tokens = 1200
 max_suggestions = 12
 cache_entries = 50
 temperature = 0.0
+live_check_seconds = 20
+live_max_tokens = 800
+live_batch_sentences = 20
+live_batch_chars = 3000
+live_cache_entries = 300
+live_max_marks = 40
 
 [upload]
 max_bytes = 10000000

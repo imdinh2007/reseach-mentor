@@ -1,0 +1,26 @@
+.mentor-live-shell { position:relative; min-width:0; font-family:Inter,system-ui,sans-serif; color:#1E2233; }
+.mentor-live-editor { box-sizing:border-box; min-height:180px; max-height:360px; overflow:auto; padding:12px;
+  border:1px solid #ECEEF4; border-radius:8px; background:#fff; font:14px/1.6 Inter,system-ui,sans-serif;
+  white-space:pre-wrap; overflow-wrap:anywhere; outline:none; }
+.mentor-live-editor:focus { border-color:#6D5DF6; box-shadow:0 0 0 1px #6D5DF6; }
+.mentor-live-editor:empty::before { content:attr(data-placeholder); color:#9AA0B4; pointer-events:none; }
+.mentor-live-status { margin-top:6px; min-height:18px; color:#6B7085; font:12px/1.5 Inter,system-ui,sans-serif; }
+.mentor-live-popover { position:fixed; z-index:999999; display:flex; flex-direction:column; gap:7px; width:max-content;
+  max-width:min(320px,calc(100vw - 20px)); padding:12px; border:1px solid #ECEEF4; border-radius:12px;
+  background:#fff; box-shadow:0 5px 22px rgba(30,34,51,.16); color:#1E2233; font:13px/1.4 Inter,system-ui,sans-serif; }
+.mentor-live-popover[hidden] { display:none; }
+.mentor-live-chip { align-self:flex-start; border-radius:999px; padding:3px 8px; font-size:11px; }
+.mentor-live-kind-spelling { background:#FDECEC; color:#B93232; }
+.mentor-live-kind-grammar,.mentor-live-kind-punctuation { background:#EAF1FE; color:#2F6FDE; }
+.mentor-live-change { overflow-wrap:anywhere; }
+.mentor-live-change del { color:#6B7085; }
+.mentor-live-change strong { font-weight:600; }
+.mentor-live-reason { color:#6B7085; font-size:12px; }
+.mentor-live-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.mentor-live-actions button { min-height:30px; padding:5px 9px; border:1px solid #ECEEF4; border-radius:7px;
+  background:#fff; color:#1E2233; font:12px Inter,system-ui,sans-serif; cursor:pointer; }
+.mentor-live-actions button:hover { border-color:#6D5DF6; color:#6D5DF6; }
+::highlight(mentor-spelling) { text-decoration:underline wavy #D64545; text-underline-offset:3px; }
+::highlight(mentor-grammar) { text-decoration:underline wavy #2F6FDE; text-underline-offset:3px; }
+.mentor-live-editor.mentor-live-hover-spelling::highlight(mentor-hover) { background:rgba(214,69,69,.15); }
+.mentor-live-editor.mentor-live-hover-grammar::highlight(mentor-hover) { background:rgba(47,111,222,.15); }

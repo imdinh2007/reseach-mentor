@@ -5,3 +5,4 @@ httpx
 pypdf
 python-docx
 python-dotenv
+pyspellchecker>=0.9,<1

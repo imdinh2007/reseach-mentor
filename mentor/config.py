@@ -98,6 +98,12 @@ class AssistantConfig:
     max_suggestions: int = 12
     cache_entries: int = 50
     temperature: float = 0.0
+    live_check_seconds: int = 20
+    live_max_tokens: int = 800
+    live_batch_sentences: int = 20
+    live_batch_chars: int = 3000
+    live_cache_entries: int = 300
+    live_max_marks: int = 40
 
 
 @dataclass(frozen=True)
@@ -148,7 +154,9 @@ _KEYS = {
     "storage": {"projects_dir"},
     "scholar": {"per_source_limit", "recent_years", "contact_email", "timeout_seconds"},
     "assistant": {
-        "max_paragraph_chars", "check_max_tokens", "max_suggestions", "cache_entries", "temperature"
+        "max_paragraph_chars", "check_max_tokens", "max_suggestions", "cache_entries", "temperature",
+        "live_check_seconds", "live_max_tokens", "live_batch_sentences", "live_batch_chars",
+        "live_cache_entries", "live_max_marks",
     },
     "upload": {"max_bytes", "max_pdf_pages", "max_docx_unzipped_bytes", "feedback_part_chars"},
 }
@@ -257,6 +265,12 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                     raise _config_error(config_path, f"[{section}].{key} must be an integer")
                 minimum = 0 if key == "max_retries" else 1
                 if section == "assistant" and key == "check_max_tokens":
+                    minimum = 200
+                if section == "assistant" and key == "live_check_seconds":
+                    minimum = 5
+                if section == "assistant" and key == "live_max_tokens":
+                    minimum = 200
+                if section == "assistant" and key == "live_batch_chars":
                     minimum = 200
                 if section == "upload" and key == "feedback_part_chars":
                     minimum = 500

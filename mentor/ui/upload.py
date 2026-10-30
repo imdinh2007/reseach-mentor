@@ -16,6 +16,7 @@ from mentor.files.extract import (
 )
 from mentor.i18n import current_language, t
 from mentor.models import Project
+from mentor.ui.assistant_panel import set_assistant_text
 from mentor.ui.cards import render_heading
 from mentor.ui.chat import queue_draft_feedback
 from mentor.writing.feedback import draft_feedback_request
@@ -34,8 +35,7 @@ def _copy_paragraph(text: str, limit: int) -> None:
         else:
             copied = copied[:limit]
         notice = {"key": "draft.copied", "params": {"limit": str(limit)}}
-    st.session_state["assistant-text"] = copied
-    st.session_state[f"assistant-text-{current_language()}"] = copied
+    set_assistant_text(copied)
     st.session_state["draft_copy_notice"] = notice
 
 

@@ -65,6 +65,12 @@ Set `MENTOR_CONFIG` to override the config path (used by tests).
 | `assistant` | `max_suggestions` | `12` | Suggestions returned per check |
 | `assistant` | `cache_entries` | `50` | Session writing-check cache entries |
 | `assistant` | `temperature` | `0.0` | DeepSeek writing-check temperature |
+| `assistant` | `live_check_seconds` | `20` | Minimum interval between live grammar checks (at least 5) |
+| `assistant` | `live_max_tokens` | `800` | Maximum tokens for one live grammar batch |
+| `assistant` | `live_batch_sentences` | `20` | Maximum sentences per live grammar call |
+| `assistant` | `live_batch_chars` | `3000` | Maximum sentence characters per live grammar call (at least 200) |
+| `assistant` | `live_cache_entries` | `300` | Cached live sentence results per session |
+| `assistant` | `live_max_marks` | `40` | Maximum visible live spelling and grammar marks |
 | `upload` | `max_bytes` | `10000000` | Maximum file size in bytes |
 | `upload` | `max_pdf_pages` | `80` | Maximum PDF pages read |
 | `upload` | `max_docx_unzipped_bytes` | `60000000` | DOCX expanded archive limit |

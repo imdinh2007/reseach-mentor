@@ -10,6 +10,7 @@ def test_project_round_trip_and_fills_missing_stage_progress() -> None:
     project.details = ProjectDetails("Biology", "Plant growth", "phd", deadline=date(2027, 2, 1))
     project.messages.append(Message("user", "Help me plan", "topic_gap"))
     project.references.append(ReferenceTemplate("Paper", "https://example.org", "CC BY", "OpenAlex", "IMRaD"))
+    project.spelling_dictionary = ["covid", "workflow"]
     restored = Project.from_dict(project.to_dict())
     assert restored.to_dict() == project.to_dict()
     assert restored.details.deadline == date(2027, 2, 1)
@@ -75,6 +76,34 @@ def test_reference_limit_and_level_constants() -> None:
     with pytest.raises(ValueError, match="at most 3"):
         Project.from_dict(data)
     assert set(LEVELS) == {"undergraduate", "masters", "phd"}
+
+
+def test_spelling_dictionary_legacy_default_and_validation() -> None:
+    legacy = Project.new("Paper").to_dict()
+    legacy.pop("spelling_dictionary")
+    assert Project.from_dict(legacy).spelling_dictionary == []
+    invalid = Project.new("Paper").to_dict()
+    invalid["spelling_dictionary"] = ["bad word"]
+    with pytest.raises(ValueError, match="spelling_dictionary"):
+        Project.from_dict(invalid)
+
+
+@pytest.mark.parametrize("value", ["word", ["bad word"], ["x" * 41], ["word", 3], ["bad_"]])
+def test_spelling_dictionary_rejects_invalid_types_and_lengths(value) -> None:
+    data = Project.new("Paper").to_dict()
+    data["spelling_dictionary"] = value
+    with pytest.raises(ValueError, match="spelling_dictionary"):
+        Project.from_dict(data)
+
+
+def test_spelling_dictionary_accepts_500_words_and_rejects_501() -> None:
+    data = Project.new("Paper").to_dict()
+    data["spelling_dictionary"] = ["w" + chr(97 + index // 26) + chr(97 + index % 26)
+                                   for index in range(500)]
+    assert len(Project.from_dict(data).spelling_dictionary) == 500
+    data["spelling_dictionary"].append("extra")
+    with pytest.raises(ValueError, match="spelling_dictionary"):
+        Project.from_dict(data)
 
 
 def test_stage_progress_counts_include_empty_current_stage_as_active() -> None:

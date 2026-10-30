@@ -12,12 +12,28 @@ from mentor.i18n import current_language, t
 from mentor.llm.client import LLMError
 from mentor.models import Project
 from mentor.ui.cards import render_heading
+from mentor.ui.live_editor import render_live_editor
 from mentor.ui.llm_session import get_session_client
 from mentor.writing.assistant import CheckError, Suggestion, apply_suggestion, check_paragraph
 
 
 def _sync_text(widget_key: str) -> None:
     st.session_state["assistant-text"] = st.session_state.get(widget_key, "")
+
+
+def set_assistant_text(value: str) -> None:
+    """Keep the canonical paragraph and current translated widget in step."""
+    st.session_state["assistant-text"] = value
+    st.session_state[f"assistant-text-{current_language()}"] = value
+    st.session_state["assistant_text_rev"] = st.session_state.get("assistant_text_rev", 0) + 1
+
+
+def _sync_live(widget_key: str) -> None:
+    enabled = bool(st.session_state.get(widget_key, True))
+    was_enabled = st.session_state.get("assistant_live", True)
+    st.session_state.assistant_live = enabled
+    if enabled and not was_enabled:
+        st.session_state["assistant_text_rev"] = st.session_state.get("assistant_text_rev", 0) + 1
 
 
 def _sync_kinds(widget_key: str, labels: dict[str, str]) -> None:
@@ -34,9 +50,7 @@ def _apply(index: int) -> None:
     if changed is None:
         st.session_state["assistant_not_found"] = index
         return
-    st.session_state["assistant-text"] = changed
-    lang = current_language()
-    st.session_state[f"assistant-text-{lang}"] = changed
+    set_assistant_text(changed)
     result["applied"][index] = True
     result["text_sha"] = hashlib.sha256(changed.strip().encode()).hexdigest()
     st.session_state.assistant_not_found = None
@@ -65,13 +79,14 @@ def _check(text: str, kinds: list[str], cfg: AppConfig) -> None:
         st.session_state.assistant_error = {"key": error.message_key, "params": error.params}
 
 
+@st.fragment
 def render_assistant_card(project: Project, cfg: AppConfig) -> None:
     """Render paragraph entry, local state, and explicit check controls."""
-    del project  # Checker prompts intentionally exclude all project context.
     lang = current_language()
     widget_key = f"assistant-text-{lang}"
     st.session_state.setdefault("assistant-text", "")
     st.session_state[widget_key] = st.session_state["assistant-text"]
+    st.session_state.setdefault("assistant_live", True)
     st.session_state.setdefault("assistant_kinds", list(("grammar", "tone", "clarity")))
     kinds_key = f"assistant-kinds-{lang}"
     labels = {kind: t(f"assistant.kind.{kind}") for kind in ("grammar", "tone", "clarity")}
@@ -85,11 +100,20 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
 
     with st.container(key="card-assistant"):
         render_heading("edit_note", t("card.assistant.title"))
-        st.text_area(
-            t("assistant.paragraph_label"), key=widget_key, height=180,
-            max_chars=cfg.assistant.max_paragraph_chars, placeholder=t("assistant.placeholder"),
-            on_change=_sync_text, args=(widget_key,),
-        )
+        live_key = f"assistant-live-{lang}"
+        st.session_state[live_key] = st.session_state.assistant_live
+        st.toggle(t("live.toggle"), key=live_key, on_change=_sync_live, args=(live_key,))
+        if st.session_state.assistant_live:
+            provider = st.session_state.get("llm_provider", cfg.llm.provider)
+            model = cfg.anthropic.model if provider == "anthropic" else cfg.llm.model
+            render_live_editor(project, cfg, f"{provider}:{model}")
+            st.caption(t("live.caption", seconds=str(cfg.assistant.live_check_seconds)))
+        else:
+            st.text_area(
+                t("assistant.paragraph_label"), key=widget_key, height=180,
+                max_chars=cfg.assistant.max_paragraph_chars, placeholder=t("assistant.placeholder"),
+                on_change=_sync_text, args=(widget_key,),
+            )
         text = st.session_state.get("assistant-text", "")
         st.caption(t("assistant.char_count", n=str(len(text)), limit=str(cfg.assistant.max_paragraph_chars)))
         selected_labels = st.pills(

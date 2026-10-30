@@ -32,6 +32,10 @@ def _clear_chat_client() -> None:
     st.session_state.pop("chat_client", None)
     st.session_state.chat_client_rev = credential_revision()
     st.session_state.chat_client_owned = False
+    # A new credential can change whether grammar checks can run.
+    st.session_state.live_error = None
+    st.session_state.live_status = None
+    st.session_state.live_more_pending = False
     st.session_state.chat_error = None
 
 

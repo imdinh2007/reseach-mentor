@@ -37,7 +37,9 @@ class FakeClient:
         return self.json_reply
 
 
-def make_app(tmp_path: Path, monkeypatch, client: FakeClient | None = None) -> AppTest:
+def make_app(
+    tmp_path: Path, monkeypatch, client: FakeClient | None = None, *, assistant_live: bool | None = False
+) -> AppTest:
     root = Path(__file__).resolve().parents[1]
     content = (root / "config.toml").read_text(encoding="utf-8")
     content = content.replace('projects_dir = "projects"', f'projects_dir = "{tmp_path / "projects"}"')
@@ -51,6 +53,8 @@ def make_app(tmp_path: Path, monkeypatch, client: FakeClient | None = None) -> A
     monkeypatch.setenv("MENTOR_SKIP_DOTENV", "1")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test-secret")
     app = AppTest.from_file(root / "app.py")
+    if assistant_live is not None:
+        app.session_state["assistant_live"] = assistant_live
     if client:
         app.session_state["chat_client"] = client
     app.run()

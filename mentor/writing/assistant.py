@@ -102,8 +102,12 @@ _PROTECTED = re.compile(
 )
 
 
-def _protected_tokens(text: str) -> list[str]:
+def protected_tokens(text: str) -> list[str]:
+    """Keep citations, numeric references, and numbers unchanged across edits."""
     return _PROTECTED.findall(text)
+
+
+_protected_tokens = protected_tokens  # Keep the stage-5 private name for existing callers.
 
 
 def _clean_reason(reason: str) -> str:
@@ -147,7 +151,7 @@ def parse_check_reply(raw: str, text: str, kinds: tuple[str, ...] | list[str], m
             start, end = span
             matched_original = text[start:end]
         replacement = text[:start] + fix + text[end:]
-        if Counter(_protected_tokens(text)) != Counter(_protected_tokens(replacement)):
+        if Counter(protected_tokens(text)) != Counter(protected_tokens(replacement)):
             dropped += 1
             continue
         key = (kind, matched_original, fix)

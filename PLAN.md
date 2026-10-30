@@ -151,6 +151,11 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    session), batched ≤ 20 sentences / ≤ 3000 chars, compact JSON `{id, original, replacement, kind, reason ≤ 8 words}`,
    spans located by substring search (not model offsets), small `max_tokens`, thinking off / low effort. Minimal fixes only
    (spelling/grammar/punctuation) — never change meaning, facts or citations (SPEC §7).
+   Design (2026-10-30): `writing/{sentences,spelling,live}.py` (Streamlit-free) + `ui/live_editor.py` with a
+   `st.components.v2` component (inline JS/CSS, `isolate_styles=False`, CSS Custom Highlight API underlines, textContent
+   only). Browser events `sync|check|accept|ignore|add_word` with monotonic `seq`, validated server-side; marks are
+   recomputed from the sentence cache every render (0 tokens); Accept carries cached items to the corrected sentence(s);
+   "Live check" toggle falls back to the stage-5 text area; `Project.spelling_dictionary` for "Add to dictionary".
 6. **Reference article search** — 6 free APIs, OA-only, ranking (citations, venue, ≤5 yrs), structure extraction,
    breakdown + link + license, pick 1–3 templates → context (capped).
 6b. **Writing Gym + My progress (user, 2026-10-30)** — a practice area beside the mentor. App becomes multi-page with
@@ -265,6 +270,9 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S5b: orchestrator fixed `carry_over` after luna's 2 fix loops (accepting a full stop that splits a sentence now
+  carries remaining items into every resulting sentence; regression test); sol-verified. Live check needs the CSS
+  Custom Highlight API; spelling heuristics approximate. Live JSON modes still untested against real APIs.
 - S5: orchestrator fixed 1 CSS line after luna's 2 fix loops (draft preview bottom margin); sol-verified.
   Uploader hint text is Streamlit's own (not translatable). Live JSON check mode untested against real APIs.
 - S4: orchestrator made 3 small edits after luna's loop 1 (stage-nav gap selector, h1 padding + summary label nowrap,
