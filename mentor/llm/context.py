@@ -16,8 +16,7 @@ def _digest_line(role: str, content: str) -> str:
 
 def _digest(messages: list[dict[str, str]]) -> str:
     lines = [
-        _digest_line("Student" if msg["role"] == "user" else "Mentor", msg["content"])
-        for msg in messages
+        _digest_line("Student" if msg["role"] == "user" else "Mentor", msg["content"]) for msg in messages
     ]
     kept: list[str] = []
     total = 0
@@ -31,8 +30,9 @@ def _digest(messages: list[dict[str, str]]) -> str:
     return "\n".join(reversed(kept))
 
 
-def build_messages(*, system_prompt: str, project: Project, cfg: AppConfig,
-                   latest_user_override: str | None = None) -> list[dict[str, str]]:
+def build_messages(
+    *, system_prompt: str, project: Project, cfg: AppConfig, latest_user_override: str | None = None
+) -> list[dict[str, str]]:
     """Build a bounded context without doing I/O or making model calls."""
     sections: list[str] = []
     if project.memory_summary.strip():
@@ -57,13 +57,17 @@ def build_messages(*, system_prompt: str, project: Project, cfg: AppConfig,
             "Use for structure, style and rhetorical moves only — never as facts or wording to copy."
         ]
         for reference in project.references:
-            summary = reference.structure_summary
             limit = cfg.context.reference_summary_max_chars
+            # Bound metadata too, so user-controlled titles and links cannot swamp the capped structures.
+            title = reference.title[:250]
+            source = reference.source[:100]
+            license_name = reference.license[:100]
+            url = reference.url[:500]
+            summary = reference.structure_summary
             if len(summary) > limit:
-                summary = summary[:limit].rstrip() + "…"
+                summary = summary[: max(0, limit - 1)].rstrip() + "…"
             ref_lines.append(
-                f"- {reference.title} | source: {reference.source} | license: {reference.license} "
-                f"| url: {reference.url} | structure: {summary}"
+                f"- {title} | source: {source} | license: {license_name} | url: {url} | structure: {summary}"
             )
         sections.append("## Reference article structures\n" + "\n".join(ref_lines))
 

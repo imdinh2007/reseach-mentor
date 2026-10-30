@@ -40,6 +40,28 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.upload.max_bytes == 10_000_000
 
 
+def test_scholar_defaults_and_custom_values(tmp_path: Path) -> None:
+    cfg = load_config(write_config(tmp_path, "[scholar]\nmax_results=5\ncache_entries=8\n"))
+    assert cfg.scholar.per_source_limit == 10
+    assert cfg.scholar.recent_years == 5
+    assert cfg.scholar.max_results == 5
+    assert cfg.scholar.cache_entries == 8
+    assert cfg.scholar.fulltext_max_bytes == 15_000_000
+    assert cfg.scholar.fulltext_max_pages == 60
+    assert cfg.scholar.openalex_key_env == "OPENALEX_API_KEY"
+    assert cfg.scholar.core_key_env == "CORE_API_KEY"
+    assert cfg.scholar.semantic_scholar_key_env == "SEMANTIC_SCHOLAR_API_KEY"
+
+
+@pytest.mark.parametrize(
+    "value", ["max_results=0", "max_results=51", "cache_entries=0", "fulltext_max_bytes=99999",
+              "fulltext_max_pages=0", 'openalex_key_env="sk-secret-value"', 'api_key="sk-secret-value"']
+)
+def test_scholar_config_rejects_invalid_limits_and_secrets(tmp_path: Path, value: str) -> None:
+    with pytest.raises(ConfigError):
+        load_config(write_config(tmp_path, f"[scholar]\n{value}"))
+
+
 def test_provider_and_anthropic_validation(tmp_path: Path) -> None:
     with pytest.raises(ConfigError, match="provider"):
         load_config(write_config(tmp_path, '[llm]\nprovider="other"'))

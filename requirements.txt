@@ -2,6 +2,7 @@ streamlit>=1.66,<2
 openai>=3.41,<4
 anthropic>=2.3,<3
 httpx
+defusedxml>=0.7,<1
 pypdf
 python-docx
 python-dotenv

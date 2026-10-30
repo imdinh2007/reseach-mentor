@@ -146,6 +146,29 @@ def inject_css() -> None:
         /* Streamlit pulls markdown up by -1rem to cancel <p> margins; we zeroed those, so undo it. */
         [class*="st-key-chatmsg-"] [data-testid="stMarkdownContainer"] { margin-bottom:0; }
         .mentor-time { color:var(--mentor-muted); font-size:12px; margin-top:2px; line-height:1.2; }
+        .reference-row { display:flex; align-items:flex-start; flex-wrap:wrap; gap:4px 8px;
+          margin:8px 0 10px; min-width:0; }
+        .reference-title { flex:1 1 100%; color:var(--mentor-text); font-size:14px; font-weight:550;
+          line-height:1.4; overflow-wrap:anywhere; }
+        .reference-title a { color:inherit; text-decoration:none; }
+        .reference-title a:hover { color:var(--mentor-accent); }
+        .reference-meta { color:var(--mentor-muted); font-size:13px; line-height:1.4;
+          overflow-wrap:anywhere; }
+        .reference-pills { display:flex; flex-wrap:wrap; gap:5px; }
+        .reference-license, .reference-preprint { display:inline-block; border-radius:999px;
+          padding:2px 7px; font-size:11px; line-height:1.45; }
+        .reference-license.stated { color:#16794E; background:#E4F5EC; }
+        .reference-license.unknown { color:var(--mentor-muted); background:#F0F1F6; }
+        .reference-preprint { color:var(--mentor-accent); background:var(--mentor-soft); }
+        .reference-status { display:flex; flex-wrap:wrap; gap:4px 10px; color:var(--mentor-muted);
+          font-size:13px; line-height:1.45; margin:5px 0 10px; overflow-wrap:anywhere; }
+        .reference-status-heading { color:var(--mentor-text); font-weight:550; }
+        .reference-breakdown { margin:5px 0 12px; color:var(--mentor-text); font-size:13px;
+          line-height:1.45; }
+        .reference-breakdown h4 { margin:0 0 5px; color:var(--mentor-text); font-size:14px; font-weight:600; }
+        .reference-breakdown ul { display:grid; gap:3px; margin:0 0 8px; padding-left:20px; }
+        .reference-breakdown p { margin:4px 0; overflow-wrap:anywhere; }
+        .reference-breakdown-note { color:var(--mentor-muted); }
         .mentor-notice { color:var(--mentor-muted); font-size:12px; text-align:center; margin:12px 0; }
         .mentor-suggestion, .mentor-suggestion-reason { overflow-wrap:anywhere; word-break:break-word; }
         .mentor-suggestion { margin:8px 0 3px; font-size:14px; line-height:1.45; }

@@ -89,6 +89,13 @@ class ScholarConfig:
     recent_years: int = 5
     contact_email: str = ""
     timeout_seconds: int = 20
+    max_results: int = 15
+    cache_entries: int = 20
+    fulltext_max_bytes: int = 15_000_000
+    fulltext_max_pages: int = 60
+    openalex_key_env: str = "OPENALEX_API_KEY"
+    core_key_env: str = "CORE_API_KEY"
+    semantic_scholar_key_env: str = "SEMANTIC_SCHOLAR_API_KEY"
 
 
 @dataclass(frozen=True)
@@ -152,11 +159,31 @@ _KEYS = {
     "memory": {"reset_every_requests", "summary_max_words"},
     "context": {"recent_messages", "max_upload_chars", "reference_summary_max_chars"},
     "storage": {"projects_dir"},
-    "scholar": {"per_source_limit", "recent_years", "contact_email", "timeout_seconds"},
+    "scholar": {
+        "per_source_limit",
+        "recent_years",
+        "contact_email",
+        "timeout_seconds",
+        "max_results",
+        "cache_entries",
+        "fulltext_max_bytes",
+        "fulltext_max_pages",
+        "openalex_key_env",
+        "core_key_env",
+        "semantic_scholar_key_env",
+    },
     "assistant": {
-        "max_paragraph_chars", "check_max_tokens", "max_suggestions", "cache_entries", "temperature",
-        "live_check_seconds", "live_max_tokens", "live_batch_sentences", "live_batch_chars",
-        "live_cache_entries", "live_max_marks",
+        "max_paragraph_chars",
+        "check_max_tokens",
+        "max_suggestions",
+        "cache_entries",
+        "temperature",
+        "live_check_seconds",
+        "live_max_tokens",
+        "live_batch_sentences",
+        "live_batch_chars",
+        "live_cache_entries",
+        "live_max_marks",
     },
     "upload": {"max_bytes", "max_pdf_pages", "max_docx_unzipped_bytes", "feedback_part_chars"},
 }
@@ -234,15 +261,25 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 parsed[key] = (
                     (config_path.parent / target).resolve() if not target.is_absolute() else target.resolve()
                 )
-            elif key in {"base_url", "model", "api_key_env", "contact_email", "provider", "effort"}:
+            elif key in {
+                "base_url",
+                "model",
+                "api_key_env",
+                "contact_email",
+                "provider",
+                "effort",
+                "openalex_key_env",
+                "core_key_env",
+                "semantic_scholar_key_env",
+            }:
                 if not isinstance(value, str):
                     raise _config_error(config_path, f"[{section}].{key} must be a string")
                 if key in {"base_url", "model", "api_key_env", "provider", "effort"} and not value.strip():
                     raise _config_error(config_path, f"[{section}].{key} must not be empty")
-                if key == "api_key_env" and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value):
-                    raise _config_error(
-                        config_path, f"[{section}].api_key_env must be a non-empty identifier"
-                    )
+                if (key == "api_key_env" or key.endswith("_key_env")) and not re.fullmatch(
+                    r"[A-Za-z_][A-Za-z0-9_]*", value
+                ):
+                    raise _config_error(config_path, f"[{section}].{key} must be a non-empty identifier")
                 if key == "provider" and value not in PROVIDERS:
                     raise _config_error(config_path, f"[llm].provider must be one of {', '.join(PROVIDERS)}")
                 if (
@@ -276,6 +313,12 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                     minimum = 500
                 if section == "anthropic" and key == "max_output_tokens":
                     minimum = 16000
+                if section == "scholar" and key == "max_results":
+                    minimum = 1
+                    if value > 50:
+                        raise _config_error(config_path, "[scholar].max_results must be at most 50")
+                if section == "scholar" and key == "fulltext_max_bytes":
+                    minimum = 100_000
                 if value < minimum:
                     reason = (
                         " because Haiku 5.5 thinks by default and thinking counts toward max_tokens"
@@ -393,6 +436,15 @@ def get_api_key(cfg: AppConfig, provider: str | None = None) -> str:
 def has_api_key(cfg: AppConfig, provider: str | None = None) -> bool:
     """Check key availability without exposing its value."""
     return bool(os.environ.get(api_key_env_for(cfg, provider or cfg.llm.provider), "").strip())
+
+
+def scholar_keys(cfg: AppConfig) -> dict[str, str]:
+    """Read optional scholarly API keys only when a student starts a search."""
+    return {
+        "openalex": os.environ.get(cfg.scholar.openalex_key_env, "").strip(),
+        "core": os.environ.get(cfg.scholar.core_key_env, "").strip(),
+        "semantic_scholar": os.environ.get(cfg.scholar.semantic_scholar_key_env, "").strip(),
+    }
 
 
 def save_api_key(cfg: AppConfig, provider: str, value: str) -> None:

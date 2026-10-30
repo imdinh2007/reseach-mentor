@@ -60,6 +60,9 @@ class ReferenceTemplate:
     license: str
     source: str
     structure_summary: str
+    doi: str = ""
+    year: int | None = None
+    venue: str = ""
 
 
 @dataclass
@@ -172,19 +175,31 @@ class Project:
             for item in raw_references:
                 if not isinstance(item, dict):
                     raise ValueError("each reference must be an object")
+                year = item.get("year")
+                if year is not None and (isinstance(year, bool) or not isinstance(year, int)):
+                    raise ValueError("reference year must be an integer or null")
                 references.append(
                     ReferenceTemplate(
                         *(
                             _string(item, key)
                             for key in ("title", "url", "license", "source", "structure_summary")
-                        )
+                        ),
+                        _optional_string(item, "doi"),
+                        year,
+                        _optional_string(item, "venue"),
                     )
                 )
             spelling_dictionary = data.get("spelling_dictionary", [])
-            if (not isinstance(spelling_dictionary, list) or len(spelling_dictionary) > 500
-                    or any(not isinstance(word, str) or not 1 <= len(word) <= 40
-                           or not all(char.isalpha() or char in "'-" for char in word)
-                           for word in spelling_dictionary)):
+            if (
+                not isinstance(spelling_dictionary, list)
+                or len(spelling_dictionary) > 500
+                or any(
+                    not isinstance(word, str)
+                    or not 1 <= len(word) <= 40
+                    or not all(char.isalpha() or char in "'-" for char in word)
+                    for word in spelling_dictionary
+                )
+            ):
                 raise ValueError("spelling_dictionary must contain at most 500 valid words")
             spelling_dictionary = sorted(set(word.lower() for word in spelling_dictionary))
             requests = data.get("requests_since_reset", 0)

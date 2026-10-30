@@ -158,6 +158,13 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    "Live check" toggle falls back to the stage-5 text area; `Project.spelling_dictionary` for "Add to dictionary".
 6. **Reference article search** — 6 free APIs, OA-only, ranking (citations, venue, ≤5 yrs), structure extraction,
    breakdown + link + license, pick 1–3 templates → context (capped).
+   Design (2026-10-30): Streamlit-free `scholar/` adapters + `search_all` (merge on any id, ≤ 7 requests) + local
+   `rank` + SSRF-guarded `fetch_fulltext` + `structure.py` (JATS / arXiv HTML / HTML / PDF → Outline → Structure →
+   capped English summary); 0 LLM calls; optional OpenAlex/CORE/Semantic Scholar keys from env (headers only).
+5c. **Compact Markdown conversion (user, 2026-10-30)** — own converter (no markitdown: 83 MB deps, weak PDF output):
+   `files/markdown.py::to_markdown` for txt/md/pdf/docx/html (font-aware PDF headings, header/footer removal,
+   compact tables), uploads become Markdown, `markdown_to_plain` for the assistant, stage 6 PDF/HTML outlines from
+   Markdown headings, CLI `scripts/to_markdown.py` reporting char/token savings.
 6b. **Writing Gym + My progress (user, 2026-10-30)** — a practice area beside the mentor. App becomes multi-page with
    `st.navigation`: **Mentor** (today's dashboard, unchanged) · **Writing Gym** (vi "Phòng luyện viết") · **My progress**
    (vi "Tiến độ của tôi"); 7b's admin page joins the same nav later. All UI text via `t()` en + vi.
@@ -270,6 +277,9 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6: after 2 luna fix loops, 2 targeted luna fixes for sol blockers (Markdown autolink injection → all remote text
+  via `st.html` + `html.escape`; license chosen with its copy; `PyPdfError` fallback); sol-verified. PDF/generic-HTML
+  outlines heuristic until 5c; DOAJ fallback-license pill green (should be grey); S2 keyless 429, CORE needs key.
 - S5b real-API (2026-10-30, Haiku 5.5): live parser recovered items numbered by item, not sentence;
   whole-word `_locate`; sol-approved. Stage 5 check: quoted `fix` convention + claim-term guard + Apply
   span fixes (luna, sol-approved).

@@ -21,10 +21,25 @@ def test_context_sections_omission_labels_reference_cut_and_current_stage() -> N
     assert "Deadline: not provided yet" in system
     assert "## Current stage: 4 of 8 — Methodology" in system
     assert "## Reference article structures" in system
-    assert "structure: abcd…" in system
+    assert "structure: abc…" in system
     assert "excluded" not in system
     assert "Project memory" not in system
     assert messages[1:] == [{"role": "user", "content": "hello"}]
+
+
+def test_context_reference_block_caps_three_summaries() -> None:
+    cfg = load_config()
+    cfg = replace(cfg, context=replace(cfg.context, reference_summary_max_chars=25))
+    project = Project.new("Paper")
+    project.references = [
+        ReferenceTemplate(f"Template {index}", "https://example.test", "CC", "OpenAlex", "x" * 100)
+        for index in range(3)
+    ]
+    system = build_messages(system_prompt="Prompt", project=project, cfg=cfg)[0]["content"]
+    block = system.split("## Reference article structures\n", 1)[1].split("\n## ", 1)[0]
+    summaries = [line.rsplit("structure: ", 1)[1] for line in block.splitlines() if "structure: " in line]
+    assert len(summaries) == 3
+    assert all(len(summary) <= 26 for summary in summaries)
 
 
 def test_system_language_rule_reaches_build_messages_in_english() -> None:

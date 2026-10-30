@@ -87,3 +87,9 @@ Relative `storage.projects_dir` paths are resolved from the directory containing
 ## Key security
 
 API keys belong only in the environment variable named by the selected provider's `api_key_env` (or the local `.env` file), never in `config.toml`, project data, exports, or logs. The app only displays the variable name when a key is missing. Saving a key in the sidebar replaces a shell-exported value for this process; shell exports take precedence again on the next launch.
+
+## Optional scholarly search keys
+
+Reference search works without keys, but some free services have tighter shared limits. Optional keys are read at search time from the environment (or `.env`): OpenAlex from <https://openalex.org/settings/api>, CORE from <https://core.ac.uk/services/api>, and Semantic Scholar from <https://www.semanticscholar.org/product/api>. Their environment variable names are documented in `.env.example`. Keys are never placed in request URLs.
+
+Reference ranking uses citation counts, a venue impact proxy when OpenAlex has one, relevance, and recency. Free sources do not provide reliable journal quartiles; check SCImago or Scopus yourself. Full text is fetched only after choosing Structure or Use as template, analysed locally, and not saved.

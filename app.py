@@ -5,17 +5,17 @@ from pathlib import Path
 import streamlit as st
 
 from mentor.config import ConfigError, config_path_override, load_config, load_env_file
-from mentor.i18n import level_label, t
+from mentor.i18n import level_label
 from mentor.models import LEVELS, Project
 from mentor.ui.assistant_panel import render_assistant_card
 from mentor.ui.cards import (
     render_header,
-    render_placeholder_card,
     render_progress_card,
     render_stage_progress_card,
 )
 from mentor.ui.chat import render_chat_card
 from mentor.ui.project_form import render_project_form
+from mentor.ui.references import render_references_card
 from mentor.ui.sidebar import render_sidebar
 from mentor.ui.theme import inject_css
 from mentor.ui.upload import render_draft_card
@@ -68,9 +68,4 @@ with assistant_col:
 
 render_draft_card(project, config)
 
-render_placeholder_card(
-    "references",
-    t("card.references.title"),
-    "menu_book",
-    t("card.references.empty"),
-)
+render_references_card(project, config)

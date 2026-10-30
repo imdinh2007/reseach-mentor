@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 5b (live grammar check)
+# HANDOFF — after Stage 6 (reference article search)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,33 +10,31 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 5b — sol: APPROVE after 2 luna fix loops + 1 orchestrator fix, sol-verified)
-- Config `[assistant]` adds live_check_seconds 20 (min 5) · live_max_tokens 800 (min 200) · live_batch_sentences 20 ·
-  live_batch_chars 3000 (min 200) · live_cache_entries 300 · live_max_marks 40. `pyspellchecker>=0.9,<1` in requirements.
-- `mentor/writing/sentences.py`: `split_sentences(text) -> [Sentence(start, end, text)]` (abbreviations as whole tokens,
-  decimals, initials, citations, blank lines) and `sentence_key(scope, text)` (sha256, whitespace-normalised).
-- `mentor/writing/spelling.py`: `find_spelling_issues(text, *, ignore_words, limit)` — local pyspellchecker; skips
-  names/acronyms/CamelCase/digits/URLs/citations/quotes; accepts British forms, common prefixes, possessives,
-  contractions and `data/spelling/academic_words.txt`; distance-1 checker for words > 10 letters; per-word lru cache.
-- `mentor/writing/live.py`: `LIVE_SYSTEM_INSTRUCTION` (constant), `LIVE_SCHEMA`, `build_live_messages`,
-  `parse_live_reply` (spans by substring/normalised search, protected-token guard, ≤ 3 items per sentence, length
-  limits), sentence cache `{key: {"status": ok|failed|skipped, "items"}}` whose LRU never evicts current-text keys,
-  `select_batch`, `run_grammar_check` (ONE call per check; parse failure → batch "failed", not re-sent until edited;
-  LLMError → nothing cached + paused), `compute_marks` (0 tokens, every render), `apply_mark`, `carry_over` (Accept never
-  re-sends the corrected sentence(s), also when a full stop splits it), `handle_live_event` (validated browser events
-  `sync | check | accept | ignore | add_word`, monotonic `seq`; unknown/unoffered accept = sync).
-- Component: `mentor/ui/components/live_editor.{js,css}` registered once in `mentor/ui/live_editor.py` via
-  `st.components.v2.component(..., isolate_styles=False)` (inline strings, no build step). contenteditable
-  plaintext-only editor, CSS Custom Highlight API wavy underlines (red spelling `#D64545`, blue grammar `#2F6FDE`),
-  hover/caret/tap popover (Accept / candidates / Ignore / Add to dictionary), textContent-only DOM, UTF-16 offset
-  conversion, one traversal for text↔DOM offsets, `ack_seq` clears "Checking…". Sends `sync` after 2 s idle / blur,
-  `check` only if changed AND ≥ interval since the last check AND 2 s idle (or `more_pending`).
-- UI: assistant card body is an `@st.fragment`; "Live check" toggle (default on; off → stage-5 text area). Status line
-  in the component (`_status()`); caption explains cost. `Project.spelling_dictionary` (≤ 500 words) holds
-  "Add to dictionary" words. All new strings en + vi.
-- 309 tests green (incl. `node --test` via `tests/test_live_editor_js.py`), ruff clean. Chromium at 1440/390, en/vi:
-  underlines, one-call check, popover position/hide, Accept, candidates, stage-5 Apply → editor, draft copy, toggle —
-  no console errors, no horizontal scroll.
+## Done (Stage 6 — sol: APPROVE after 2 luna fix loops + 2 targeted luna blocker fixes, sol-verified)
+- Zero LLM calls: search, dedupe, ranking, full-text parsing and structure analysis are local; requests are
+  user-triggered (Search / Structure / Use as template) and cached in session. Only cost: ≤ 3 template summaries,
+  each capped by `reference_summary_max_chars` in `build_messages`.
+- `mentor/scholar/`: `base.py` (`Paper`, `SourceError(kind)`, `http_get`, `RateGate`, `clean_query`), one adapter per
+  source (`openalex core doaj semantic_scholar arxiv europepmc`, each `search(client, query, cfg, *, from_year,
+  api_key)` → OA-only Papers), `search.py::search_all(query, cfg, *, keys, today, client=None)` (concurrent fan-out,
+  merge on ANY shared id, link/fulltext/kind/license chosen as one copy: Europe PMC JATS > arXiv > PDF > HTML, one
+  batched OpenAlex `/sources` venue call, ≤ 7 requests), `ranking.py::rank` (0.40 relevance + 0.30 citations/yr +
+  0.20 venue proxy `2yr_mean_citedness` + 0.10 recency; relevance 0 dropped), `fulltext.py::fetch_fulltext`
+  (SSRF guard: every hop resolved + pinned IP with original Host/SNI, private/loopback/link-local/reserved/multicast
+  refused, ≤ 3 redirects, byte cap, payload sniffing; arXiv lock held through the request + 3 s spacing),
+  `structure.py` (`parse_jats` / `parse_html` / `parse_pdf_text` → `Outline`; `analyse` → `Structure` with sections
+  + ≈words, intro moves `context (¶1–2) → gap (¶3) → aim (¶4)`, methods subsections, contribution place/form,
+  abstract-only fallback incl. structured labels; `summarise(structure, limit)` English, no copied sentences;
+  `structure_for(paper, cfg, client)`).
+- Config `[scholar]` adds max_results 15 · cache_entries 20 · fulltext_max_bytes 15 MB · fulltext_max_pages 60 ·
+  `openalex_key_env` / `core_key_env` / `semantic_scholar_key_env` (optional keys from env; sent only in headers).
+  `defusedxml>=0.7,<1` in requirements. `ReferenceTemplate` gains optional `doi`, `year`, `venue` (old JSON loads).
+- UI `mentor/ui/references.py::render_references_card` (`@st.fragment`): query prefilled from topic + field, source
+  status line, ranked rows (title link, muted meta, license pill, preprint pill), Structure breakdown, Use as
+  template / Remove (max 3), "Templates (n/3)". Every remote string renders via `st.html` + `html.escape` (no
+  Markdown → no autolink injection). Q1 not claimed: caption points to SCImago/Scopus. en + vi.
+- 399 tests green, ruff clean. Live run 2026-10-30: OpenAlex, DOAJ, arXiv, Europe PMC OK (~2 s per search);
+  Chromium 1440/390 after live search + Structure: no exceptions, no horizontal scroll.
 
 ## Contracts later stages use (Stage 1–5 contracts unchanged unless noted)
 - Server-side text changes go through `set_assistant_text(value)` (assistant_panel.py): writes `assistant-text` +
@@ -49,15 +47,26 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
 - Component trigger: `on_event_change` is a zero-arg callback; payload at `st.session_state["assistant-live-editor"]["event"]`.
 - Stage 6b "weak words" can read accepted/ignored live marks later; stage 7 decides whether `live_cache` persists
   (`spelling_dictionary` already serialises with the Project).
+- Stage 6 session keys: `reference_search_cache` (LRU by sha256 of query/from_year/key presence),
+  `reference_active_search`, `reference_structures` (by `paper.key`). Templates persist only via
+  `Project.references`. Full text is never stored. Stage 7 decides whether the caches persist.
 
 ## Files
-New: `mentor/writing/{live,sentences,spelling}.py mentor/ui/live_editor.py mentor/ui/components/live_editor.{js,css}
-data/spelling/academic_words.txt tests/js/live_editor.test.mjs tests/test_{live_check,live_editor_js,live_editor_ui,
-live_revision,sentences,spelling}.py`.
-Changed: `README.md config.toml requirements.txt mentor/{config,i18n,models}.py mentor/ui/{assistant_panel,sidebar,
-upload}.py mentor/writing/assistant.py (protected_tokens public) tests/test_{chat,config,models}.py`.
+New: `mentor/scholar/{__init__,base,openalex,core,doaj,semantic_scholar,arxiv,europepmc,search,ranking,fulltext,
+structure}.py mentor/ui/references.py tests/fixtures/scholar/{openalex.json,outline.xml}
+tests/test_{scholar,scholar_regressions,references_ui}.py`.
+Changed: `.env.example README.md app.py config.toml requirements.txt mentor/{config,i18n,models}.py
+mentor/llm/context.py mentor/ui/theme.py tests/test_{config,llm_context,models}.py`.
 
 ## Open issues
+- Stage 6 live API facts (checked 2026-10-30): OpenAlex keyless = shared $0.10/day per IP (~100 searches; free key
+  $1/day) — matters for hosted mode (one IP); Semantic Scholar keyless usually 429 (skipped cleanly); CORE refuses
+  keyless calls (skipped, "needs free key"); arXiv ≤ 1 req / 3 s, one connection; DOAJ 2 req/s.
+- Stage 6 structure quality: PDF and generic-HTML outlines are heuristic (PDF paragraphs ≈ lines, broken lines or
+  figure/table captions can appear as headings/methods subsections, site chrome like "Citation Manager Formats" on
+  some pages). Next stage's Markdown converter replaces these heuristics. JATS (Europe PMC) and arXiv HTML are good.
+- Stage 6 cosmetic: the DOAJ "check license on the page" pill is success-green though no license is stated (should be
+  grey). pypdf prints "fontTools is required…" warnings to stderr on some PDFs.
 - Real-API run 2026-10-30, `claude-haiku-5-5` (key in repo `.env`): chat stream, stage 5 paragraph check and 5b
   live batch all work (≈3 s each, one call). Found + fixed: Haiku numbered live items 1,2,3 instead of by sentence,
   so fixes were dropped — the prompt now defines `id`, and `parse_live_reply` falls back to the one sentence containing
@@ -86,8 +95,16 @@ upload}.py mentor/writing/assistant.py (protected_tokens public) tests/test_{cha
 - Sidebar CSS styles every secondary `.stButton` as a stage row; new sidebar buttons need a scoped `.st-key-<key>` rule.
 - A keyed `st.container(key=…)` IS the `stVerticalBlock` — style it directly.
 - Do NOT run `ruff format` repo-wide without checking the diff. `git stash` fails while intent-to-add files exist.
+- Browser screenshots: no Playwright lib; this session drove the cached Chromium
+  (`~/.cache/ms-playwright/chromium-1248/*/chrome`) via CDP with the `websockets` package already in `.venv`.
 
-## Next: Stage 6 — Reference article search (spec in PLAN.md stage 6; follow "Token budget rules")
-6 free APIs (OpenAlex, CORE, DOAJ, Semantic Scholar, arXiv, Europe PMC), OA-only, ranking, structure extraction,
-pick 1–3 templates → context (capped). The coder sandbox has no network: all tests use fakes; the orchestrator
-checks each API's current terms/rate limits. Then 6b, 7, 7b, 8. All new UI strings en + vi.
+## Next: Stage 5c — compact Markdown conversion (user request, 2026-10-30)
+User: "implement a script that changes the pdf/txt/docx/... file to markdown so the LLM uses less token but can still
+read the content and the elements of the file clearly" (markitdown as reference). Orchestrator measured markitdown
+0.1.9: ~83 MB deps (onnxruntime, numpy, magika), PDF output has no headings + scrambled columns, padded tables waste
+tokens; DOCX output good → write our own on pypdf + python-docx + html.parser (no new deps). Spec (ready, give to
+luna as is): `mentor/files/markdown.py::to_markdown` (txt/md/pdf/docx/html; font-size PDF headings, header/footer +
+page-number removal, compact pipe tables, hyphenation), uploads send Markdown (assistant gets plain text via
+`markdown_to_plain`), stage 6 PDF/HTML structure reads Markdown headings, CLI `scripts/to_markdown.py` with
+char/token savings line. Full luna prompt kept in this session's scratchpad as `luna_md_prompt.md`; if it is gone,
+rebuild it from this paragraph + PLAN "Token budget rules". Then 6b, 7, 7b, 8. All new UI strings en + vi.

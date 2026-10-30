@@ -36,6 +36,13 @@ per_source_limit = 10
 recent_years = 5
 contact_email = ""
 timeout_seconds = 20
+max_results = 15
+cache_entries = 20
+fulltext_max_bytes = 15000000
+fulltext_max_pages = 60
+openalex_key_env = "OPENALEX_API_KEY"
+core_key_env = "CORE_API_KEY"
+semantic_scholar_key_env = "SEMANTIC_SCHOLAR_API_KEY"
 
 [assistant]
 max_paragraph_chars = 3000

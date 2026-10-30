@@ -19,6 +19,23 @@ def test_project_round_trip_and_fills_missing_stage_progress() -> None:
     assert Project.from_dict(minimal).stage_progress["methodology"] == 0
 
 
+def test_legacy_reference_template_without_optional_fields_loads() -> None:
+    data = Project.new("Legacy paper").to_dict()
+    data["references"] = [
+        {
+            "title": "Synthetic template",
+            "url": "https://example.test/article",
+            "license": "CC BY",
+            "source": "DOAJ",
+            "structure_summary": "Sections: Introduction; Methods.",
+        }
+    ]
+    reference = Project.from_dict(data).references[0]
+    assert reference.doi == ""
+    assert reference.year is None
+    assert reference.venue == ""
+
+
 def test_context_start_index_round_trip_and_legacy_default() -> None:
     project = Project.new("A paper")
     project.messages.append(Message("user", "Hi", "topic_gap"))
