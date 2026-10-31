@@ -1,0 +1,916 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "quantitative_design",
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Explain why this design addresses the research question.",
+      "hint_vi": "Giải thích lựa chọn thiết kế định lượng và cách nó tạo bằng chứng để trả lời câu hỏi.",
+      "approaches": [
+        "quantitative"
+      ],
+      "auto": "design_chosen",
+      "tool": "chooser"
+    },
+    {
+      "id": "qualitative_design",
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Explain why this design addresses the research question.",
+      "hint_vi": "Nêu cách tiếp cận định tính và lý do phù hợp với ý nghĩa hoặc trải nghiệm cần tìm hiểu.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": null,
+      "tool": "chooser"
+    },
+    {
+      "id": "mixed_design",
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Explain why this design addresses the research question.",
+      "hint_vi": "Giải thích vì sao câu hỏi cần cả hai nhánh và vì sao chọn thiết kế hỗn hợp này.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": "mixed_design_chosen",
+      "tool": "mixed"
+    },
+    {
+      "id": "quantitative_participants",
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Describe the target group, recruitment, eligibility and sample rationale.",
+      "hint_vi": "Nêu nhóm đối tượng, cách tuyển chọn, tiêu chí đủ điều kiện và cơ sở xác định cỡ mẫu.",
+      "approaches": [
+        "quantitative"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "qualitative_participants",
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Describe the target group, recruitment, eligibility and sample rationale.",
+      "hint_vi": "Mô tả cách chọn người tham gia và lý do kinh nghiệm của họ phù hợp câu hỏi nghiên cứu.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "mixed_participants",
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Describe the target group, recruitment, eligibility and sample rationale.",
+      "hint_vi": "Trình bày cách tuyển mẫu cho từng nhánh và liệu hai mẫu có trùng nhau hay không.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "quantitative_instruments",
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe measures, development, piloting and reliability evidence.",
+      "hint_vi": "Nêu nguồn gốc công cụ, nội dung đo, thử nghiệm trước và bằng chứng độ tin cậy.",
+      "approaches": [
+        "quantitative"
+      ],
+      "auto": null,
+      "tool": "survey"
+    },
+    {
+      "id": "qualitative_instruments",
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe how the interview or focus-group guide was developed, piloted and refined.",
+      "hint_vi": "Mô tả cách xây dựng, thử nghiệm và điều chỉnh hướng dẫn phỏng vấn hoặc thảo luận nhóm.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": null,
+      "tool": "interview"
+    },
+    {
+      "id": "mixed_instruments",
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe measures, development, piloting and reliability evidence.",
+      "hint_vi": "Mô tả công cụ của từng nhánh và cách bảo đảm chúng cùng phục vụ mục tiêu nghiên cứu.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": null,
+      "tool": "survey"
+    },
+    {
+      "id": "quantitative_procedure",
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Give enough detail for another researcher to understand the sequence.",
+      "hint_vi": "Ghi trình tự tuyển mẫu, thu thập, làm sạch dữ liệu và xử lý trường hợp thiếu.",
+      "approaches": [
+        "quantitative"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "qualitative_procedure",
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Give enough detail for another researcher to understand the sequence.",
+      "hint_vi": "Mô tả địa điểm, cách ghi âm hoặc ghi chép, chép lời và quy trình bảo mật.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "mixed_procedure",
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Give enough detail for another researcher to understand the sequence.",
+      "hint_vi": "Nêu thứ tự triển khai hai nhánh và thời điểm dữ liệu hoặc kết quả được kết nối.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "quantitative_analysis",
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Name analytic steps, software where relevant, and decision rules.",
+      "hint_vi": "Nêu bước phân tích, phần mềm nếu dùng và quy tắc diễn giải kết quả thống kê.",
+      "approaches": [
+        "quantitative"
+      ],
+      "auto": "analysis_run",
+      "tool": "analysis"
+    },
+    {
+      "id": "qualitative_analysis",
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Name analytic steps, software where relevant, and decision rules.",
+      "hint_vi": "Mô tả cách mã hóa hoặc diễn giải và cách các quyết định phân tích được ghi lại.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": null,
+      "tool": "coding"
+    },
+    {
+      "id": "mixed_analysis",
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Name analytic steps, software where relevant, and decision rules.",
+      "hint_vi": "Trình bày cách phân tích từng nhánh riêng trước khi đối chiếu và diễn giải kết hợp.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": null,
+      "tool": "analysis"
+    },
+    {
+      "id": "quantitative_ethics",
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Report review, consent, withdrawal, privacy and data management.",
+      "hint_vi": "Báo cáo phê duyệt, đồng thuận, quyền rút lui, bảo mật và thời hạn lưu dữ liệu.",
+      "approaches": [
+        "quantitative"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "qualitative_ethics",
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Report review, consent, withdrawal, privacy and data management.",
+      "hint_vi": "Mô tả đồng thuận ghi âm, khử nhận dạng trích dẫn và cách xử lý tiết lộ nhạy cảm.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "mixed_ethics",
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Report review, consent, withdrawal, privacy and data management.",
+      "hint_vi": "Nêu cách đồng thuận và bảo vệ riêng tư khi liên kết dữ liệu từ hai nhánh.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "qualitative_positionality",
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Explain researcher position and strategies used to support credibility.",
+      "hint_vi": "Nêu vị thế, kinh nghiệm và giả định của nhà nghiên cứu cùng cách chúng được phản tư.",
+      "approaches": [
+        "qualitative"
+      ],
+      "auto": "trust_planned",
+      "tool": "trust"
+    },
+    {
+      "id": "mixed_positionality",
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Explain researcher position and strategies used to support credibility.",
+      "hint_vi": "Giải thích vai trò nhà nghiên cứu trong từng nhánh và cách phản tư ảnh hưởng đến tích hợp.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": "trust_planned",
+      "tool": "trust"
+    },
+    {
+      "id": "mixed_integration",
+      "section": "Integration",
+      "section_vi": "Tích hợp",
+      "hint": "Explain where strands connect and how meta-inferences were developed.",
+      "hint_vi": "Nêu nơi hai nhánh được kết nối và cách hình thành diễn giải tổng hợp từ kết quả.",
+      "approaches": [
+        "mixed"
+      ],
+      "auto": "joint_display_started",
+      "tool": "mixed"
+    },
+    {
+      "id": "power_sample",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Justify the target sample and report the power inputs, assumptions and result.",
+      "hint_vi": "Giải thích cỡ mẫu mục tiêu; nêu các tham số, giả định và kết quả phân tích lực thống kê.",
+      "auto": "power_done",
+      "tool": "power"
+    },
+    {
+      "id": "qual_power_sample",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Explain sample adequacy through information power or approach-specific saturation reasoning; do not use a magic number.",
+      "hint_vi": "Giải thích mức độ phù hợp của mẫu dựa trên information power hoặc lập luận bão hòa phù hợp với phương pháp; không dùng con số máy móc.",
+      "auto": null
+    },
+    {
+      "id": "mixed_power_sample",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Report the sample rationale for each strand and how the two samples relate.",
+      "hint_vi": "Trình bày cơ sở chọn mẫu cho từng nhánh và mối liên hệ giữa hai mẫu.",
+      "auto": null
+    },
+    {
+      "id": "reliability_quant",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Name the measure and report its reliability estimate, sample used and interpretation.",
+      "hint_vi": "Nêu tên thang đo; báo cáo hệ số độ tin cậy, mẫu dùng để tính và cách diễn giải.",
+      "auto": "reliability_checked",
+      "tool": "survey"
+    },
+    {
+      "id": "reliability_mixed",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe the quantitative measure and report the reliability evidence for this sample.",
+      "hint_vi": "Mô tả công cụ định lượng và bằng chứng độ tin cậy thu được từ mẫu nghiên cứu này.",
+      "auto": "reliability_checked",
+      "tool": "survey"
+    },
+    {
+      "id": "guide_qual",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe how the interview or focus-group guide was developed, piloted and revised.",
+      "hint_vi": "Mô tả cách xây dựng, thử nghiệm và chỉnh sửa hướng dẫn phỏng vấn hoặc thảo luận nhóm.",
+      "auto": "guide_built",
+      "tool": "interview"
+    },
+    {
+      "id": "guide_mixed",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Explain how interview prompts elicited evidence relevant to the quantitative strand.",
+      "hint_vi": "Giải thích câu hỏi phỏng vấn đã khai thác bằng chứng liên quan đến nhánh định lượng như thế nào.",
+      "auto": "guide_built",
+      "tool": "interview"
+    },
+    {
+      "id": "quant_test",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Name the statistical test and report its assumptions and decision rule.",
+      "hint_vi": "Nêu phép kiểm định, các giả định và quy tắc ra quyết định.",
+      "auto": "test_chosen",
+      "tool": "tests"
+    },
+    {
+      "id": "quant_analysis",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Report the analysis run, data preparation and statistics used to answer the question.",
+      "hint_vi": "Trình bày phân tích đã thực hiện, cách chuẩn bị dữ liệu và thống kê dùng để trả lời câu hỏi.",
+      "auto": "analysis_run",
+      "tool": "analysis"
+    },
+    {
+      "id": "mixed_quant_analysis",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Explain how each strand was analysed before the results were connected.",
+      "hint_vi": "Giải thích cách phân tích riêng từng nhánh trước khi kết nối các kết quả.",
+      "auto": "analysis_run",
+      "tool": "analysis"
+    },
+    {
+      "id": "qual_approach",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Name the qualitative approach and explain why its assumptions fit the question.",
+      "hint_vi": "Nêu cách tiếp cận định tính và giải thích vì sao các giả định của nó phù hợp với câu hỏi nghiên cứu.",
+      "auto": "qual_approach_chosen",
+      "tool": "approaches"
+    },
+    {
+      "id": "qual_codebook",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Explain how codes were defined and how the codebook guided consistent analysis.",
+      "hint_vi": "Giải thích cách định nghĩa mã và cách sổ mã định hướng phân tích nhất quán.",
+      "auto": "codebook_built",
+      "tool": "coding"
+    },
+    {
+      "id": "qual_coded",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Describe which segments were coded and how coding informed later interpretation.",
+      "hint_vi": "Mô tả các đoạn dữ liệu đã mã hóa và cách việc mã hóa định hướng diễn giải tiếp theo.",
+      "auto": "segments_coded",
+      "tool": "coding"
+    },
+    {
+      "id": "qual_themes",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Explain how themes were developed, reviewed and connected to the research question.",
+      "hint_vi": "Giải thích cách phát triển, rà soát và liên hệ các chủ đề với câu hỏi nghiên cứu.",
+      "auto": "themes_defined",
+      "tool": "coding"
+    },
+    {
+      "id": "qual_anonymised",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Report how transcripts were checked, identifiers removed and remaining risks reviewed.",
+      "hint_vi": "Trình bày cách rà soát bản chép lời, loại bỏ thông tin nhận dạng và đánh giá rủi ro còn lại.",
+      "auto": "transcripts_anonymised",
+      "tool": "transcripts"
+    },
+    {
+      "id": "mixed_anonymised",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Describe confidentiality safeguards for qualitative records and linked quantitative data.",
+      "hint_vi": "Mô tả biện pháp bảo mật cho dữ liệu định tính và dữ liệu định lượng có liên kết.",
+      "auto": "transcripts_anonymised",
+      "tool": "transcripts"
+    },
+    {
+      "id": "mixed_choice",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Name the mixed design and justify its sequence and priority of the strands.",
+      "hint_vi": "Nêu thiết kế hỗn hợp và giải thích trình tự cùng mức độ ưu tiên của các nhánh.",
+      "auto": "mixed_design_chosen",
+      "tool": "mixed"
+    },
+    {
+      "id": "trust_codebook",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Report how coder discussions and codebook revisions addressed differing interpretations.",
+      "hint_vi": "Trình bày cách thảo luận giữa người mã hóa và chỉnh sửa sổ mã xử lý các diễn giải khác nhau.",
+      "auto": "agreement_checked",
+      "tool": "agreement"
+    },
+    {
+      "id": "trust_plan",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Name the trustworthiness strategies used and specify the evidence retained for each.",
+      "hint_vi": "Nêu các chiến lược bảo đảm độ tin cậy đã dùng và bằng chứng được lưu cho từng chiến lược.",
+      "auto": "trust_planned",
+      "tool": "trust"
+    },
+    {
+      "id": "journal_positionality",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Describe how dated reflexive notes recorded assumptions and their influence on analysis.",
+      "hint_vi": "Mô tả cách ghi chú phản tư có ngày tháng lưu lại giả định và ảnh hưởng của chúng đến phân tích.",
+      "auto": "journal_started",
+      "tool": "trust"
+    },
+    {
+      "id": "journal_mixed",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Explain how reflexive notes documented the researcher role across both strands.",
+      "hint_vi": "Giải thích ghi chú phản tư đã ghi lại vai trò nhà nghiên cứu trong cả hai nhánh ra sao.",
+      "auto": "journal_started",
+      "tool": "trust"
+    },
+    {
+      "id": "integration_display",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Integration",
+      "section_vi": "Tích hợp",
+      "hint": "Show how the joint display links results and supports a meta-inference.",
+      "hint_vi": "Cho thấy bảng tích hợp kết nối các kết quả và hỗ trợ diễn giải tổng hợp như thế nào.",
+      "auto": "joint_display_started",
+      "tool": "mixed"
+    },
+    {
+      "id": "approach_quant",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Explain why a quantitative approach can answer the question with measurable evidence.",
+      "hint_vi": "Giải thích vì sao cách tiếp cận định lượng có thể trả lời câu hỏi bằng bằng chứng đo lường được.",
+      "auto": "approach_chosen",
+      "tool": "chooser"
+    },
+    {
+      "id": "approach_mixed",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Explain why both numerical patterns and contextual accounts are needed.",
+      "hint_vi": "Giải thích vì sao nghiên cứu cần cả khuôn mẫu số liệu lẫn diễn giải theo bối cảnh.",
+      "auto": "approach_chosen",
+      "tool": "chooser"
+    },
+    {
+      "id": "survey_quant",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe the survey sections, response options and how items map to constructs.",
+      "hint_vi": "Mô tả các phần của bảng hỏi, phương án trả lời và cách câu hỏi gắn với khái niệm cần đo.",
+      "auto": "survey_built",
+      "tool": "survey"
+    },
+    {
+      "id": "survey_mixed",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Describe the survey measures and how they complement the qualitative instrument.",
+      "hint_vi": "Mô tả các thang đo và cách chúng bổ trợ cho công cụ định tính.",
+      "auto": "survey_built",
+      "tool": "survey"
+    },
+    {
+      "id": "q_design2",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "State the outcome and predictors the design is intended to measure.",
+      "hint_vi": "Nêu kết quả và biến dự báo mà thiết kế dự định đo lường.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "q_people2",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Report the sampling frame, recruitment channel and expected non-response.",
+      "hint_vi": "Trình bày khung chọn mẫu, kênh tuyển người tham gia và tỷ lệ không phản hồi dự kiến.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "q_proc2",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Specify when measures were administered and how missing or invalid responses were handled.",
+      "hint_vi": "Nêu thời điểm triển khai công cụ và cách xử lý câu trả lời thiếu hoặc không hợp lệ.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "q_proc3",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Describe data entry checks and the sequence used to protect participant records.",
+      "hint_vi": "Mô tả bước kiểm tra nhập liệu và trình tự bảo vệ hồ sơ người tham gia.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "q_ethics2",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Explain how consent was obtained and how participants could withdraw.",
+      "hint_vi": "Giải thích cách lấy đồng thuận và cách người tham gia có thể rút lui.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "q_ethics3",
+      "approaches": [
+        "quantitative"
+      ],
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "State where records are stored, who can access them and when they will be deleted.",
+      "hint_vi": "Nêu nơi lưu hồ sơ, người được quyền truy cập và thời điểm xóa dữ liệu.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "l_design2",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Design and rationale",
+      "section_vi": "Thiết kế và cơ sở lựa chọn",
+      "hint": "Explain the assumptions about meaning and context that guide the chosen approach.",
+      "hint_vi": "Giải thích các giả định về ý nghĩa và bối cảnh định hướng cách tiếp cận đã chọn.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "l_people2",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Describe purposive eligibility and the experiences needed to illuminate the question.",
+      "hint_vi": "Mô tả tiêu chí chọn mẫu có chủ đích và trải nghiệm cần có để soi sáng câu hỏi.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "l_instrument3",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Instruments and reliability",
+      "section_vi": "Công cụ và độ tin cậy",
+      "hint": "Give an example of a neutral prompt and explain how probes invite detail without steering answers.",
+      "hint_vi": "Đưa ví dụ về câu hỏi trung tính và giải thích câu hỏi gợi mở khuyến khích chi tiết mà không dẫn dắt.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "l_proc2",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Report interview setting, recording or note-taking and transcription decisions.",
+      "hint_vi": "Trình bày bối cảnh phỏng vấn, cách ghi âm hoặc ghi chép và quyết định chép lời.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "l_proc3",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Explain how field access, researcher-participant roles and interruptions were handled.",
+      "hint_vi": "Giải thích cách xử lý quyền tiếp cận thực địa, vai trò giữa nhà nghiên cứu và người tham gia, cũng như gián đoạn.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "l_ethics3",
+      "approaches": [
+        "qualitative"
+      ],
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Describe how quotations were screened for indirect identifiers before reporting.",
+      "hint_vi": "Mô tả cách rà soát trích dẫn để loại thông tin có thể nhận dạng gián tiếp trước khi công bố.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_people2",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Participants and sampling",
+      "section_vi": "Người tham gia và chọn mẫu",
+      "hint": "Explain whether participants overlap across strands and why that sampling link is suitable.",
+      "hint_vi": "Giải thích người tham gia giữa hai nhánh có trùng nhau hay không và vì sao cách liên kết mẫu phù hợp.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_proc2",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "Describe the timing and order of collection for each strand.",
+      "hint_vi": "Mô tả thời điểm và thứ tự thu thập dữ liệu của từng nhánh.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_proc3",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Procedure",
+      "section_vi": "Quy trình",
+      "hint": "State how results from one strand informed recruitment or measurement in the other.",
+      "hint_vi": "Nêu kết quả của một nhánh đã định hướng tuyển mẫu hoặc đo lường ở nhánh kia như thế nào.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_analysis3",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Analysis",
+      "section_vi": "Phân tích",
+      "hint": "Explain how discordant findings were examined instead of averaged away.",
+      "hint_vi": "Giải thích cách xem xét các kết quả bất đồng thay vì gộp bỏ khác biệt.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_ethics3",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Ethics and consent",
+      "section_vi": "Đạo đức và đồng thuận",
+      "hint": "Explain how linked records were kept confidential and separated from identifiers.",
+      "hint_vi": "Giải thích cách bảo mật hồ sơ được liên kết và tách chúng khỏi thông tin nhận dạng.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_trust3",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Positionality and trustworthiness",
+      "section_vi": "Vị thế nhà nghiên cứu và độ tin cậy",
+      "hint": "Explain how researcher assumptions shaped collection and integration decisions in each strand.",
+      "hint_vi": "Giải thích giả định của nhà nghiên cứu ảnh hưởng đến quyết định thu thập và tích hợp trong từng nhánh ra sao.",
+      "auto": null,
+      "tool": null
+    },
+    {
+      "id": "m_integration3",
+      "approaches": [
+        "mixed"
+      ],
+      "section": "Integration",
+      "section_vi": "Tích hợp",
+      "hint": "Describe how the display was structured and how each meta-inference is supported by both strands.",
+      "hint_vi": "Mô tả cấu trúc bảng tích hợp và cách mỗi diễn giải tổng hợp được hỗ trợ bởi cả hai nhánh.",
+      "auto": null,
+      "tool": null
+    }
+  ],
+  "trust": [
+    {
+      "id": "prolonged",
+      "criterion": "credibility",
+      "criterion_vi": "Tính xác tín",
+      "label": "Prolonged engagement",
+      "label_vi": "Duy trì sự tham gia trong thời gian đủ dài",
+      "hint": "State how long and in what settings engagement occurred, and what familiarity it enabled.",
+      "hint_vi": "Nêu thời gian và bối cảnh tham gia nghiên cứu, cùng hiểu biết mà quá trình đó giúp hình thành."
+    },
+    {
+      "id": "triangulation",
+      "criterion": "credibility",
+      "criterion_vi": "Tính xác tín",
+      "label": "Triangulation",
+      "label_vi": "Đối chiếu nhiều nguồn hoặc phương pháp",
+      "hint": "Name the sources, methods or investigators compared and explain how discrepancies were handled.",
+      "hint_vi": "Nêu các nguồn, phương pháp hoặc nhà nghiên cứu được đối chiếu và giải thích cách xử lý điểm không nhất quán."
+    },
+    {
+      "id": "member_checking",
+      "criterion": "credibility",
+      "criterion_vi": "Tính xác tín",
+      "label": "Member checking",
+      "label_vi": "Trao đổi cách diễn giải với người tham gia",
+      "hint": "Say what interpretation or material participants reviewed, when they reviewed it and how their responses affected the account.",
+      "hint_vi": "Nêu nội dung người tham gia xem xét, thời điểm phản hồi và cách ý kiến của họ ảnh hưởng đến diễn giải."
+    },
+    {
+      "id": "peer_debriefing",
+      "criterion": "credibility",
+      "criterion_vi": "Tính xác tín",
+      "label": "Peer debriefing",
+      "label_vi": "Thảo luận phân tích với đồng nghiệp",
+      "hint": "Describe who reviewed the analysis, which decisions were discussed and what changed after discussion.",
+      "hint_vi": "Mô tả người rà soát phân tích, quyết định được thảo luận và thay đổi sau buổi trao đổi."
+    },
+    {
+      "id": "negative_case",
+      "criterion": "credibility",
+      "criterion_vi": "Tính xác tín",
+      "label": "Negative case analysis",
+      "label_vi": "Tìm và phân tích trường hợp trái chiều",
+      "hint": "Give an example of evidence that challenged the pattern and explain how the interpretation was revised.",
+      "hint_vi": "Đưa ví dụ về bằng chứng thách thức khuôn mẫu và giải thích cách điều chỉnh diễn giải."
+    },
+    {
+      "id": "thick_description",
+      "criterion": "transferability",
+      "criterion_vi": "Khả năng chuyển giao",
+      "label": "Thick description",
+      "label_vi": "Mô tả dày bối cảnh và thực hành",
+      "hint": "Describe the setting, relationships and practices in enough detail for readers to judge relevance elsewhere.",
+      "hint_vi": "Mô tả đủ chi tiết bối cảnh, quan hệ và thực hành để người đọc tự đánh giá khả năng liên hệ sang nơi khác."
+    },
+    {
+      "id": "sample_context",
+      "criterion": "transferability",
+      "criterion_vi": "Khả năng chuyển giao",
+      "label": "Clear sample and context description",
+      "label_vi": "Mô tả rõ mẫu và bối cảnh",
+      "hint": "Report recruitment, inclusion criteria, participant characteristics and the study setting.",
+      "hint_vi": "Trình bày cách tuyển chọn, tiêu chí tham gia, đặc điểm người tham gia và địa điểm nghiên cứu."
+    },
+    {
+      "id": "audit_trail",
+      "criterion": "dependability",
+      "criterion_vi": "Tính ổn định",
+      "label": "Audit trail",
+      "label_vi": "Lưu dấu vết các quyết định nghiên cứu",
+      "hint": "List dated records retained, such as analytic memos, coding decisions and changes to the research plan.",
+      "hint_vi": "Liệt kê hồ sơ có ngày tháng được lưu, như ghi chú phân tích, quyết định mã hóa và thay đổi kế hoạch."
+    },
+    {
+      "id": "codebook_versions",
+      "criterion": "dependability",
+      "criterion_vi": "Tính ổn định",
+      "label": "Codebook versions",
+      "label_vi": "Ghi lại các phiên bản sổ mã",
+      "hint": "Explain what changed between codebook versions, why it changed and which material was recoded.",
+      "hint_vi": "Giải thích thay đổi giữa các phiên bản sổ mã, lý do và dữ liệu nào được mã hóa lại."
+    },
+    {
+      "id": "second_coder",
+      "criterion": "dependability",
+      "criterion_vi": "Tính ổn định",
+      "label": "Second coder discussion",
+      "label_vi": "Thảo luận với người mã hóa thứ hai",
+      "hint": "Describe how coders compared interpretations, discussed disagreements and revised definitions.",
+      "hint_vi": "Mô tả cách người mã hóa đối chiếu diễn giải, thảo luận bất đồng và chỉnh sửa định nghĩa mã.",
+      "auto": "agreement_checked"
+    },
+    {
+      "id": "journal",
+      "criterion": "confirmability",
+      "criterion_vi": "Tính xác nhận",
+      "label": "Reflexive journal",
+      "label_vi": "Ghi nhật ký phản tư",
+      "hint": "Give examples of assumptions recorded and how reflection shaped analytic decisions.",
+      "hint_vi": "Nêu ví dụ về giả định được ghi lại và cách phản tư định hướng quyết định phân tích.",
+      "auto": "journal_started"
+    },
+    {
+      "id": "audit_trail",
+      "criterion": "confirmability",
+      "criterion_vi": "Tính xác nhận",
+      "label": "Audit trail",
+      "label_vi": "Lưu dấu vết các quyết định nghiên cứu",
+      "hint": "List dated records retained, such as analytic memos, coding decisions and changes to the research plan.",
+      "hint_vi": "Liệt kê hồ sơ có ngày tháng được lưu, như ghi chú phân tích, quyết định mã hóa và thay đổi kế hoạch."
+    },
+    {
+      "id": "supporting_quotes",
+      "criterion": "confirmability",
+      "criterion_vi": "Tính xác nhận",
+      "label": "Quotes supporting claims",
+      "label_vi": "Dùng trích đoạn dữ liệu để hỗ trợ nhận định",
+      "hint": "Show how selected excerpts support each claim while protecting participant identities.",
+      "hint_vi": "Cho thấy trích đoạn được chọn hỗ trợ từng nhận định ra sao, đồng thời bảo vệ danh tính người tham gia."
+    }
+  ]
+}

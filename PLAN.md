@@ -39,8 +39,10 @@ mentor/
   ui/guide.py               (6e) Guide page: topic list, section links, example mocks, steps + notes
   methods/                  (6c) chooser.py · power.py · analysis.py · survey.py (linter, α) · review.py (optional call) ·
                             (6d) qual.py (segments, anonymiser, codes, κ, saturation) · planner.py
+  textsafe.py               (6d) csv_safe / csv_unsafe / markdown_escape (shared by exports)
+  ui/methods_qual.py · ui/methods_plan.py  (6d) qualitative tools · plan area (mixed, planner)
 data/methods/               (6c) designs.json · tests.json · scales.json · demo.csv · (6d) approaches.json ·
-                            interview_bank.json · planner.json (our own content)
+                            interview_bank.json · mixed.json · planner.json (our own content)
 data/guide/                 (6e) guide.json (en + vi how-to content)
 data/gym/                   (6b) sentences.json · upgrades.json · gapfill.json · phrases.json (our own content)
 data/vocab/                 (6b) NAWL_12_with_en_definitions.csv + SOURCE.md (CC BY-SA 4.0 attribution)
@@ -297,7 +299,105 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
      (default off).
    AC: anonymiser fixtures (no false negatives on emails/phones in fixtures); segmenter; κ against a textbook example;
    saturation + frequency stats; codebook CSV round-trip; planner auto-ticks; AppTest en + vi; screenshots 1440/390.
-6e. **Guide page — how to use the app, step by step (user, 2026-10-30)** — fifth nav page **Guide** (vi "Hướng dẫn"),
+6f–6h. **Stage workspaces — each paper stage gets its own tools (user, 2026-10-31)** — today the 8 stages only change
+   the mentor's context line, the header and the progress slider; the Mentor page is identical on every stage. From
+   6f each stage shows a **stage workspace** with tools for that step; the orchestrator chose the split below. Order of
+   work: 6d → 6f → 6g → 6h → 6e (the Guide then describes the finished stage pages) → 7. Token rules apply: every tool
+   is local (0 tokens) unless marked *optional call* (one user-triggered `complete_json`, only the fields named, compact
+   JSON, `[stages].*_max_tokens`, cached by hash, reason/notes in UI language, paper text in English).
+   **Framework (built in 6f, used by all eight):**
+   - Mentor page order: header → **workspace card** (stage goal · "what you'll produce" checklist with auto ticks from
+     saved stage work + manual ticks · tool tabs for this stage · 3 starter questions as buttons that prefill the chat
+     input — nothing is sent until the student presses Send · "Mark stage done → next stage") → chat + writing
+     assistant → only the existing cards this stage needs (project form expanded on stage 1, compact summary after;
+     references card on 1 / 3 / 5; draft upload on 6–8; the Methods Lab on 4). Progress card stays.
+   - **Methods Lab leaves the top menu (user, 2026-10-31):** remove its `st.Page` from `app.py`'s `st.navigation`
+     (menu = Mentor · Writing Gym · My progress) and render the whole Lab (all areas / modes, same session keys and
+     `go_to_mode` jumps) inside the stage 4 Methodology workspace; the stage 4 "Open the Methods Lab" CTA +
+     `st.switch_page` go away; `mentor/pages/methods.py` is deleted; other stages link to it only via "Go to stage 4".
+   - Chat shows the current stage's messages by default (messages already carry `stage_id`), toggle "Show all stages";
+     the model context is unchanged (recent N + digest + memory).
+   - `Project.stage_work: dict[stage_id, dict]` (tolerant validation, caps, old projects load) holds each tool's saved
+     output (student text + choices, no LLM prose unless the student accepted it); stage 7 persists it with the project.
+   - `build_messages` adds one capped `## Stage work` line (≤ `[stages].context_chars` = 400): focused topic, gap
+     statement, main RQ (+ sub-RQs), paper type — the decisions later stages need. Nothing else from the workspaces.
+   - Tool content in `data/stages/*.json` (our own wording, en + vi); logic in `mentor/stages_work/*.py` (no Streamlit),
+     UI in `mentor/ui/stage_work/*.py`; all strings en + vi.
+   **6f — framework + stage 1 Topic & gap + stage 2 Research questions:**
+   - *1 Topic & gap:* **topic narrower** worksheet (broad area → sub-area → population / context → angle → one-sentence
+     focused topic; local checks: missing population or context, too many concepts, too vague); **keyword builder**
+     (concepts × synonyms → Boolean strings for Scopus / Web of Science / Google Scholar / OpenAlex syntax; reused in
+     stage 3); **gap finder**: gap types (evidence / knowledge / practical / methodological / empirical / theoretical /
+     population — our own definitions + an example each) with a guiding question each, "Find recent papers" runs the
+     existing open-access search (last 5 years) with the built keywords, and the student notes per paper "what's
+     missing / future work they name"; **gap statement template** ("Although … has shown …, little is known about …
+     in … ; this matters because …") with a local completeness check; **significance check** (who benefits, what
+     changes, why now) manual ticks. *Optional call* "Suggest gap angles": topic, field, level, keywords only →
+     ≤ 5 `{angle ≤ 20 words, gap_type, how_to_verify ≤ 12 words}`, labelled "ideas to check in the literature".
+   - *2 Research questions:* **question finder** — pick a question type (descriptive / comparative / relational /
+     causal-effect / experience / process / evaluation) and a framework (PICO(T) for interventions, PEO for
+     experiences, SPIDER for qualitative / mixed evidence, PCC for scoping reviews) → fill the slots → the tool builds
+     2–4 candidate questions from our templates (0 tokens) to pick and edit; **example bank** (~40 well-formed RQs
+     across fields and types, en + vi gloss, our own) to learn patterns; *optional call* "Suggest questions from my
+     gap": focused topic + gap statement + level only → ≤ 5 `{question ≤ 25 words, type, framework}`, student picks
+     and edits, nothing auto-saved. **RQ checker** (local): yes/no form, two questions in one, no population / context,
+     vague outcome words ("impact", "effective" without what is measured), value-laden "should", > 30 words;
+     **FINER** manual checklist (feasible, interesting, novel, ethical, relevant — Hulley et al.); **hypothesis
+     builder** for comparative / relational / causal RQs (H1 directional or not + H0, fill-in); main RQ + ≤ 5
+     sub-questions saved; **alignment view** gap → RQs (→ method once stage 4 has one); RQ type pre-fills the Methods
+     Lab chooser's "aim".
+   **6g — stage 3 Literature review + stage 4 Methodology + stage 5 Outline:**
+   - *3 Literature review:* **search strategy** (keyword builder from stage 1 + inclusion / exclusion criteria +
+     databases list with free-first order as in the system prompt + date range; export as a search log for the
+     methods section); references card on top (existing search); **synthesis matrix** (rows = sources: authors, year,
+     title, DOI, "I opened and checked it" tick; columns = method · sample · key finding · limitation · student-defined
+     themes; add rows from search results or by hand; CSV / Markdown export, RIS export for Zotero); **theme map**
+     (sources per theme, themes with few sources flagged as possible gaps); **review structure** templates (thematic /
+     chronological / methodological / theoretical) with what each paragraph does; **PRISMA-style counter** for
+     systematic / scoping reviews (identified → duplicates removed → screened → excluded → full text → included, with
+     consistency checks and a simple flow diagram; PRISMA 2020 named + linked https://www.prisma-statement.org/).
+   - *4 Methodology:* hub card with the current Methods Lab plan (approach / design / test / sample / qual approach) and
+     buttons into the Lab tools; **RQ ↔ design alignment check** (local rule table: e.g. causal RQ + correlational
+     design → warning, experience RQ + survey-only → suggest qualitative / mixed); the 6d methods-section planner
+     progress shown here (the Lab itself is embedded in this stage since 6f).
+   - *5 Outline:* **paper type** picker (empirical IMRaD, systematic / scoping / narrative review, conceptual, case
+     report) → section skeleton with each section's purpose and typical moves (introduction moves after Swales's CARS
+     model: establish the territory, establish the niche, occupy the niche; discussion moves); **word budget** from the
+     target journal's word limit (student enters it) split by rough proportions (ours, marked as a guide) or by the
+     chosen reference papers' section proportions (existing structure data); **outline editor** (headings → bullet
+     claims, each claim linked to matrix sources, figure / table plan); export Markdown; headings go into the stage-work
+     context line, capped.
+   **6h — stage 6 Drafting + stage 7 Revision + stage 8 Submission:**
+   - *6 Drafting:* **section tracker** (outline sections with target vs current words from pasted or uploaded section
+     text, status, progress bar); draft upload + writing assistant on top; per-section **moves checklist** (e.g.
+     methods: participants, materials, procedure, analysis; discussion: restate, compare, explain, limitations,
+     implications); Writing Gym phrase shortcuts by section function (6b phrase bank); writing log (words per day,
+     streak) with no draft text stored beyond what the student saves.
+   - *7 Revision:* **local draft diagnostics** (0 tokens): long sentences, average sentence length, passive-voice share
+     (heuristic), hedges / boosters, repeated words, first person, Gym weak words, abbreviations used before they're
+     defined, figures / tables cited in order; **citation ↔ reference list check** (author-year and numeric styles:
+     cited but not listed, listed but never cited, year mismatches); **strict-reviewer checklist** (novelty, clear
+     contribution, rigour, results support claims, limitations, structure) with "Ask the mentor to review section X as a
+     strict reviewer" prefilling the chat (uses the existing capped upload excerpt); **revision log**; **response-to-
+     reviewers table** template (comment · response · change + location) for revise-and-resubmit, Markdown export.
+   - *8 Submission:* **journal finder** (0 tokens: venues that publish the student's tracked / searched papers, counted
+     from OpenAlex source metadata, with links to check scope, quartile at SJR https://www.scimagojr.com/ or Scopus
+     Sources https://www.scopus.com/sources, DOAJ https://doaj.org/, and the Think. Check. Submit. predatory-journal
+     checklist https://thinkchecksubmit.org/ — never claim a quartile ourselves); **journal fit checklist** (scope,
+     article type, word limit vs stage 5/6 counts, reference style, open access / APC); **abstract checker** (word
+     count vs limit, structured parts present, no citations, abbreviations defined); **title + keywords helper**
+     (title length / abbreviations; 4–6 keyword candidates from local term frequency, flag keywords that repeat the
+     title); **cover letter template** (fill-in, English, vi notes); **declarations checklist** (ethics approval,
+     consent, conflicts of interest, funding, data availability, author contributions per CRediT
+     https://credit.niso.org/, AI-use disclosure, ORCID, suggested reviewers, figure resolution); export the
+     submission package checklist as Markdown.
+   AC (each of 6f/6g/6h): logic modules table-tested (checkers with fixtures incl. vi text, template builders, word
+   budget sums, PRISMA consistency, citation cross-check fixtures for both styles, journal counts on fake OpenAlex
+   data); optional calls = 1 call each, only the named fields (no history / memory / draft), size ceiling,
+   `max_tokens`, cache; 0 LLM calls on load and on stage switch; starter buttons send nothing; stage-work context line
+   capped and contains no draft / transcript text; `Project.stage_work` round-trips + old projects load; AppTest of
+   every stage page en + vi; screenshots 1440 / 390, no horizontal page scroll.
+6e. **Guide page — how to use the app, step by step (user, 2026-10-30)** — last nav page **Guide** (vi "Hướng dẫn"; menu after 6f: Mentor · Writing Gym · My progress · Guide),
    last in the nav; the Mentor page shows a dismissible "New here? Start with the guide" link until the student opens
    it. 0 tokens, static content. **Organisation copied from the user's reference** (`guide-reference.png`, a
    docs-site style guide; layout pattern only — visual style stays ours, PLAN "Design tokens"):
@@ -314,9 +414,9 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
      right **Notes** (tips, common mistakes, and a cost badge: "Free — runs on your computer" / "1 AI call" /
      "AI chat"). Columns stack on narrow screens.
    - **Topics (en + vi, our own wording):** 1 Start here (the 10-minute path: language → model + key → project
-     details → stage → first question) · 2 Project & stages · 3 Mentor chat (good questions, context refresh,
+     details → stage → first question) · 2 Project & stages (incl. each stage's workspace tools from 6f–6h) · 3 Mentor chat (good questions, context refresh,
      Retry) · 4 Writing assistant (paragraph check, live check, accept / ignore / dictionary) · 5 Draft upload &
-     feedback · 6 Reference articles (search, structure, templates; licences; Q1 not claimed) · 7 Methods Lab (chooser,
+     feedback · 6 Reference articles (search, structure, templates; licences; Q1 not claimed) · 7 Methods Lab (inside stage 4 since 6f: chooser,
      power, data analysis, survey, qualitative coding, planner) · 8 Writing Gym (drill, cards, gap-fill, phrases,
      weak words, daily mix) · 9 My progress · 10 Save AI costs (what is free, what costs a call, caching, why the
      20 s live delay) · 11 Privacy & academic integrity (what is sent to the AI, what is stored, the mentor guides
@@ -398,6 +498,13 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6d: after 2 luna fix loops, 2 targeted luna fix rounds (transcript upload truncation at the 40 000 context cap,
+  silent cap slicing → reject, CSV code-name normalisation, agreement from 2×2 counts, O(n log n) anonymiser,
+  email-over-name precedence, placeholder spans, twin Audit-trail state, memo metadata escaping); sol-verified. Shared
+  escaping moved to `mentor/textsafe.py`; 6c `load_csv` unchanged. Name detection heuristic; content not reviewed by
+  a methods lecturer / native vi teacher; guide review untested live.
+- Plan (user, 2026-10-31): stages only changed the mentor context, so added 6f–6h stage workspaces (tools per
+  paper stage, split chosen by the orchestrator); order 6d → 6f → 6g → 6h → 6e → 7.
 - S6c: after 2 luna fix loops, 2 targeted luna fixes for sol blockers (Wilcoxon tie term, Arrow log leak of uploaded
   cells → `_display_frame`, regression width before `get_dummies`, crash paths, Fisher ∞ OR, McNemar reading, hidden
   power result); sol-verified. Spec error caught by sol: two-proportion n = 2(zα/2+zβ)²/h² (h .2 → 393, not 197).

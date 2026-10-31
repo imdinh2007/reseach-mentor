@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 from dotenv.parser import parse_stream
 
 from mentor.i18n import translate
+from mentor.models import METHODS_HARD_LIMITS
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT / "config.toml"
@@ -151,6 +152,16 @@ class MethodsConfig:
     cache_entries: int = 50
     context_chars: int = 300
     max_survey_items: int = 60
+    max_transcripts: int = 30
+    max_transcript_chars: int = 200_000
+    max_codes: int = 200
+    max_themes: int = 50
+    max_memos: int = 300
+    max_journal_entries: int = 300
+    note_chars: int = 2000
+    max_guide_items: int = 40
+    max_codebook_bytes: int = 1_000_000
+    max_coding_rows: int = 20_000
 
 
 @dataclass(frozen=True)
@@ -378,6 +389,11 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                         raise _config_error(config_path, "[scholar].max_results must be at most 50")
                 if section == "scholar" and key == "fulltext_max_bytes":
                     minimum = 100_000
+                if section == "methods" and key in METHODS_HARD_LIMITS and value > METHODS_HARD_LIMITS[key]:
+                    raise _config_error(
+                        config_path,
+                        f"[methods].{key} must be at most {METHODS_HARD_LIMITS[key]}",
+                    )
                 if value < minimum:
                     reason = (
                         " because Haiku 5.5 thinks by default and thinking counts toward max_tokens"

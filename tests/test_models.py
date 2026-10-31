@@ -173,3 +173,125 @@ def test_infinite_effect_uses_explicit_serializable_marker():
     restored = Project.from_dict(project.to_dict())
     assert restored.methods.results[0]["effect"] is None
     assert restored.methods.results[0]["effect_note"] == "infinite"
+
+
+def test_malformed_agreement_numbers_are_dropped_and_old_trust_keys_are_migrated():
+    raw = Project.new("Agreement data").to_dict()
+    raw["methods"] = {
+        "agreement": {"n": 10**400, "kappa": "nan", "percent": 0.75, "junk": 9},
+        "trust": {"dependability_audit_trail": True},
+    }
+    methods = Project.from_dict(raw).methods
+    assert methods.agreement == {"percent": 0.75}
+    assert methods.trust == {"audit_trail": True}
+
+
+def test_methods_plan_round_trips_qualitative_and_mixed_fields_tolerantly():
+    project = Project.new("Qualitative")
+    project.methods.qual_approach_id = "ipa"
+    project.methods.interview_guide = {
+        "kind": "focus_group",
+        "purpose": "experiences",
+        "items": [{"section": "main", "text": "What happened?"}],
+    }
+    project.methods.transcripts = [
+        {
+            "id": "tr1",
+            "name": "Interview",
+            "text": "A paragraph.",
+            "segment_mode": "paragraph",
+            "checked": True,
+        }
+    ]
+    project.methods.codebook = [
+        {
+            "id": "c1",
+            "name": "Experience",
+            "definition": "Definition",
+            "include": "",
+            "exclude": "",
+            "example": "",
+        }
+    ]
+    project.methods.codings = [{"transcript_id": "tr1", "segment": 0, "code_ids": ["c1"]}]
+    project.methods.memos = [
+        {"id": "m1", "ts": "2026-10-31", "text": "Memo", "code_id": "c1", "transcript_id": "tr1"}
+    ]
+    project.methods.themes = [{"id": "h1", "name": "Theme", "definition": "Meaning", "code_ids": ["c1"]}]
+    project.methods.journal = [{"date": "2026-10-31", "text": "Reflective note"}]
+    project.methods.trust = {"credibility": True}
+    project.methods.agreement = {"n": 3, "percent": 0.8, "kappa": 0.5}
+    project.methods.mixed_design_id = "convergent"
+    project.methods.joint_display = [
+        {"topic": "Topic", "quant": "Result", "qual": "Finding", "inference": "Together"}
+    ]
+    project.methods.planner_ticks = {"manual": True}
+    restored = Project.from_dict(project.to_dict())
+    assert restored.methods == project.methods
+    raw = project.to_dict()
+    raw["methods"]["codings"][0]["code_ids"].append("unknown")
+    raw["methods"]["transcripts"].append({"id": 1, "text": 1})
+    loaded = Project.from_dict(raw).methods
+    assert loaded.codings[0]["code_ids"] == ["c1"]
+    assert len(loaded.transcripts) == 1
+
+
+def test_methods_nested_validation_deduplicates_names_ids_and_codings_and_drops_bad_types():
+    raw = Project.new("Validation").to_dict()
+    methods = raw["methods"]
+    methods.update(
+        interview_guide={"kind": [], "purpose": [], "items": [{"section": [], "text": "bad"}]},
+        transcripts=[
+            {"id": "same", "name": "Interview", "text": "One\n\nTwo", "segment_mode": [], "checked": True},
+            {"id": "same", "name": "Interview", "text": "Other", "segment_mode": "paragraph"},
+            {"id": "next", "name": "interview", "text": "Other", "segment_mode": "paragraph"},
+        ],
+        codebook=[
+            {"id": "c", "name": "Code"},
+            {"id": "c", "name": "Duplicate id"},
+            {"id": "d", "name": "code"},
+        ],
+        codings=[
+            {"transcript_id": "same", "segment": 0, "code_ids": ["c"]},
+            {"transcript_id": "same", "segment": 0, "code_ids": ["d"]},
+            {"transcript_id": "same", "segment": 12, "code_ids": ["c"]},
+            {"transcript_id": [], "segment": 0, "code_ids": [[]]},
+        ],
+        memos=[{"id": "m", "ts": "", "text": "", "code_id": [], "transcript_id": []}],
+    )
+    loaded = Project.from_dict(raw).methods
+    assert len(loaded.transcripts) == 2
+    assert loaded.transcripts[0]["segment_mode"] == "paragraph"
+    assert [x["name"] for x in loaded.transcripts] == ["Interview", "interview (2)"]
+    assert [x["name"] for x in loaded.codebook] == ["Code", "code (2)"]
+    assert loaded.codings == [{"transcript_id": "same", "segment": 0, "code_ids": ["c", "d"]}]
+    assert loaded.memos[0]["code_id"] == loaded.memos[0]["transcript_id"] == ""
+
+
+def test_methods_loader_segments_once_per_transcript_and_canonicalizes_long_references(monkeypatch):
+    import mentor.methods.qual as qual
+
+    calls = []
+    original = qual.segment
+
+    def counted(text, mode):
+        calls.append(text)
+        return original(text, mode)
+
+    monkeypatch.setattr(qual, "segment", counted)
+    tid = "transcript-id-that-is-longer-than-32-characters"
+    cid = "code-id-that-is-longer-than-32-characters"
+    raw = Project.new("Canonical").to_dict()
+    raw["methods"].update(
+        transcripts=[{"id": tid, "name": "T", "text": "one\n\ntwo", "segment_mode": "paragraph"}],
+        codebook=[{"id": cid, "name": "C"}],
+        codings=[{"transcript_id": tid, "segment": 1, "code_ids": [cid]} for _ in range(100)],
+        themes=[{"id": "theme", "name": "H", "definition": "", "code_ids": [cid]}],
+        memos=[{"id": "memo", "ts": "", "text": "", "code_id": cid, "transcript_id": tid}],
+    )
+    loaded = Project.from_dict(raw).methods
+    assert len(calls) <= 1
+    assert loaded.codings == [{"transcript_id": tid[:32], "segment": 1, "code_ids": [cid[:32]]}]
+    assert loaded.themes[0]["code_ids"] == [cid[:32]]
+    assert loaded.memos[0]["transcript_id"] == tid[:32]
+    assert loaded.memos[0]["code_id"] == cid[:32]

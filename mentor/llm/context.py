@@ -53,12 +53,31 @@ def build_messages(
     sections.append(f"## Current stage: {stage.number} of 8 — {stage.title}\n{stage.summary}")
 
     plan = project.methods
-    if plan.approach or plan.design_id or plan.test_id or plan.power:
+    if (
+        plan.approach
+        or plan.design_id
+        or plan.test_id
+        or plan.power
+        or plan.qual_approach_id
+        or plan.mixed_design_id
+    ):
         from mentor.methods.content import load_designs, load_tests
 
         designs = {item.id: item.title for item in load_designs()}
         tests = {item.id: item.title for item in load_tests()}
         parts = [f"Approach: {plan.approach}" if plan.approach else ""]
+        if plan.qual_approach_id:
+            from mentor.methods.content import load_approaches
+
+            title = next((x["title"] for x in load_approaches() if x["id"] == plan.qual_approach_id), "")
+            if title:
+                parts.append(f"qualitative approach: {title.lower()}")
+        if plan.mixed_design_id:
+            from mentor.methods.content import load_mixed
+
+            title = next((x["title"] for x in load_mixed() if x["id"] == plan.mixed_design_id), "")
+            if title:
+                parts.append(f"mixed design: {title.lower()}")
         if plan.design_id:
             parts.append(f"design: {designs.get(plan.design_id, plan.design_id)}")
         if plan.test_id:

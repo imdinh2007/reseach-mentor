@@ -889,8 +889,7 @@ STRINGS: dict[str, dict[str, str]] = {
             "kích thước tác động w = {value} ({size}; {size_benchmark})."
         ),
         "methods.reading.mcnemar": (
-            "Tỷ lệ {change_state} giữa hai phép đo ghép cặp ở mức α = {alpha}; "
-            "tỷ số odds ghép cặp = {value}."
+            "Tỷ lệ {change_state} giữa hai phép đo ghép cặp ở mức α = {alpha}; tỷ số odds ghép cặp = {value}."
         ),
         "methods.reading.odds": "Tỷ số odds là {value}; ô bằng không khiến giá trị không bị chặn.",
         "methods.reading.change_yes": "thay đổi có ý nghĩa thống kê",
@@ -1564,6 +1563,305 @@ STRINGS: dict[str, dict[str, str]] = {
         "references.role.other": "Khác",
     },
 }
+
+
+_METHODS_NEW = {
+    "methods.area": ("Area", "Khu vực"),
+    "methods.area.plan": ("Plan", "Kế hoạch"),
+    "methods.area.quant": ("Quantitative", "Định lượng"),
+    "methods.area.qual": ("Qualitative", "Định tính"),
+    "methods.chooser": ("Method chooser", "Chọn phương pháp"),
+    "methods.mixed": ("Mixed methods", "Phương pháp hỗn hợp"),
+    "methods.planner": ("Methods section planner", "Lập dàn ý phần phương pháp"),
+    "methods.approaches": ("Approach guide", "Hướng dẫn phương pháp"),
+    "methods.interview": ("Interview guide", "Hướng dẫn phỏng vấn"),
+    "methods.transcripts": ("Transcripts", "Bản ghi phỏng vấn"),
+    "methods.coding": ("Coding", "Mã hóa"),
+    "methods.agreement": ("Inter-coder agreement", "Mức độ nhất trí giữa người mã hóa"),
+    "methods.trust": ("Trustworthiness", "Độ tin cậy định tính"),
+    "methods.approach_pick": ("Choose an approach", "Chọn phương pháp tiếp cận"),
+    "methods.qual.fits": ("Fits when", "Phù hợp khi"),
+    "methods.qual.data": ("Possible data", "Dữ liệu phù hợp"),
+    "methods.qual.sample": ("Sample logic", "Cơ sở chọn mẫu"),
+    "methods.qual.steps": ("Steps", "Các bước"),
+    "methods.qual.outputs": ("Typical outputs", "Kết quả thường có"),
+    "methods.qual.mistakes": ("Common mistakes", "Lỗi thường gặp"),
+    "methods.qual.sources": ("Key sources", "Nguồn chính"),
+    "methods.qual.use": ("I plan to use this approach", "Tôi dự định dùng phương pháp này"),
+    "methods.open_approaches": ("Open the approach guide", "Mở hướng dẫn phương pháp"),
+    "methods.open_mixed": ("Open mixed methods", "Mở phương pháp hỗn hợp"),
+    "methods.analyse_data": ("Analyse my data", "Phân tích dữ liệu"),
+    "methods.delete": ("Delete", "Xóa"),
+    "methods.export_txt": ("Download .txt", "Tải tệp .txt"),
+    "methods.guide_kind": ("Guide type", "Loại hướng dẫn"),
+    "methods.guide_kind.interview": ("Interview", "Phỏng vấn"),
+    "methods.guide_kind.focus_group": ("Focus group", "Thảo luận nhóm"),
+    "methods.guide_purpose": ("Purpose", "Mục đích"),
+    "methods.purpose.experiences": ("Experiences", "Trải nghiệm"),
+    "methods.purpose.process": ("Process", "Quy trình"),
+    "methods.purpose.perceptions": ("Perceptions", "Nhận thức"),
+    "methods.purpose.decisions": ("Decisions", "Quyết định"),
+    "methods.purpose.programme_evaluation": ("Programme evaluation", "Đánh giá chương trình"),
+    "methods.purpose.focus_group": ("Focus group", "Thảo luận nhóm"),
+    "methods.section.opening": ("Opening", "Mở đầu"),
+    "methods.section.main": ("Main questions", "Câu hỏi chính"),
+    "methods.section.probe": ("Probes", "Câu hỏi gợi mở"),
+    "methods.section.closing": ("Closing", "Kết thúc"),
+    "methods.bank_add": ("Choose a bank question", "Chọn câu hỏi mẫu"),
+    "methods.add_question": ("Add question", "Thêm câu hỏi"),
+    "methods.question": ("Question", "Câu hỏi"),
+    "methods.guide_timing": (
+        "Estimated time: {low}–{high} minutes",
+        "Thời lượng ước tính: {low}–{high} phút",
+    ),
+    "methods.guide_lint.closed": (
+        "This starts like a yes/no question; invite a fuller account.",
+        "Câu hỏi dễ nhận câu trả lời có/không; hãy mời người tham gia kể chi tiết hơn.",
+    ),
+    "methods.guide_lint.leading": (
+        "The wording may signal a preferred answer.",
+        "Cách hỏi có thể gợi ý câu trả lời mong muốn.",
+    ),
+    "methods.guide_lint.double_barrelled": (
+        "This may ask about two topics at once.",
+        "Câu hỏi có thể gộp hai nội dung.",
+    ),
+    "methods.guide_lint.why": (
+        "Starting with ‘why’ can sound challenging.",
+        "Mở đầu bằng “tại sao” đôi khi tạo cảm giác chất vấn.",
+    ),
+    "methods.guide_lint.jargon": ("Explain or replace the acronym.", "Hãy giải thích hoặc thay từ viết tắt."),
+    "methods.guide_lint.too_long": ("This question is over 30 words.", "Câu hỏi dài hơn 30 từ."),
+    "methods.guide_suggest.closed": (
+        "Try ‘What was that like for you?’",
+        "Thử hỏi “Trải nghiệm đó với bạn như thế nào?”",
+    ),
+    "methods.guide_suggest.leading": (
+        "Use neutral wording and leave room for different views.",
+        "Dùng cách hỏi trung tính và để ngỏ nhiều góc nhìn.",
+    ),
+    "methods.guide_suggest.double_barrelled": (
+        "Split it into one question per topic.",
+        "Tách thành mỗi câu hỏi một nội dung.",
+    ),
+    "methods.guide_suggest.why": (
+        "Try ‘What led you to…?’ or ‘How did you come to…?’",
+        "Thử hỏi “Điều gì khiến bạn…?” hoặc “Bạn đã đi đến quyết định… như thế nào?”",
+    ),
+    "methods.guide_suggest.jargon": (
+        "Spell out the acronym or use everyday words.",
+        "Viết đầy đủ từ viết tắt hoặc dùng từ phổ thông.",
+    ),
+    "methods.guide_suggest.too_long": (
+        "Ask one concise question at a time.",
+        "Rút gọn và mỗi lần chỉ hỏi một ý.",
+    ),
+    "methods.transcript_privacy": (
+        "Transcripts stay on this device and are never sent to AI.",
+        "Bản ghi được lưu trên thiết bị này và không bao giờ được gửi cho AI.",
+    ),
+    "methods.transcript_name": ("Transcript name", "Tên bản ghi"),
+    "methods.transcript_text": ("Transcript text", "Nội dung bản ghi"),
+    "methods.transcript_upload": ("Upload .txt or .docx", "Tải tệp .txt hoặc .docx"),
+    "methods.transcript_add": ("Add transcript", "Thêm bản ghi"),
+    "methods.delete_transcript": ("Delete transcript", "Xóa bản ghi"),
+    "methods.transcript_unnamed": ("Transcript", "Bản ghi"),
+    "methods.transcript_status.needs": ("Needs check", "Cần kiểm tra"),
+    "methods.transcript_status.checked": ("Checked", "Đã kiểm tra"),
+    "methods.transcript_status.coded": ("Coded", "Đã mã hóa"),
+    "methods.transcript_segments": ("{count} segments", "{count} đoạn"),
+    "methods.words": ("words", "từ"),
+    "methods.segment_mode": ("Segment by", "Chia đoạn theo"),
+    "methods.segment.paragraph": ("Paragraph", "Đoạn văn"),
+    "methods.segment.speaker": ("Speaker turn", "Lượt người nói"),
+    "methods.flags_count": ("Possible identifier flags: {count}", "Số dấu hiệu có thể nhận diện: {count}"),
+    "methods.flag.email": ("Email", "Email"),
+    "methods.flag.phone": ("Phone", "Số điện thoại"),
+    "methods.flag.url": ("URL", "Địa chỉ web"),
+    "methods.flag.id_number": ("ID number", "Mã định danh"),
+    "methods.flag.name": ("Possible name", "Tên có thể nhận diện"),
+    "methods.replace_with": ("Replace with", "Thay bằng"),
+    "methods.keep": ("Keep as written", "Giữ nguyên"),
+    "methods.apply_replacements": ("Apply replacements", "Áp dụng thay thế"),
+    "methods.review_remaining": ("I reviewed the remaining flags", "Tôi đã xem lại các dấu hiệu còn lại"),
+    "methods.mark_checked": ("Mark as checked", "Đánh dấu đã kiểm tra"),
+    "methods.transcript_locked": (
+        "This transcript has coding; its text and segmentation are locked.",
+        "Bản ghi đã được mã hóa nên nội dung và cách chia đoạn đang bị khóa.",
+    ),
+    "methods.unlock_transcript": (
+        "Unlock (clears this transcript's codes)",
+        "Mở khóa (xóa mã của bản ghi này)",
+    ),
+    "methods.unlock_confirm": (
+        "I understand this clears the transcript's codes",
+        "Tôi hiểu thao tác này sẽ xóa mã của bản ghi",
+    ),
+    "methods.segment_fallback": (
+        "No speaker labels found; showing paragraph segments.",
+        "Không tìm thấy nhãn người nói; đang hiển thị theo đoạn văn.",
+    ),
+    "methods.coding_view": ("Coding workspace", "Không gian mã hóa"),
+    "methods.coding.codebook": ("Codebook", "Sổ mã"),
+    "methods.coding.code": ("Code segments", "Mã hóa đoạn"),
+    "methods.coding.memos": ("Memos", "Ghi chú phân tích"),
+    "methods.coding.themes": ("Themes", "Chủ đề"),
+    "methods.coding.views": ("Views", "Tổng quan"),
+    "methods.code_name": ("Code name", "Tên mã"),
+    "methods.code_definition": ("Definition", "Định nghĩa"),
+    "methods.code_field.definition": ("Definition", "Định nghĩa"),
+    "methods.code_field.include": ("Include when", "Bao gồm khi"),
+    "methods.code_field.exclude": ("Exclude when", "Không bao gồm khi"),
+    "methods.code_field.example": ("Example quote", "Trích dẫn ví dụ"),
+    "methods.add_code": ("Add code", "Thêm mã"),
+    "methods.segment_page": ("Segment page", "Trang đoạn"),
+    "methods.transcript_axis": ("Transcript", "Bản ghi"),
+    "methods.new_codes_axis": ("New codes", "Mã mới"),
+    "methods.cumulative_axis": ("Cumulative codes", "Tổng mã tích lũy"),
+    "methods.import_codebook": ("Import codebook CSV", "Nhập CSV sổ mã"),
+    "methods.import_button": ("Import", "Nhập"),
+    "methods.codebook_import_report": (
+        "Added {added} codes · {duplicates} duplicates · {skipped} skipped",
+        "Đã thêm {added} mã · {duplicates} mục trùng · bỏ qua {skipped}",
+    ),
+    "methods.coding_import_report": (
+        "Read {rows} rows · unknown transcripts {transcripts} · unknown segments {segments} · unknown codes {codes}",  # noqa: E501
+        "Đã đọc {rows} dòng · bản ghi không rõ {transcripts} · số đoạn không rõ {segments} · mã không rõ {codes}",  # noqa: E501
+    ),
+    "methods.need_checked_transcript": (
+        "Add and check a transcript before coding.",
+        "Hãy thêm và kiểm tra bản ghi trước khi mã hóa.",
+    ),
+    "methods.transcript_pick": ("Transcript", "Bản ghi"),
+    "methods.assign_codes": ("Codes for this segment", "Mã áp dụng cho đoạn này"),
+    "methods.memo_text": ("Memo", "Ghi chú phân tích"),
+    "methods.add_memo": ("Add memo", "Thêm ghi chú"),
+    "methods.theme_name": ("Theme name", "Tên chủ đề"),
+    "methods.theme_definition": ("Theme definition", "Định nghĩa chủ đề"),
+    "methods.theme_codes": ("Codes in this theme", "Mã thuộc chủ đề"),
+    "methods.add_theme": ("Add theme", "Thêm chủ đề"),
+    "methods.saturation_note": (
+        "Saturation is one signal; judge information power, not a magic number.",
+        "Mức bão hòa chỉ là một dấu hiệu; hãy cân nhắc sức mạnh thông tin, không dùng một con số kỳ diệu.",
+    ),
+    "methods.theme_quotes": ("Export theme outline", "Xuất dàn ý chủ đề"),
+    "methods.second_coder_segments": (
+        "Download segments for a second coder",
+        "Tải các đoạn cho người mã hóa thứ hai",
+    ),
+    "methods.my_codings": ("Download my coding", "Tải mã hóa của tôi"),
+    "methods.their_codings": ("Upload second coder CSV", "Tải CSV của người mã hóa thứ hai"),
+    "methods.compare_codings": ("Compare coding", "So sánh mã hóa"),
+    "methods.percent_agreement": ("Percent agreement", "Tỷ lệ nhất trí"),
+    "methods.kappa": ("Cohen’s κ", "κ của Cohen"),
+    "methods.table.code": ("Code", "Mã"),
+    "methods.table.agreement": ("Agreement", "Mức nhất trí"),
+    "methods.table.segments": ("Segments", "Số đoạn"),
+    "methods.table.transcripts": ("Transcripts", "Bản ghi"),
+    "methods.table.new_codes": ("New codes", "Mã mới"),
+    "methods.kappa_na": ("n/a — no variation", "không áp dụng — không có biến thiên"),
+    "methods.kappa_note": (
+        "Discuss disagreements and refine the codebook; don't just chase a high κ. Landis & Koch (1977) rough conventions: <.00 poor, .00–.20 slight, .21–.40 fair, .41–.60 moderate, .61–.80 substantial, .81–1.00 almost perfect. These are not targets. Reflexive thematic analysis does not expect inter-coder agreement; κ fits codebook or content-analysis approaches.",  # noqa: E501
+        "Hãy thảo luận điểm bất đồng và hoàn thiện sổ mã, đừng chỉ chạy theo κ cao. Mức tham khảo của Landis và Koch (1977): dưới 0 là kém, 0–.20 thấp, .21–.40 vừa, .41–.60 trung bình, .61–.80 đáng kể, .81–1.00 gần như hoàn toàn. Đây không phải mục tiêu cần đạt. Phân tích chủ đề phản tư không đòi hỏi nhất trí giữa người mã hóa; κ phù hợp hơn với phân tích nội dung hoặc cách tiếp cận dùng sổ mã.",  # noqa: E501
+    ),
+    "methods.trust.credibility": ("Credibility", "Tính xác tín"),
+    "methods.trust.transferability": ("Transferability", "Khả năng chuyển giao"),
+    "methods.trust.dependability": ("Dependability", "Tính ổn định"),
+    "methods.trust.confirmability": ("Confirmability", "Tính xác nhận"),
+    "methods.journal_entry": ("Reflexive journal entry", "Mục nhật ký phản tư"),
+    "methods.journal_add": ("Add entry", "Thêm mục"),
+    "methods.journal_export": ("Export journal", "Xuất nhật ký"),
+    "methods.mixed_design": ("Mixed-methods design", "Thiết kế phương pháp hỗn hợp"),
+    "methods.mixed.when": ("When to use", "Khi nào nên dùng"),
+    "methods.mixed.integration": ("Integration point", "Điểm tích hợp"),
+    "methods.mixed.watch_out": ("Watch out", "Điều cần lưu ý"),
+    "methods.write_question": ("Write your own question", "Tự viết câu hỏi"),
+    "methods.code_details": ("Code details", "Chi tiết mã"),
+    "methods.journal_date": ("Entry date", "Ngày ghi nhật ký"),
+    "methods.save_agreement": ("Save summary", "Lưu kết quả tổng hợp"),
+    "methods.saturation_order": (
+        "Order transcripts to set the chronology used for saturation.",
+        "Sắp xếp bản ghi để xác định trình tự dùng khi xem xét độ bão hòa.",
+    ),
+    "methods.coding_error.header": (
+        "The CSV needs transcript, segment and code columns.",
+        "Tệp CSV cần có các cột transcript, segment và code.",
+    ),
+    "methods.coding_error.too_large": (
+        "This CSV exceeds the upload size limit.",
+        "Tệp CSV vượt quá giới hạn dung lượng tải lên.",
+    ),
+    "methods.coding_error.row_limit": (
+        "This CSV exceeds the row limit.",
+        "Tệp CSV vượt quá giới hạn số dòng.",
+    ),
+    "methods.coding_error.parse": (
+        "This CSV could not be read. Check its quoting and field sizes.",
+        "Không đọc được CSV. Hãy kiểm tra dấu ngoặc kép và độ dài trường.",
+    ),
+    "methods.codebook_error.header": (
+        "The CSV is missing one or more required codebook columns.",
+        "CSV thiếu một hoặc nhiều cột bắt buộc của sổ mã.",
+    ),
+    "methods.codebook_error.too_large": (
+        "This CSV exceeds the upload size limit.",
+        "Tệp CSV vượt quá giới hạn dung lượng tải lên.",
+    ),
+    "methods.codebook_error.parse": (
+        "This CSV could not be read. Check its quoting and field sizes.",
+        "Không đọc được CSV. Hãy kiểm tra dấu ngoặc kép và độ dài trường.",
+    ),
+    "methods.use_design": ("Use this design", "Chọn thiết kế này"),
+    "methods.joint.topic": ("Topic / construct", "Chủ đề / khái niệm"),
+    "methods.joint.quant": ("Quantitative result", "Kết quả định lượng"),
+    "methods.joint.qual": ("Qualitative finding", "Phát hiện định tính"),
+    "methods.joint.inference": ("Meta-inference", "Diễn giải tích hợp"),
+    "methods.joint_add": ("Add row", "Thêm dòng"),
+    "methods.joint_display_title": ("Joint display", "Bảng hiển thị tích hợp"),
+    "methods.planner_approach": ("Plan for approach", "Lập kế hoạch theo hướng"),
+    "methods.done_lab": ("done in the Lab", "đã hoàn thành trong Lab"),
+    "methods.planner_progress": ("{done} of {total} items complete", "Đã hoàn thành {done}/{total} mục"),
+    "methods.open_tool": ("Open tool", "Mở công cụ"),
+    "methods.guideline_fit": ("Reporting guidelines: {links}", "Hướng dẫn báo cáo: {links}"),
+    "methods.ethics": ("Ethics resources", "Tài liệu đạo đức nghiên cứu"),
+    "methods.consent_note": (
+        "Template — adapt to your institution's rules; your ethics committee's form takes precedence.",
+        "Mẫu — hãy điều chỉnh theo quy định của cơ sở; biểu mẫu của hội đồng đạo đức được ưu tiên.",
+    ),
+    "methods.consent_download": ("Download consent template", "Tải mẫu đồng thuận"),
+    "methods.data_download": ("Download data-management checklist", "Tải danh sách quản lý dữ liệu"),
+    "methods.outline_download": ("Download outline", "Tải dàn ý"),
+    "methods.consent_template": (
+        "# Participant information and consent\n\nProject: [Project title]\nResearcher: [Researcher name]\nContact: [Contact]\nEthics committee: [Ethics committee]\n\n## Purpose\n[Explain why the study is being conducted.]\n\n## What taking part involves\n[Describe activities, duration and audio recording.]\n\n## Voluntary participation and withdrawal\nTaking part is voluntary. You may withdraw until [withdrawal date/stage]; explain what happens to data already collected.\n\n## Privacy and data\nExplain confidentiality, anonymisation, storage, retention, access, risks and benefits.\n\n## Questions or complaints\n[Contact details for the researcher and independent complaints contact.]\n\n## Consent\n☐ I have read and understood this information.\n☐ I agree to take part.\n☐ I agree to audio recording.\n\nParticipant signature: __________________ Date: __________\nResearcher signature: ___________________ Date: __________",  # noqa: E501
+        "# Thông tin cho người tham gia và phiếu đồng thuận\n\nTên dự án: [Project title]\nNhà nghiên cứu: [Researcher name]\nLiên hệ: [Contact]\nHội đồng đạo đức: [Ethics committee]\n\n## Mục đích\n[Giải thích lý do thực hiện nghiên cứu.]\n\n## Nội dung tham gia\n[Mô tả hoạt động, thời lượng và việc ghi âm.]\n\n## Tự nguyện và rút lui\nViệc tham gia hoàn toàn tự nguyện. Người tham gia có thể rút lui đến [thời điểm rút lui]; nêu rõ cách xử lý dữ liệu đã thu thập.\n\n## Quyền riêng tư và dữ liệu\nGiải thích bảo mật, ẩn danh, nơi lưu trữ, thời hạn lưu, quyền truy cập, rủi ro và lợi ích.\n\n## Câu hỏi hoặc khiếu nại\n[Thông tin liên hệ nhà nghiên cứu và đầu mối khiếu nại độc lập.]\n\n## Đồng thuận\n☐ Tôi đã đọc và hiểu thông tin này.\n☐ Tôi đồng ý tham gia.\n☐ Tôi đồng ý cho ghi âm.\n\nChữ ký người tham gia: ________________ Ngày: ________\nChữ ký nhà nghiên cứu: _________________ Ngày: ________",  # noqa: E501
+    ),
+    "methods.data_checklist": (
+        "# Data-management checklist\n\n- [ ] Where study data are stored\n- [ ] Encryption or password protection\n- [ ] Pseudonym key stored separately\n- [ ] People who can access the data\n- [ ] Retention period and deletion date\n- [ ] Confidential transcription process\n- [ ] No identifiable data in cloud tools without approval\n- [ ] Secure backups\n- [ ] Sharing or archiving plan\n- [ ] Consent covers any planned reuse",  # noqa: E501
+        "# Danh sách quản lý dữ liệu\n\n- [ ] Nơi lưu dữ liệu nghiên cứu\n- [ ] Mã hóa hoặc bảo vệ bằng mật khẩu\n- [ ] Lưu riêng khóa đối chiếu bí danh\n- [ ] Những người được phép truy cập\n- [ ] Thời hạn lưu giữ và ngày xóa\n- [ ] Quy trình phiên âm bảo mật\n- [ ] Không đưa dữ liệu định danh lên công cụ đám mây khi chưa được duyệt\n- [ ] Bản sao lưu an toàn\n- [ ] Kế hoạch chia sẻ hoặc lưu trữ lâu dài\n- [ ] Phiếu đồng thuận cho phép tái sử dụng dữ liệu",  # noqa: E501
+    ),
+    "methods.guide_export_md": ("Interview guide · Markdown", "Hướng dẫn phỏng vấn · Markdown"),
+    "methods.guide_export_txt": ("Interview guide · TXT", "Hướng dẫn phỏng vấn · TXT"),
+    "methods.joint_export_md": ("Joint display · Markdown", "Bảng tích hợp · Markdown"),
+    "methods.text_changed_review": (
+        "The text changed. Review the flags again before applying replacements.",
+        "Văn bản đã thay đổi. Hãy xem lại các dấu nhận diện trước khi thay thế.",
+    ),
+    "methods.limit_reject": (
+        "This change would exceed the configured text limit, so it was not saved.",
+        "Thay đổi này vượt quá giới hạn văn bản đã đặt nên chưa được lưu.",
+    ),
+    "methods.limit_transcripts": (
+        "The transcript exceeds the configured text limit and was not added.",
+        "Bản ghi vượt quá giới hạn văn bản đã đặt nên chưa được thêm.",
+    ),
+    "methods.transcript_upload_cap": (
+        "The uploaded transcript exceeds the {cap}-character limit and was not added.",
+        "Bản ghi tải lên vượt quá giới hạn {cap} ký tự nên chưa được thêm.",
+    ),
+}
+for _key, (_en, _vi) in _METHODS_NEW.items():
+    STRINGS["en"][_key] = _en
+    STRINGS["vi"][_key] = _vi
 
 
 def translate(lang: str, key: str, **fmt: str) -> str:

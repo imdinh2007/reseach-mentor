@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "purposes": {
+    "experiences": {
+      "opening": [
+        {
+          "en": "Please describe your background with this topic.",
+          "vi": "Bạn hãy mô tả trải nghiệm trước đây của mình về chủ đề này."
+        }
+      ],
+      "main": [
+        {
+          "en": "What specific experience related to this topic stands out to you?",
+          "vi": "Trải nghiệm cụ thể nào liên quan đến chủ đề này khiến bạn nhớ nhất?"
+        },
+        {
+          "en": "What stands out most when you think about this experience?",
+          "vi": "Điều gì hiện lên rõ nhất khi bạn nghĩ về trải nghiệm này?"
+        },
+        {
+          "en": "How did this situation unfold for you?",
+          "vi": "Tình huống này đã diễn ra với bạn như thế nào?"
+        },
+        {
+          "en": "What shaped the way you responded at the time?",
+          "vi": "Điều gì đã ảnh hưởng đến cách bạn phản ứng lúc đó?"
+        },
+        {
+          "en": "How has your understanding of this changed over time?",
+          "vi": "Cách hiểu của bạn về điều này đã thay đổi như thế nào theo thời gian?"
+        }
+      ],
+      "probe": [
+        {
+          "en": "What else would help me understand that?",
+          "vi": "Điều gì khác có thể giúp tôi hiểu rõ hơn về việc đó?"
+        },
+        {
+          "en": "What happened next?",
+          "vi": "Sau đó đã xảy ra chuyện gì?"
+        },
+        {
+          "en": "What is an example that illustrates this?",
+          "vi": "Ví dụ nào có thể minh họa điều này?"
+        }
+      ],
+      "closing": [
+        {
+          "en": "Is there anything else about this topic that you would like to add?",
+          "vi": "Bạn có muốn chia sẻ thêm điều gì về chủ đề này không?"
+        }
+      ]
+    },
+    "process": {
+      "opening": [
+        {
+          "en": "Please describe your background with this topic.",
+          "vi": "Bạn hãy mô tả trải nghiệm trước đây của mình về chủ đề này."
+        }
+      ],
+      "main": [
+        {
+          "en": "Please walk me through what usually happens from beginning to end.",
+          "vi": "Bạn hãy kể lại trình tự thường diễn ra từ đầu đến cuối."
+        },
+        {
+          "en": "What happened the last time you took part in this process?",
+          "vi": "Lần gần nhất bạn tham gia quy trình này đã diễn ra như thế nào?"
+        },
+        {
+          "en": "What tends to happen when an unexpected issue comes up?",
+          "vi": "Điều gì thường xảy ra khi phát sinh vấn đề ngoài dự kiến?"
+        },
+        {
+          "en": "Which steps feel most significant to you?",
+          "vi": "Bước nào có ý nghĩa nhất đối với bạn?"
+        },
+        {
+          "en": "How does this process change as time goes on?",
+          "vi": "Quy trình này thay đổi thế nào theo thời gian?"
+        }
+      ],
+      "probe": [
+        {
+          "en": "What else would help me understand that?",
+          "vi": "Điều gì khác có thể giúp tôi hiểu rõ hơn về việc đó?"
+        },
+        {
+          "en": "What happened next?",
+          "vi": "Sau đó đã xảy ra chuyện gì?"
+        },
+        {
+          "en": "What is an example that illustrates this?",
+          "vi": "Ví dụ nào có thể minh họa điều này?"
+        }
+      ],
+      "closing": [
+        {
+          "en": "Is there anything else about this topic that you would like to add?",
+          "vi": "Bạn có muốn chia sẻ thêm điều gì về chủ đề này không?"
+        }
+      ]
+    },
+    "perceptions": {
+      "opening": [
+        {
+          "en": "Please describe your background with this topic.",
+          "vi": "Bạn hãy mô tả trải nghiệm trước đây của mình về chủ đề này."
+        }
+      ],
+      "main": [
+        {
+          "en": "What does this topic mean to you?",
+          "vi": "Chủ đề này có ý nghĩa gì với bạn?"
+        },
+        {
+          "en": "How did you first form your view of this topic?",
+          "vi": "Bạn hình thành góc nhìn về chủ đề này như thế nào?"
+        },
+        {
+          "en": "Which experiences have shaped your perspective?",
+          "vi": "Những trải nghiệm nào đã định hình góc nhìn của bạn?"
+        },
+        {
+          "en": "Tell me about a moment when your view shifted.",
+          "vi": "Hãy kể về một thời điểm khiến góc nhìn của bạn thay đổi."
+        },
+        {
+          "en": "What aspects of this topic matter most to you?",
+          "vi": "Khía cạnh nào của chủ đề này quan trọng nhất với bạn?"
+        }
+      ],
+      "probe": [
+        {
+          "en": "What else would help me understand that?",
+          "vi": "Điều gì khác có thể giúp tôi hiểu rõ hơn về việc đó?"
+        },
+        {
+          "en": "What happened next?",
+          "vi": "Sau đó đã xảy ra chuyện gì?"
+        },
+        {
+          "en": "What is an example that illustrates this?",
+          "vi": "Ví dụ nào có thể minh họa điều này?"
+        }
+      ],
+      "closing": [
+        {
+          "en": "Is there anything else about this topic that you would like to add?",
+          "vi": "Bạn có muốn chia sẻ thêm điều gì về chủ đề này không?"
+        }
+      ]
+    },
+    "decisions": {
+      "opening": [
+        {
+          "en": "Please describe your background with this topic.",
+          "vi": "Bạn hãy mô tả trải nghiệm trước đây của mình về chủ đề này."
+        }
+      ],
+      "main": [
+        {
+          "en": "Please describe a recent decision related to this topic.",
+          "vi": "Bạn hãy kể về một quyết định gần đây liên quan đến chủ đề này."
+        },
+        {
+          "en": "What first brought this decision to your attention?",
+          "vi": "Điều gì khiến bạn bắt đầu cân nhắc quyết định này?"
+        },
+        {
+          "en": "What information did you consider at the time?",
+          "vi": "Lúc đó bạn đã cân nhắc những thông tin nào?"
+        },
+        {
+          "en": "What influenced your thinking about this decision?",
+          "vi": "Điều gì đã ảnh hưởng đến suy nghĩ của bạn về quyết định này?"
+        },
+        {
+          "en": "What happened after you made the decision?",
+          "vi": "Điều gì đã xảy ra sau khi bạn đưa ra quyết định?"
+        }
+      ],
+      "probe": [
+        {
+          "en": "What else would help me understand that?",
+          "vi": "Điều gì khác có thể giúp tôi hiểu rõ hơn về việc đó?"
+        },
+        {
+          "en": "What happened next?",
+          "vi": "Sau đó đã xảy ra chuyện gì?"
+        },
+        {
+          "en": "What is an example that illustrates this?",
+          "vi": "Ví dụ nào có thể minh họa điều này?"
+        }
+      ],
+      "closing": [
+        {
+          "en": "Is there anything else about this topic that you would like to add?",
+          "vi": "Bạn có muốn chia sẻ thêm điều gì về chủ đề này không?"
+        }
+      ]
+    },
+    "programme_evaluation": {
+      "opening": [
+        {
+          "en": "Please describe your background with this topic.",
+          "vi": "Bạn hãy mô tả trải nghiệm trước đây của mình về chủ đề này."
+        }
+      ],
+      "main": [
+        {
+          "en": "Please describe your experience of taking part in the programme.",
+          "vi": "Bạn hãy mô tả trải nghiệm tham gia chương trình."
+        },
+        {
+          "en": "Which parts of the programme have been most useful to you?",
+          "vi": "Phần nào của chương trình hữu ích nhất với bạn?"
+        },
+        {
+          "en": "What has been difficult during your participation?",
+          "vi": "Điều gì khiến bạn gặp khó khăn khi tham gia?"
+        },
+        {
+          "en": "What changes have you noticed since the programme began?",
+          "vi": "Bạn nhận thấy thay đổi nào kể từ khi chương trình bắt đầu?"
+        },
+        {
+          "en": "What would you change in a future version?",
+          "vi": "Bạn muốn thay đổi điều gì ở phiên bản sau?"
+        }
+      ],
+      "probe": [
+        {
+          "en": "What else would help me understand that?",
+          "vi": "Điều gì khác có thể giúp tôi hiểu rõ hơn về việc đó?"
+        },
+        {
+          "en": "What happened next?",
+          "vi": "Sau đó đã xảy ra chuyện gì?"
+        },
+        {
+          "en": "What is an example that illustrates this?",
+          "vi": "Ví dụ nào có thể minh họa điều này?"
+        }
+      ],
+      "closing": [
+        {
+          "en": "Is there anything else about this topic that you would like to add?",
+          "vi": "Bạn có muốn chia sẻ thêm điều gì về chủ đề này không?"
+        }
+      ]
+    },
+    "focus_group": {
+      "opening": [
+        {
+          "en": "Please describe your background with this topic.",
+          "vi": "Bạn hãy mô tả trải nghiệm trước đây của mình về chủ đề này."
+        }
+      ],
+      "main": [
+        {
+          "en": "What comes to mind when you hear this topic?",
+          "vi": "Điều gì xuất hiện trong suy nghĩ khi bạn nghe đến chủ đề này?"
+        },
+        {
+          "en": "Which experiences have influenced how you see this issue?",
+          "vi": "Những trải nghiệm nào ảnh hưởng đến cách bạn nhìn nhận vấn đề này?"
+        },
+        {
+          "en": "What different views have you heard from people around you?",
+          "vi": "Bạn từng nghe những góc nhìn khác nhau nào từ mọi người xung quanh?"
+        },
+        {
+          "en": "What happened when someone last changed your thinking?",
+          "vi": "Điều gì đã xảy ra khi gần đây có người khiến bạn thay đổi suy nghĩ?"
+        },
+        {
+          "en": "What would you like others to understand about this topic?",
+          "vi": "Bạn muốn người khác hiểu điều gì về chủ đề này?"
+        }
+      ],
+      "probe": [
+        {
+          "en": "What else would help me understand that?",
+          "vi": "Điều gì khác có thể giúp tôi hiểu rõ hơn về việc đó?"
+        },
+        {
+          "en": "What happened next?",
+          "vi": "Sau đó đã xảy ra chuyện gì?"
+        },
+        {
+          "en": "What is an example that illustrates this?",
+          "vi": "Ví dụ nào có thể minh họa điều này?"
+        }
+      ],
+      "closing": [
+        {
+          "en": "Is there anything else about this topic that you would like to add?",
+          "vi": "Bạn có muốn chia sẻ thêm điều gì về chủ đề này không?"
+        }
+      ]
+    }
+  },
+  "section_minutes": {
+    "opening": [
+      1,
+      2
+    ],
+    "main": [
+      4,
+      8
+    ],
+    "probe": [
+      1,
+      2
+    ],
+    "closing": [
+      2,
+      3
+    ]
+  },
+  "focus_group_multiplier": 1.5
+}

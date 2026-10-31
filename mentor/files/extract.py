@@ -153,7 +153,9 @@ def _read_docx(data: bytes, cfg: AppConfig) -> str:
         raise UploadError("upload.error.unreadable") from None
 
 
-def extract_text(filename: str, data: bytes, cfg: AppConfig) -> ExtractedDraft:
+def extract_text(
+    filename: str, data: bytes, cfg: AppConfig, *, max_chars: int | None = None
+) -> ExtractedDraft:
     """Extract one supported document without exposing parser errors or document bytes."""
     suffix = PurePath(filename.lower()).suffix
     if suffix not in {".txt", ".pdf", ".docx"}:
@@ -174,7 +176,11 @@ def extract_text(filename: str, data: bytes, cfg: AppConfig) -> ExtractedDraft:
     if not text:
         raise UploadError("upload.error.no_text")
     truncated = False
-    limit = cfg.context.max_upload_chars
+    # Most uploads are context drafts; callers handling local-only data can
+    # supply their own bounded extraction limit without changing that path.
+    limit = cfg.context.max_upload_chars if max_chars is None else max_chars
+    if not isinstance(limit, int) or limit < 1:
+        raise ValueError("max_chars must be a positive integer")
     if len(text) > limit:
         boundary = text.rfind("\n\n", 0, limit + 1)
         cut = boundary if boundary > 0 else limit

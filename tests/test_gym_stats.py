@@ -1,7 +1,23 @@
+import subprocess
+import sys
 from datetime import date
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from mentor.gym.stats import attempts_csv, focus_next, pass_rates, streak_days
+
+
+def test_writing_gym_stats_import_does_not_load_qualitative_transcript_code():
+    source_root = Path(__file__).parents[1]
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys, mentor.gym.stats; assert 'mentor.methods.qual' not in sys.modules",
+        ],
+        check=True,
+        cwd=source_root,
+    )
 
 
 def test_streak_focus_order_and_csv_formula_escaping():
@@ -50,3 +66,4 @@ def test_pass_rates_issue_counts_and_focus_ties():
     assert focus_next(attempts)[:2] == ["vague_words", "contractions"]
     tied = [{"mode": "drill", "skill": skill, "passed": False} for skill in ("hedging", "contractions")]
     assert focus_next(tied)[:2] == ["contractions", "hedging"]
+

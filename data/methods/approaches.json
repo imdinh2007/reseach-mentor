@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "reflexive_ta",
+      "title": "Reflexive thematic analysis",
+      "title_vi": "Phân tích chủ đề phản tư",
+      "fits_when": "Use this approach to interpret patterned shared meaning across a dataset while recognising that the researcher actively constructs the analysis. It is useful when the question asks how meaning is patterned across accounts.",
+      "fits_when_vi": "Dùng cách tiếp cận này để diễn giải các khuôn mẫu ý nghĩa chung trong dữ liệu, đồng thời thừa nhận nhà nghiên cứu chủ động xây dựng phân tích. Phù hợp khi câu hỏi tìm hiểu ý nghĩa được tạo thành khuôn mẫu ra sao trong các lời kể.",
+      "data": "Work with interviews, observations, documents or open responses that speak to the research question. Read across the dataset while staying attentive to each account. Include material with enough depth to support interpretive engagement, not just a list of short answers.",
+      "data_vi": "Phân tích phỏng vấn, quan sát, tài liệu hoặc câu trả lời mở liên quan đến câu hỏi nghiên cứu. Đọc xuyên suốt bộ dữ liệu nhưng vẫn chú ý đến từng lời kể. Nên có dữ liệu đủ chiều sâu để phân tích diễn giải, thay vì chỉ gồm các câu trả lời ngắn rời rạc.",
+      "sample": "Braun and Clarke argue saturation fits poorly with reflexive TA because themes are developed through interpretation rather than discovered as complete objects. Consider information power: aim, sample specificity, theory, dialogue quality and analytic strategy; do not use a magic number. Explain how these considerations jointly informed the decision to stop collecting data.",
+      "sample_vi": "Braun và Clarke cho rằng khái niệm bão hòa không phù hợp với phân tích chủ đề phản tư, vì chủ đề được phát triển qua diễn giải chứ không phải được tìm thấy như những vật thể hoàn chỉnh. Hãy cân nhắc sức mạnh thông tin: mục tiêu, tính đặc thù của mẫu, lý thuyết, chất lượng trao đổi và chiến lược phân tích; không dùng một con số thần kỳ. Giải thích các yếu tố này cùng định hướng quyết định dừng thu thập dữ liệu như thế nào.",
+      "steps": [
+        "Familiarise yourself with the data",
+        "Code",
+        "Generate initial themes",
+        "Develop and review themes",
+        "Refine, define and name themes",
+        "Write up"
+      ],
+      "steps_vi": [
+        "Làm quen sâu với dữ liệu",
+        "Mã hóa dữ liệu",
+        "Tạo các chủ đề ban đầu",
+        "Phát triển và rà soát chủ đề",
+        "Tinh chỉnh, xác định và đặt tên chủ đề",
+        "Viết báo cáo phân tích"
+      ],
+      "outputs": "The output is an interpretive account of patterns of shared meaning, supported by selected extracts. Themes are built by the researcher and do not simply “emerge”; subjectivity is an analytic resource to examine reflexively. Describe the themes as analytic constructions with a central organising idea.",
+      "outputs_vi": "Kết quả là diễn giải về các khuôn mẫu ý nghĩa chung, được hỗ trợ bằng những trích đoạn phù hợp. Chủ đề do nhà nghiên cứu xây dựng chứ không tự “nổi lên”; tính chủ quan là nguồn lực phân tích cần được xem xét phản tư. Mô tả chủ đề như những cấu trúc phân tích có ý tưởng tổ chức trung tâm.",
+      "mistakes": [
+        "Treating themes as if they simply emerge from the data.",
+        "Claiming saturation as a requirement for reflexive TA.",
+        "Hiding the researcher’s interpretive role."
+      ],
+      "mistakes_vi": [
+        "Cho rằng chủ đề tự xuất hiện từ dữ liệu.",
+        "Xem bão hòa là yêu cầu bắt buộc của phân tích chủ đề phản tư.",
+        "Che giấu vai trò diễn giải của nhà nghiên cứu."
+      ],
+      "key_sources": [
+        "Braun & Clarke (2006; 2019; 2021)",
+        "Malterud, Siersma & Guassora (2016)"
+      ]
+    },
+    {
+      "id": "grounded_theory",
+      "title": "Grounded theory",
+      "title_vi": "Lý thuyết nền",
+      "fits_when": "Choose grounded theory when the aim is to develop an explanatory account of a process through iterative data collection and analysis. It is especially useful when existing explanations do not account for the process of interest.",
+      "fits_when_vi": "Chọn lý thuyết nền khi mục tiêu là phát triển cách giải thích một quá trình qua thu thập và phân tích dữ liệu lặp lại. Cách này đặc biệt phù hợp khi các giải thích hiện có chưa lý giải được quá trình cần nghiên cứu.",
+      "data": "Use interviews, observations or documents gathered in successive rounds. Compare incidents and categories as the study develops. Later data collection can respond to questions raised by earlier comparisons.",
+      "data_vi": "Dùng phỏng vấn, quan sát hoặc tài liệu được thu thập qua nhiều vòng. So sánh sự kiện và phạm trù trong quá trình nghiên cứu. Việc thu thập dữ liệu ở các vòng sau có thể đáp ứng những câu hỏi nảy sinh từ so sánh trước đó.",
+      "sample": "Use theoretical sampling: seek cases that clarify developing categories. Adequacy is judged by theoretical saturation, when further data no longer add useful properties to the categories, not by a preset count. Record why each new case was selected and which category it was intended to develop.",
+      "sample_vi": "Dùng lấy mẫu lý thuyết: tìm các trường hợp giúp làm rõ phạm trù đang phát triển. Đánh giá mức độ phù hợp bằng bão hòa lý thuyết, khi dữ liệu mới không bổ sung thuộc tính hữu ích cho phạm trù, chứ không theo số lượng định sẵn. Ghi lại lý do chọn từng trường hợp mới và phạm trù mà trường hợp đó giúp phát triển.",
+      "steps": [
+        "Initial/open coding",
+        "focused coding",
+        "constant comparison",
+        "memo writing",
+        "theoretical sampling",
+        "develop a core category and theory"
+      ],
+      "steps_vi": [
+        "Mã hóa ban đầu hoặc mã hóa mở",
+        "Mã hóa tập trung các phạm trù có ý nghĩa",
+        "So sánh liên tục dữ liệu và phạm trù",
+        "Viết ghi chú phân tích",
+        "Lấy mẫu lý thuyết theo các câu hỏi mới nảy sinh",
+        "Phát triển phạm trù cốt lõi và lý thuyết"
+      ],
+      "outputs": "The output is a substantive explanation organised around a core category. Show how constant comparison, coding and analytic memos supported its development. Make the links between evidence, categories and the proposed explanation traceable.",
+      "outputs_vi": "Kết quả là một cách giải thích thực chất xoay quanh phạm trù cốt lõi. Hãy cho thấy so sánh liên tục, mã hóa và ghi chú phân tích đã hỗ trợ quá trình phát triển ra sao. Đảm bảo người đọc có thể lần theo mối liên hệ giữa bằng chứng, phạm trù và cách giải thích đề xuất.",
+      "mistakes": [
+        "Calling any thematic coding grounded theory.",
+        "Claiming theoretical saturation without explaining what stopped changing.",
+        "Skipping memo writing or theoretical sampling."
+      ],
+      "mistakes_vi": [
+        "Gọi mọi cách mã hóa theo chủ đề là lý thuyết nền.",
+        "Tuyên bố bão hòa lý thuyết mà không giải thích điều gì đã không còn thay đổi.",
+        "Bỏ qua ghi chú phân tích hoặc lấy mẫu lý thuyết."
+      ],
+      "key_sources": [
+        "Glaser & Strauss (1967)",
+        "Strauss & Corbin",
+        "Charmaz (2014)"
+      ]
+    },
+    {
+      "id": "ipa",
+      "title": "Interpretative phenomenological analysis",
+      "title_vi": "Phân tích hiện tượng học diễn giải",
+      "fits_when": "Use IPA to understand how people make sense of significant lived experiences in their own terms. The analysis stays idiographic before looking across cases. It suits questions about the personal meaning of an event rather than broad prevalence.",
+      "fits_when_vi": "Dùng IPA để tìm hiểu cách mỗi người tự diễn giải trải nghiệm sống có ý nghĩa. Phân tích đi sâu từng trường hợp trước khi đối chiếu giữa các trường hợp. Phù hợp với câu hỏi về ý nghĩa cá nhân của một sự kiện hơn là mức độ phổ biến rộng.",
+      "data": "Detailed individual interviews or diaries let participants describe experience in depth. Keep enough context to follow each person’s account. Use prompts that invite concrete examples and reflection on what the experience meant.",
+      "data_vi": "Phỏng vấn cá nhân chuyên sâu hoặc nhật ký giúp người tham gia mô tả trải nghiệm chi tiết. Giữ đủ bối cảnh để theo dõi lời kể của từng người. Dùng câu hỏi gợi ra ví dụ cụ thể và suy ngẫm về ý nghĩa của trải nghiệm.",
+      "sample": "Choose a small, relatively homogeneous purposive sample so each case can be examined closely. Explain why these participants share a relevant context; adequacy comes from depth, not a target number. State the shared characteristic that makes close comparison meaningful.",
+      "sample_vi": "Chọn mẫu có chủ đích nhỏ và tương đối đồng nhất để phân tích kỹ từng trường hợp. Giải thích điểm chung về bối cảnh của người tham gia; mức độ phù hợp đến từ chiều sâu chứ không phải một con số mục tiêu. Nêu đặc điểm chung khiến việc đối chiếu sâu giữa các trường hợp có ý nghĩa.",
+      "steps": [
+        "Read each case closely",
+        "Record experiential statements",
+        "Develop personal experiential themes",
+        "Complete the analysis of each case",
+        "Then compare cases and develop group themes"
+      ],
+      "steps_vi": [
+        "Đọc kỹ từng trường hợp riêng biệt",
+        "Ghi lại các phát biểu về trải nghiệm",
+        "Phát triển chủ đề trải nghiệm cá nhân",
+        "Hoàn tất phân tích từng trường hợp",
+        "Sau đó đối chiếu và phát triển chủ đề nhóm"
+      ],
+      "outputs": "Develop experiential statements, personal experiential themes and then group experiential themes. The double hermeneutic means the participant makes sense of experience and the researcher interprets that sense-making. Show both convergence and difference without losing the detail of individual cases.",
+      "outputs_vi": "Phát triển các phát biểu về trải nghiệm, chủ đề trải nghiệm cá nhân rồi đến chủ đề trải nghiệm nhóm. Diễn giải hai tầng nghĩa là người tham gia tự hiểu trải nghiệm của mình, còn nhà nghiên cứu diễn giải cách hiểu đó. Trình bày cả điểm tương đồng lẫn khác biệt mà không làm mất chi tiết của từng trường hợp.",
+      "mistakes": [
+        "Combining cases before understanding each one.",
+        "Treating the researcher’s interpretation as the participant’s own words.",
+        "Using a broad, heterogeneous sample that prevents idiographic depth."
+      ],
+      "mistakes_vi": [
+        "Gộp các trường hợp trước khi hiểu từng trường hợp.",
+        "Xem diễn giải của nhà nghiên cứu như chính lời người tham gia.",
+        "Dùng mẫu quá rộng và không đồng nhất khiến phân tích từng trường hợp thiếu chiều sâu."
+      ],
+      "key_sources": [
+        "Smith, Flowers & Larkin (2009; 2022)"
+      ]
+    },
+    {
+      "id": "case_study",
+      "title": "Case study",
+      "title_vi": "Nghiên cứu tình huống",
+      "fits_when": "Use a case study to examine a bounded case in its real context, especially when the boundary and context matter to the question. It is suited to questions about how or why something occurs in its setting.",
+      "fits_when_vi": "Dùng nghiên cứu tình huống để khảo sát một trường hợp có ranh giới rõ trong bối cảnh thực, nhất là khi ranh giới và bối cảnh quan trọng với câu hỏi. Phù hợp với câu hỏi về cách thức hoặc lý do một hiện tượng xảy ra trong bối cảnh của nó.",
+      "data": "Combine relevant evidence such as interviews, records, observations and documents. Keep a case database that records where evidence came from. Select sources because each contributes a distinct view of the bounded case.",
+      "data_vi": "Kết hợp bằng chứng phù hợp như phỏng vấn, hồ sơ, quan sát và tài liệu. Lập cơ sở dữ liệu tình huống ghi rõ nguồn của bằng chứng. Chọn nguồn vì mỗi nguồn cung cấp một góc nhìn riêng về trường hợp đã giới hạn.",
+      "sample": "Select one or more cases for analytic purpose and evidence access. State the case boundaries, whether the design is holistic or embedded, and why the chosen cases can answer the question. Explain practical access as well as analytic relevance when choosing cases.",
+      "sample_vi": "Chọn một hay nhiều trường hợp theo mục tiêu phân tích và khả năng tiếp cận bằng chứng. Nêu ranh giới, thiết kế tổng thể hay lồng ghép và lý do các trường hợp được chọn có thể trả lời câu hỏi. Khi chọn trường hợp, giải thích cả khả năng tiếp cận thực tế lẫn giá trị phân tích.",
+      "steps": [
+        "Define the case and its boundaries",
+        "Choose single or multiple and holistic or embedded design",
+        "Collect evidence from multiple sources",
+        "Build a case-study database",
+        "Pattern-match or synthesise across cases"
+      ],
+      "steps_vi": [
+        "Xác định trường hợp và ranh giới",
+        "Chọn thiết kế đơn hay đa trường hợp, tổng thể hay lồng ghép",
+        "Thu thập bằng chứng từ nhiều nguồn",
+        "Lập cơ sở dữ liệu nghiên cứu tình huống",
+        "Đối chiếu mẫu hình hoặc tổng hợp giữa các trường hợp"
+      ],
+      "outputs": "Present a contextual account supported by multiple sources. Explain pattern matching within a case or synthesis across cases where relevant. Separate evidence from interpretation so readers can follow the reasoning.",
+      "outputs_vi": "Trình bày phân tích có ngữ cảnh được hỗ trợ bởi nhiều nguồn. Giải thích việc đối chiếu mẫu hình trong một trường hợp hoặc tổng hợp giữa các trường hợp khi phù hợp. Tách bằng chứng khỏi diễn giải để người đọc theo dõi được lập luận.",
+      "mistakes": [
+        "Leaving the case boundary implicit.",
+        "Calling a topic a case without defining its context.",
+        "Listing sources without explaining how they inform the analysis."
+      ],
+      "mistakes_vi": [
+        "Để ranh giới trường hợp không rõ.",
+        "Gọi một chủ đề là trường hợp mà không xác định bối cảnh.",
+        "Liệt kê nguồn mà không giải thích chúng đóng góp gì cho phân tích."
+      ],
+      "key_sources": [
+        "Yin (2018)",
+        "Stake (1995)"
+      ]
+    },
+    {
+      "id": "narrative",
+      "title": "Narrative inquiry",
+      "title_vi": "Nghiên cứu tự sự",
+      "fits_when": "Use narrative inquiry when sequence, identity, time and context shape how people tell and understand events. It suits questions about how accounts shape identity or give events a particular meaning.",
+      "fits_when_vi": "Dùng nghiên cứu tự sự khi trình tự, bản sắc, thời gian và bối cảnh định hình cách mọi người kể và hiểu sự kiện. Phù hợp với câu hỏi về cách lời kể định hình bản sắc hoặc tạo ý nghĩa nhất định cho sự kiện.",
+      "data": "Work with life stories, interviews, diaries or personal documents. Retain the surrounding context and the narrator’s wording. Record who the narrator addresses and the circumstances in which the story was told.",
+      "data_vi": "Phân tích câu chuyện cuộc đời, phỏng vấn, nhật ký hoặc tài liệu cá nhân. Giữ bối cảnh xung quanh và cách diễn đạt của người kể. Ghi lại người kể hướng đến ai và hoàn cảnh câu chuyện được kể.",
+      "sample": "Select narrators whose stories illuminate the question and provide enough context to interpret each account. Explain whose perspectives are absent as well as included. Explain why each narrator can illuminate the phenomenon, not only how many were included.",
+      "sample_vi": "Chọn người kể có câu chuyện giúp soi sáng câu hỏi và cung cấp đủ bối cảnh để diễn giải. Nêu cả những góc nhìn có mặt lẫn vắng mặt. Giải thích vì sao từng người kể có thể soi sáng hiện tượng, không chỉ nêu số lượng người tham gia.",
+      "steps": [
+        "Attend to time and context",
+        "Keep each story whole",
+        "Choose thematic, structural or dialogic/performance analysis",
+        "Interpret how the story is organised and told",
+        "Explain what the story means in its setting"
+      ],
+      "steps_vi": [
+        "Chú ý thời gian và bối cảnh",
+        "Giữ mỗi câu chuyện nguyên vẹn",
+        "Chọn cách phân tích chủ đề, cấu trúc hoặc đối thoại/trình diễn",
+        "Diễn giải cách câu chuyện được tổ chức và kể",
+        "Giải thích ý nghĩa câu chuyện trong bối cảnh"
+      ],
+      "outputs": "Present contextualised stories and explain how they work. Depending on the question, analyse thematic content, structure, or dialogic and performance features. Show how sequence, emphasis and audience shape the account.",
+      "outputs_vi": "Trình bày câu chuyện trong bối cảnh và giải thích cách câu chuyện vận hành. Tùy câu hỏi, phân tích nội dung chủ đề, cấu trúc hoặc đặc điểm đối thoại và trình diễn. Cho thấy trình tự, điểm nhấn và người nghe định hình lời kể như thế nào.",
+      "mistakes": [
+        "Fragmenting stories until their sequence and context disappear.",
+        "Treating one account as a complete factual timeline without interpretation.",
+        "Ignoring how the story was told and to whom."
+      ],
+      "mistakes_vi": [
+        "Chia nhỏ câu chuyện đến mức mất trình tự và bối cảnh.",
+        "Xem một lời kể như dòng thời gian sự kiện hoàn chỉnh mà không diễn giải.",
+        "Bỏ qua cách kể và người nghe câu chuyện."
+      ],
+      "key_sources": [
+        "Clandinin & Connelly (2000)",
+        "Riessman (2008)"
+      ]
+    },
+    {
+      "id": "content_analysis",
+      "title": "Qualitative content analysis",
+      "title_vi": "Phân tích nội dung định tính",
+      "fits_when": "Use qualitative content analysis to interpret meaning in text with a clear approach: conventional, directed or summative. It suits a defined body of text when the study needs systematic category development.",
+      "fits_when_vi": "Dùng phân tích nội dung định tính để diễn giải văn bản theo cách tiếp cận rõ ràng: quy ước, định hướng hoặc tổng hợp. Phù hợp với tập văn bản xác định khi nghiên cứu cần phát triển phạm trù một cách có hệ thống.",
+      "data": "Analyse text such as interviews, documents or open responses with a defined unit of analysis and coding frame. State how documents or responses were selected and what counted as a unit.",
+      "data_vi": "Phân tích văn bản như phỏng vấn, tài liệu hoặc câu trả lời mở với đơn vị phân tích và khung mã được xác định. Nêu cách chọn tài liệu hoặc câu trả lời và điều gì được tính là một đơn vị.",
+      "sample": "Choose material that covers the relevant setting and question. Explain inclusion boundaries and why the text corpus is sufficient for the planned categories. Explain which texts were eligible and how the corpus covers the phenomenon.",
+      "sample_vi": "Chọn tư liệu bao quát bối cảnh và câu hỏi liên quan. Nêu tiêu chí đưa vào và vì sao tập văn bản đủ cho các phạm trù dự kiến. Giải thích văn bản nào đủ điều kiện và tập dữ liệu bao quát hiện tượng ra sao.",
+      "steps": [
+        "Choose conventional, directed or summative analysis",
+        "Define the unit of analysis",
+        "Build an inductive or deductive coding frame",
+        "Apply and review the coding frame",
+        "Interpret categories and count them when useful"
+      ],
+      "steps_vi": [
+        "Chọn phân tích quy ước, định hướng hoặc tổng hợp",
+        "Xác định đơn vị phân tích",
+        "Xây dựng khung mã quy nạp hoặc diễn dịch",
+        "Áp dụng và rà soát khung mã",
+        "Diễn giải phạm trù và đếm khi phù hợp"
+      ],
+      "outputs": "Report interpreted categories and the coding frame. Counting categories can be appropriate when it supports the question and the unit counted is clear. Distinguish category interpretation from descriptive counts when reporting results.",
+      "outputs_vi": "Báo cáo các phạm trù được diễn giải và khung mã. Có thể đếm phạm trù khi việc đó phù hợp câu hỏi và đơn vị đếm được nêu rõ. Khi báo cáo kết quả, phân biệt diễn giải phạm trù với số liệu đếm mô tả.",
+      "mistakes": [
+        "Switching between inductive and deductive logic without explanation.",
+        "Counting words while claiming to interpret meaning.",
+        "Using agreement statistics without a defined coding frame."
+      ],
+      "mistakes_vi": [
+        "Chuyển giữa quy nạp và diễn dịch mà không giải thích.",
+        "Đếm từ nhưng lại tuyên bố diễn giải ý nghĩa.",
+        "Dùng thống kê đồng thuận khi chưa có khung mã rõ ràng."
+      ],
+      "key_sources": [
+        "Hsieh & Shannon (2005)",
+        "Elo & Kyngäs (2008)",
+        "Schreier (2012)"
+      ]
+    },
+    {
+      "id": "ethnography",
+      "title": "Ethnography",
+      "title_vi": "Dân tộc học",
+      "fits_when": "Use ethnography to understand shared practices and meanings in a social setting through sustained engagement. It suits questions about how practices acquire meaning in everyday social life.",
+      "fits_when_vi": "Dùng dân tộc học để tìm hiểu thực hành và ý nghĩa chung trong một bối cảnh xã hội qua quá trình tham gia kéo dài. Phù hợp với câu hỏi về cách thực hành có ý nghĩa trong đời sống xã hội thường nhật.",
+      "data": "Combine participant observation, fieldnotes and informal interviews, with attention to access and gatekeepers. Use fieldnotes to record actions, setting and the researcher’s own participation.",
+      "data_vi": "Kết hợp quan sát tham dự, ghi chép thực địa và phỏng vấn không chính thức, chú ý quyền tiếp cận và người trung gian. Dùng ghi chép thực địa để lưu hành động, bối cảnh và sự tham gia của chính nhà nghiên cứu.",
+      "sample": "Choose a setting and access route that let you observe relevant practices over time. Explain the duration and limits of access rather than giving a participant count alone. Explain how duration and repeated observation supported understanding of routine and change.",
+      "sample_vi": "Chọn bối cảnh và cách tiếp cận cho phép quan sát thực hành liên quan theo thời gian. Giải thích thời lượng và giới hạn tiếp cận thay vì chỉ nêu số người tham gia. Giải thích thời lượng và quan sát lặp lại hỗ trợ hiểu nếp sinh hoạt và thay đổi như thế nào.",
+      "steps": [
+        "Negotiate access",
+        "observe and write fieldnotes",
+        "talk with participants",
+        "compare episodes",
+        "develop thick description"
+      ],
+      "steps_vi": [
+        "Thương lượng quyền tiếp cận và làm việc với người gác cổng",
+        "Quan sát tham dự và ghi chép thực địa",
+        "Trò chuyện hoặc phỏng vấn không chính thức",
+        "So sánh các tình huống và thực hành",
+        "Viết mô tả dày về bối cảnh và ý nghĩa"
+      ],
+      "outputs": "Produce a contextual account with thick description that connects observed actions to participants’ meanings. Make the researcher’s role and access visible. Connect observed practice with local meanings while showing the limits of the account.",
+      "outputs_vi": "Tạo phân tích có bối cảnh với mô tả dày, kết nối hành động quan sát được với ý nghĩa của người tham gia. Nêu rõ vai trò và quyền tiếp cận của nhà nghiên cứu. Kết nối thực hành quan sát được với ý nghĩa tại chỗ, đồng thời nêu giới hạn của phân tích.",
+      "mistakes": [
+        "Treating brief visits as prolonged engagement.",
+        "Recording observations without context or reflexive notes.",
+        "Ignoring how gatekeepers shape who can be observed."
+      ],
+      "mistakes_vi": [
+        "Xem những lần ghé thăm ngắn là quá trình tham gia kéo dài.",
+        "Ghi quan sát mà thiếu bối cảnh hoặc ghi chú phản tư.",
+        "Bỏ qua ảnh hưởng của người trung gian đến đối tượng có thể được quan sát."
+      ],
+      "key_sources": [
+        "Hammersley & Atkinson (2019)",
+        "Geertz (1973)"
+      ]
+    }
+  ]
+}

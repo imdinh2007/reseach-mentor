@@ -190,3 +190,148 @@ def load_scales() -> dict[str, object]:
             ):
                 raise ContentError(f"Scale anchors need {value} English and Vietnamese labels: {item['id']}")
     return {item["id"]: item for item in data["items"]}
+
+
+@lru_cache(maxsize=1)
+def load_approaches() -> tuple[dict[str, object], ...]:
+    rows = _read("approaches.json")["items"]
+    required = (
+        "id",
+        "title",
+        "title_vi",
+        "fits_when",
+        "fits_when_vi",
+        "data",
+        "data_vi",
+        "sample",
+        "sample_vi",
+        "outputs",
+        "outputs_vi",
+    )
+    if any(
+        any(not isinstance(row.get(key), str) or not row[key].strip() for key in required)
+        or any(
+            not isinstance(row.get(key), list)
+            or any(not isinstance(x, str) or not x.strip() for x in row[key])
+            for key in ("steps", "steps_vi", "mistakes", "mistakes_vi", "key_sources")
+        )
+        for row in rows
+    ):
+        raise ContentError("An approach is missing English or Vietnamese content")
+    return tuple(rows)
+
+
+@lru_cache(maxsize=1)
+def load_mixed() -> tuple[dict[str, object], ...]:
+    rows = _read("mixed.json")["items"]
+    required = (
+        "title",
+        "title_vi",
+        "when",
+        "when_vi",
+        "sequence",
+        "sequence_vi",
+        "integration_point",
+        "integration_point_vi",
+        "watch_out",
+        "watch_out_vi",
+    )
+    if any(
+        any(not isinstance(row.get(key), str) or not row[key].strip() for key in required) for row in rows
+    ):
+        raise ContentError("A mixed design is missing English or Vietnamese content")
+    return tuple(rows)
+
+
+def load_interview_bank() -> dict[str, object]:
+    try:
+        data = json.loads((ROOT / "interview_bank.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ContentError("Cannot read interview question bank") from exc
+    if not isinstance(data, dict) or data.get("version") != 1:
+        raise ContentError("Invalid interview question bank envelope")
+    purposes = data.get("purposes")
+    if not isinstance(purposes, dict) or any(
+        not isinstance(purpose, dict)
+        or any(section not in purpose for section in ("opening", "main", "probe", "closing"))
+        for purpose in purposes.values()
+    ):
+        raise ContentError("Interview bank sections are incomplete")
+    for purpose in purposes.values():
+        for questions in purpose.values():
+            if any(not isinstance(q.get("en"), str) or not isinstance(q.get("vi"), str) for q in questions):
+                raise ContentError("Interview bank question needs English and Vietnamese text")
+    return data
+
+
+@lru_cache(maxsize=1)
+def load_planner() -> dict[str, object]:
+    data = _read("planner.json")
+    known_approaches = {"quantitative", "qualitative", "mixed"}
+    known_auto = {
+        "approach_chosen",
+        "design_chosen",
+        "test_chosen",
+        "power_done",
+        "analysis_run",
+        "survey_built",
+        "reliability_checked",
+        "qual_approach_chosen",
+        "guide_built",
+        "transcripts_anonymised",
+        "codebook_built",
+        "segments_coded",
+        "themes_defined",
+        "agreement_checked",
+        "trust_planned",
+        "journal_started",
+        "mixed_design_chosen",
+        "joint_display_started",
+    }
+    known_tools = {
+        "chooser",
+        "tests",
+        "power",
+        "analysis",
+        "survey",
+        "mixed",
+        "planner",
+        "approaches",
+        "interview",
+        "transcripts",
+        "coding",
+        "agreement",
+        "trust",
+    }
+    for item in data["items"]:
+        if (
+            not isinstance(item.get("approaches"), list)
+            or not item["approaches"]
+            or any(approach not in known_approaches for approach in item["approaches"])
+            or any(
+                not isinstance(item.get(key), str) or not item[key].strip()
+                for key in ("section", "section_vi", "hint", "hint_vi")
+            )
+        ):
+            raise ContentError("A planner item is missing valid bilingual content")
+        if item.get("auto") is not None and item["auto"] not in known_auto:
+            raise ContentError("A planner item refers to an unknown automatic rule")
+        if item.get("tool") is not None and item["tool"] not in known_tools:
+            raise ContentError("A planner item refers to an unknown tool")
+    trust = data.get("trust", [])
+    if not isinstance(trust, list):
+        raise ContentError("Planner trust strategies must be a list")
+    for strategy in trust:
+        if (
+            not isinstance(strategy, dict)
+            or any(
+                not isinstance(strategy.get(key), str) or not strategy[key].strip()
+                for key in ("id", "criterion", "criterion_vi", "label", "label_vi", "hint", "hint_vi")
+            )
+            or strategy.get("criterion")
+            not in {"credibility", "transferability", "dependability", "confirmability"}
+            or strategy.get("auto") is not None
+            and strategy["auto"] not in known_auto
+        ):
+            raise ContentError("A trust strategy is missing bilingual text or a valid rule")
+    return data

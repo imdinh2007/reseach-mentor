@@ -11,10 +11,15 @@ def test_methods_config_defaults_and_validation(tmp_path):
     cfg = load_config()
     assert cfg.methods.max_rows == 50_000
     assert cfg.methods.review_max_tokens == 600
-    for setting in ("alpha=0", "alpha=0.5", "max_rows=0", "unknown=1"):
+    assert cfg.methods.max_transcripts == 30
+    assert cfg.methods.max_coding_rows == 20_000
+    for setting in ("alpha=0", "alpha=0.5", "max_rows=0", "max_codes=0", "unknown=1"):
         (tmp_path / "config.toml").write_text(f"[methods]\n{setting}\n", encoding="utf-8")
         with pytest.raises(ConfigError):
             load_config(tmp_path / "config.toml")
+    (tmp_path / "config.toml").write_text("[methods]\nmax_transcript_chars=300000\n", encoding="utf-8")
+    with pytest.raises(ConfigError, match="must be at most 200000"):
+        load_config(tmp_path / "config.toml")
 
 
 def test_methods_plan_round_trip_old_project_and_tolerant_bad_data():
@@ -64,3 +69,33 @@ def test_methods_context_uses_complete_survey_responses_and_is_absent_when_empty
     section = system.split("## Methods Lab plan\n", 1)[1].split("\n##", 1)[0]
     assert "planned sample: 278" in section
     assert "927" not in section
+
+
+def test_methods_context_includes_only_capped_approach_titles_not_private_qual_data():
+    cfg = load_config()
+    project = Project.new("Private methods project")
+    project.methods.qual_approach_id = "reflexive_ta"
+    project.methods.mixed_design_id = "explanatory_sequential"
+    project.methods.transcripts = [
+        {"id": "t", "name": "Transcript LEAK_NAME_6D", "text": "TRANSCRIPT_SECRET_6D", "checked": True}
+    ]
+    project.methods.codings = [{"transcript_id": "t", "segment": 0, "code_ids": ["c"]}]
+    project.methods.codebook = [{"id": "c", "name": "CODEBOOK_SECRET_6D"}]
+    project.methods.memos = [{"id": "m", "text": "MEMO_SECRET_6D"}]
+    project.methods.themes = [{"id": "h", "name": "THEME_SECRET_6D"}]
+    project.methods.journal = [{"date": "2026-10-31", "text": "JOURNAL_SECRET_6D"}]
+    project.methods.joint_display = [{"topic": "JOINT_SECRET_6D"}]
+    messages = build_messages(system_prompt="Prompt", project=project, cfg=cfg)
+    rendered = "\n".join(message["content"] for message in messages)
+    assert "qualitative approach: reflexive thematic analysis" in rendered
+    assert "mixed design: explanatory sequential" in rendered
+    for marker in (
+        "TRANSCRIPT_SECRET_6D",
+        "LEAK_NAME_6D",
+        "CODEBOOK_SECRET_6D",
+        "MEMO_SECRET_6D",
+        "THEME_SECRET_6D",
+        "JOURNAL_SECRET_6D",
+        "JOINT_SECRET_6D",
+    ):
+        assert marker not in rendered

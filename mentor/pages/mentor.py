@@ -12,11 +12,21 @@ from mentor.ui.upload import render_draft_card
 
 project = st.session_state.project
 config = st.session_state["_app_config"]
+
+
+def _open_methods_lab() -> None:
+    from mentor.ui.methods import go_to_mode
+
+    go_to_mode("chooser")
+
+
 if project.current_stage_id == "methodology":
     with st.container(border=True):
         st.caption(t("methods.cta"))
-        if st.button(t("methods.open"), key="open-methods-lab", type="primary"):
+        if st.button(t("methods.open"), key="open-methods-lab", type="primary", on_click=_open_methods_lab):
             st.switch_page("mentor/pages/methods.py")
+
+
 render_header(project)
 progress_col, summary_col = st.columns([1, 1], gap="medium")
 with progress_col:

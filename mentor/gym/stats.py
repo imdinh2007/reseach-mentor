@@ -6,6 +6,8 @@ import csv
 import io
 from datetime import UTC, date, datetime, timedelta, tzinfo
 
+from mentor.textsafe import csv_safe
+
 SKILL_ORDER = ("contractions", "vague_words", "phrasal_verbs", "hedging", "nominalisation",
                "overclaiming", "informal_connectors")
 
@@ -50,6 +52,5 @@ def attempts_csv(attempts: list[dict]) -> str:
     for row in attempts:
         values = [";".join(row.get("issue_kinds", [])) if key == "issue_kinds" else row.get(key, "")
                   for key in columns]
-        writer.writerow(["'" + str(value) if str(value).startswith(("=", "+", "-", "@")) else value
-                         for value in values])
+        writer.writerow([csv_safe(str(value)) for value in values])
     return output.getvalue()

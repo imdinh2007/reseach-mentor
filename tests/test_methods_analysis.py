@@ -22,6 +22,11 @@ def test_csv_delimiters_encodings_and_types():
     assert load_csv("\ufeffname,city\nA,B\n".encode("utf-8")).columns.tolist() == ["name", "city"]
 
 
+def test_generic_csv_keeps_literal_formula_prefixes_unchanged():
+    frame = load_csv(b"a,b,c\n'-123,'=actual,=safe\n")
+    assert frame.iloc[0].tolist() == ["'-123", "'=actual", "=safe"]
+
+
 def test_xlsx_cached_formula_missing_and_duplicate_headers():
     book = Workbook()
     sheet = book.active

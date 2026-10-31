@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "convergent",
+      "title": "Convergent",
+      "title_vi": "Thiết kế hội tụ",
+      "when": "Collect quantitative and qualitative evidence in a similar phase, then compare or combine results.",
+      "when_vi": "Thu thập dữ liệu định lượng và định tính trong cùng giai đoạn hoặc các giai đoạn gần nhau, sau đó đối chiếu kết quả.",
+      "sequence": "QUAN + QUAL → merge",
+      "sequence_vi": "QUAN + QUAL → đối chiếu kết quả",
+      "integration_point": "After separate analyses, bring findings together in a joint display.",
+      "integration_point_vi": "Sau khi phân tích riêng từng nhánh, đặt kết quả cạnh nhau trong bảng tích hợp để xem chúng hội tụ, bổ sung hay bất đồng.",
+      "watch_out": "Different evidence may disagree; explain how each strand contributes.",
+      "watch_out_vi": "Kết quả hai nhánh có thể không khớp; giải thích đóng góp của từng loại bằng chứng và cách xử lý khác biệt."
+    },
+    {
+      "id": "explanatory_sequential",
+      "title": "Explanatory sequential",
+      "title_vi": "Tuần tự giải thích",
+      "when": "Use qualitative follow-up to help explain quantitative results.",
+      "when_vi": "Dùng nhánh định tính tiếp nối để giải thích những kết quả định lượng cần được làm rõ.",
+      "sequence": "QUAN → qual → explain",
+      "sequence_vi": "QUAN → chọn nội dung cần giải thích → QUAL",
+      "integration_point": "Use quantitative results to select follow-up questions or participants.",
+      "integration_point_vi": "Dùng kết quả định lượng để chọn người tham gia tiếp theo hoặc xây dựng câu hỏi phỏng vấn; kết nối hai nhánh khi diễn giải kết quả định tính cùng kết quả đo lường.",
+      "watch_out": "Do not treat the qualitative phase as a decorative explanation.",
+      "watch_out_vi": "Không biến nhánh định tính thành phần minh họa phụ họa; nêu rõ nó giải thích kết quả nào và vì sao."
+    },
+    {
+      "id": "exploratory_sequential",
+      "title": "Exploratory sequential",
+      "title_vi": "Tuần tự khám phá",
+      "when": "Explore a topic qualitatively before building or testing a measure or intervention.",
+      "when_vi": "Khám phá chủ đề bằng dữ liệu định tính trước khi xây dựng hoặc kiểm tra thang đo hay can thiệp định lượng.",
+      "sequence": "QUAL → quan → build/test",
+      "sequence_vi": "QUAL → phát triển công cụ → QUAN",
+      "integration_point": "Use qualitative findings to shape the next quantitative phase.",
+      "integration_point_vi": "Dùng khái niệm và cách diễn đạt từ kết quả định tính để xây dựng các câu hỏi hoặc thành phần công cụ cho giai đoạn định lượng.",
+      "watch_out": "Show how concepts were translated into measures.",
+      "watch_out_vi": "Cho thấy từng khái niệm định tính được chuyển thành nội dung đo lường như thế nào và cách kiểm tra công cụ."
+    },
+    {
+      "id": "embedded",
+      "title": "Embedded",
+      "title_vi": "Thiết kế lồng ghép",
+      "when": "Add a secondary strand within a larger intervention or design.",
+      "when_vi": "Đặt một nhánh dữ liệu phụ bên trong thiết kế lớn hơn, thường là can thiệp hoặc thử nghiệm.",
+      "sequence": "Core strand + embedded strand → integrate",
+      "sequence_vi": "Nhánh chính + nhánh lồng ghép → tích hợp tại điểm đã định",
+      "integration_point": "Integrate the embedded evidence at a planned point in the core design.",
+      "integration_point_vi": "Kết nối nhánh phụ với thiết kế chính tại thời điểm đã lên kế hoạch, chẳng hạn khi giải thích quá trình triển khai hoặc kết quả can thiệp.",
+      "watch_out": "Embedded designs extend the three core designs and can be complex.",
+      "watch_out_vi": "Thiết kế lồng ghép có thể phức tạp; theo Creswell và Plano Clark, đây là thiết kế mở rộng dựa trên ba thiết kế cốt lõi, không phải một thiết kế cốt lõi thứ tư."
+    }
+  ]
+}

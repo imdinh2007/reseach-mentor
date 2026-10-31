@@ -9,6 +9,8 @@ from dataclasses import dataclass
 
 import pandas as pd
 
+from mentor.textsafe import csv_safe, markdown_escape
+
 
 @dataclass(frozen=True)
 class LintIssue:
@@ -105,7 +107,7 @@ def export_markdown(
     if anchors_vi:
         body.append("Response options (Vietnamese): " + " | ".join(anchors_vi))
     body.extend("" for _ in [0])
-    body.extend(f"{index}. {item.get('text', '')}" for index, item in enumerate(items, 1))
+    body.extend(f"{index}. {markdown_escape(item.get('text', ''))}" for index, item in enumerate(items, 1))
     return "\n".join(body)
 
 
@@ -114,8 +116,6 @@ def export_csv(items: list[dict[str, object]], scale: str, points: int) -> str:
     writer = csv.writer(output)
     writer.writerow(["n", "item", "reverse", "scale"])
     for index, item in enumerate(items, 1):
-        text = str(item.get("text", ""))
-        if text.startswith(("=", "+", "-", "@")):
-            text = "'" + text
-        writer.writerow([index, text, bool(item.get("reverse", False)), f"{scale}_{points}"])
+        text = csv_safe(str(item.get("text", "")))
+        writer.writerow([index, text, bool(item.get("reverse", False)), csv_safe(f"{scale}_{points}")])
     return output.getvalue()

@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6c (Methods Lab: chooser + quantitative toolkit)
+# HANDOFF — after Stage 6d (Methods Lab: qualitative + mixed toolkit + methods planner)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,46 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6c — sol: APPROVE after 2 luna fix loops + 2 targeted luna fixes, sol-verified)
+## Done (Stage 6d — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
+- Methods Lab navigation is now two-level: `methods-area` segmented control **Plan · Quantitative · Qualitative**,
+  then a tool picker per area (Plan: Method chooser · Mixed methods · Methods section planner; Quantitative: the 6c
+  tools; Qualitative: Approach guide · Interview guide · Transcripts · Coding · Inter-coder agreement ·
+  Trustworthiness) — 13 tools. UI in `mentor/ui/methods_qual.py` + `mentor/ui/methods_plan.py`; `methods.py` routes.
+- `mentor/methods/qual.py` (no Streamlit): segmenter (paragraph / speaker turn `Name:` at line start), anonymiser
+  `find_identifiers` (emails, phones, URLs, ID-like numbers, capitalised-name candidates; hard identifiers beat names,
+  longer span wins, sweep with `bisect`, O(n log n) — 110k chars in 0.12 s; sentence-start words — line start, after a
+  speaker label, after `. ! ?` — flagged only if the same word also occurs mid-sentence; spans inside existing
+  `[...]` placeholders never flagged; placeholders skip `Pn` already used → idempotent), codebook CSV export/import
+  (normalised unique names), frequency / co-occurrence / saturation, interview-question linter (auxiliary openers,
+  only "Is there anything else…" exempt), agreement from 2×2 counts (`kappa_from_counts`, per code + pooled, universe
+  = every segment × code of each transcript present in the second coder's file; ≤ 5 disagreement refs per code, ranked by count; κ float
+  noise → 0.0, no variation → None). `mentor/methods/planner.py`: auto rules → planner items, one canonical section
+  order for UI + Markdown export.
+- `mentor/textsafe.py`: public `csv_safe` / `csv_unsafe` (reversible `'` prefix for `= + - @ \t \r '`) +
+  `markdown_escape`, used by every 6d export, survey export and `gym/stats.py`. Generic `analysis.load_csv` does
+  **not** un-escape (6c behaviour); only the codings-CSV re-import of our own export does.
+- Content (our own, en + vi, hand-written): `data/methods/approaches.json` (7 approaches), `interview_bank.json`,
+  `mixed.json` (4 designs, labelled when / integration point / watch out + sequence), `planner.json` (3–5 items per
+  section per approach, each with an auto rule or manual tick + tool link; trust strategies with specific "what to
+  report"; consent template + data-management checklist; reporting-guideline names + links only).
+- `MethodsPlan` adds `qual_approach_id, interview_guide, transcripts, codebook, codings, memos, themes, journal, trust
+  (keyed by strategy id — Audit trail is one value shown under Dependability and Confirmability; old criterion-prefixed
+  keys migrate), agreement (bounded, non-finite dropped), mixed_design_id, joint_display, planner_ticks`. Loading uses
+  `METHODS_HARD_LIMITS` (models.py) — `MethodsConfig` rejects values above them, so anything the UI accepted reloads
+  unchanged; one canonical id map for transcripts/codes and every reference; segmentation once per transcript.
+- Every mutation checks the configured cap and rejects (translated error) instead of slicing. Transcript upload
+  extracts up to `max_transcript_chars` (Stage 5 upload path keeps 40 000) and rejects truncated results. Student
+  text (memos, journal, names, questions) renders as `st.text` / escaped only. Anonymiser review: choices keyed by
+  hash of (kind, value), valid only while the transcript text hash matches.
+- `build_messages` Methods Lab line also names the qualitative approach / mixed design (titles only — no transcript,
+  segment, memo or journal text ever reaches an LLM or the context). Optional interview-guide review reuses 6c
+  `review_items` (0 calls on load).
+- `[methods]` adds max_transcripts 30 · max_transcript_chars 200 000 · max_codes 200 · max_themes 50 · max_memos 300 ·
+  max_journal_entries 300 · note_chars 2000 · max_guide_items 40 · max_codebook_bytes 1 MB · max_coding_rows 20 000.
+- 619 tests green, ruff clean, Chromium 1440/390: all 13 tools, no exceptions, no horizontal page scroll. κ reference
+  tables (0.4 / 0.1304 / 0.2593) and anonymiser fixtures re-checked by the orchestrator after every pass.
+
+## Done earlier (Stage 6c — sol: APPROVE after 2 luna fix loops + 2 targeted luna fixes, sol-verified)
 - New nav page **Methods Lab** (`mentor/pages/methods.py` → `mentor/ui/methods.py::render_methods_page`), order
   Mentor · Methods Lab · Writing Gym · My progress; Mentor page shows an "Open the Methods Lab" CTA only on stage 4
   (`methodology`). Modes via `st.segmented_control` key `methods-mode`: chooser · tests · power · analysis · survey.
@@ -66,17 +105,28 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
   `methods_last_result` + `methods_result_signature`, `methods_power_result`, `methods_recommendation`,
   `methods_selected_test` (test chooser → analysis), `methods_review_cache` / `methods_review_findings` /
   `methods_review_items_hash`. Datasets are never stored in `Project`, sent to an LLM, or logged (`_display_frame`
-  stringifies object columns before Arrow). 6d reuses `review_items(client, items, language, cfg, cache)` for the
-  interview guide and `MethodsPlan` for codebook/codes/memos (stage 7 persists `Project.methods`).
+  stringifies object columns before Arrow).
+- Stage 6d session keys: `methods-area` + per-area tool keys (`methods-mode-*`), guide review
+  `methods_guide_review_findings` / `methods_guide_review_items_hash`, guide metadata widgets restored per key from
+  the saved guide, `methods-joint-row-ids` / `methods-joint-row-owner` (stable joint-display row ids),
+  `methods-agreement-pending` (agreement summary saved only on explicit action). Widget keys for per-item controls are
+  built from stable ids (`transcript-text-<id>`, `coding-<id>…`, `planner-tick-<id>`, twin trust keys per criterion
+  sharing one saved value). Stage 7 persists `Project.methods`; transcripts in hosted mode only with the student's
+  "Save transcripts" opt-in (default off) — see PLAN 6d privacy.
 
-## Files
-New: `mentor/methods/{__init__,analysis,chooser,content,power,review,stats_tests,survey}.py mentor/pages/methods.py
-mentor/ui/methods.py data/methods/{designs,tests,scales}.json data/methods/demo.csv
-tests/test_methods_{analysis,chooser,config_context,content,power,review,survey,ui}.py`.
-Changed: `app.py config.toml requirements.txt mentor/{config,i18n,models}.py mentor/llm/context.py
-mentor/pages/mentor.py tests/test_models.py` (+ PLAN.md, HANDOFF.md).
+## Files (Stage 6d)
+New: `mentor/textsafe.py mentor/methods/{planner,qual}.py mentor/ui/{methods_plan,methods_qual}.py
+data/methods/{approaches,interview_bank,mixed,planner}.json tests/test_methods_{planner,qual}.py`.
+Changed: `config.toml mentor/{config,i18n,models}.py mentor/files/extract.py (transcript-cap extraction)
+mentor/gym/stats.py mentor/llm/context.py mentor/methods/{content,survey}.py mentor/pages/mentor.py
+mentor/ui/methods.py tests/test_gym_stats.py tests/test_methods_{analysis,config_context,content,ui}.py
+tests/test_models.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 6d leftovers (non-blocking): the name detector is a heuristic (students review every flag; non-English
+  names at sentence start with no mid-sentence repeat are missed by design); 6d content is our own but not reviewed
+  by a methods lecturer or a native vi teacher; interview-guide "Review my questions" not exercised against a live
+  API; i18n entries for 6d sit in a tuple table at the end of `mentor/i18n.py` (same `t()` behaviour).
 - Stage 6c leftovers (cosmetic / non-blocking): assumption lines read "Shapiro-Wilk p = < .001"; survey items render
   as syntax-coloured `st.code`; percent columns unrounded; wide tables scroll inside their box at 390px; double-
   barrelled / needs-N/A linter rules are word heuristics; goodness-of-fit uses equal expected proportions only;
@@ -142,10 +192,11 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 6d — Research Methods Lab, qualitative + mixed toolkit + methods planner (spec in PLAN.md 6d;
-"Token budget rules")
-Same Methods Lab page, 0 tokens by default: approach guide, interview/focus-group guide builder (reuses 6c
-`review_items`), transcript workspace with anonymisation check, coding (codebook, codes, memos, themes, frequency /
-co-occurrence / saturation), inter-coder κ, trustworthiness + reflexive journal, mixed-methods designs, methods
-section planner (auto-ticks from Lab results). Transcripts never go to an LLM. Then 6e (Guide page), 7, 7b, 8.
-All new UI strings en + vi.
+## Next: Stage 6f — stage workspaces framework + stage 1 Topic & gap + stage 2 Research questions (spec in PLAN.md
+6f–6h; "Token budget rules")
+Framework: workspace card per stage on the Mentor page (goal, "what you'll produce" checklist with auto + manual
+ticks, tool tabs, starter questions that prefill the chat, "Mark stage done"), chat filtered to the current stage
+(toggle "Show all stages"), `Project.stage_work`, one capped `## Stage work` context line, content in
+`data/stages/*.json`, logic `mentor/stages_work/`, UI `mentor/ui/stage_work/`. **Methods Lab leaves the top menu**
+and renders inside the stage 4 workspace (delete `mentor/pages/methods.py`, drop the stage 4 CTA / `switch_page`).
+Then 6g, 6h, 6e, 7, 7b, 8. All new UI strings en + vi.

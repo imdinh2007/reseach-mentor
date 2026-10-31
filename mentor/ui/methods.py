@@ -79,11 +79,43 @@ def _save_plan(
         plan.results = [*plan.results, result][-20:]
 
 
-def _mode_picker() -> str:
-    mode = st.segmented_control(
-        t("methods.mode"), MODES, format_func=lambda key: t(MODE_KEYS[key]), key="methods-mode"
+def go_to_mode(mode: str) -> None:
+    """Set both navigation widgets from a click callback, before they are instantiated."""
+    area = (
+        "plan"
+        if mode in {"chooser", "mixed", "planner"}
+        else "qual"
+        if mode in {"approaches", "interview", "transcripts", "coding", "agreement", "trust"}
+        else "quant"
     )
-    return mode or "chooser"
+    st.session_state["methods-area"] = area
+    st.session_state[f"methods-mode-{area}"] = mode
+
+
+def _mode_picker() -> tuple[str, str]:
+    area = (
+        st.segmented_control(
+            t("methods.area"),
+            ["plan", "quant", "qual"],
+            format_func=lambda value: t(f"methods.area.{value}"),
+            key="methods-area",
+            default="plan",
+        )
+        or "plan"
+    )
+    modes = {
+        "plan": ["chooser", "mixed", "planner"],
+        "quant": ["tests", "power", "analysis", "survey"],
+        "qual": ["approaches", "interview", "transcripts", "coding", "agreement", "trust"],
+    }[area]
+    mode = st.segmented_control(
+        t("methods.mode"),
+        modes,
+        format_func=lambda key: t(f"methods.{key}"),
+        key=f"methods-mode-{area}",
+        default=modes[0],
+    )
+    return area, mode if mode in modes else modes[0]
 
 
 def _test_title(test_id: str) -> str:
@@ -205,6 +237,17 @@ def _chooser(project) -> None:
                         design=design_id,
                     )
                     st.toast(t("methods.saved_confirmation"))
+        if approach == "qualitative" and st.button(
+            t("methods.open_approaches"),
+            key="methods-open-approaches",
+            on_click=go_to_mode,
+            args=("approaches",),
+        ):
+            pass
+        if approach == "mixed" and st.button(
+            t("methods.open_mixed"), key="methods-open-mixed", on_click=go_to_mode, args=("mixed",)
+        ):
+            pass
 
 
 def _test_chooser(project) -> None:
@@ -272,6 +315,10 @@ def _test_chooser(project) -> None:
     )
     st.caption(f"{t('methods.effect_size')}: {effect_description}")
     _template_block(selected.report_template)
+    if st.button(
+        t("methods.analyse_data"), key="methods-analyse-data", on_click=go_to_mode, args=("analysis",)
+    ):
+        pass
     if st.button(t("methods.save_plan"), key="save-test-plan"):
         _save_plan(project, test=choice.test_id)
         st.session_state.methods_selected_test = choice.test_id
@@ -1006,6 +1053,7 @@ def _survey(project, cfg: AppConfig) -> None:
                 st.text(t("methods.reverse_done", columns=", ".join(reversed_columns)))
             try:
                 reliability = cronbach_alpha(response_data)
+                project.methods.survey["alpha"] = float(reliability.alpha)
                 st.metric(
                     t(
                         "methods.alpha_value",
@@ -1170,6 +1218,11 @@ def _survey(project, cfg: AppConfig) -> None:
             "points": points,
             "na": include_na,
             "items": survey_items,
+            **(
+                {"alpha": project.methods.survey["alpha"]}
+                if isinstance(project.methods.survey.get("alpha"), (int, float))
+                else {}
+            ),
         }
         st.toast(t("methods.saved_confirmation"))
 
@@ -1178,7 +1231,7 @@ def render_methods_page(cfg: AppConfig) -> None:
     """Render the page without creating a client or making calls on page load."""
     st.title(t("methods.title"))
     st.caption(t("methods.subtitle"))
-    mode = _mode_picker()
+    area, mode = _mode_picker()
     project = st.session_state.project
     with st.container(key=f"card-methods-{mode}"):
         if mode == "chooser":
@@ -1189,5 +1242,13 @@ def render_methods_page(cfg: AppConfig) -> None:
             _power(project, cfg)
         elif mode == "analysis":
             _analysis(project, cfg)
-        else:
+        elif mode == "survey":
             _survey(project, cfg)
+        elif area == "plan":
+            from mentor.ui.methods_plan import render_plan_mode
+
+            render_plan_mode(project.methods, mode, cfg)
+        else:
+            from mentor.ui.methods_qual import render_qual_mode
+
+            render_qual_mode(project.methods, cfg, mode)
