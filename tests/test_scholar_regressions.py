@@ -34,6 +34,7 @@ def test_query_sanitizer_keeps_unicode_words_and_strips_operators_and_underscore
 
 def _client(payload, *, status=200, headers=None):
     body = payload if isinstance(payload, bytes) else __import__("json").dumps(payload).encode()
+
     def handler(request):
         return httpx.Response(status, content=body, headers=headers)
 
@@ -43,22 +44,95 @@ def _client(payload, *, status=200, headers=None):
 @pytest.mark.parametrize(
     "module,payload,key,expected_license",
     [
-        (openalex, {"results": [{"id": "W1", "title": "Crop health paper", "publication_year": 2024,
-         "open_access": {"is_oa": True}, "best_oa_location": {"landing_page_url": "https://x.test/a",
-         "license": "cc-by"}}]}, "oa-secret", "cc-by"),
-        (core, {"results": [{"id": "C1", "title": "Crop health paper", "yearPublished": 2024,
-         "downloadUrl": "https://x.test/a", "abstract": "invented"}]}, "core-secret", ""),
-        (doaj, {"results": [{"bibjson": {"title": "Crop health paper", "year": "2024",
-         "link": [{"type": "fulltext", "url": "https://x.test/a"}]}}]}, "",
-         "Open access (DOAJ journal) — check license on the page"),
-        (semantic_scholar, {"data": [{"title": "Crop health paper", "year": 2024,
-         "openAccessPdf": {"url": "https://x.test/a", "license": "cc-by"}}]}, "s2-secret", "cc-by"),
-        (arxiv, b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/2401.00001</id>'
-         b'<title>Crop health paper</title><published>2024-01-01</published>'
-         b'<summary>invented</summary></entry></feed>',
-         "", "arXiv — see license on the abstract page"),
-        (europepmc, {"resultList": {"result": [{"id": "1", "pmcid": "PMC123", "title": "Crop health paper",
-         "pubYear": "2024", "isOpenAccess": "Y", "license": "cc by"}]}}, "", "cc by"),
+        (
+            openalex,
+            {
+                "results": [
+                    {
+                        "id": "W1",
+                        "title": "Crop health paper",
+                        "publication_year": 2024,
+                        "open_access": {"is_oa": True},
+                        "best_oa_location": {"landing_page_url": "https://x.test/a", "license": "cc-by"},
+                    }
+                ]
+            },
+            "oa-secret",
+            "cc-by",
+        ),
+        (
+            core,
+            {
+                "results": [
+                    {
+                        "id": "C1",
+                        "title": "Crop health paper",
+                        "yearPublished": 2024,
+                        "downloadUrl": "https://x.test/a",
+                        "abstract": "invented",
+                    }
+                ]
+            },
+            "core-secret",
+            "",
+        ),
+        (
+            doaj,
+            {
+                "results": [
+                    {
+                        "bibjson": {
+                            "title": "Crop health paper",
+                            "year": "2024",
+                            "link": [{"type": "fulltext", "url": "https://x.test/a"}],
+                        }
+                    }
+                ]
+            },
+            "",
+            "Open access (DOAJ journal) — check license on the page",
+        ),
+        (
+            semantic_scholar,
+            {
+                "data": [
+                    {
+                        "title": "Crop health paper",
+                        "year": 2024,
+                        "openAccessPdf": {"url": "https://x.test/a", "license": "cc-by"},
+                    }
+                ]
+            },
+            "s2-secret",
+            "cc-by",
+        ),
+        (
+            arxiv,
+            b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/2401.00001</id>'
+            b"<title>Crop health paper</title><published>2024-01-01</published>"
+            b"<summary>invented</summary></entry></feed>",
+            "",
+            "arXiv — see license on the abstract page",
+        ),
+        (
+            europepmc,
+            {
+                "resultList": {
+                    "result": [
+                        {
+                            "id": "1",
+                            "pmcid": "PMC123",
+                            "title": "Crop health paper",
+                            "pubYear": "2024",
+                            "isOpenAccess": "Y",
+                            "license": "cc by",
+                        }
+                    ]
+                }
+            },
+            "",
+            "cc by",
+        ),
     ],
 )
 def test_each_adapter_maps_oa_item_and_headers(module, payload, key, expected_license, monkeypatch):
@@ -90,18 +164,64 @@ def test_each_adapter_maps_oa_item_and_headers(module, payload, key, expected_li
 @pytest.mark.parametrize(
     "module,payload,key",
     [
-        (openalex, {"results": [{"title": "Old crop paper", "publication_year": 2010,
-         "open_access": {"is_oa": True}, "best_oa_location": {"landing_page_url": "https://x.test"}}]}, ""),
-        (core, {"results": [{"title": "Old crop paper", "yearPublished": 2010,
-         "downloadUrl": "https://x.test"}]}, "key"),
-        (doaj, {"results": [{"bibjson": {"title": "Old crop paper", "year": "2010",
-         "link": [{"type": "fulltext", "url": "https://x.test"}]}}]}, ""),
-        (semantic_scholar, {"data": [{"title": "Old crop paper", "year": 2010,
-         "openAccessPdf": {"url": "https://x.test"}}]}, ""),
-        (arxiv, b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/1001.00001</id>'
-         b'<title>Old crop paper</title><published>2010-01-01</published></entry></feed>', ""),
-        (europepmc, {"resultList": {"result": [{"id": "1", "title": "Old crop paper", "pubYear": "2010",
-         "isOpenAccess": "Y"}]}}, ""),
+        (
+            openalex,
+            {
+                "results": [
+                    {
+                        "title": "Old crop paper",
+                        "publication_year": 2010,
+                        "open_access": {"is_oa": True},
+                        "best_oa_location": {"landing_page_url": "https://x.test"},
+                    }
+                ]
+            },
+            "",
+        ),
+        (
+            core,
+            {
+                "results": [
+                    {"title": "Old crop paper", "yearPublished": 2010, "downloadUrl": "https://x.test"}
+                ]
+            },
+            "key",
+        ),
+        (
+            doaj,
+            {
+                "results": [
+                    {
+                        "bibjson": {
+                            "title": "Old crop paper",
+                            "year": "2010",
+                            "link": [{"type": "fulltext", "url": "https://x.test"}],
+                        }
+                    }
+                ]
+            },
+            "",
+        ),
+        (
+            semantic_scholar,
+            {"data": [{"title": "Old crop paper", "year": 2010, "openAccessPdf": {"url": "https://x.test"}}]},
+            "",
+        ),
+        (
+            arxiv,
+            b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/1001.00001</id>'
+            b"<title>Old crop paper</title><published>2010-01-01</published></entry></feed>",
+            "",
+        ),
+        (
+            europepmc,
+            {
+                "resultList": {
+                    "result": [{"id": "1", "title": "Old crop paper", "pubYear": "2010", "isOpenAccess": "Y"}]
+                }
+            },
+            "",
+        ),
     ],
 )
 def test_each_adapter_filters_old_years_and_tolerates_missing_optional_fields(
@@ -121,8 +241,10 @@ def test_each_adapter_filters_old_years_and_tolerates_missing_optional_fields(
     assert papers == []
 
 
-@pytest.mark.parametrize("module,key", [(openalex, ""), (core, "key"), (doaj, ""),
-                                          (semantic_scholar, ""), (arxiv, ""), (europepmc, "")])
+@pytest.mark.parametrize(
+    "module,key",
+    [(openalex, ""), (core, "key"), (doaj, ""), (semantic_scholar, ""), (arxiv, ""), (europepmc, "")],
+)
 @pytest.mark.parametrize("failure", ["429", "timeout", "500", "json"])
 def test_each_adapter_maps_transport_failures(module, key, failure, monkeypatch):
     if module is arxiv:
@@ -140,8 +262,10 @@ def test_each_adapter_maps_transport_failures(module, key, failure, monkeypatch)
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(SourceError) as caught:
             module.search(client, "crop health", load_config(), from_year=2021, api_key=key)
-    assert caught.value.kind == {"429": "rate_limited", "timeout": "timeout", "500": "http",
-                                 "json": "bad_response"}[failure]
+    assert (
+        caught.value.kind
+        == {"429": "rate_limited", "timeout": "timeout", "500": "http", "json": "bad_response"}[failure]
+    )
     if key:
         assert key not in str(caught.value)
 
@@ -161,13 +285,16 @@ def test_openalex_drops_non_oa_and_extracts_pmcid_from_ids():
     payload = {
         "results": [
             {
-                "title": "Paywalled crop paper", "publication_year": 2024,
+                "title": "Paywalled crop paper",
+                "publication_year": 2024,
                 "open_access": {"is_oa": False},
                 "best_oa_location": {"landing_page_url": "https://publisher.test/paywall"},
             },
             {
-                "title": "Free crop paper", "publication_year": 2024,
-                "open_access": {"is_oa": True}, "ids": {"pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC987/"},
+                "title": "Free crop paper",
+                "publication_year": 2024,
+                "open_access": {"is_oa": True},
+                "ids": {"pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC987/"},
                 "best_oa_location": {"landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC987/"},
             },
         ]
@@ -188,10 +315,16 @@ def test_openalex_drops_non_oa_and_extracts_pmcid_from_ids():
     ],
 )
 def test_openalex_maps_both_pmc_url_forms_to_europe_pmc_id(url, expected):
-    payload = {"results": [{
-        "title": "Crop health paper", "publication_year": 2024,
-        "open_access": {"is_oa": True}, "best_oa_location": {"landing_page_url": url},
-    }]}
+    payload = {
+        "results": [
+            {
+                "title": "Crop health paper",
+                "publication_year": 2024,
+                "open_access": {"is_oa": True},
+                "best_oa_location": {"landing_page_url": url},
+            }
+        ]
+    }
     with _client(payload) as client:
         paper = openalex.search(client, "crop", load_config(), from_year=2021)[0]
     assert paper.pmcid == expected
@@ -200,12 +333,17 @@ def test_openalex_maps_both_pmc_url_forms_to_europe_pmc_id(url, expected):
 
 
 def test_openalex_uses_best_oa_copy_instead_of_paywalled_primary_location():
-    payload = {"results": [{
-        "title": "Crop health paper", "publication_year": 2024,
-        "open_access": {"is_oa": True},
-        "primary_location": {"landing_page_url": "https://publisher.test/paywall"},
-        "best_oa_location": {"landing_page_url": "https://repository.test/paper", "license": "cc-by"},
-    }]}
+    payload = {
+        "results": [
+            {
+                "title": "Crop health paper",
+                "publication_year": 2024,
+                "open_access": {"is_oa": True},
+                "primary_location": {"landing_page_url": "https://publisher.test/paywall"},
+                "best_oa_location": {"landing_page_url": "https://repository.test/paper", "license": "cc-by"},
+            }
+        ]
+    }
     with _client(payload) as client:
         paper = openalex.search(client, "crop", load_config(), from_year=2021)[0]
     assert paper.link == "https://repository.test/paper"
@@ -213,12 +351,28 @@ def test_openalex_uses_best_oa_copy_instead_of_paywalled_primary_location():
 
 
 def test_europe_pmc_ignores_subscription_fulltext_links():
-    payload = {"resultList": {"result": [{
-        "id": "1", "pmcid": "PMC123", "title": "Crop health paper", "pubYear": "2024",
-        "isOpenAccess": "Y", "fullTextUrlList": {"fullTextUrl": [
-            {"availability": "Subscription", "documentStyle": "html", "url": "https://paywall.test/paper"}
-        ]},
-    }]}}
+    payload = {
+        "resultList": {
+            "result": [
+                {
+                    "id": "1",
+                    "pmcid": "PMC123",
+                    "title": "Crop health paper",
+                    "pubYear": "2024",
+                    "isOpenAccess": "Y",
+                    "fullTextUrlList": {
+                        "fullTextUrl": [
+                            {
+                                "availability": "Subscription",
+                                "documentStyle": "html",
+                                "url": "https://paywall.test/paper",
+                            }
+                        ]
+                    },
+                }
+            ]
+        }
+    }
     with _client(payload) as client:
         paper = europepmc.search(client, "crop", load_config(), from_year=2021)[0]
     assert paper.link == "https://europepmc.org/article/PMC/PMC123"
@@ -227,9 +381,11 @@ def test_europe_pmc_ignores_subscription_fulltext_links():
 
 def test_openalex_and_semantic_scholar_send_no_keyless_auth_headers():
     requests = []
+
     def handler(request):
         requests.append(request)
         return httpx.Response(200, json={"results": [], "data": []})
+
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         openalex.search(client, "crop", load_config(), from_year=2021)
         semantic_scholar.search(client, "crop", load_config(), from_year=2021)
@@ -240,8 +396,13 @@ def test_openalex_and_semantic_scholar_send_no_keyless_auth_headers():
 
 def test_semantic_scholar_retry_requires_valid_short_interval():
     cfg = load_config()
-    for header, expected_calls, expected_sleeps in [("1.25", 2, [1.25]), ("-1", 1, []), ("bad", 1, []),
-                                                     ("3.1", 1, []), (None, 1, [])]:
+    for header, expected_calls, expected_sleeps in [
+        ("1.25", 2, [1.25]),
+        ("-1", 1, []),
+        ("bad", 1, []),
+        ("3.1", 1, []),
+        (None, 1, []),
+    ]:
         calls, sleeps = [], []
 
         def handler(request, header=header, calls=calls):
@@ -257,11 +418,17 @@ def test_semantic_scholar_retry_requires_valid_short_interval():
 
 def test_semantic_scholar_adapter_maps_cross_source_ids_and_preprint_status(monkeypatch):
     monkeypatch.setattr(arxiv, "RATE_GATE", NoWait())
-    payload = {"data": [{
-        "title": "A preprint title", "year": 2024, "venue": "arXiv",
-        "externalIds": {"ArXiv": "2401.00001", "PubMedCentral": "987"},
-        "openAccessPdf": {"url": "https://papers.test/a.pdf"},
-    }]}
+    payload = {
+        "data": [
+            {
+                "title": "A preprint title",
+                "year": 2024,
+                "venue": "arXiv",
+                "externalIds": {"ArXiv": "2401.00001", "PubMedCentral": "987"},
+                "openAccessPdf": {"url": "https://papers.test/a.pdf"},
+            }
+        ]
+    }
     with _client(payload) as client:
         paper = semantic_scholar.search(client, "crop", load_config(), from_year=2021)[0]
     assert paper.arxiv_id == "2401.00001"
@@ -278,17 +445,39 @@ def test_actual_semantic_and_europe_pmc_adapters_dedupe_by_shared_pmcid(monkeypa
 
     def handler(request):
         if request.url.host == "api.semanticscholar.org":
-            return httpx.Response(200, json={"data": [{
-                "title": "A differently titled preprint", "year": 2024, "venue": "arXiv",
-                "externalIds": {"ArXiv": "2401.00001", "PubMedCentral": "987"},
-                "openAccessPdf": {"url": "https://papers.test/a.pdf"},
-            }]})
+            return httpx.Response(
+                200,
+                json={
+                    "data": [
+                        {
+                            "title": "A differently titled preprint",
+                            "year": 2024,
+                            "venue": "arXiv",
+                            "externalIds": {"ArXiv": "2401.00001", "PubMedCentral": "987"},
+                            "openAccessPdf": {"url": "https://papers.test/a.pdf"},
+                        }
+                    ]
+                },
+            )
         if request.url.host == "www.ebi.ac.uk":
-            return httpx.Response(200, json={"resultList": {"result": [{
-                "id": "1", "pmcid": "PMC987", "title": "A journal article title", "pubYear": "2024",
-                "isOpenAccess": "Y", "license": "cc-by",
-                "journalInfo": {"journal": {"title": "Example Journal"}},
-            }]}})
+            return httpx.Response(
+                200,
+                json={
+                    "resultList": {
+                        "result": [
+                            {
+                                "id": "1",
+                                "pmcid": "PMC987",
+                                "title": "A journal article title",
+                                "pubYear": "2024",
+                                "isOpenAccess": "Y",
+                                "license": "cc-by",
+                                "journalInfo": {"journal": {"title": "Example Journal"}},
+                            }
+                        ]
+                    }
+                },
+            )
         if request.url.host == "doaj.org":
             return httpx.Response(200, json={"results": []})
         if request.url.host == "export.arxiv.org":
@@ -309,13 +498,23 @@ def test_merge_replaces_doaj_fallback_license_with_stated_selected_copy(reverse)
     from mentor.scholar.search import _merge
 
     doaj_paper = Paper(
-        "1", "Crop health article", 2024, link="https://doaj.test/article",
-        license="Open access (DOAJ journal) — check license on the page", sources=("DOAJ",),
+        "1",
+        "Crop health article",
+        2024,
+        link="https://doaj.test/article",
+        license="Open access (DOAJ journal) — check license on the page",
+        sources=("DOAJ",),
     )
     epmc_paper = Paper(
-        "2", "Crop health article", 2024, link="https://europepmc.org/article/PMC/PMC1",
-        fulltext_url="https://europepmc.test/PMC1/fullTextXML", fulltext_kind="jats",
-        pmcid="PMC1", license="cc-by", sources=("Europe PMC",),
+        "2",
+        "Crop health article",
+        2024,
+        link="https://europepmc.org/article/PMC/PMC1",
+        fulltext_url="https://europepmc.test/PMC1/fullTextXML",
+        fulltext_kind="jats",
+        pmcid="PMC1",
+        license="cc-by",
+        sources=("Europe PMC",),
     )
     first, second = (epmc_paper, doaj_paper) if reverse else (doaj_paper, epmc_paper)
     merged = _merge(first, second)
@@ -329,12 +528,22 @@ def test_merge_keeps_license_with_preferred_copy_when_license_is_unknown(reverse
     from mentor.scholar.search import _merge
 
     repository = Paper(
-        "repo", "Crop health article", 2024, link="https://repository.test/paper.pdf",
-        fulltext_url="https://repository.test/paper.pdf", fulltext_kind="pdf", license="cc-by-nc",
+        "repo",
+        "Crop health article",
+        2024,
+        link="https://repository.test/paper.pdf",
+        fulltext_url="https://repository.test/paper.pdf",
+        fulltext_kind="pdf",
+        license="cc-by-nc",
     )
     europe_pmc = Paper(
-        "pmc", "Crop health article", 2024, link="https://europepmc.org/article/PMC/PMC42",
-        fulltext_url="https://europepmc.test/PMC42/fullTextXML", fulltext_kind="jats", pmcid="PMC42",
+        "pmc",
+        "Crop health article",
+        2024,
+        link="https://europepmc.org/article/PMC/PMC42",
+        fulltext_url="https://europepmc.test/PMC42/fullTextXML",
+        fulltext_kind="jats",
+        pmcid="PMC42",
     )
     first, second = (europe_pmc, repository) if reverse else (repository, europe_pmc)
     merged = _merge(first, second)
@@ -398,20 +607,49 @@ def test_doaj_gate_applies_half_second_spacing_with_fake_clock(monkeypatch):
 def test_search_merges_any_shared_identifier_and_prefers_epmc_bundle(monkeypatch):
     from mentor.scholar import search as search_module
 
-    paper1 = Paper("1", "Crop health paper", 2024, doi="10.5555/x", link="https://x.test/oa",
-                   fulltext_url="https://x.test/a.pdf", fulltext_kind="pdf", sources=("OpenAlex",))
+    paper1 = Paper(
+        "1",
+        "Crop health paper",
+        2024,
+        doi="10.5555/x",
+        link="https://x.test/oa",
+        fulltext_url="https://x.test/a.pdf",
+        fulltext_kind="pdf",
+        sources=("OpenAlex",),
+    )
     paper2 = Paper(
-        "2", "Different title", 2024, pmcid="PMC123", link="https://europepmc.org/article/PMC/PMC123",
-        fulltext_url="https://e.test/jats", fulltext_kind="jats", doi="10.5555/x", sources=("Europe PMC",)
+        "2",
+        "Different title",
+        2024,
+        pmcid="PMC123",
+        link="https://europepmc.org/article/PMC/PMC123",
+        fulltext_url="https://e.test/jats",
+        fulltext_kind="jats",
+        doi="10.5555/x",
+        sources=("Europe PMC",),
     )
     paper3 = Paper(
-        "3", "Different preprint title", 2024, arxiv_id="2401.00001", link="https://arxiv.org/abs/2401.00001",
-        fulltext_url="https://arxiv.org/html/2401.00001", fulltext_kind="arxiv", sources=("arXiv",)
+        "3",
+        "Different preprint title",
+        2024,
+        arxiv_id="2401.00001",
+        link="https://arxiv.org/abs/2401.00001",
+        fulltext_url="https://arxiv.org/html/2401.00001",
+        fulltext_kind="arxiv",
+        sources=("arXiv",),
     )
     paper4 = Paper("4", "Crop health paper", 2024, link="https://doaj.test/article", sources=("DOAJ",))
-    paper5 = Paper("5", "Elsewhere titled preprint", 2024, arxiv_id="2401.00001",
-                   doi="10.5555/arxiv", link="https://s2.test/paper", sources=("Semantic Scholar",))
+    paper5 = Paper(
+        "5",
+        "Elsewhere titled preprint",
+        2024,
+        arxiv_id="2401.00001",
+        doi="10.5555/arxiv",
+        link="https://s2.test/paper",
+        sources=("Semantic Scholar",),
+    )
     monkeypatch.setattr(search_module.openalex, "search", lambda *a, **k: [paper1])
+
     def core_failure(*args, **kwargs):
         raise SourceError("CORE", "needs_key")
 
@@ -438,13 +676,22 @@ def test_search_request_budget_venue_lookup_and_source_isolation(monkeypatch):
     from mentor.scholar import search as search_module
 
     many = [
-        Paper(str(i), f"Crop health paper {i}", 2024, issns=(f"1234-{i:04d}",),
-              link=f"https://papers.test/{i}", sources=("OpenAlex",))
+        Paper(
+            str(i),
+            f"Crop health paper {i}",
+            2024,
+            issns=(f"1234-{i:04d}",),
+            link=f"https://papers.test/{i}",
+            sources=("OpenAlex",),
+        )
         for i in range(60)
     ]
     many.append(Paper("bad", "Not OA", 2024, link="ftp://papers.test/private"))
-    monkeypatch.setattr(search_module.openalex, "search", lambda client, *a, **k: client.get(
-        "https://api.openalex.test/works") and many)
+    monkeypatch.setattr(
+        search_module.openalex,
+        "search",
+        lambda client, *a, **k: client.get("https://api.openalex.test/works") and many,
+    )
 
     def failing_source(client, *args, **kwargs):
         client.get("https://api.example.test/source")
@@ -509,12 +756,21 @@ def test_search_request_budget_includes_real_semantic_retry_and_venue_lookup(mon
             venue_calls.append(request)
             return httpx.Response(200, json={"results": []})
         if request.url.host == "api.openalex.org":
-            return httpx.Response(200, json={"results": [{
-                "id": "W1", "title": "Crop health paper", "publication_year": 2024,
-                "open_access": {"is_oa": True},
-                "best_oa_location": {"landing_page_url": "https://papers.test/oa"},
-                "primary_location": {"source": {"issn": ["1234-5678"]}},
-            }]})
+            return httpx.Response(
+                200,
+                json={
+                    "results": [
+                        {
+                            "id": "W1",
+                            "title": "Crop health paper",
+                            "publication_year": 2024,
+                            "open_access": {"is_oa": True},
+                            "best_oa_location": {"landing_page_url": "https://papers.test/oa"},
+                            "primary_location": {"source": {"issn": ["1234-5678"]}},
+                        }
+                    ]
+                },
+            )
         if request.url.host == "doaj.org":
             return httpx.Response(200, json={"results": []})
         if request.url.host == "export.arxiv.org":
@@ -553,10 +809,21 @@ def test_fulltext_pins_validated_ip_and_preserves_tls_name_and_host():
 def test_fulltext_blocks_all_nonpublic_ip_classes_and_redirects():
     from socket import AF_INET, SOCK_STREAM
 
-    for value in ["10.0.0.1", "127.0.0.1", "169.254.1.2", "224.0.0.1", "0.0.0.0",
-                  "::1", "fe80::1", "ff02::1", "::ffff:127.0.0.1"]:
+    for value in [
+        "10.0.0.1",
+        "127.0.0.1",
+        "169.254.1.2",
+        "224.0.0.1",
+        "0.0.0.0",
+        "::1",
+        "fe80::1",
+        "ff02::1",
+        "::ffff:127.0.0.1",
+    ]:
+
         def resolver(host, port, value=value):
             return [(AF_INET, SOCK_STREAM, 6, "", (value, 0))]
+
         assert _public_host("sample.test", resolver) is None
 
     def public(host, port):
@@ -565,10 +832,13 @@ def test_fulltext_blocks_all_nonpublic_ip_classes_and_redirects():
 
     for location in ["http://127.0.0.1/private", "http://224.0.0.1/private"]:
         requests = []
-        with httpx.Client(transport=httpx.MockTransport(
-            lambda request, location=location, requests=requests: requests.append(request)
-            or httpx.Response(302, headers={"Location": location})
-        )) as client:
+        with httpx.Client(
+            transport=httpx.MockTransport(
+                lambda request, location=location, requests=requests: (
+                    requests.append(request) or httpx.Response(302, headers={"Location": location})
+                )
+            )
+        ) as client:
             assert _fetch("https://sample.test/a", client, 1000, public, load_config()) is None
         assert len(requests) == 1
 
@@ -578,6 +848,7 @@ def test_fulltext_redirect_cap_bytes_sniffing_and_malformed_location():
 
     def resolver(host, port):
         return [(AF_INET, SOCK_STREAM, 6, "", ("8.8.8.8", 0))]
+
     calls = []
 
     def redirect(request):
@@ -587,40 +858,50 @@ def test_fulltext_redirect_cap_bytes_sniffing_and_malformed_location():
     with httpx.Client(transport=httpx.MockTransport(redirect)) as client:
         assert _fetch("https://sample.test/a", client, 1000, resolver, load_config(), max_redirects=3) is None
     assert len(calls) == 4
-    with httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(302, headers={"Location": "http://["})
-    )) as client:
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda request: httpx.Response(302, headers={"Location": "http://["}))
+    ) as client:
         assert _fetch("https://sample.test/a", client, 1000, resolver, load_config()) is None
-    with httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(200, content=b"%PDF-" + b"x" * 20)
-    )) as client:
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, content=b"%PDF-" + b"x" * 20))
+    ) as client:
         assert _fetch("https://sample.test/a", client, 10, resolver, load_config()) is None
-    with httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(200, content=b"<html><article>not jats</article></html>")
-    )) as client:
-        assert _fetch("https://sample.test/a", client, 1000, resolver, load_config()).kind == "html"
-    with httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(
-            200, content=b"<article><h2>Introduction</h2><p>HTML fragment</p></article>"
+    with httpx.Client(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, content=b"<html><article>not jats</article></html>")
         )
-    )) as client:
+    ) as client:
         assert _fetch("https://sample.test/a", client, 1000, resolver, load_config()).kind == "html"
-    with httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(
-            200,
-            content=(b'<?xml version="1.0"?><article xmlns="http://www.w3.org/1999/xhtml">'
-                     b"<body><h2>Introduction</h2></body></article>"),
+    with httpx.Client(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200, content=b"<article><h2>Introduction</h2><p>HTML fragment</p></article>"
+            )
         )
-    )) as client:
+    ) as client:
         assert _fetch("https://sample.test/a", client, 1000, resolver, load_config()).kind == "html"
-    with httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(200, content=b"<article><front/><body/></article>")
-    )) as client:
+    with httpx.Client(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200,
+                content=(
+                    b'<?xml version="1.0"?><article xmlns="http://www.w3.org/1999/xhtml">'
+                    b"<body><h2>Introduction</h2></body></article>"
+                ),
+            )
+        )
+    ) as client:
+        assert _fetch("https://sample.test/a", client, 1000, resolver, load_config()).kind == "html"
+    with httpx.Client(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, content=b"<article><front/><body/></article>")
+        )
+    ) as client:
         assert _fetch("https://sample.test/a", client, 1000, resolver, load_config()).kind == "jats"
 
 
 def test_structure_jats_nested_counts_backmatter_and_moves_are_clean():
-    xml = b'''<article><body><p>Context paragraph with <xref ref-type="bibr">[1]</xref>.</p>
+    xml = b"""<article><body><p>Context paragraph with <xref ref-type="bibr">[1]</xref>.</p>
     <sec><title>Methodology</title><sec><title>Participants</title>
     <p>Many invented method words live here and these words fill the synthetic section to a visible count.
     More invented method details are added to ensure its parent count rounds upward beyond zero.</p>
@@ -632,7 +913,7 @@ def test_structure_jats_nested_counts_backmatter_and_moves_are_clean():
     Additional synthetic result words are included.</p></sec></sec>
     <sec sec-type="ethics"><title>Ethics statement</title><p>Excluded words.</p></sec>
     <sec sec-type="supplementary-material"><title>Supplementary material</title></sec></body>
-    <back><ack><title>Acknowledgements</title></ack><ref-list><title>References</title></ref-list></back></article>'''
+    <back><ack><title>Acknowledgements</title></ack><ref-list><title>References</title></ref-list></back></article>"""
     outline = parse_jats(xml)
     sections = analyse(outline, "").sections
     assert sections[0]["title"] == "Introduction"
@@ -642,9 +923,16 @@ def test_structure_jats_nested_counts_backmatter_and_moves_are_clean():
     assert all(x["title"] != "Section" and x["title"] != "Ethics statement" for x in sections)
     assert len(outline.back_matter) >= 3
     assert len(analyse(outline, "").back_matter) >= 3
-    assert "prior work" in analyse(parse_jats(
-        b'<article><body><p>Prior research has however produced mixed findings in prior literature '
-        b'with many citations (Smith, 2020) and more evidence [2].</p></body></article>'), "").intro_moves
+    assert (
+        "prior work"
+        in analyse(
+            parse_jats(
+                b"<article><body><p>Prior research has however produced mixed findings in prior literature "
+                b"with many citations (Smith, 2020) and more evidence [2].</p></body></article>"
+            ),
+            "",
+        ).intro_moves
+    )
 
 
 def test_structure_html_pdf_abstract_moves_and_summary_limit():
@@ -684,10 +972,10 @@ def test_structure_html_pdf_abstract_moves_and_summary_limit():
 
 
 def test_structure_contribution_list_and_abstract_run_cap():
-    xml = b'''<article><body><sec><title>Introduction</title>
+    xml = b"""<article><body><sec><title>Introduction</title>
     <p>Our findings are novel and this study provides two contributions.</p>
     <list><list-item><p>First synthetic contribution.</p></list-item>
-    <list-item><p>Second synthetic contribution.</p></list-item></list></sec></body></article>'''
+    <list-item><p>Second synthetic contribution.</p></list-item></list></sec></body></article>"""
     result = analyse(parse_jats(xml), "")
     assert result.contribution == "end of introduction, as a list"
     abstract = (
@@ -711,7 +999,10 @@ def test_structured_abstract_labels_are_preserved_in_breakdown_and_summary():
     structure = analyse(None, abstract)
 
     assert [section["title"] for section in structure.sections] == [
-        "Background", "Methods", "Results", "Conclusions"
+        "Background",
+        "Methods",
+        "Results",
+        "Conclusions",
     ]
     summary = summarise(structure, 1000)
     assert all(label in summary for label in ("Background", "Methods", "Results", "Conclusions"))
@@ -719,11 +1010,11 @@ def test_structured_abstract_labels_are_preserved_in_breakdown_and_summary():
 
 
 def test_jats_counts_each_nested_level_once_and_includes_list_paragraphs():
-    xml = b'''<article><body><sec><title>Methods</title><p>one two</p>
+    xml = b"""<article><body><sec><title>Methods</title><p>one two</p>
     <sec><title>Collection</title><p>three four</p>
     <sec><title>Analysis</title><p>five six</p></sec></sec></sec>
     <sec><title>Introduction</title><list><list-item><p>This study makes a novel contribution.</p>
-    <p>First point. Second point.</p></list-item></list></sec></body></article>'''
+    <p>First point. Second point.</p></list-item></list></sec></body></article>"""
     outline = parse_jats(xml)
     method, collection, analysis = outline.sections[:3]
     assert (method.words, collection.words, analysis.words) == (6, 4, 2)
@@ -767,9 +1058,11 @@ def test_structure_for_dispatches_with_fake_fetch_and_expected_parse_failure(mon
     monkeypatch.setattr(fulltext, "fetch_fulltext", lambda *args: fulltext.FullText("jats", b"<bad"))
     result = structure_for(paper, load_config(), object())
     assert result.level == "abstract"
-    monkeypatch.setattr(fulltext, "fetch_fulltext", lambda *args: fulltext.FullText(
-        "html", "<h2>Introduction</h2><p>Invented paragraph.</p>"
-    ))
+    monkeypatch.setattr(
+        fulltext,
+        "fetch_fulltext",
+        lambda *args: fulltext.FullText("html", "<h2>Introduction</h2><p>Invented paragraph.</p>"),
+    )
     assert structure_for(paper, load_config(), object()).level == "full"
 
 
@@ -809,4 +1102,3 @@ def test_rank_age_formula_and_shuffled_input_order():
     assert _citation_signal(old, args["today"]) == pytest.approx(__import__("math").log1p(100 / 5))
     assert _venue_signal(Paper("preprint", "Crop health", is_preprint=True)) == 0
     assert _venue_signal(Paper("journal", "Crop health")) == 0.3
-

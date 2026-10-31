@@ -18,6 +18,28 @@ from mentor.scholar.structure import structure_for, summarise
 from mentor.ui.cards import render_heading
 
 
+def run_reference_search(query: str, cfg, *, active_key: str = "reference_active_search") -> None:
+    """Run or reuse the shared scholarly search and select its cached result."""
+    query = query.strip()
+    if not query:
+        return
+    keys = scholar_keys(cfg)
+    from_year = date.today().year - cfg.scholar.recent_years
+    cache_key = search_cache_key(query, from_year, keys)
+    cache = st.session_state.setdefault("reference_search_cache", OrderedDict())
+    if cache_key in cache:
+        cache.move_to_end(cache_key)
+    else:
+        cache[cache_key] = search_all(query, cfg, keys=keys, today=date.today())
+    while len(cache) > cfg.scholar.cache_entries:
+        cache.popitem(last=False)
+    st.session_state[active_key] = cache_key
+
+
+def _search_callback(cfg) -> None:
+    run_reference_search(st.session_state.get("reference-query", ""), cfg)
+
+
 def _html_text(value: str) -> str:
     """Escape remote text for HTML and collapse whitespace into one line."""
     return escape(" ".join(str(value).split()))
@@ -53,7 +75,7 @@ def _render_status(result, cfg):
             bits.append(t(key, **fmt))
     st.html(
         f'<div class="reference-status"><span class="reference-status-heading">'
-        f'{_html_text(t("references.status"))}</span><span>{_html_text(" · ".join(bits))}</span></div>'
+        f"{_html_text(t('references.status'))}</span><span>{_html_text(' · '.join(bits))}</span></div>"
     )
 
 
@@ -140,7 +162,7 @@ def render_references_card(project: Project, cfg) -> None:
                     st.html(
                         f'<div class="reference-row reference-saved"><div class="reference-title">'
                         f'{title}</div><span class="reference-license {license_class}">'
-                        f'{_html_text(reference.license)}</span></div>'
+                        f"{_html_text(reference.license)}</span></div>"
                     )
                 with right:
                     if st.button(
@@ -151,23 +173,16 @@ def render_references_card(project: Project, cfg) -> None:
                         _remove_template(project, index)
                         st.rerun()
         query_default = " ".join(x for x in (project.details.topic, project.details.field) if x.strip())
-        query = st.text_input(t("references.query"), value=query_default, key="reference-query")
-        search_clicked = st.button(
-            t("references.search"), key="reference-search", type="primary", disabled=not query.strip()
+        st.session_state.setdefault("reference-query", query_default)
+        query = st.text_input(t("references.query"), key="reference-query")
+        st.button(
+            t("references.search"),
+            key="reference-search",
+            type="primary",
+            disabled=not query.strip(),
+            on_click=_search_callback,
+            args=(cfg,),
         )
-        keys = scholar_keys(cfg)
-        from_year = date.today().year - cfg.scholar.recent_years
-        if search_clicked:
-            key = search_cache_key(query, from_year, keys)
-            cache = st.session_state.setdefault("reference_search_cache", OrderedDict())
-            if key in cache:
-                cache.move_to_end(key)
-            else:
-                with st.spinner(t("references.searching")):
-                    cache[key] = search_all(query, cfg, keys=keys, today=date.today())
-                while len(cache) > cfg.scholar.cache_entries:
-                    cache.popitem(last=False)
-            st.session_state["reference_active_search"] = key
         active = st.session_state.get("reference_active_search")
         result = st.session_state.get("reference_search_cache", {}).get(active)
         if not result:
@@ -199,7 +214,7 @@ def render_references_card(project: Project, cfg) -> None:
             license_text = paper.license or t("references.license_unknown")
             pills = [
                 f'<span class="reference-license {"stated" if paper.license else "unknown"}">'
-                f'{_html_text(license_text)}</span>'
+                f"{_html_text(license_text)}</span>"
             ]
             if paper.is_preprint:
                 pills.append(
@@ -252,9 +267,9 @@ def render_references_card(project: Project, cfg) -> None:
                     st.rerun()
                 if show:
                     sections = "".join(
-                        f'<li>{_html_text(str(section["title"]))} · '
-                        f'{_html_text(t("references.word_count", count=str(section["words"]))) } · '
-                        f'{_html_text(_role_label(str(section["role"])))}</li>'
+                        f"<li>{_html_text(str(section['title']))} · "
+                        f"{_html_text(t('references.word_count', count=str(section['words'])))} · "
+                        f"{_html_text(_role_label(str(section['role'])))}</li>"
                         for section in structure.sections
                     )
                     abstract_note = (
@@ -265,11 +280,11 @@ def render_references_card(project: Project, cfg) -> None:
                     intro_text = _translated_moves(structure.intro_moves) if structure.intro_moves else "—"
                     st.html(
                         f'<div class="reference-breakdown"><h4>{_html_text(t("references.sections"))}</h4>'
-                        f'{abstract_note}<ul>{sections}</ul>'
-                        f'<p><strong>{_html_text(t("references.intro"))}:</strong> '
-                        f'{_html_text(intro_text)}</p>'
-                        f'<p><strong>{_html_text(t("references.methods"))}:</strong> '
-                        f'{_html_text(_translated_methods(structure.methods))}</p>'
-                        f'<p><strong>{_html_text(t("references.contribution"))}:</strong> '
-                        f'{_html_text(_translated_contribution(structure.contribution))}</p></div>'
+                        f"{abstract_note}<ul>{sections}</ul>"
+                        f"<p><strong>{_html_text(t('references.intro'))}:</strong> "
+                        f"{_html_text(intro_text)}</p>"
+                        f"<p><strong>{_html_text(t('references.methods'))}:</strong> "
+                        f"{_html_text(_translated_methods(structure.methods))}</p>"
+                        f"<p><strong>{_html_text(t('references.contribution'))}:</strong> "
+                        f"{_html_text(_translated_contribution(structure.contribution))}</p></div>"
                     )

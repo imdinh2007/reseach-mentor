@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6f (stage workspaces framework + stage 1 Topic & gap + stage 2 Research questions)
+# HANDOFF — after Stage 6g (stage 3 Literature review + stage 4 Methodology hub + stage 5 Outline)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,54 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6f — sol: APPROVE after 2 luna fix loops + 1 targeted luna fix round, sol-verified)
+## Done (Stage 6g — sol: APPROVE after 2 luna fix loops + 1 targeted luna fix round, sol-verified)
+- All 6g tools are local, 0 tokens (no optional call). Workspace tabs: stage 3 Search strategy · Source matrix ·
+  Theme map · Review structure · PRISMA counter; stage 4 Overview · Methods Lab; stage 5 Paper type · Word budget ·
+  Outline editor · Export. Stages 6–8 still show "More tools … later update".
+- Keyed tabs: `st.tabs(labels, key=…, on_change="rerun")` stores the active **label** in session state; a callback
+  setting that key selects the tab (orchestrator-verified in 1.66.1). `workspace.py::_tab_state` maps a stored label
+  to the new language by index. Stage 4 Overview "Open" buttons call `go_to_mode(mode)` + select the Lab tab.
+- Stage 3 (`mentor/stages_work/literature.py`, UI `literature_review.py`): read-only stage 1 keywords + 4 query
+  strings ("Use my keywords" only prefills `reference-query`, which is now `setdefault`-initialised, no `value=`);
+  inclusion / exclusion criteria; databases from `data/stages/databases.json` (free → free with account → library);
+  year range (unset = None, nothing implied); search log + Markdown export (`search_log_markdown`). Source matrix:
+  themes + sources (`origin` search | template | gap_note | manual, `checked` tick, method / sample / finding /
+  limitation, `cells[theme_id]`), dedupe by DOI then title, imports from the active search / saved templates / gap
+  notes (escaped title + year per row, keys by kind + index), one-source-at-a-time editor, read-only dataframe,
+  exports `matrix_csv` (csv_safe), `matrix_markdown`, `matrix_ris` ("A; B; C; et al." — `et al.` is its own token and
+  skipped in RIS). One shared search helper for the references card, gap finder and matrix. Theme map
+  (`theme_map`, flags < `theme_min_sources`). Review structures (`review_structures.json`; thematic expands per
+  theme). PRISMA 2020 databases-and-registers path: counts + reasons, `prisma_checks` (issue dicts `{id, expected}`,
+  each rule only when all its counts are ints), HTML flow diagram, Markdown export; zero counts kept in exports.
+- `Paper.authors` (≤ 10 names) filled by all six adapters from the existing responses (OpenAlex `authorships` in
+  `select`, S2 `authors` in `fields`); `_merge` keeps the first non-empty.
+- Stage 4 (`alignment.py`, UI `methodology.py`): plan hub (approach / design / test / sample from the last power
+  entry / qual approach / mixed design + Open), planner progress (`planner_items` + `auto_status` + ticks), RQ ↔ design
+  fit: `alignment_status(rq_type, approach, design_id, mixed_design_id, rules)` over `alignment_rules.json` (14 rules,
+  warning → info → ok; `missing` rq / approach; `no_conflict`). Stage 4 stores only ticks.
+- Stage 5 (`outline.py` logic + UI): `paper_types.json` (6 types, CARS intro moves after Swales 1990, distinct moves
+  per section, guide shares summing to 100, roles as lists — IMRaD intro also counts background / literature review;
+  guideline links PRISMA 2020 / PRISMA-ScR `https://www.prisma-statement.org/scoping` / CARE). Word budget:
+  `word_budget` (largest remainder, sum == limit; 7001 × IMRaD → 1050/1750/2101/1750/350), `shares_from_structures`
+  (full structures from `reference_structures` this session; observed sections scaled to their guide total),
+  `effective_budget_source(saved, available)` drives radio + calculation. Outline editor (sections, claims linked to
+  matrix sources, figure / table plan, move reminders from the saved type only), `outline_issues`, `outline_markdown`.
+- Auto checklist rules: search_strategy_set · matrix_ready · sources_checked · themes_mapped · approach_chosen ·
+  design_chosen · analysis_planned · design_aligned · paper_type_set · outline_sections · word_budget_set ·
+  claims_linked. Context line (`stage_work_line`, ≤ 600): topic 90 · gap 140 · main RQ 140 · sub-RQs 120 · paper
+  type title 40 · outline headings 100 — nothing else.
+- Loaders `clean_literature_review` / `clean_outline`: type-checked before every enum test, a bad field drops only
+  that field (years ASCII `[0-9]{4}`, 1900–2100), reason rows with `n = None` and explicit empty lists survive, claim
+  sources limited to saved matrix ids.
+- `[stages]` adds max_sources 60 · cell_chars 500 · max_themes 12 · theme_min_sources 2 · max_criteria 10 ·
+  criterion_chars 200 · max_search_log 20 · query_chars 1000 · max_prisma_reasons 10 · max_sections 15 · max_claims
+  12 · claim_chars 300 · max_figures 5 · max_word_limit 50 000; context_chars 400 → 600.
+- 700 tests green, ruff clean. Orchestrator recomputed word budget (6 types × 6 limits), shares (hand examples, raw
+  JSON = loader), PRISMA kinds, RIS / CSV escaping after every pass; Chromium 1440 / 390 on all 8 stages + every
+  stage 3/4/5 tab with a saved template and hostile Markdown titles: no exceptions, no horizontal page scroll.
+  An i18n test now rejects implicit string concatenation that glues two words.
+
+## Done earlier (Stage 6f — sol: APPROVE after 2 luna fix loops + 1 targeted luna fix round, sol-verified)
 - **Methods Lab left the top menu**: menu = Mentor · Writing Gym · My progress; `mentor/pages/methods.py` deleted,
   stage-4 CTA / `switch_page` gone. The whole Lab renders inside the stage 4 workspace via
   `render_methods_page(cfg, embedded=True)` (subheader instead of title; same keys / `go_to_mode`). `_chooser` now
@@ -54,45 +101,6 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
 - 651 tests green, ruff clean. Chromium 1440/390 on all 8 stages: no exceptions, no horizontal page scroll.
   Orchestrator re-probed checker / templates / queries / hypotheses / content after every pass.
 
-## Done earlier (Stage 6d — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
-- Methods Lab navigation is now two-level: `methods-area` segmented control **Plan · Quantitative · Qualitative**,
-  then a tool picker per area (Plan: Method chooser · Mixed methods · Methods section planner; Quantitative: the 6c
-  tools; Qualitative: Approach guide · Interview guide · Transcripts · Coding · Inter-coder agreement ·
-  Trustworthiness) — 13 tools. UI in `mentor/ui/methods_qual.py` + `mentor/ui/methods_plan.py`; `methods.py` routes.
-- `mentor/methods/qual.py` (no Streamlit): segmenter (paragraph / speaker turn `Name:` at line start), anonymiser
-  `find_identifiers` (emails, phones, URLs, ID-like numbers, capitalised-name candidates; hard identifiers beat names,
-  longer span wins, sweep with `bisect`, O(n log n) — 110k chars in 0.12 s; sentence-start words — line start, after a
-  speaker label, after `. ! ?` — flagged only if the same word also occurs mid-sentence; spans inside existing
-  `[...]` placeholders never flagged; placeholders skip `Pn` already used → idempotent), codebook CSV export/import
-  (normalised unique names), frequency / co-occurrence / saturation, interview-question linter (auxiliary openers,
-  only "Is there anything else…" exempt), agreement from 2×2 counts (`kappa_from_counts`, per code + pooled, universe
-  = every segment × code of each transcript present in the second coder's file; ≤ 5 disagreement refs per code, ranked by count; κ float
-  noise → 0.0, no variation → None). `mentor/methods/planner.py`: auto rules → planner items, one canonical section
-  order for UI + Markdown export.
-- `mentor/textsafe.py`: public `csv_safe` / `csv_unsafe` (reversible `'` prefix for `= + - @ \t \r '`) +
-  `markdown_escape`, used by every 6d export, survey export and `gym/stats.py`. Generic `analysis.load_csv` does
-  **not** un-escape (6c behaviour); only the codings-CSV re-import of our own export does.
-- Content (our own, en + vi, hand-written): `data/methods/approaches.json` (7 approaches), `interview_bank.json`,
-  `mixed.json` (4 designs, labelled when / integration point / watch out + sequence), `planner.json` (3–5 items per
-  section per approach, each with an auto rule or manual tick + tool link; trust strategies with specific "what to
-  report"; consent template + data-management checklist; reporting-guideline names + links only).
-- `MethodsPlan` adds `qual_approach_id, interview_guide, transcripts, codebook, codings, memos, themes, journal, trust
-  (keyed by strategy id — Audit trail is one value shown under Dependability and Confirmability; old criterion-prefixed
-  keys migrate), agreement (bounded, non-finite dropped), mixed_design_id, joint_display, planner_ticks`. Loading uses
-  `METHODS_HARD_LIMITS` (models.py) — `MethodsConfig` rejects values above them, so anything the UI accepted reloads
-  unchanged; one canonical id map for transcripts/codes and every reference; segmentation once per transcript.
-- Every mutation checks the configured cap and rejects (translated error) instead of slicing. Transcript upload
-  extracts up to `max_transcript_chars` (Stage 5 upload path keeps 40 000) and rejects truncated results. Student
-  text (memos, journal, names, questions) renders as `st.text` / escaped only. Anonymiser review: choices keyed by
-  hash of (kind, value), valid only while the transcript text hash matches.
-- `build_messages` Methods Lab line also names the qualitative approach / mixed design (titles only — no transcript,
-  segment, memo or journal text ever reaches an LLM or the context). Optional interview-guide review reuses 6c
-  `review_items` (0 calls on load).
-- `[methods]` adds max_transcripts 30 · max_transcript_chars 200 000 · max_codes 200 · max_themes 50 · max_memos 300 ·
-  max_journal_entries 300 · note_chars 2000 · max_guide_items 40 · max_codebook_bytes 1 MB · max_coding_rows 20 000.
-- 619 tests green, ruff clean, Chromium 1440/390: all 13 tools, no exceptions, no horizontal page scroll. κ reference
-  tables (0.4 / 0.1304 / 0.2593) and anonymiser fixtures re-checked by the orchestrator after every pass.
-
 ## Contracts later stages use (Stage 1–5 contracts unchanged unless noted)
 - Server-side text changes go through `set_assistant_text(value)` (assistant_panel.py): writes `assistant-text` +
   the language widget key and bumps `assistant_text_rev` (the editor only replaces its text when rev changes).
@@ -133,16 +141,26 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
   `stage_suggest_cache` (LRU, both optional calls), `sw-gap-ideas`, `sw-rq-suggestions`, `topic_gap_search_active`,
   per-action error flags `sw-*-too-long` / `sw-*-error`, `workspace-starter-clicked`, `details_auto_opened`,
   `chat-show-all`. Stage 7 persists `Project.stage_work`.
+- Stage 6g: session keys `sw3-*` / `sw4-*` / `sw5-*` widget keys, `sw-methodology-tab` (+ stage 3 / 5 tab keys),
+  `sw3-selected-source`, budget-source sync state; `reference_structures` feeds the stage 5 budget (session-only until
+  stage 7). Stage 6 (drafting) reads `stage_work["outline"]["sections"]` (heading, target_words, claims) for the
+  section tracker; stage 7 citation check can read `stage_work["literature_review"]["sources"]`. Stage 7 persists
+  `Project.stage_work`.
 
-## Files (Stage 6f)
-New: `mentor/stages_work/{__init__,model,content,checklist,context,topic,keywords,questions,suggest}.py
-mentor/ui/stage_work/{__init__,workspace,topic_gap,research_questions}.py
-data/stages/{workspace,gap_types,rq_templates,rq_examples}.json tests/test_stage_work_{logic,model_suggest,ui}.py`.
-Changed: `app.py config.toml mentor/{config,i18n,models}.py mentor/llm/context.py mentor/pages/mentor.py
-mentor/scholar/search.py mentor/ui/{cards,chat,methods,project_form,references}.py tests/test_{config,draft_card_ui,
-live_editor_ui,live_revision,methods_ui,ui}.py`. Deleted: `mentor/pages/methods.py` (+ PLAN.md, HANDOFF.md).
+## Files (Stage 6g)
+New: `mentor/stages_work/{literature,alignment,outline}.py mentor/ui/stage_work/{literature_review,methodology,outline}.py
+data/stages/{databases,review_structures,alignment_rules,paper_types}.json tests/test_stage_work_literature.py`.
+Changed: `config.toml data/stages/workspace.json mentor/{config,i18n,models}.py mentor/scholar/{base,openalex,europepmc,
+arxiv,semantic_scholar,doaj,core,search}.py mentor/stages_work/{checklist,content,context,model}.py
+mentor/ui/references.py mentor/ui/stage_work/{workspace,topic_gap}.py tests/fixtures/scholar/openalex.json
+tests/test_{config,i18n,references_ui,scholar,scholar_regressions,stage_work_logic,stage_work_ui}.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 6g leftovers (non-blocking): guide shares and alignment rules are our own rough rules (labelled as a guide;
+  not reviewed by a methods lecturer); PRISMA counter covers the databases-and-registers path only; the embedded
+  Lab keeps its two user-triggered optional review calls (6c/6d); stage 5 reference shares use only structures opened
+  this session; matrix overview table scrolls sideways inside its box at 390 px; database / guideline URLs checked
+  2026-10-31.
 - Stage 6f leftovers (non-blocking): checker / topic word lists are heuristics (e.g. "effect … on stress" is flagged
   vague — "stress" isn't a measure word; vi checks are phrase lists); a few templates still read stiffly ("How common
   is rotating night shifts…", evaluation × PEO "How closely does the intended goal of …"); stage 1/2 content is ours,
@@ -215,6 +233,12 @@ live_editor_ui,live_revision,methods_ui,ui}.py`. Deleted: `mentor/pages/methods.
 - Browser screenshots: no Playwright lib; this session drove the cached Chromium
   (`~/.cache/ms-playwright/chromium-1248/*/chrome`) via CDP with the `websockets` package already in `.venv`.
 
+- Seeded browser runs (6g): `st.navigation` page paths resolve relative to the main script, so a seed app outside
+  the repo needs its own folder with symlinks `mentor` → repo `mentor/` and `.streamlit`; it builds a Project in
+  `st.session_state` then `runpy.run_path("<repo>/app.py")`. Stop servers by pid from `ss -ltnp`, never
+  `pkill -f "port N"` (it matches and kills the calling shell). `scratchpad/tabshot.py URL OUT W "Stage" "Tab"…`
+  clicks workspace tabs and crops the workspace card.
+
 ## Decision: Stage 5c removed (user, 2026-10-30)
 Stage 5c (compact Markdown converter + `scripts/to_markdown.py`, commit 47d566d) was built, then reverted by user
 decision (revert commit after 47d566d): uploads and reference-paper parsing stay on the Stage 5/6 plain-text
@@ -222,10 +246,10 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 6g — stage 3 Literature review + stage 4 Methodology hub + stage 5 Outline (spec in PLAN.md 6g;
+## Next: Stage 6h — stage 6 Drafting + stage 7 Revision + stage 8 Submission (spec in PLAN.md 6h;
 "Token budget rules")
-Stage 3: search strategy (reuse stage 1 concepts + `build_query`, inclusion / exclusion, databases, date range,
-search-log export), synthesis matrix (CSV / Markdown / RIS), theme map, review-structure templates, PRISMA-style
-counter. Stage 4: hub card above the embedded Lab (plan summary, RQ ↔ design alignment rules, planner progress).
-Stage 5: paper type → section skeleton (CARS moves), word budget, outline editor; headings + paper type into the
-context line (capped). Then 6h, 6e, 7, 7b, 8. All new UI strings en + vi.
+Stage 6: section tracker from the stage 5 outline (target vs current words), moves checklist per section, Gym phrase
+shortcuts, writing log. Stage 7: local draft diagnostics, citation ↔ reference list check (author-year + numeric),
+strict-reviewer checklist (prefills chat), revision log, response-to-reviewers table. Stage 8: journal finder from
+OpenAlex source metadata (never claim a quartile), fit checklist, abstract checker, title + keywords helper, cover
+letter template, declarations checklist (CRediT), submission package export. Then 6e, 7, 7b, 8. All UI en + vi.

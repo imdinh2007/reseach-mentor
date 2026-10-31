@@ -1,0 +1,92 @@
+[
+  {
+    "id": "google_scholar",
+    "title": "Google Scholar",
+    "tier": "free",
+    "url": "https://scholar.google.com/",
+    "syntax": "scholar",
+    "note": "Search the official database for relevant records.",
+    "note_vi": "Tìm hồ sơ liên quan trong cơ sở dữ liệu chính thức."
+  },
+  {
+    "id": "openalex",
+    "title": "OpenAlex",
+    "tier": "free",
+    "url": "https://openalex.org/",
+    "syntax": "openalex",
+    "note": "Search works across many fields.",
+    "note_vi": "Tìm hồ sơ liên quan trong cơ sở dữ liệu chính thức."
+  },
+  {
+    "id": "semantic_scholar",
+    "title": "Semantic Scholar",
+    "tier": "free",
+    "url": "https://www.semanticscholar.org/",
+    "syntax": "simple",
+    "note": "Search works across many fields.",
+    "note_vi": "Tìm hồ sơ liên quan trong cơ sở dữ liệu chính thức."
+  },
+  {
+    "id": "core",
+    "title": "CORE",
+    "tier": "free",
+    "url": "https://core.ac.uk/",
+    "syntax": "simple",
+    "note": "Search records on the website for free. The app connector needs a free CORE API key.",
+    "note_vi": "Tìm hồ sơ miễn phí trên trang web. Kết nối CORE trong ứng dụng cần khóa API CORE miễn phí."
+  },
+  {
+    "id": "doaj",
+    "title": "DOAJ",
+    "tier": "free",
+    "url": "https://doaj.org/",
+    "syntax": "simple",
+    "note": "Search the official database for relevant records.",
+    "note_vi": "Tìm hồ sơ liên quan trong cơ sở dữ liệu chính thức."
+  },
+  {
+    "id": "arxiv",
+    "title": "arXiv",
+    "tier": "free",
+    "url": "https://arxiv.org/",
+    "syntax": "simple",
+    "note": "Search the official database for relevant records.",
+    "note_vi": "Tìm hồ sơ liên quan trong cơ sở dữ liệu chính thức."
+  },
+  {
+    "id": "europepmc",
+    "title": "Europe PMC",
+    "tier": "free",
+    "url": "https://europepmc.org/",
+    "syntax": "simple",
+    "note": "Search the official database for relevant records.",
+    "note_vi": "Tìm hồ sơ liên quan trong cơ sở dữ liệu chính thức."
+  },
+  {
+    "id": "pubmed",
+    "title": "PubMed",
+    "tier": "free",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "syntax": "simple",
+    "note": "Use the free full-text / open-access filter.",
+    "note_vi": "Dùng bộ lọc toàn văn miễn phí / truy cập mở."
+  },
+  {
+    "id": "scopus",
+    "title": "Scopus",
+    "tier": "library",
+    "url": "https://www.scopus.com/",
+    "syntax": "scopus",
+    "note": "Many universities give free access through their library — check first.",
+    "note_vi": "Nhiều trường đại học cung cấp quyền truy cập miễn phí qua thư viện — hãy kiểm tra trước."
+  },
+  {
+    "id": "wos",
+    "title": "Web of Science",
+    "tier": "library",
+    "url": "https://www.webofscience.com/",
+    "syntax": "wos",
+    "note": "Many universities give free access through their library — check first.",
+    "note_vi": "Nhiều trường đại học cung cấp quyền truy cập miễn phí qua thư viện — hãy kiểm tra trước."
+  }
+]

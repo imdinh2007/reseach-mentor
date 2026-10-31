@@ -84,6 +84,7 @@ def _merge(old, new):
     else:
         old.link, old.fulltext_url, old.fulltext_kind, old.license = old_copy
     old.doi = old.doi or new.doi
+    old.authors = old.authors or new.authors
     old.arxiv_id = old.arxiv_id or new.arxiv_id
     old.pmcid = old.pmcid or new.pmcid
     old.issns = tuple(sorted(set(old.issns) | set(new.issns)))

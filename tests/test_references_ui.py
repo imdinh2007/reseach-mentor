@@ -128,3 +128,12 @@ def test_reference_search_cache_and_template_actions_make_no_llm_calls(tmp_path,
     app.button(key="reference-template-remove-0").click().run()
     assert len(app.session_state.project.references) == 2
     assert llm.messages == []
+
+
+def test_reference_query_uses_setdefault_and_widget_has_no_value_argument():
+    import inspect
+
+    source = inspect.getsource(references_ui.render_references_card)
+    assert 'setdefault("reference-query", query_default)' in source
+    query_widget = next(line for line in source.splitlines() if "text_input(t(\"references.query\")" in line)
+    assert "value=" not in query_widget

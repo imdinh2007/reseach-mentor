@@ -102,7 +102,7 @@ max_codebook_bytes = 1000000
 max_coding_rows = 20000
 
 [stages]
-context_chars = 400
+context_chars = 600
 gap_angles_max_tokens = 400
 rq_suggest_max_tokens = 500
 cache_entries = 50
@@ -116,3 +116,17 @@ note_chars = 1000
 max_sub_questions = 5
 max_ideas = 10
 question_chars = 300
+max_sources = 60
+cell_chars = 500
+max_themes = 12
+theme_min_sources = 2
+max_criteria = 10
+criterion_chars = 200
+max_search_log = 20
+query_chars = 1000
+max_prisma_reasons = 10
+max_sections = 15
+max_claims = 12
+claim_chars = 300
+max_figures = 5
+max_word_limit = 50000

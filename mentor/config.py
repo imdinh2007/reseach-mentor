@@ -166,7 +166,7 @@ class MethodsConfig:
 
 @dataclass(frozen=True)
 class StagesConfig:
-    context_chars: int = 400
+    context_chars: int = 600
     gap_angles_max_tokens: int = 400
     rq_suggest_max_tokens: int = 500
     cache_entries: int = 50
@@ -180,6 +180,20 @@ class StagesConfig:
     max_sub_questions: int = 5
     max_ideas: int = 10
     question_chars: int = 300
+    max_sources: int = 60
+    cell_chars: int = 500
+    max_themes: int = 12
+    theme_min_sources: int = 2
+    max_criteria: int = 10
+    criterion_chars: int = 200
+    max_search_log: int = 20
+    query_chars: int = 1000
+    max_prisma_reasons: int = 10
+    max_sections: int = 15
+    max_claims: int = 12
+    claim_chars: int = 300
+    max_figures: int = 5
+    max_word_limit: int = 50000
 
 
 @dataclass(frozen=True)

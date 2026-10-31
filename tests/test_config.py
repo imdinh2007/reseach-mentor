@@ -40,20 +40,52 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.upload.max_bytes == 10_000_000
     assert cfg.gym.grade_max_tokens == 400
     assert cfg.gym.daily_mix_size == 10
-    assert cfg.stages.context_chars == 400
+    assert cfg.stages.context_chars == 600
+    assert cfg.stages.max_sources == 60 and cfg.stages.max_sections == 15
+    assert cfg.stages.cell_chars == 500 and cfg.stages.max_themes == 12
+    assert cfg.stages.max_criteria == 10 and cfg.stages.query_chars == 1000
+    assert cfg.stages.max_prisma_reasons == 10 and cfg.stages.max_word_limit == 50_000
     assert cfg.stages.gap_angles_max_tokens == 400
     assert cfg.stages.rq_suggest_max_tokens == 500
 
 
-@pytest.mark.parametrize("setting", ["cache_entries=501", "max_concepts=11", "unknown_setting=1"])
+@pytest.mark.parametrize(
+    "setting",
+    [
+        "cache_entries=501",
+        "max_concepts=11",
+        "max_sources=201",
+        "cell_chars=2001",
+        "max_themes=31",
+        "theme_min_sources=21",
+        "max_criteria=31",
+        "criterion_chars=601",
+        "max_search_log=61",
+        "query_chars=4001",
+        "max_prisma_reasons=31",
+        "max_sections=31",
+        "max_claims=41",
+        "claim_chars=1001",
+        "max_figures=21",
+        "max_word_limit=200001",
+        "unknown_setting=1",
+    ],
+)
 def test_stages_config_rejects_hard_limit_and_unknown_keys(tmp_path: Path, setting: str) -> None:
     with pytest.raises(ConfigError):
         load_config(write_config(tmp_path, f"[stages]\n{setting}"))
 
 
 @pytest.mark.parametrize(
-    "setting", ["pass_score=0", "pass_score=101", "cache_entries=0", "near_copy_ratio=1.1",
-                "topic_field_chars=0", "unknown_setting=1"]
+    "setting",
+    [
+        "pass_score=0",
+        "pass_score=101",
+        "cache_entries=0",
+        "near_copy_ratio=1.1",
+        "topic_field_chars=0",
+        "unknown_setting=1",
+    ],
 )
 def test_gym_config_rejects_invalid_values(tmp_path: Path, setting: str) -> None:
     with pytest.raises(ConfigError):
@@ -74,8 +106,16 @@ def test_scholar_defaults_and_custom_values(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "value", ["max_results=0", "max_results=51", "cache_entries=0", "fulltext_max_bytes=99999",
-              "fulltext_max_pages=0", 'openalex_key_env="sk-secret-value"', 'api_key="sk-secret-value"']
+    "value",
+    [
+        "max_results=0",
+        "max_results=51",
+        "cache_entries=0",
+        "fulltext_max_bytes=99999",
+        "fulltext_max_pages=0",
+        'openalex_key_env="sk-secret-value"',
+        'api_key="sk-secret-value"',
+    ],
 )
 def test_scholar_config_rejects_invalid_limits_and_secrets(tmp_path: Path, value: str) -> None:
     with pytest.raises(ConfigError):

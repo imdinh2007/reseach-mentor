@@ -25,10 +25,21 @@ def stage_work_line(project, cfg) -> str:
             if isinstance(value, str) and value.strip()
         )
         if sub_text:
-            parts.append(f"sub-RQs: {sub_text}")
+            parts.append(f"sub-RQs: {sub_text[:120]}")
     paper_type = project.stage_work.get("outline", {}).get("paper_type", "")
     if isinstance(paper_type, str) and paper_type.strip():
-        parts.append(f"paper type: {' '.join(paper_type.split())[:60]}")
+        from mentor.stages_work.content import load_paper_types
+
+        title = next((row["title"] for row in load_paper_types() if row["id"] == paper_type), "")
+        if title:
+            parts.append(f"paper type: {' '.join(title.split())[:40]}")
+    headings = [
+        " ".join(x.get("heading", "").split())
+        for x in project.stage_work.get("outline", {}).get("sections", [])
+        if isinstance(x, dict) and isinstance(x.get("heading"), str) and x["heading"].strip()
+    ]
+    if headings:
+        parts.append(f"outline: {' | '.join(headings)[:100]}")
     line = "; ".join(parts)
     cap = cfg.stages.context_chars
     return line if len(line) <= cap else line[: max(0, cap - 1)].rstrip() + "…"

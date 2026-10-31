@@ -7,6 +7,7 @@ import httpx
 from mentor.scholar.base import (
     Paper,
     SourceError,
+    clean_authors,
     clean_query,
     http_get,
     normalise_doi,
@@ -55,6 +56,7 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
                 fulltext_kind="pdf",
                 abstract=(item.get("abstract") or "")[:2000],
                 sources=(NAME,),
+                authors=clean_authors(item.get("authors", [])),
             )
         )
     return papers

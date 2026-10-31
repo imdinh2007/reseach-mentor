@@ -136,12 +136,30 @@ def test_workspace_content_checklist_and_context_line_are_bounded():
             "main_rq": "What is the relationship between study time and scores among adult learners?",
             "sub_rqs": ["Which supports are used by adult learners in city schools?"],
         },
-        "outline": {"paper_type": "empirical IMRaD", "heading": "must not leak"},
+        "outline": {"paper_type": "empirical_imrad", "sections": [{"heading": "Background"}]},
     }
     cfg = load_config()
     line = stage_work_line(project, cfg)
-    assert len(line) <= 400 and "Focused topic:" in line and "main RQ:" in line and "paper type:" in line
+    assert (
+        len(line) <= 600
+        and "Focused topic:" in line
+        and "main RQ:" in line
+        and "paper type: Empirical IMRaD" in line
+    )
+    assert "outline: Background" in line
     assert "private" not in line and "notes" not in line and "must not leak" not in line
+    project.stage_work["outline"] = {
+        "paper_type": "empirical_imrad",
+        "sections": [{"heading": "A" * 180, "claims": [{"text": "claim secret"}]}],
+        "word_limit": 9000,
+    }
+    project.stage_work["literature_review"] = {
+        "sources": [{"finding": "matrix secret", "cells": {"t": "cell secret"}}],
+        "inclusion": ["criterion secret"],
+    }
+    line = stage_work_line(project, cfg)
+    assert len(line) <= 600 and "paper type: Empirical IMRaD" in line and "outline: " + "A" * 100 in line
+    assert "claim secret" not in line and "matrix secret" not in line and "criterion secret" not in line
     project.stage_work["research_questions"]["sub_rqs"] = [
         {"id": "sub-1", "text": "Which feedback sources do adult learners use?"}
     ]

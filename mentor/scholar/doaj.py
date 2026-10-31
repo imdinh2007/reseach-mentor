@@ -9,6 +9,7 @@ import httpx
 from mentor.scholar.base import (
     Paper,
     RateGate,
+    clean_authors,
     clean_query,
     http_get,
     normalise_doi,
@@ -57,6 +58,7 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
                 license="Open access (DOAJ journal) — check license on the page",
                 abstract=(bib.get("abstract") or "")[:2000],
                 sources=(NAME,),
+                authors=clean_authors([a.get("name") for a in bib.get("author", []) if isinstance(a, dict)]),
             )
         )
     return papers

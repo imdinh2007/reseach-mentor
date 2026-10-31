@@ -99,17 +99,26 @@
       {
         "id": "search",
         "label": "A search strategy",
-        "label_vi": "Chiến lược tìm kiếm"
+        "label_vi": "Chiến lược tìm kiếm",
+        "auto": "search_strategy_set"
       },
       {
         "id": "sources",
         "label": "A source matrix",
-        "label_vi": "Ma trận nguồn"
+        "label_vi": "Ma trận nguồn",
+        "auto": "matrix_ready"
+      },
+      {
+        "id": "checked",
+        "label": "Every source opened and checked",
+        "label_vi": "Đã mở và kiểm tra mọi nguồn",
+        "auto": "sources_checked"
       },
       {
         "id": "themes",
         "label": "A theme map",
-        "label_vi": "Bản đồ chủ đề"
+        "label_vi": "Bản đồ chủ đề",
+        "auto": "themes_mapped"
       }
     ],
     "starters": [
@@ -134,17 +143,26 @@
       {
         "id": "approach",
         "label": "A methodological approach",
-        "label_vi": "Cách tiếp cận phương pháp"
+        "label_vi": "Cách tiếp cận phương pháp",
+        "auto": "approach_chosen"
       },
       {
         "id": "design",
         "label": "A research design",
-        "label_vi": "Thiết kế nghiên cứu"
+        "label_vi": "Thiết kế nghiên cứu",
+        "auto": "design_chosen"
       },
       {
         "id": "analysis",
         "label": "An analysis plan",
-        "label_vi": "Kế hoạch phân tích"
+        "label_vi": "Kế hoạch phân tích",
+        "auto": "analysis_planned"
+      },
+      {
+        "id": "fit",
+        "label": "RQ and design fit",
+        "label_vi": "Sự phù hợp giữa câu hỏi và thiết kế",
+        "auto": "design_aligned"
       }
     ],
     "starters": [
@@ -169,17 +187,26 @@
       {
         "id": "type",
         "label": "A paper type",
-        "label_vi": "Loại bài báo"
+        "label_vi": "Loại bài báo",
+        "auto": "paper_type_set"
       },
       {
         "id": "sections",
-        "label": "A section outline",
-        "label_vi": "Dàn ý các phần"
+        "label": "An outline with sections",
+        "label_vi": "Dàn ý có các mục",
+        "auto": "outline_sections"
+      },
+      {
+        "id": "budget",
+        "label": "A word budget",
+        "label_vi": "Ngân sách từ",
+        "auto": "word_budget_set"
       },
       {
         "id": "claims",
-        "label": "Key section claims",
-        "label_vi": "Luận điểm chính của từng phần"
+        "label": "Claims linked to evidence",
+        "label_vi": "Luận điểm liên kết với bằng chứng",
+        "auto": "claims_linked"
       }
     ],
     "starters": [

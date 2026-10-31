@@ -1,0 +1,865 @@
+[
+  {
+    "id": "empirical_imrad",
+    "title": "Empirical IMRaD",
+    "title_vi": "Bài nghiên cứu thực nghiệm theo IMRaD",
+    "when": "Use for a empirical study paper when this structure matches your study and journal.",
+    "when_vi": "Dùng cho nghiên cứu thực nghiệm khi cấu trúc này phù hợp với thiết kế và yêu cầu tạp chí.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "title_vi": "Mở đầu",
+        "role": [
+          "introduction",
+          "background",
+          "literature review"
+        ],
+        "purpose": "Introduce the topic and establish the gap.",
+        "purpose_vi": "Giới thiệu chủ đề và xác định khoảng trống.",
+        "moves": [
+          {
+            "text": "Show why the topic matters and provide background.",
+            "text_vi": "Nêu tầm quan trọng của chủ đề và cung cấp bối cảnh."
+          },
+          {
+            "text": "Identify a gap, problem, or unanswered question.",
+            "text_vi": "Xác định khoảng trống, vấn đề hoặc câu hỏi chưa được trả lời."
+          },
+          {
+            "text": "State the aim, questions, approach, and paper structure.",
+            "text_vi": "Nêu mục tiêu, câu hỏi, cách tiếp cận và cấu trúc bài."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "methods",
+        "title": "Methods",
+        "title_vi": "Phương pháp",
+        "role": [
+          "methods"
+        ],
+        "purpose": "Report the design, sources, selection, and analysis.",
+        "purpose_vi": "Trình bày thiết kế, nguồn, quy trình và phân tích.",
+        "moves": [
+          {
+            "text": "Describe the design and setting",
+            "text_vi": "Mô tả thiết kế nghiên cứu và bối cảnh thực hiện"
+          },
+          {
+            "text": "Define participants and sampling",
+            "text_vi": "Nêu đặc điểm người tham gia và cách chọn mẫu"
+          },
+          {
+            "text": "Name instruments or materials",
+            "text_vi": "Giới thiệu công cụ đo lường hoặc tài liệu sử dụng"
+          },
+          {
+            "text": "Explain the procedure and analysis",
+            "text_vi": "Trình bày quy trình thu thập và cách phân tích dữ liệu"
+          }
+        ],
+        "share": 25
+      },
+      {
+        "id": "results",
+        "title": "Results",
+        "title_vi": "Kết quả",
+        "role": [
+          "results"
+        ],
+        "purpose": "Present the findings in a clear order.",
+        "purpose_vi": "Trình bày phát hiện theo trình tự rõ ràng.",
+        "moves": [
+          {
+            "text": "Report findings in research question order",
+            "text_vi": "Trình bày kết quả lần lượt theo từng câu hỏi nghiên cứu"
+          },
+          {
+            "text": "Lead each subsection with its main result",
+            "text_vi": "Mở đầu mỗi tiểu mục bằng phát hiện chính"
+          },
+          {
+            "text": "Refer to every table or figure in the text",
+            "text_vi": "Dẫn chiếu từng bảng hoặc hình trong phần văn bản"
+          },
+          {
+            "text": "Present results without interpretation",
+            "text_vi": "Báo cáo kết quả riêng, chưa diễn giải ý nghĩa"
+          }
+        ],
+        "share": 30
+      },
+      {
+        "id": "discussion",
+        "title": "Discussion",
+        "title_vi": "Thảo luận",
+        "role": [
+          "discussion"
+        ],
+        "purpose": "Interpret findings, compare evidence, and explain limits.",
+        "purpose_vi": "Diễn giải kết quả, so sánh bằng chứng và nêu giới hạn.",
+        "moves": [
+          {
+            "text": "Restate the main finding",
+            "text_vi": "Nêu lại phát hiện quan trọng nhất"
+          },
+          {
+            "text": "Compare results with earlier studies",
+            "text_vi": "Đối chiếu kết quả với các nghiên cứu trước"
+          },
+          {
+            "text": "Explain unexpected results",
+            "text_vi": "Giải thích các kết quả ngoài dự kiến"
+          },
+          {
+            "text": "Discuss limitations and implications",
+            "text_vi": "Bàn về giới hạn và ý nghĩa của kết quả"
+          },
+          {
+            "text": "Suggest focused future research",
+            "text_vi": "Đề xuất hướng nghiên cứu tiếp theo cụ thể"
+          }
+        ],
+        "share": 25
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "title_vi": "Kết luận",
+        "role": [
+          "conclusion"
+        ],
+        "purpose": "State the main takeaway and next step.",
+        "purpose_vi": "Nêu kết luận chính và bước tiếp theo.",
+        "moves": [
+          {
+            "text": "Summarize the answer to the main question",
+            "text_vi": "Tóm tắt câu trả lời cho câu hỏi nghiên cứu chính"
+          },
+          {
+            "text": "State the contribution and its limits",
+            "text_vi": "Nêu đóng góp của nghiên cứu và các giới hạn"
+          },
+          {
+            "text": "Name one practical or research next step",
+            "text_vi": "Đề xuất một bước tiếp theo cho thực tiễn hoặc nghiên cứu"
+          }
+        ],
+        "share": 5
+      }
+    ]
+  },
+  {
+    "id": "systematic_review",
+    "title": "Systematic review",
+    "title_vi": "Tổng quan hệ thống",
+    "when": "Use for a systematic review paper when this structure matches your study and journal.",
+    "when_vi": "Dùng cho tổng quan hệ thống có quy trình tìm kiếm và chọn lọc được xác định trước.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "title_vi": "Mở đầu",
+        "role": [
+          "introduction"
+        ],
+        "purpose": "Introduce the topic and establish the gap.",
+        "purpose_vi": "Giới thiệu chủ đề và xác định khoảng trống.",
+        "moves": [
+          {
+            "text": "Show why the topic matters and provide background.",
+            "text_vi": "Nêu tầm quan trọng của chủ đề và cung cấp bối cảnh."
+          },
+          {
+            "text": "Identify a gap, problem, or unanswered question.",
+            "text_vi": "Xác định khoảng trống, vấn đề hoặc câu hỏi chưa được trả lời."
+          },
+          {
+            "text": "State the aim, questions, approach, and paper structure.",
+            "text_vi": "Nêu mục tiêu, câu hỏi, cách tiếp cận và cấu trúc bài."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "methods",
+        "title": "Methods",
+        "title_vi": "Phương pháp",
+        "role": [
+          "methods"
+        ],
+        "purpose": "Report the design, sources, selection, and analysis.",
+        "purpose_vi": "Trình bày thiết kế, nguồn, quy trình và phân tích.",
+        "moves": [
+          {
+            "text": "State eligibility criteria",
+            "text_vi": "Nêu rõ tiêu chí đưa nghiên cứu vào hoặc loại ra"
+          },
+          {
+            "text": "List information sources and search dates",
+            "text_vi": "Liệt kê nguồn thông tin và ngày thực hiện tìm kiếm"
+          },
+          {
+            "text": "Explain the selection process",
+            "text_vi": "Mô tả các bước sàng lọc và chọn nghiên cứu"
+          },
+          {
+            "text": "Describe data extraction",
+            "text_vi": "Nêu cách trích xuất dữ liệu từ từng nghiên cứu"
+          },
+          {
+            "text": "Report risk-of-bias assessment and synthesis",
+            "text_vi": "Trình bày đánh giá sai lệch và phương pháp tổng hợp"
+          }
+        ],
+        "share": 30
+      },
+      {
+        "id": "results",
+        "title": "Results",
+        "title_vi": "Kết quả",
+        "role": [
+          "results"
+        ],
+        "purpose": "Present the findings in a clear order.",
+        "purpose_vi": "Trình bày phát hiện theo trình tự rõ ràng.",
+        "moves": [
+          {
+            "text": "Show records through each selection stage",
+            "text_vi": "Cho biết số tài liệu đi qua từng bước sàng lọc"
+          },
+          {
+            "text": "Summarize included study characteristics",
+            "text_vi": "Tóm tắt đặc điểm của các nghiên cứu được chọn"
+          },
+          {
+            "text": "Report findings by outcome or question",
+            "text_vi": "Nhóm phát hiện theo kết quả hoặc câu hỏi nghiên cứu"
+          },
+          {
+            "text": "Reference tables and figures in the text",
+            "text_vi": "Dẫn chiếu bảng và hình liên quan trong phần văn bản"
+          }
+        ],
+        "share": 35
+      },
+      {
+        "id": "discussion",
+        "title": "Discussion",
+        "title_vi": "Thảo luận",
+        "role": [
+          "discussion"
+        ],
+        "purpose": "Interpret findings, compare evidence, and explain limits.",
+        "purpose_vi": "Diễn giải kết quả, so sánh bằng chứng và nêu giới hạn.",
+        "moves": [
+          {
+            "text": "Relate the main finding to the research question.",
+            "text_vi": "Liên hệ phát hiện chính với câu hỏi nghiên cứu."
+          },
+          {
+            "text": "Explain agreement and difference with previous evidence.",
+            "text_vi": "Giải thích điểm tương đồng và khác biệt với bằng chứng trước."
+          },
+          {
+            "text": "Offer plausible explanations for surprising findings.",
+            "text_vi": "Đưa ra giải thích hợp lý cho phát hiện bất ngờ."
+          },
+          {
+            "text": "Suggest a focused next research step.",
+            "text_vi": "Đề xuất bước nghiên cứu tiếp theo cụ thể."
+          },
+          {
+            "text": "State the study limitations.",
+            "text_vi": "Nêu những hạn chế của nghiên cứu."
+          },
+          {
+            "text": "Explain implications for practice or theory.",
+            "text_vi": "Giải thích hàm ý cho thực hành hoặc lý thuyết."
+          }
+        ],
+        "share": 20
+      }
+    ],
+    "guideline": {
+      "name": "PRISMA 2020",
+      "url": "https://www.prisma-statement.org/"
+    }
+  },
+  {
+    "id": "scoping_review",
+    "title": "Scoping review",
+    "title_vi": "Tổng quan phạm vi",
+    "when": "Use for a scoping review paper when this structure matches your study and journal.",
+    "when_vi": "Dùng để lập bản đồ phạm vi, khái niệm và đặc điểm của bằng chứng hiện có.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "title_vi": "Mở đầu",
+        "role": [
+          "introduction"
+        ],
+        "purpose": "Introduce the topic and establish the gap.",
+        "purpose_vi": "Giới thiệu chủ đề và xác định khoảng trống.",
+        "moves": [
+          {
+            "text": "Show why the topic matters and provide background.",
+            "text_vi": "Nêu tầm quan trọng của chủ đề và cung cấp bối cảnh."
+          },
+          {
+            "text": "Identify a gap, problem, or unanswered question.",
+            "text_vi": "Xác định khoảng trống, vấn đề hoặc câu hỏi chưa được trả lời."
+          },
+          {
+            "text": "State the aim, questions, approach, and paper structure.",
+            "text_vi": "Nêu mục tiêu, câu hỏi, cách tiếp cận và cấu trúc bài."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "methods",
+        "title": "Methods",
+        "title_vi": "Phương pháp",
+        "role": [
+          "methods"
+        ],
+        "purpose": "Report the design, sources, selection, and analysis.",
+        "purpose_vi": "Trình bày thiết kế, nguồn, quy trình và phân tích.",
+        "moves": [
+          {
+            "text": "State the review question and eligibility criteria",
+            "text_vi": "Nêu câu hỏi tổng quan cùng tiêu chí lựa chọn tài liệu"
+          },
+          {
+            "text": "List information sources and search dates",
+            "text_vi": "Liệt kê nguồn thông tin và ngày thực hiện tìm kiếm"
+          },
+          {
+            "text": "Explain screening and selection",
+            "text_vi": "Mô tả cách sàng lọc và lựa chọn tài liệu"
+          },
+          {
+            "text": "Describe charting of evidence",
+            "text_vi": "Nêu cách lập bảng ghi nhận bằng chứng"
+          },
+          {
+            "text": "Explain how evidence was mapped",
+            "text_vi": "Giải thích cách phân loại và lập bản đồ bằng chứng"
+          }
+        ],
+        "share": 25
+      },
+      {
+        "id": "results",
+        "title": "Results",
+        "title_vi": "Kết quả",
+        "role": [
+          "results"
+        ],
+        "purpose": "Present the findings in a clear order.",
+        "purpose_vi": "Trình bày phát hiện theo trình tự rõ ràng.",
+        "moves": [
+          {
+            "text": "Show evidence through each selection stage",
+            "text_vi": "Báo cáo số lượng tài liệu qua từng bước lựa chọn"
+          },
+          {
+            "text": "Describe included sources and their characteristics",
+            "text_vi": "Mô tả các nguồn được chọn và đặc điểm của chúng"
+          },
+          {
+            "text": "Map findings by concept or topic",
+            "text_vi": "Phân nhóm phát hiện theo khái niệm hoặc chủ đề"
+          },
+          {
+            "text": "Point to supporting tables and figures",
+            "text_vi": "Dẫn người đọc đến bảng và hình minh họa phù hợp"
+          }
+        ],
+        "share": 35
+      },
+      {
+        "id": "discussion",
+        "title": "Discussion",
+        "title_vi": "Thảo luận",
+        "role": [
+          "discussion"
+        ],
+        "purpose": "Interpret findings, compare evidence, and explain limits.",
+        "purpose_vi": "Diễn giải kết quả, so sánh bằng chứng và nêu giới hạn.",
+        "moves": [
+          {
+            "text": "Relate the main finding to the research question.",
+            "text_vi": "Liên hệ phát hiện chính với câu hỏi nghiên cứu."
+          },
+          {
+            "text": "Explain agreement and difference with previous evidence.",
+            "text_vi": "Giải thích điểm tương đồng và khác biệt với bằng chứng trước."
+          },
+          {
+            "text": "Offer plausible explanations for surprising findings.",
+            "text_vi": "Đưa ra giải thích hợp lý cho phát hiện bất ngờ."
+          },
+          {
+            "text": "Suggest a focused next research step.",
+            "text_vi": "Đề xuất bước nghiên cứu tiếp theo cụ thể."
+          },
+          {
+            "text": "State the study limitations.",
+            "text_vi": "Nêu những hạn chế của nghiên cứu."
+          },
+          {
+            "text": "Explain implications for practice or theory.",
+            "text_vi": "Giải thích hàm ý cho thực hành hoặc lý thuyết."
+          }
+        ],
+        "share": 20
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "title_vi": "Kết luận",
+        "role": [
+          "conclusion"
+        ],
+        "purpose": "State the main takeaway and next step.",
+        "purpose_vi": "Nêu kết luận chính và bước tiếp theo.",
+        "moves": [
+          {
+            "text": "Summarize the answer to the main question",
+            "text_vi": "Tóm tắt câu trả lời cho câu hỏi nghiên cứu chính"
+          },
+          {
+            "text": "State the contribution and its limits",
+            "text_vi": "Nêu đóng góp của nghiên cứu và các giới hạn"
+          },
+          {
+            "text": "Name one practical or research next step",
+            "text_vi": "Đề xuất một bước tiếp theo cho thực tiễn hoặc nghiên cứu"
+          }
+        ],
+        "share": 5
+      }
+    ],
+    "guideline": {
+      "name": "PRISMA-ScR",
+      "url": "https://www.prisma-statement.org/scoping"
+    }
+  },
+  {
+    "id": "narrative_review",
+    "title": "Narrative review",
+    "title_vi": "Tổng quan tường thuật",
+    "when": "Use for a narrative review paper when this structure matches your study and journal.",
+    "when_vi": "Dùng để tổng hợp tài liệu theo chủ đề trong một lập luận tường thuật.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "title_vi": "Mở đầu",
+        "role": [
+          "introduction"
+        ],
+        "purpose": "Introduce the topic and establish the gap.",
+        "purpose_vi": "Giới thiệu chủ đề và xác định khoảng trống.",
+        "moves": [
+          {
+            "text": "Show why the topic matters and provide background.",
+            "text_vi": "Nêu tầm quan trọng của chủ đề và cung cấp bối cảnh."
+          },
+          {
+            "text": "Identify a gap, problem, or unanswered question.",
+            "text_vi": "Xác định khoảng trống, vấn đề hoặc câu hỏi chưa được trả lời."
+          },
+          {
+            "text": "State the aim, questions, approach, and paper structure.",
+            "text_vi": "Nêu mục tiêu, câu hỏi, cách tiếp cận và cấu trúc bài."
+          }
+        ],
+        "share": 10
+      },
+      {
+        "id": "body",
+        "title": "Thematic body",
+        "title_vi": "Phần nội dung theo chủ đề",
+        "role": [
+          "literature review"
+        ],
+        "purpose": "Synthesize literature across themes.",
+        "purpose_vi": "Tổng hợp tài liệu theo các chủ đề.",
+        "moves": [
+          {
+            "text": "Group studies around a clear theme",
+            "text_vi": "Tập hợp các nghiên cứu quanh một chủ đề rõ ràng"
+          },
+          {
+            "text": "Compare and evaluate evidence across studies",
+            "text_vi": "So sánh và đánh giá bằng chứng giữa các nghiên cứu"
+          },
+          {
+            "text": "Note disagreements and changes over time",
+            "text_vi": "Chỉ ra điểm bất đồng và thay đổi theo thời gian"
+          },
+          {
+            "text": "Connect each theme to the review question",
+            "text_vi": "Liên kết từng chủ đề với câu hỏi tổng quan"
+          }
+        ],
+        "share": 70
+      },
+      {
+        "id": "discussion",
+        "title": "Discussion",
+        "title_vi": "Thảo luận",
+        "role": [
+          "discussion"
+        ],
+        "purpose": "Interpret findings, compare evidence, and explain limits.",
+        "purpose_vi": "Diễn giải kết quả, so sánh bằng chứng và nêu giới hạn.",
+        "moves": [
+          {
+            "text": "Relate the main finding to the research question.",
+            "text_vi": "Liên hệ phát hiện chính với câu hỏi nghiên cứu."
+          },
+          {
+            "text": "Explain agreement and difference with previous evidence.",
+            "text_vi": "Giải thích điểm tương đồng và khác biệt với bằng chứng trước."
+          },
+          {
+            "text": "Offer plausible explanations for surprising findings.",
+            "text_vi": "Đưa ra giải thích hợp lý cho phát hiện bất ngờ."
+          },
+          {
+            "text": "Suggest a focused next research step.",
+            "text_vi": "Đề xuất bước nghiên cứu tiếp theo cụ thể."
+          },
+          {
+            "text": "State the study limitations.",
+            "text_vi": "Nêu những hạn chế của nghiên cứu."
+          },
+          {
+            "text": "Explain implications for practice or theory.",
+            "text_vi": "Giải thích hàm ý cho thực hành hoặc lý thuyết."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "title_vi": "Kết luận",
+        "role": [
+          "conclusion"
+        ],
+        "purpose": "State the main takeaway and next step.",
+        "purpose_vi": "Nêu kết luận chính và bước tiếp theo.",
+        "moves": [
+          {
+            "text": "Summarize the answer to the main question",
+            "text_vi": "Tóm tắt câu trả lời cho câu hỏi nghiên cứu chính"
+          },
+          {
+            "text": "State the contribution and its limits",
+            "text_vi": "Nêu đóng góp của nghiên cứu và các giới hạn"
+          },
+          {
+            "text": "Name one practical or research next step",
+            "text_vi": "Đề xuất một bước tiếp theo cho thực tiễn hoặc nghiên cứu"
+          }
+        ],
+        "share": 5
+      }
+    ]
+  },
+  {
+    "id": "conceptual",
+    "title": "Conceptual paper",
+    "title_vi": "Bài báo khái niệm",
+    "when": "Use for a conceptual article paper when this structure matches your study and journal.",
+    "when_vi": "Dùng để phát triển khái niệm, khung lý thuyết hoặc mệnh đề.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "title_vi": "Mở đầu",
+        "role": [
+          "introduction"
+        ],
+        "purpose": "Introduce the topic and establish the gap.",
+        "purpose_vi": "Giới thiệu chủ đề và xác định khoảng trống.",
+        "moves": [
+          {
+            "text": "Show why the topic matters and provide background.",
+            "text_vi": "Nêu tầm quan trọng của chủ đề và cung cấp bối cảnh."
+          },
+          {
+            "text": "Identify a gap, problem, or unanswered question.",
+            "text_vi": "Xác định khoảng trống, vấn đề hoặc câu hỏi chưa được trả lời."
+          },
+          {
+            "text": "State the aim, questions, approach, and paper structure.",
+            "text_vi": "Nêu mục tiêu, câu hỏi, cách tiếp cận và cấu trúc bài."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "theoretical_background",
+        "title": "Theoretical background",
+        "title_vi": "Nền tảng lý thuyết",
+        "role": [
+          "background"
+        ],
+        "purpose": "Define concepts and evaluate relevant theory.",
+        "purpose_vi": "Định nghĩa khái niệm và đánh giá lý thuyết liên quan.",
+        "moves": [
+          {
+            "text": "Define the central concepts",
+            "text_vi": "Định nghĩa các khái niệm trung tâm"
+          },
+          {
+            "text": "Compare relevant theories",
+            "text_vi": "Đối chiếu các lý thuyết có liên quan"
+          },
+          {
+            "text": "Explain assumptions and boundary conditions",
+            "text_vi": "Giải thích giả định và điều kiện giới hạn của lý thuyết"
+          },
+          {
+            "text": "Identify tensions the framework must address",
+            "text_vi": "Xác định những mâu thuẫn khung lý thuyết cần giải quyết"
+          }
+        ],
+        "share": 30
+      },
+      {
+        "id": "framework",
+        "title": "Framework or propositions",
+        "title_vi": "Khung lý thuyết hoặc mệnh đề",
+        "role": [
+          "other"
+        ],
+        "purpose": "Develop the framework and its propositions.",
+        "purpose_vi": "Phát triển khung lý thuyết và các mệnh đề.",
+        "moves": [
+          {
+            "text": "Show how concepts relate",
+            "text_vi": "Thể hiện mối liên hệ giữa các khái niệm"
+          },
+          {
+            "text": "State propositions in testable or examinable terms",
+            "text_vi": "Phát biểu mệnh đề theo cách có thể kiểm tra hoặc phân tích"
+          },
+          {
+            "text": "Explain the logic behind each connection",
+            "text_vi": "Giải thích lập luận đằng sau từng mối liên hệ"
+          },
+          {
+            "text": "Clarify the framework scope",
+            "text_vi": "Làm rõ phạm vi áp dụng của khung lý thuyết"
+          }
+        ],
+        "share": 35
+      },
+      {
+        "id": "discussion",
+        "title": "Discussion",
+        "title_vi": "Thảo luận",
+        "role": [
+          "discussion"
+        ],
+        "purpose": "Interpret findings, compare evidence, and explain limits.",
+        "purpose_vi": "Diễn giải kết quả, so sánh bằng chứng và nêu giới hạn.",
+        "moves": [
+          {
+            "text": "Relate the main finding to the research question.",
+            "text_vi": "Liên hệ phát hiện chính với câu hỏi nghiên cứu."
+          },
+          {
+            "text": "Explain agreement and difference with previous evidence.",
+            "text_vi": "Giải thích điểm tương đồng và khác biệt với bằng chứng trước."
+          },
+          {
+            "text": "Offer plausible explanations for surprising findings.",
+            "text_vi": "Đưa ra giải thích hợp lý cho phát hiện bất ngờ."
+          },
+          {
+            "text": "Suggest a focused next research step.",
+            "text_vi": "Đề xuất bước nghiên cứu tiếp theo cụ thể."
+          },
+          {
+            "text": "State the study limitations.",
+            "text_vi": "Nêu những hạn chế của nghiên cứu."
+          },
+          {
+            "text": "Explain implications for practice or theory.",
+            "text_vi": "Giải thích hàm ý cho thực hành hoặc lý thuyết."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "title_vi": "Kết luận",
+        "role": [
+          "conclusion"
+        ],
+        "purpose": "State the main takeaway and next step.",
+        "purpose_vi": "Nêu kết luận chính và bước tiếp theo.",
+        "moves": [
+          {
+            "text": "Summarize the answer to the main question",
+            "text_vi": "Tóm tắt câu trả lời cho câu hỏi nghiên cứu chính"
+          },
+          {
+            "text": "State the contribution and its limits",
+            "text_vi": "Nêu đóng góp của nghiên cứu và các giới hạn"
+          },
+          {
+            "text": "Name one practical or research next step",
+            "text_vi": "Đề xuất một bước tiếp theo cho thực tiễn hoặc nghiên cứu"
+          }
+        ],
+        "share": 5
+      }
+    ]
+  },
+  {
+    "id": "case_report",
+    "title": "Case report",
+    "title_vi": "Báo cáo ca bệnh",
+    "when": "Use for a case report paper when this structure matches your study and journal.",
+    "when_vi": "Dùng để mô tả một ca lâm sàng có ý nghĩa và bài học liên quan.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "title_vi": "Mở đầu",
+        "role": [
+          "introduction"
+        ],
+        "purpose": "Introduce the topic and establish the gap.",
+        "purpose_vi": "Giới thiệu chủ đề và xác định khoảng trống.",
+        "moves": [
+          {
+            "text": "Show why the topic matters and provide background.",
+            "text_vi": "Nêu tầm quan trọng của chủ đề và cung cấp bối cảnh."
+          },
+          {
+            "text": "Identify a gap, problem, or unanswered question.",
+            "text_vi": "Xác định khoảng trống, vấn đề hoặc câu hỏi chưa được trả lời."
+          },
+          {
+            "text": "State the aim, questions, approach, and paper structure.",
+            "text_vi": "Nêu mục tiêu, câu hỏi, cách tiếp cận và cấu trúc bài."
+          }
+        ],
+        "share": 15
+      },
+      {
+        "id": "case_presentation",
+        "title": "Case presentation",
+        "title_vi": "Trình bày ca bệnh",
+        "role": [
+          "results"
+        ],
+        "purpose": "Present the case and relevant clinical details.",
+        "purpose_vi": "Trình bày ca bệnh và chi tiết lâm sàng liên quan.",
+        "moves": [
+          {
+            "text": "Present relevant patient information",
+            "text_vi": "Trình bày thông tin người bệnh có liên quan"
+          },
+          {
+            "text": "Give a concise timeline",
+            "text_vi": "Tóm tắt diễn tiến ca bệnh theo mốc thời gian"
+          },
+          {
+            "text": "Report diagnostic assessment and reasoning",
+            "text_vi": "Nêu đánh giá chẩn đoán và căn cứ lập luận"
+          },
+          {
+            "text": "Describe intervention and follow-up",
+            "text_vi": "Mô tả can thiệp và quá trình theo dõi"
+          },
+          {
+            "text": "State outcomes and adverse events",
+            "text_vi": "Báo cáo kết quả và biến cố bất lợi nếu có"
+          }
+        ],
+        "share": 40
+      },
+      {
+        "id": "discussion",
+        "title": "Discussion",
+        "title_vi": "Thảo luận",
+        "role": [
+          "discussion"
+        ],
+        "purpose": "Interpret findings, compare evidence, and explain limits.",
+        "purpose_vi": "Diễn giải kết quả, so sánh bằng chứng và nêu giới hạn.",
+        "moves": [
+          {
+            "text": "Relate the main finding to the research question.",
+            "text_vi": "Liên hệ phát hiện chính với câu hỏi nghiên cứu."
+          },
+          {
+            "text": "Explain agreement and difference with previous evidence.",
+            "text_vi": "Giải thích điểm tương đồng và khác biệt với bằng chứng trước."
+          },
+          {
+            "text": "Offer plausible explanations for surprising findings.",
+            "text_vi": "Đưa ra giải thích hợp lý cho phát hiện bất ngờ."
+          },
+          {
+            "text": "Suggest a focused next research step.",
+            "text_vi": "Đề xuất bước nghiên cứu tiếp theo cụ thể."
+          },
+          {
+            "text": "State the study limitations.",
+            "text_vi": "Nêu những hạn chế của nghiên cứu."
+          },
+          {
+            "text": "Explain implications for practice or theory.",
+            "text_vi": "Giải thích hàm ý cho thực hành hoặc lý thuyết."
+          }
+        ],
+        "share": 35
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "title_vi": "Kết luận",
+        "role": [
+          "conclusion"
+        ],
+        "purpose": "State the main takeaway and next step.",
+        "purpose_vi": "Nêu kết luận chính và bước tiếp theo.",
+        "moves": [
+          {
+            "text": "Summarize the answer to the main question",
+            "text_vi": "Tóm tắt câu trả lời cho câu hỏi nghiên cứu chính"
+          },
+          {
+            "text": "State the contribution and its limits",
+            "text_vi": "Nêu đóng góp của nghiên cứu và các giới hạn"
+          },
+          {
+            "text": "Name one practical or research next step",
+            "text_vi": "Đề xuất một bước tiếp theo cho thực tiễn hoặc nghiên cứu"
+          }
+        ],
+        "share": 10
+      }
+    ],
+    "guideline": {
+      "name": "CARE",
+      "url": "https://www.care-statement.org/"
+    }
+  }
+]

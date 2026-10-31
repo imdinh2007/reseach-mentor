@@ -7,7 +7,16 @@ import re
 import httpx
 from defusedxml import ElementTree as ET
 
-from mentor.scholar.base import Paper, RateGate, SourceError, clean_query, safe_search, usable_url, user_agent
+from mentor.scholar.base import (
+    Paper,
+    RateGate,
+    SourceError,
+    clean_authors,
+    clean_query,
+    safe_search,
+    usable_url,
+    user_agent,
+)
 
 NAME = "arXiv"
 RATE_GATE = RateGate(3.0)
@@ -26,6 +35,7 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
             },
             headers={"User-Agent": user_agent(cfg)},
         )
+
     try:
         response = RATE_GATE.request(make_request)
     except httpx.TimeoutException as exc:
@@ -67,6 +77,7 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
                 is_preprint=True,
                 abstract=(entry.findtext("a:summary", default="", namespaces=NS).strip())[:2000],
                 sources=(NAME,),
+                authors=clean_authors([node.text or "" for node in entry.findall("a:author/a:name", NS)]),
             )
         )
     return papers

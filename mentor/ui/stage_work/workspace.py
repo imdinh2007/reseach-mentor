@@ -13,6 +13,16 @@ from mentor.stages_work.content import load_workspace
 from mentor.ui.cards import render_heading
 
 
+def _tab_state(key: str, labels: list[str]) -> None:
+    """Keep a translated tab selection valid after a language switch."""
+    selected = st.session_state.get(key)
+    previous = st.session_state.get(f"{key}-labels", [])
+    if selected not in labels:
+        index = previous.index(selected) if selected in previous else 0
+        st.session_state[key] = labels[min(index, len(labels) - 1)]
+    st.session_state[f"{key}-labels"] = labels
+
+
 def _prefill(text: str) -> None:
     """Put a starter question in the chat widget before it is created."""
     st.session_state["chat-input"] = text
@@ -35,10 +45,17 @@ def _render_tools(project, cfg, stage_id: str) -> None:
 
         (render_topic_gap if stage_id == "topic_gap" else render_research_questions)(project, cfg)
     elif stage_id == "methodology":
-        with st.tabs([t("workspace.methods_lab")])[0]:
-            from mentor.ui.methods import render_methods_page
+        from mentor.ui.stage_work.methodology import render_methodology
 
-            render_methods_page(cfg, embedded=True)
+        render_methodology(project, cfg)
+    elif stage_id == "literature_review":
+        from mentor.ui.stage_work.literature_review import render_literature_review
+
+        render_literature_review(project, cfg)
+    elif stage_id == "outline":
+        from mentor.ui.stage_work.outline import render_outline
+
+        render_outline(project, cfg)
     else:
         st.caption(t("workspace.later_tools"))
 

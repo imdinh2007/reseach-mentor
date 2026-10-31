@@ -38,6 +38,10 @@ STAGES_HARD_LIMITS = {
     "max_sub_questions": 10,
     "max_ideas": 30,
     "question_chars": 600,
+    "max_sources": 200, "cell_chars": 2000, "max_themes": 30, "theme_min_sources": 20,
+    "max_criteria": 30, "criterion_chars": 600, "max_search_log": 60, "query_chars": 4000,
+    "max_prisma_reasons": 30, "max_sections": 30, "max_claims": 40, "claim_chars": 1000,
+    "max_figures": 20, "max_word_limit": 200000,
 }
 
 

@@ -3,22 +3,21 @@
 from __future__ import annotations
 
 from collections import OrderedDict
-from datetime import date
 from html import escape
 from uuid import uuid4
 
 import streamlit as st
 
-from mentor.config import has_api_key, scholar_keys
+from mentor.config import has_api_key
 from mentor.i18n import level_label, t
 from mentor.llm.client import LLMError
 from mentor.scholar.base import usable_url
-from mentor.scholar.search import search_all, search_cache_key
 from mentor.stages_work.content import load_gap_types
 from mentor.stages_work.keywords import build_query, simple_query
 from mentor.stages_work.suggest import SuggestError, suggest_gap_angles
 from mentor.stages_work.topic import build_gap_statement, check_gap_statement, check_topic
 from mentor.ui.llm_session import get_session_client
+from mentor.ui.references import run_reference_search
 
 
 def _data(project):
@@ -287,18 +286,14 @@ def _gap_finder(project, cfg):
     query = simple_query(concepts)
     if not query:
         st.info(t("workspace.gap_search_placeholder"))
-    search_clicked = st.button(t("workspace.search_papers"), key="sw-find-papers", disabled=not query)
-    keys = scholar_keys(cfg)
-    from_year = date.today().year - cfg.scholar.recent_years
-    if search_clicked:
-        cache_key = search_cache_key(query, from_year, keys)
-        cache = st.session_state.setdefault("reference_search_cache", OrderedDict())
-        if cache_key not in cache:
-            with st.spinner(t("workspace.searching_papers")):
-                cache[cache_key] = search_all(query, cfg, keys=keys, today=date.today())
-            while len(cache) > cfg.scholar.cache_entries:
-                cache.popitem(last=False)
-        st.session_state["topic_gap_search_active"] = cache_key
+    st.button(
+        t("workspace.search_papers"),
+        key="sw-find-papers",
+        disabled=not query,
+        on_click=run_reference_search,
+        args=(query, cfg),
+        kwargs={"active_key": "topic_gap_search_active"},
+    )
     result = st.session_state.get("reference_search_cache", {}).get(
         st.session_state.get("topic_gap_search_active")
     )

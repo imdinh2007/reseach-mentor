@@ -11,6 +11,7 @@ import httpx
 from mentor.scholar.base import (
     Paper,
     SourceError,
+    clean_authors,
     clean_query,
     normalise_doi,
     safe_search,
@@ -40,7 +41,7 @@ def search(
         "year": f"{from_year}-",
         "openAccessPdf": "",
         "fields": (
-            "title,year,citationCount,venue,externalIds,openAccessPdf,url,isOpenAccess,journal,abstract"
+            "title,year,citationCount,venue,externalIds,openAccessPdf,url,isOpenAccess,journal,abstract,authors"
         ),
     }
     url = "https://api.semanticscholar.org/graph/v1/paper/search"
@@ -98,6 +99,7 @@ def search(
                 abstract=(item.get("abstract") or "")[:2000],
                 sources=(NAME,),
                 is_preprint=bool(arxiv_id),
+                authors=clean_authors(item.get("authors", [])),
             )
         )
     return papers

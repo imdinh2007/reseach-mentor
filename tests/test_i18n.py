@@ -111,3 +111,22 @@ def test_api_key_config_errors_have_translation_keys(tmp_path, monkeypatch) -> N
     with pytest.raises(ConfigError) as forget_error:
         forget_api_key(cfg, "deepseek")
     assert forget_error.value.message_key in STRINGS["en"]
+
+
+def test_i18n_has_no_adjacent_string_literals_without_boundary_space():
+    import ast
+    import io
+    import tokenize
+    from pathlib import Path
+
+    source = Path(__file__).parents[1].joinpath("mentor/i18n.py").read_text(encoding="utf-8")
+    ast.parse(source)
+    tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
+    for left, right in zip(tokens, tokens[1:], strict=False):
+        if left.type != tokenize.STRING or right.type != tokenize.STRING:
+            continue
+        left_text, right_text = ast.literal_eval(left.string), ast.literal_eval(right.string)
+        if not left_text or not right_text:
+            continue
+        boundary = left_text[-1].isalpha() or left_text[-1] in ",;"
+        assert not (boundary and right_text[0].isalpha()), (left.start, right.start, left_text, right_text)

@@ -40,13 +40,16 @@ mentor/
   methods/                  (6c) chooser.py · power.py · analysis.py · survey.py (linter, α) · review.py (optional call) ·
                             (6d) qual.py (segments, anonymiser, codes, κ, saturation) · planner.py
   stages_work/              (6f) model.py (tolerant stage_work loader) · content.py · checklist.py (auto rules) ·
-                            context.py (## Stage work line) · topic.py · keywords.py · questions.py · suggest.py
-  ui/stage_work/            (6f) workspace.py (card per stage) · topic_gap.py · research_questions.py
+                            context.py (## Stage work line) · topic.py · keywords.py · questions.py · suggest.py ·
+                            (6g) literature.py (matrix, exports, PRISMA) · alignment.py · outline.py (budget, shares)
+  ui/stage_work/            (6f) workspace.py (card per stage) · topic_gap.py · research_questions.py ·
+                            (6g) literature_review.py · methodology.py · outline.py
   textsafe.py               (6d) csv_safe / csv_unsafe / markdown_escape (shared by exports)
   ui/methods_qual.py · ui/methods_plan.py  (6d) qualitative tools · plan area (mixed, planner)
 data/methods/               (6c) designs.json · tests.json · scales.json · demo.csv · (6d) approaches.json ·
                             interview_bank.json · mixed.json · planner.json (our own content)
-data/stages/                (6f) workspace.json · gap_types.json · rq_templates.json · rq_examples.json (our own)
+data/stages/                (6f) workspace.json · gap_types.json · rq_templates.json · rq_examples.json ·
+                            (6g) databases.json · review_structures.json · alignment_rules.json · paper_types.json (our own)
 data/guide/                 (6e) guide.json (en + vi how-to content)
 data/gym/                   (6b) sentences.json · upgrades.json · gapfill.json · phrases.json (our own content)
 data/vocab/                 (6b) NAWL_12_with_en_definitions.csv + SOURCE.md (CC BY-SA 4.0 attribution)
@@ -502,6 +505,11 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6g: after 2 luna fix loops + 1 targeted luna round (saved-template crash, PRISMA None arithmetic, unhashable enum
+  loading, year validation incl. non-ASCII digits, Markdown sinks for API / student text, cap-checked imports, roles
+  in JSON instead of a hidden type key, per-type move lookup, zero counts in exports, budget-source sync, duplicate
+  import keys, separate "et al." token); sol-verified. Guide shares / alignment rules are ours; PRISMA databases-and-
+  registers path only.
 - S6f: after 2 luna fix loops + 1 targeted luna round (Streamlit state via callbacks, keyed auto ticks, whole-word
   checkers, framework-own slot names, loader hardening, Miles contradictory-evidence gap, hand-written example
   notes, active-framework slots in the checker, plural normalisation, idea cap); sol-verified. Heuristic word lists;

@@ -8,6 +8,7 @@ import httpx
 
 from mentor.scholar.base import (
     Paper,
+    clean_authors,
     clean_query,
     http_get,
     normalise_doi,
@@ -42,7 +43,7 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
         "per_page": cfg.scholar.per_source_limit,
         "select": (
             "id,doi,title,publication_year,cited_by_count,open_access,best_oa_location,"
-            "primary_location,abstract_inverted_index,type,ids"
+            "primary_location,abstract_inverted_index,type,ids,authorships"
         ),
     }
     if cfg.scholar.contact_email:
@@ -91,6 +92,13 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
                 license=loc.get("license") or "",
                 abstract=_abstract(item.get("abstract_inverted_index")),
                 sources=(NAME,),
+                authors=clean_authors(
+                    [
+                        a.get("author", {}).get("display_name")
+                        for a in item.get("authorships", [])
+                        if isinstance(a, dict)
+                    ]
+                ),
             )
         )
     return papers

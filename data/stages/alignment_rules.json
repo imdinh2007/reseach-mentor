@@ -1,0 +1,209 @@
+[
+  {
+    "id": "causal_observational",
+    "rq_types": [
+      "causal_effect"
+    ],
+    "level": "warning",
+    "message": "An observational design can show association, but it cannot establish a causal effect alone.",
+    "message_vi": "Thiết kế quan sát có thể cho thấy liên hệ nhưng chưa đủ để xác lập quan hệ nhân quả.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "descriptive_survey",
+      "cross_sectional",
+      "correlational",
+      "secondary_data"
+    ]
+  },
+  {
+    "id": "causal_panel",
+    "rq_types": [
+      "causal_effect"
+    ],
+    "level": "info",
+    "message": "Repeated observations can strengthen a causal argument; address confounding and timing.",
+    "message_vi": "Đo lặp lại có thể củng cố lập luận nhân quả; cần xử lý yếu tố nhiễu và thời điểm.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "longitudinal_panel"
+    ]
+  },
+  {
+    "id": "causal_pre_post",
+    "rq_types": [
+      "causal_effect"
+    ],
+    "level": "info",
+    "message": "A pre–post change may reflect other events; consider a comparison group.",
+    "message_vi": "Thay đổi trước–sau có thể do yếu tố khác; hãy cân nhắc nhóm so sánh.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "single_group_pre_post"
+    ]
+  },
+  {
+    "id": "causal_experiment_ok",
+    "rq_types": [
+      "causal_effect"
+    ],
+    "level": "ok",
+    "message": "An experimental design can test effects when allocation and assumptions are justified.",
+    "message_vi": "Thiết kế thực nghiệm có thể kiểm tra tác động khi cách phân nhóm và giả định được giải thích.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "randomised_experiment",
+      "quasi_experimental"
+    ]
+  },
+  {
+    "id": "causal_qualitative",
+    "rq_types": [
+      "causal_effect"
+    ],
+    "level": "warning",
+    "message": "Qualitative evidence can explain processes, but is not a standalone effect estimate.",
+    "message_vi": "Bằng chứng định tính có thể giải thích quy trình nhưng không tự tạo ước lượng tác động.",
+    "approaches": [
+      "qualitative"
+    ]
+  },
+  {
+    "id": "comparative_qualitative",
+    "rq_types": [
+      "comparative"
+    ],
+    "level": "info",
+    "message": "Qualitative comparison can explain differences; define the cases and comparison logic.",
+    "message_vi": "So sánh định tính có thể giải thích khác biệt; hãy xác định trường hợp và logic so sánh.",
+    "approaches": [
+      "qualitative"
+    ]
+  },
+  {
+    "id": "relational_qualitative",
+    "rq_types": [
+      "relational"
+    ],
+    "level": "warning",
+    "message": "A relational question usually needs measured variables or a clearly bounded qualitative aim.",
+    "message_vi": "Câu hỏi về mối liên hệ thường cần biến đo lường hoặc mục tiêu định tính giới hạn rõ.",
+    "approaches": [
+      "qualitative"
+    ]
+  },
+  {
+    "id": "relational_ok",
+    "rq_types": [
+      "relational"
+    ],
+    "level": "ok",
+    "message": "This design can estimate relationships; avoid causal wording without stronger evidence.",
+    "message_vi": "Thiết kế này có thể ước lượng mối liên hệ; tránh diễn đạt nhân quả khi thiếu bằng chứng.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "correlational",
+      "cross_sectional",
+      "longitudinal_panel",
+      "secondary_data"
+    ]
+  },
+  {
+    "id": "descriptive_experiment",
+    "rq_types": [
+      "descriptive"
+    ],
+    "level": "info",
+    "message": "An experiment may be more than needed for a descriptive question; clarify the aim.",
+    "message_vi": "Thực nghiệm có thể vượt quá nhu cầu của câu hỏi mô tả; hãy làm rõ mục tiêu.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "randomised_experiment",
+      "quasi_experimental"
+    ]
+  },
+  {
+    "id": "experience_quantitative",
+    "rq_types": [
+      "experience"
+    ],
+    "level": "warning",
+    "message": "A survey captures selected measures; interviews may better capture lived experience.",
+    "message_vi": "Khảo sát chỉ ghi nhận các thước đo đã chọn; phỏng vấn có thể phản ánh trải nghiệm tốt hơn.",
+    "approaches": [
+      "quantitative"
+    ]
+  },
+  {
+    "id": "experience_ok",
+    "rq_types": [
+      "experience"
+    ],
+    "level": "ok",
+    "message": "Qualitative or mixed evidence can capture experience and its context.",
+    "message_vi": "Bằng chứng định tính hoặc hỗn hợp có thể ghi nhận trải nghiệm và bối cảnh.",
+    "approaches": [
+      "qualitative",
+      "mixed"
+    ]
+  },
+  {
+    "id": "process_snapshot",
+    "rq_types": [
+      "process"
+    ],
+    "level": "warning",
+    "message": "A one-time survey gives a snapshot; use repeated or qualitative data to study change.",
+    "message_vi": "Khảo sát một thời điểm chỉ là ảnh chụp; dùng dữ liệu lặp hoặc định tính để nghiên cứu thay đổi.",
+    "approaches": [
+      "quantitative"
+    ],
+    "designs": [
+      "descriptive_survey",
+      "cross_sectional"
+    ]
+  },
+  {
+    "id": "evaluation_qualitative_only",
+    "rq_types": [
+      "evaluation"
+    ],
+    "level": "info",
+    "message": "Qualitative evidence explains how a programme works; add outcome measures if judging effects.",
+    "message_vi": "Bằng chứng định tính giải thích chương trình vận hành ra sao; thêm thước đo kết quả nếu đánh giá tác động.",
+    "approaches": [
+      "qualitative"
+    ]
+  },
+  {
+    "id": "mixed_no_design",
+    "rq_types": [
+      "descriptive",
+      "comparative",
+      "relational",
+      "causal_effect",
+      "experience",
+      "process",
+      "evaluation"
+    ],
+    "level": "info",
+    "message": "Choose a mixed-methods sequence and explain where the evidence will be integrated.",
+    "message_vi": "Chọn trình tự phương pháp hỗn hợp và giải thích điểm tích hợp bằng chứng.",
+    "approaches": [
+      "mixed"
+    ],
+    "needs_empty": "mixed_design_id",
+    "open_mode": "mixed"
+  }
+]

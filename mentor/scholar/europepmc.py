@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import httpx
 
-from mentor.scholar.base import Paper, clean_query, http_get, normalise_doi, safe_search, user_agent
+from mentor.scholar.base import (
+    Paper,
+    clean_authors,
+    clean_query,
+    http_get,
+    normalise_doi,
+    safe_search,
+    user_agent,
+)
 
 NAME = "Europe PMC"
 
@@ -54,6 +62,7 @@ def search(client: httpx.Client, query: str, cfg, *, from_year: int, api_key: st
                 license=item.get("license") or "",
                 abstract=(item.get("abstractText") or "")[:2000],
                 sources=(NAME,),
+                authors=clean_authors((item.get("authorString") or "").split(",")),
             )
         )
     return papers

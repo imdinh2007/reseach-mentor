@@ -31,6 +31,7 @@ def test_openalex_uses_mock_transport_and_maps_oa_fields():
     assert papers[0].doi == "10.5555/fake.1"
     assert papers[0].link.endswith("fake.pdf")
     assert papers[0].license == "cc-by"
+    assert papers[0].authors == ("Alex Researcher", "Bình Nguyễn")
     assert seen["authorization"] == "Bearer secret-value"
 
 
@@ -78,6 +79,110 @@ def test_semantic_scholar_retries_only_when_retry_after_is_short():
             semantic_scholar.search(client, "crop health", cfg, from_year=2021)
     assert error.value.kind == "rate_limited"
     assert len(calls) == 1
+
+
+def test_every_adapter_parses_authors_from_its_existing_response(monkeypatch):
+    from mentor.scholar import arxiv, core, doaj, europepmc, semantic_scholar
+    from mentor.scholar.base import RateGate
+
+    cfg = load_config()
+
+    class Client:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def get(self, *args, **kwargs):
+            return httpx.Response(
+                200, json=self.payload, request=httpx.Request("GET", "https://example.test")
+            )
+
+    assert europepmc.search(
+        Client(
+            {
+                "resultList": {
+                    "result": [
+                        {
+                            "pubYear": "2024",
+                            "isOpenAccess": "Y",
+                            "title": "T",
+                            "id": "x",
+                            "authorString": "A One, B Two",
+                        }
+                    ]
+                }
+            }
+        ),
+        "x",
+        cfg,
+        from_year=2020,
+    )[0].authors == ("A One", "B Two")
+    s2 = {
+        "data": [
+            {
+                "title": "T",
+                "year": 2024,
+                "openAccessPdf": {"url": "https://example.test/p.pdf"},
+                "authors": [{"name": "A One"}, {"name": "B Two"}],
+            }
+        ]
+    }
+    assert semantic_scholar.search(Client(s2), "x", cfg, from_year=2020, sleep=lambda _: None)[0].authors == (
+        "A One",
+        "B Two",
+    )
+    monkeypatch.setattr(doaj, "RATE_GATE", RateGate(0))
+    dj = {
+        "results": [
+            {
+                "bibjson": {
+                    "title": "T",
+                    "year": "2024",
+                    "link": [{"type": "fulltext", "url": "https://example.test/p"}],
+                    "author": [{"name": "A One"}, {"name": "B Two"}],
+                }
+            }
+        ]
+    }
+    assert doaj.search(Client(dj), "x", cfg, from_year=2020)[0].authors == ("A One", "B Two")
+    core_row = {
+        "results": [
+            {
+                "id": "1",
+                "title": "T",
+                "yearPublished": 2024,
+                "downloadUrl": "https://example.test/p",
+                "authors": [{"name": "A One"}, {"name": "B Two"}],
+            }
+        ]
+    }
+    assert core.search(Client(core_row), "x", cfg, from_year=2020, api_key="key")[0].authors == (
+        "A One",
+        "B Two",
+    )
+    monkeypatch.setattr(arxiv, "RATE_GATE", RateGate(0))
+
+    class AtomClient:
+        def get(self, *args, **kwargs):
+            body = (
+                b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>T</title>'
+                b"<id>https://arxiv.org/abs/1234.5678</id><published>2024-01-01</published>"
+                b"<author><name>A One</name></author><author><name>B Two</name></author></entry></feed>"
+            )
+            return httpx.Response(200, content=body, request=httpx.Request("GET", "https://example.test"))
+
+    assert arxiv.search(AtomClient(), "x", cfg, from_year=2020)[0].authors == ("A One", "B Two")
+
+
+def test_author_names_collapse_whitespace_drop_empty_cap_and_merge_first_value():
+    from mentor.scholar.base import Paper, clean_authors
+    from mentor.scholar.search import _merge
+
+    names = clean_authors(["  Ada   One ", "", "B" * 120, *[f"Author {i}" for i in range(12)]])
+    assert len(names) == 10 and names[0] == "Ada One" and len(names[1]) == 100
+    first = Paper("same", "Title", authors=())
+    second = Paper("same", "Title", authors=("Later author",))
+    third = Paper("same", "Title", authors=("First author",))
+    assert _merge(_merge(first, second), third).authors == ("Later author",)
 
 
 def test_rate_gate_uses_injected_clock_and_sleep():

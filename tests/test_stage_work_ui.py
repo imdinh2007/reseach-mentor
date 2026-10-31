@@ -110,6 +110,55 @@ def test_fake_client_spy_sees_no_calls_on_load_stage_language_or_starter_reruns(
     assert spy.calls == []
 
 
+def test_stage3_keywords_do_not_search_stage4_open_switches_tabs_and_stage5_replace_gate():
+    app = _app("en").run()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    project.stage_work["topic_gap"] = {
+        "concepts": [
+            {"id": "a", "main": "adult literacy", "synonyms": []},
+            {"id": "b", "main": "feedback", "synonyms": []},
+        ]
+    }
+    app.run()
+    app.button(key="sw3-use-keywords").click().run()
+    assert app.session_state["reference-query"] == "adult literacy feedback"
+    assert "reference_active_search" not in app.session_state
+
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
+    app.button(key="sw4-open-approach").click().run()
+    assert app.session_state["methods-area"] == "plan"
+    assert app.session_state["methods-mode-plan"] == "chooser"
+    assert app.session_state["sw-methodology-tab"] == "Methods Lab"
+    app.session_state.ui_language = "vi"
+    app.run()
+    assert app.session_state["sw-methodology-tab"] == "Phòng phương pháp"
+
+    app = _app("en").run()
+    app.session_state.project.current_stage_id = "outline"
+    app.run()
+    app.button(key="sw5-build").click().run()
+    built = app.session_state.project.stage_work["outline"]["sections"]
+    assert len(built) == 5
+    app.session_state.project.stage_work["outline"]["sections"] = [
+        {
+            "id": "custom",
+            "type_section_id": "",
+            "heading": "Keep this",
+            "target_words": 0,
+            "claims": [],
+            "figures": [],
+        }
+    ]
+    app.run()
+    app.button(key="sw5-build").click().run()
+    assert app.session_state.project.stage_work["outline"]["sections"][0]["heading"] == "Keep this"
+    app.checkbox(key="sw5-replace-outline").set_value(True).run()
+    app.button(key="sw5-build").click().run()
+    assert app.session_state.project.stage_work["outline"]["sections"][0]["heading"] == "Introduction"
+
+
 def test_suggestion_acceptance_edit_framework_switch_and_reload_preserve_values():
     from mentor.models import Project
 
@@ -289,3 +338,207 @@ def test_gap_idea_capacity_disables_keep_and_callback_preserves_existing_ideas()
         {"angle": "A new idea", "gap_type": "empirical", "how_to_verify": "Search papers"},
     )
     assert len(project.stage_work["topic_gap"]["ideas"]) == cfg.stages.max_ideas
+
+
+def test_stage3_saved_reference_without_authors_field_is_addable():
+    from mentor.models import ReferenceTemplate
+
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    project.references = [
+        ReferenceTemplate(
+            "[x](javascript:alert(1)) ![i](http://e/x.png)",
+            "https://example.org/paper",
+            "CC BY",
+            "OpenAlex",
+            "IMRaD",
+            year=2024,
+        )
+    ]
+    app.run()
+    assert not app.exception
+    app.button(key="sw3-template-0").click().run()
+    assert not app.exception
+    source = app.session_state.project.stage_work["literature_review"]["sources"][0]
+    assert source["title"] == project.references[0].title and source["authors"] == ""
+
+
+def test_stage3_same_title_templates_have_distinct_import_buttons():
+    from mentor.models import ReferenceTemplate
+
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    project.references = [
+        ReferenceTemplate("Same title", "https://example.org/one", "", "OpenAlex", "", doi="10.1/one"),
+        ReferenceTemplate("Same title", "https://example.org/two", "", "OpenAlex", "", doi="10.1/two"),
+    ]
+    app.run()
+    assert not app.exception
+    app.button(key="sw3-template-1").click().run()
+    assert not app.exception
+    source = app.session_state.project.stage_work["literature_review"]["sources"][0]
+    assert source["doi"] == "10.1/two" and source["url"] == "https://example.org/two"
+
+
+def test_stage3_search_import_exports_three_authors_without_et_al_in_ris():
+    from mentor.scholar.base import Paper
+    from mentor.scholar.search import SearchResult
+    from mentor.stages_work.literature import matrix_ris
+
+    authors = tuple(f"Author {index} " + ("x" * 70) for index in range(1, 6))
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    paper = Paper(key="paper", title="Five authors", year=2024, authors=authors)
+    app.session_state.reference_search_cache = {"fixture": SearchResult([paper], {})}
+    app.session_state.reference_active_search = "fixture"
+    app.run()
+    assert not app.exception
+    app.button(key="sw3-add-paper-0").click().run()
+    assert not app.exception
+    source = app.session_state.project.stage_work["literature_review"]["sources"][0]
+    ris = matrix_ris([source])
+    assert ris.count("AU  - ") == 3
+    assert "et al." not in ris
+
+
+def test_stage5_build_saves_initial_default_paper_type():
+    app = _app().run()
+    app.session_state.project.current_stage_id = "outline"
+    app.run()
+    assert app.session_state.project.stage_work.get("outline", {}).get("paper_type") is None
+    app.button(key="sw5-build").click().run()
+    assert not app.exception
+    assert app.session_state.project.stage_work["outline"]["paper_type"] == "empirical_imrad"
+
+
+def test_local_workspace_buttons_do_not_call_the_chat_client():
+    class FailIfCalled:
+        def complete_json(self, *args, **kwargs):
+            raise AssertionError("a local workspace button called the optional client")
+
+        def stream_chat(self, *args, **kwargs):
+            raise AssertionError("a local workspace button called the chat client")
+
+    app = _app().run()
+    app.session_state.chat_client = FailIfCalled()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    project.stage_work["topic_gap"] = {"concepts": [{"main": "care"}, {"main": "health"}]}
+    project.stage_work["literature_review"] = {"databases": ["scopus"]}
+    app.run()
+    local_buttons = (
+        "sw3-use-keywords",
+        "sw-add-inclusion",
+        "sw-add-exclusion",
+        "sw3-add-log",
+        "sw3-add-theme",
+        "sw3-manual-source",
+        "sw3-prisma-add-reason",
+    )
+    for key in local_buttons:
+        app.button(key=key).click().run()
+        assert not app.exception
+
+    project.current_stage_id = "methodology"
+    app.run()
+    app.button(key="sw4-open-approach").click().run()
+    assert not app.exception
+
+    project.current_stage_id = "outline"
+    app.run()
+    for key in ("sw5-build", "sw5-apply-budget", "sw5-add-section"):
+        app.button(key=key).click().run()
+        assert not app.exception
+
+
+def test_stage3_year_edit_rejects_invalid_value_and_unset_range_stays_unset():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    project.stage_work["literature_review"] = {
+        "sources": [{"id": "source", "title": "Paper", "authors": "A", "year": "2020", "cells": {}}]
+    }
+    app.run()
+    assert app.number_input(key="sw3-from_year").value is None
+    assert app.number_input(key="sw3-to_year").value is None
+    app.text_input(key="sw-src-source-year").set_value("TBD").run()
+    assert app.session_state.project.stage_work["literature_review"]["sources"][0]["year"] == "2020"
+    assert any("1900" in error.value for error in app.error)
+    app.text_input(key="sw-src-source-year").set_value("²²²²").run()
+    assert not app.exception
+    assert app.session_state.project.stage_work["literature_review"]["sources"][0]["year"] == "2020"
+
+
+def test_stage3_hostile_theme_name_is_escaped_as_widget_label():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "literature_review"
+    project.stage_work["literature_review"] = {
+        "themes": [{"id": "hostile", "name": "**Injected**"}],
+        "sources": [{"id": "s", "title": "Paper", "cells": {}}],
+    }
+    app.run()
+    label = app.text_area(key="sw-src-s-cell-hostile").label
+    assert label != "**Injected**" and "\\*\\*" in label
+
+
+def test_stage5_unavailable_reference_budget_uses_guide_radio():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "outline"
+    project.stage_work["outline"] = {
+        "paper_type": "empirical_imrad",
+        "budget_source": "references",
+        "word_limit": 1000,
+    }
+    app.run()
+    assert app.radio(key="sw5-budget-source").value == "guide"
+    app.session_state.reference_structures = {
+        "structure": {"level": "full", "sections": [{"role": "methods", "words": 100}]}
+    }
+    app.run()
+    assert app.radio(key="sw5-budget-source").value == "references"
+    app.session_state.reference_structures = {}
+    app.run()
+    assert app.radio(key="sw5-budget-source").value == "guide"
+    assert app.session_state.project.stage_work["outline"]["budget_source"] == "references"
+
+
+def test_stage5_budget_radio_resyncs_none_available_none():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "outline"
+    project.stage_work["outline"] = {"paper_type": "empirical_imrad", "budget_source": "references"}
+    app.run()
+    assert app.radio(key="sw5-budget-source").value == "guide"
+
+
+def test_stage5_budget_radio_change_saves_source_and_updates_shown_budget():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "outline"
+    project.stage_work["outline"] = {
+        "paper_type": "empirical_imrad",
+        "budget_source": "guide",
+        "word_limit": 1000,
+    }
+    app.session_state.reference_structures = {
+        "full": {
+            "level": "full",
+            "sections": [
+                {"role": "introduction", "words": 100},
+                {"role": "methods", "words": 300},
+            ],
+        }
+    }
+    app.run()
+    before = app.dataframe[0].value.copy()
+    assert len(app.radio(key="sw5-budget-source").options) == 2
+    app.radio(key="sw5-budget-source").set_value("references").run()
+    assert not app.exception
+    assert app.session_state.project.stage_work["outline"]["budget_source"] == "references"
+    after = app.dataframe[0].value
+    assert not before.equals(after)

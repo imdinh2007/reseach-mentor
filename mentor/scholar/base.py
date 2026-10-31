@@ -31,6 +31,29 @@ class Paper:
     abstract: str = ""
     sources: tuple[str, ...] = ()
     venue_impact: float | None = None
+    authors: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        """Keep author names in a bounded, display-ready shape at construction time."""
+        self.authors = clean_authors(self.authors)
+
+
+def clean_authors(values) -> tuple[str, ...]:
+    """Keep the first ten useful display names after whitespace cleanup."""
+    if not isinstance(values, (list, tuple)):
+        return ()
+    result = []
+    for value in values:
+        if isinstance(value, dict):
+            value = value.get("display_name") or value.get("name")
+        if not isinstance(value, str):
+            continue
+        name = " ".join(value.split())[:100]
+        if name:
+            result.append(name)
+        if len(result) == 10:
+            break
+    return tuple(result)
 
 
 class SourceError(Exception):
@@ -74,8 +97,7 @@ def clean_query(value: str) -> str:
     """Keep plain searchable words and remove query-language operators."""
     value = " ".join(value.split())[:200]
     safe = "".join(
-        char if char.isalpha() or char.isdigit() or char.isspace() or char in "-'’" else " "
-        for char in value
+        char if char.isalpha() or char.isdigit() or char.isspace() or char in "-'’" else " " for char in value
     )
     return " ".join(safe.split())[:200]
 

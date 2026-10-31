@@ -1,0 +1,140 @@
+[
+  {
+    "id": "thematic",
+    "title": "Thematic",
+    "title_vi": "Theo chủ đề",
+    "when": "Use when the literature clusters around recurring ideas or findings.",
+    "when_vi": "Dùng khi tài liệu được tổ chức quanh các chủ đề hoặc kết quả thường gặp.",
+    "paragraphs": [
+      {
+        "role": "Map the field",
+        "role_vi": "Khái quát lĩnh vực",
+        "does": "Show scope and key debates",
+        "does_vi": "Cho thấy phạm vi và các tranh luận chính"
+      },
+      {
+        "role": "One block per theme",
+        "role_vi": "Một phần cho mỗi chủ đề",
+        "does": "Synthesize studies by comparing, contrasting, and evaluating findings",
+        "does_vi": "Tổng hợp bằng cách so sánh và đánh giá kết quả"
+      },
+      {
+        "role": "What the themes leave open",
+        "role_vi": "Những vấn đề các chủ đề chưa giải đáp",
+        "does": "Explain what the themes together do not answer",
+        "does_vi": "Giải thích những điều các chủ đề chưa trả lời khi xem xét cùng nhau"
+      },
+      {
+        "role": "Bridge to your question",
+        "role_vi": "Liên kết với câu hỏi nghiên cứu",
+        "does": "Show how the review leads to your research question",
+        "does_vi": "Cho thấy tổng quan dẫn đến câu hỏi nghiên cứu như thế nào"
+      }
+    ]
+  },
+  {
+    "id": "chronological",
+    "title": "Chronological",
+    "title_vi": "Theo thời gian",
+    "when": "Use when ideas, evidence, or practice changed over time.",
+    "when_vi": "Dùng khi ý tưởng, bằng chứng hoặc thực hành thay đổi theo thời gian.",
+    "paragraphs": [
+      {
+        "role": "Map the field",
+        "role_vi": "Khái quát lĩnh vực",
+        "does": "Set the scope and starting point",
+        "does_vi": "Xác định phạm vi và điểm khởi đầu"
+      },
+      {
+        "role": "Early work",
+        "role_vi": "Nghiên cứu ban đầu",
+        "does": "Explain foundational evidence and assumptions",
+        "does_vi": "Giải thích bằng chứng nền tảng và các giả định"
+      },
+      {
+        "role": "Turning points",
+        "role_vi": "Các bước ngoặt",
+        "does": "Compare how methods or findings changed",
+        "does_vi": "So sánh sự thay đổi trong phương pháp hoặc kết quả"
+      },
+      {
+        "role": "Current evidence and gap",
+        "role_vi": "Bằng chứng hiện tại và khoảng trống",
+        "does": "Describe the present state and what remains open",
+        "does_vi": "Mô tả tình hình hiện tại và vấn đề còn bỏ ngỏ"
+      },
+      {
+        "role": "Bridge to your question",
+        "role_vi": "Liên kết với câu hỏi nghiên cứu",
+        "does": "Connect the timeline to your research question",
+        "does_vi": "Liên kết tiến trình thời gian với câu hỏi nghiên cứu"
+      }
+    ]
+  },
+  {
+    "id": "methodological",
+    "title": "Methodological",
+    "title_vi": "Theo phương pháp",
+    "when": "Use when research methods shape what the field can conclude.",
+    "when_vi": "Dùng khi phương pháp nghiên cứu ảnh hưởng đến kết luận của lĩnh vực.",
+    "paragraphs": [
+      {
+        "role": "Map the field",
+        "role_vi": "Khái quát lĩnh vực",
+        "does": "Introduce the evidence base",
+        "does_vi": "Giới thiệu cơ sở bằng chứng"
+      },
+      {
+        "role": "Method groups",
+        "role_vi": "Nhóm phương pháp",
+        "does": "Compare designs, measures, samples, and limitations",
+        "does_vi": "So sánh thiết kế, thước đo, mẫu và hạn chế"
+      },
+      {
+        "role": "Consequences for findings",
+        "role_vi": "Ảnh hưởng đến kết quả",
+        "does": "Explain how methods affect agreement or disagreement",
+        "does_vi": "Giải thích phương pháp ảnh hưởng thế nào đến sự tương đồng hoặc khác biệt"
+      },
+      {
+        "role": "Gap and bridge",
+        "role_vi": "Khoảng trống và liên kết",
+        "does": "Identify needed methods and link to your question",
+        "does_vi": "Xác định phương pháp cần thiết và liên kết với câu hỏi"
+      }
+    ]
+  },
+  {
+    "id": "theoretical",
+    "title": "Theoretical",
+    "title_vi": "Theo lý thuyết",
+    "when": "Use when theories or concepts offer competing explanations.",
+    "when_vi": "Dùng khi các lý thuyết hoặc khái niệm đưa ra cách giải thích cạnh tranh.",
+    "paragraphs": [
+      {
+        "role": "Map the field",
+        "role_vi": "Khái quát lĩnh vực",
+        "does": "Introduce the central concepts",
+        "does_vi": "Giới thiệu các khái niệm cốt lõi"
+      },
+      {
+        "role": "Theory group one",
+        "role_vi": "Nhóm lý thuyết thứ nhất",
+        "does": "Explain and evaluate its assumptions and evidence",
+        "does_vi": "Giải thích và đánh giá giả định cùng bằng chứng"
+      },
+      {
+        "role": "Compare explanations",
+        "role_vi": "So sánh cách giải thích",
+        "does": "Contrast theories and what each can explain",
+        "does_vi": "Đối chiếu lý thuyết và điều mỗi lý thuyết có thể giải thích"
+      },
+      {
+        "role": "Gap and bridge",
+        "role_vi": "Khoảng trống và liên kết",
+        "does": "Identify unresolved ideas and connect to your question",
+        "does_vi": "Xác định vấn đề chưa giải quyết và liên kết với câu hỏi nghiên cứu"
+      }
+    ]
+  }
+]
