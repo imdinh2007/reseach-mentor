@@ -135,7 +135,7 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
         return
 
     if pending["text"] is not None:
-        if needs_reset(project, cfg):
+        if not pending.get("isolated") and needs_reset(project, cfg):
             try:
                 refresh_memory(client, project, cfg)
             except (LLMError, MemoryWriteError):
@@ -147,6 +147,7 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
                 "index": len(project.messages) - 1,
                 "created_at": user_message.created_at,
                 "model_text": pending["model_text"],
+                "isolated": bool(pending.get("isolated")),
             }
         with history:
             _render_message(user_message, len(project.messages) - 1)
@@ -160,11 +161,14 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
         and attachment.get("created_at") == project.messages[-1].created_at
     ):
         override = pending.get("model_text") or attachment.get("model_text")
-    guarded = GuardedStream(
-        client.stream_chat(
-            build_messages(system_prompt=prompt, project=project, cfg=cfg, latest_user_override=override)
+    if pending.get("isolated"):
+        # Strict review receives only the fixed instruction and one selected excerpt.
+        messages = [{"role": "system", "content": prompt}, {"role": "user", "content": pending["model_text"]}]
+    else:
+        messages = build_messages(
+            system_prompt=prompt, project=project, cfg=cfg, latest_user_override=override
         )
-    )
+    guarded = GuardedStream(client.stream_chat(messages))
     pending["stream"] = guarded
     with history:
         with st.container(key="chatmsg-assistant-streaming"):
@@ -178,7 +182,7 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
     st.rerun()
 
 
-def queue_draft_feedback(cfg: AppConfig, display_text: str, model_text: str) -> bool:
+def queue_draft_feedback(cfg: AppConfig, display_text: str, model_text: str, isolated: bool = False) -> bool:
     """Queue a draft excerpt only when chat can accept a new request."""
     if st.session_state.get("chat_pending") is not None:
         return False
@@ -199,6 +203,7 @@ def queue_draft_feedback(cfg: AppConfig, display_text: str, model_text: str) -> 
         "registered": False,
         "stream": None,
         "model_text": model_text,
+        "isolated": isolated,
     }
     return True
 
@@ -301,6 +306,7 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
                 "registered": False,
                 "stream": None,
                 "model_text": (st.session_state.get("chat_attachment") or {}).get("model_text"),
+                "isolated": bool((st.session_state.get("chat_attachment") or {}).get("isolated")),
             }
             st.rerun()
         if (

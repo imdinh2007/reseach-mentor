@@ -26,14 +26,14 @@ with progress_col:
     render_progress_card(project)
 with summary_col:
     render_project_form(project)
+if project.current_stage_id in {"drafting", "revision", "submission"}:
+    render_draft_card(project, config)
 render_workspace(project, config)
 chat_col, assistant_col = st.columns([2, 1], gap="medium")
 with chat_col:
     render_chat_card(project, config)
 with assistant_col:
     render_assistant_card(project, config)
-if project.current_stage_id in {"drafting", "revision", "submission"}:
-    render_draft_card(project, config)
 if project.current_stage_id in {"topic_gap", "literature_review", "outline"}:
     render_references_card(project, config)
 render_stage_progress_card(project)

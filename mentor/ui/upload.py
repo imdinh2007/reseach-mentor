@@ -27,11 +27,12 @@ def _copy_paragraph(text: str, limit: int) -> None:
     notice = None
     if len(copied) > limit:
         boundary = max(
-            copied.rfind(".", 0, limit), copied.rfind("?", 0, limit),
+            copied.rfind(".", 0, limit),
+            copied.rfind("?", 0, limit),
             copied.rfind("!", 0, limit),
         )
         if boundary > 0:
-            copied = copied[:boundary + 1]
+            copied = copied[: boundary + 1]
         else:
             copied = copied[:limit]
         notice = {"key": "draft.copied", "params": {"limit": str(limit)}}
@@ -57,7 +58,6 @@ def _upload_identity(filename: str, data: bytes) -> str:
 
 def render_draft_card(project: Project, cfg: AppConfig) -> None:
     """Render extraction status and the selected part of a local draft."""
-    del project
     lang = current_language()
     provider = st.session_state.get("llm_provider", cfg.llm.provider)
     key_available = has_api_key(cfg, provider)
@@ -66,8 +66,11 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
     with st.container(key="card-draft"):
         render_heading("upload_file", t("draft.title"))
         upload = st.file_uploader(
-            t("draft.upload"), type=["docx", "pdf", "txt"], key="draft-uploader",
-            max_upload_size=mb, help=t("draft.upload_help", mb=str(mb)),
+            t("draft.upload"),
+            type=["docx", "pdf", "txt"],
+            key="draft-uploader",
+            max_upload_size=mb,
+            help=t("draft.upload_help", mb=str(mb)),
         )
         if upload is None:
             if st.session_state.pop("draft_upload_active", False):
@@ -95,7 +98,8 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
                     st.session_state.pop("draft", None)
                     st.session_state.draft_error = {"key": error.message_key, "params": error.params}
                     st.session_state.draft_attempt = {
-                        "identity": identity, "error": st.session_state.draft_error,
+                        "identity": identity,
+                        "error": st.session_state.draft_error,
                     }
             draft = _draft(st.session_state.get("draft"))
         if error := st.session_state.get("draft_error"):
@@ -106,9 +110,7 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
 
         paragraphs = split_paragraphs(draft.text)
         parts = split_parts(paragraphs, cfg.upload.feedback_part_chars)
-        summary = t(
-            "draft.summary", name=draft.filename, words=str(draft.word_count), parts=str(len(parts))
-        )
+        summary = t("draft.summary", name=draft.filename, words=str(draft.word_count), parts=str(len(parts)))
         st.markdown(f'<div class="mentor-muted">{escape(summary)}</div>', unsafe_allow_html=True)
         if draft.truncated:
             st.warning(t("draft.truncated", chars=str(draft.char_count)))
@@ -120,13 +122,18 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
         st.session_state[part_key] = min(max(current_part, 1), len(parts))
         if len(parts) > 1:
             selected_part = st.selectbox(
-                t("draft.title"), part_options, key=part_key,
+                t("draft.title"),
+                part_options,
+                key=part_key,
                 format_func=lambda index: t(
-                    "draft.part", part=str(index), total=str(len(parts)),
+                    "draft.part",
+                    part=str(index),
+                    total=str(len(parts)),
                     first=str(parts[index - 1].first_paragraph),
                     last=str(parts[index - 1].last_paragraph),
                 ),
-                on_change=_sync_part, args=(part_key,),
+                on_change=_sync_part,
+                args=(part_key,),
                 label_visibility="collapsed",
             )
         else:
@@ -135,35 +142,42 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
         part = parts[selected_part - 1]
         st.markdown(
             f'<div class="mentor-draft-preview" aria-label="{escape(t("draft.preview"))}">'
-            f'{escape(part.text).replace(chr(10), "<br>")}</div>', unsafe_allow_html=True,
+            f"{escape(part.text).replace(chr(10), '<br>')}</div>",
+            unsafe_allow_html=True,
         )
         if not key_available:
             env_name = api_key_env_for(cfg, provider)
             st.caption(t("assistant.key_hint", env_name=env_name))
-        feedback_clicked = st.button(
-            t("draft.feedback"), key="draft-feedback", type="primary",
-            disabled=not key_available or pending,
-        )
-        st.caption(t("draft.feedback_caption", chars=f"{len(part.text):,}"))
-        if feedback_clicked:
-            display, model = draft_feedback_request(draft.filename, part, len(parts), lang)
-            if queue_draft_feedback(cfg, display, model):
-                st.rerun()
+        if project.current_stage_id not in {"drafting", "revision", "submission"}:
+            feedback_clicked = st.button(
+                t("draft.feedback"),
+                key="draft-feedback",
+                type="primary",
+                disabled=not key_available or pending,
+            )
+            st.caption(t("draft.feedback_caption", chars=f"{len(part.text):,}"))
+            if feedback_clicked:
+                display, model = draft_feedback_request(draft.filename, part, len(parts), lang)
+                if queue_draft_feedback(cfg, display, model):
+                    st.rerun()
 
         paragraph_key = "draft-paragraph"
-        paragraph_options = list(enumerate(paragraphs, 1))[
-            part.first_paragraph - 1:part.last_paragraph
-        ]
+        paragraph_options = list(enumerate(paragraphs, 1))[part.first_paragraph - 1 : part.last_paragraph]
         if paragraph_options:
             if st.session_state.get(paragraph_key) not in paragraph_options:
                 st.session_state[paragraph_key] = paragraph_options[0]
             selected = st.selectbox(
-                t("draft.paragraph"), paragraph_options, key=paragraph_key,
+                t("draft.paragraph"),
+                paragraph_options,
+                key=paragraph_key,
                 format_func=lambda pair: t("draft.paragraph_option", n=str(pair[0]), text=pair[1][:70]),
             )
             st.button(
-                t("draft.to_assistant"), key="draft-to-assistant", type="secondary",
-                on_click=_copy_paragraph, args=(selected[1], cfg.assistant.max_paragraph_chars),
+                t("draft.to_assistant"),
+                key="draft-to-assistant",
+                type="secondary",
+                on_click=_copy_paragraph,
+                args=(selected[1], cfg.assistant.max_paragraph_chars),
             )
         if notice := st.session_state.get("draft_copy_notice"):
             st.info(t(notice["key"], **notice["params"]))

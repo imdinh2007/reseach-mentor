@@ -505,6 +505,12 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6h: after 2 luna fix loops + 2 targeted luna rounds (body-only diagnostics via a shared last-references split,
+  bounded numeric citation parsing (`_safe_int`, gaps ≤ 999, unusual numbers listed), page locators stripped before
+  years, figure ranges vs lists, abbreviation definitions by initials, narrative co-authors before organisation
+  recovery, canonical enum ids via format_func, cap-checked prefills, Markdown escaping in st.table, readable
+  translated results, one-editor tracker + one-phrase picker); sol-verified. Citation / diagnostics checks are
+  heuristics (labelled); reviewer checklist / section functions / declarations are our own wording.
 - S6g: after 2 luna fix loops + 1 targeted luna round (saved-template crash, PRISMA None arithmetic, unhashable enum
   loading, year validation incl. non-ASCII digits, Markdown sinks for API / student text, cap-checked imports, roles
   in JSON instead of a hidden type key, per-type move lookup, zero counts in exports, budget-source sync, duplicate

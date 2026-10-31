@@ -225,107 +225,126 @@
     ]
   },
   "drafting": {
-    "goal": "Build the paper section by section from the outline.",
-    "goal_vi": "Viết bài theo từng phần dựa trên dàn ý.",
+    "goal": "Turn the outline into complete, tracked sections.",
+    "goal_vi": "Viết hoàn chỉnh và theo dõi từng mục của dàn ý.",
     "produce": [
       {
         "id": "sections",
         "label": "Drafted sections",
-        "label_vi": "Các phần bản thảo"
+        "label_vi": "Các mục đã viết",
+        "auto": "sections_drafted"
       },
       {
         "id": "moves",
         "label": "Section moves checked",
-        "label_vi": "Các bước viết theo phần đã kiểm tra"
+        "label_vi": "Đã kiểm tra các bước nội dung",
+        "auto": "moves_checked"
       },
       {
         "id": "log",
         "label": "A writing log",
-        "label_vi": "Nhật ký viết"
+        "label_vi": "Nhật ký viết",
+        "auto": "writing_logged"
       }
     ],
     "starters": [
       {
-        "text": "Which section should I draft first with the evidence I already have?",
-        "text_vi": "Tôi nên viết phần nào trước với bằng chứng mình đã có?"
+        "text": "How can I organize this section?",
+        "text_vi": "Tôi có thể tổ chức mục này thế nào?"
       },
       {
-        "text": "How do I turn one outline point into a focused academic paragraph?",
-        "text_vi": "Làm sao phát triển một ý trong dàn ý thành đoạn văn học thuật tập trung?"
+        "text": "Does this section cover its purpose?",
+        "text_vi": "Mục này đã đáp ứng mục đích chưa?"
       },
       {
-        "text": "How can I connect my evidence to the claim in each paragraph?",
-        "text_vi": "Làm sao liên kết bằng chứng với luận điểm trong từng đoạn?"
+        "text": "How should I revise my academic tone?",
+        "text_vi": "Tôi nên chỉnh sửa văn phong học thuật thế nào?"
       }
     ]
   },
   "revision": {
-    "goal": "Strengthen clarity, logic, evidence, and academic tone.",
-    "goal_vi": "Cải thiện độ rõ ràng, lập luận, bằng chứng và văn phong học thuật.",
+    "goal": "Check the draft locally, then record revisions and responses.",
+    "goal_vi": "Kiểm tra bản thảo cục bộ rồi ghi lại chỉnh sửa và phản hồi.",
     "produce": [
       {
         "id": "diagnostics",
         "label": "Local draft checks",
-        "label_vi": "Kiểm tra bản nháp cục bộ"
+        "label_vi": "Kiểm tra bản thảo cục bộ",
+        "auto": "diagnostics_run"
       },
       {
         "id": "citations",
         "label": "Citation consistency checked",
-        "label_vi": "Đã kiểm tra tính nhất quán trích dẫn"
+        "label_vi": "Đã kiểm tra tính nhất quán trích dẫn",
+        "auto": "citations_checked"
       },
       {
         "id": "log",
         "label": "A revision log",
-        "label_vi": "Nhật ký chỉnh sửa"
+        "label_vi": "Nhật ký chỉnh sửa",
+        "auto": "revision_logged"
+      },
+      {
+        "id": "responses",
+        "label": "Response to reviewers (if you revise and resubmit)",
+        "label_vi": "Phản hồi phản biện (nếu sửa và nộp lại)"
       }
     ],
     "starters": [
       {
-        "text": "How do I find places where my claim is stronger than the evidence?",
-        "text_vi": "Làm sao tìm chỗ luận điểm mạnh hơn bằng chứng?"
+        "text": "Which revision should I prioritize?",
+        "text_vi": "Tôi nên ưu tiên chỉnh sửa nào?"
       },
       {
-        "text": "Which revisions would make my argument easier for a reader to follow?",
-        "text_vi": "Chỉnh sửa nào giúp người đọc theo dõi lập luận dễ hơn?"
+        "text": "How can I respond to this reviewer comment?",
+        "text_vi": "Tôi có thể phản hồi nhận xét này thế nào?"
       },
       {
-        "text": "How can I check that every citation supports the sentence around it?",
-        "text_vi": "Làm sao kiểm tra mỗi trích dẫn hỗ trợ câu văn xung quanh?"
+        "text": "Is my argument clear in this part?",
+        "text_vi": "Lập luận trong phần này có rõ không?"
       }
     ]
   },
   "submission": {
-    "goal": "Prepare the manuscript and submission materials for a suitable venue.",
-    "goal_vi": "Chuẩn bị bản thảo và tài liệu nộp cho tạp chí phù hợp.",
+    "goal": "Check journal fit and prepare the submission materials.",
+    "goal_vi": "Kiểm tra độ phù hợp của tạp chí và chuẩn bị tài liệu nộp bài.",
     "produce": [
       {
         "id": "fit",
         "label": "A journal fit check",
-        "label_vi": "Đánh giá mức độ phù hợp tạp chí"
+        "label_vi": "Kiểm tra độ phù hợp tạp chí",
+        "auto": "journal_fit_done"
       },
       {
         "id": "abstract",
         "label": "A checked abstract",
-        "label_vi": "Tóm tắt đã kiểm tra"
+        "label_vi": "Tóm tắt đã kiểm tra",
+        "auto": "abstract_checked"
       },
       {
         "id": "declarations",
         "label": "Submission declarations",
-        "label_vi": "Các tuyên bố khi nộp bài"
+        "label_vi": "Khai báo khi nộp bài",
+        "auto": "declarations_done"
+      },
+      {
+        "id": "cover",
+        "label": "Cover letter ready",
+        "label_vi": "Thư xin đăng đã sẵn sàng"
       }
     ],
     "starters": [
       {
-        "text": "How do I check that this journal publishes work like mine?",
-        "text_vi": "Làm sao kiểm tra tạp chí này có đăng nghiên cứu như của tôi?"
+        "text": "What should I check before submission?",
+        "text_vi": "Tôi nên kiểm tra gì trước khi nộp?"
       },
       {
-        "text": "What should I include in a cover letter for this manuscript?",
-        "text_vi": "Tôi nên đưa nội dung gì vào thư gửi kèm bản thảo?"
+        "text": "Does this journal fit my article?",
+        "text_vi": "Tạp chí này có phù hợp với bài của tôi không?"
       },
       {
-        "text": "How can I check the submission rules before I upload my files?",
-        "text_vi": "Làm sao kiểm tra quy định nộp bài trước khi tải tệp lên?"
+        "text": "How can I make my abstract clearer?",
+        "text_vi": "Làm sao viết tóm tắt rõ hơn?"
       }
     ]
   }

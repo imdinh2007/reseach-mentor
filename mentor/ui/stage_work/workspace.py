@@ -56,6 +56,14 @@ def _render_tools(project, cfg, stage_id: str) -> None:
         from mentor.ui.stage_work.outline import render_outline
 
         render_outline(project, cfg)
+    elif stage_id in {"drafting", "revision", "submission"}:
+        from mentor.ui.stage_work.drafting import render_drafting
+        from mentor.ui.stage_work.revision import render_revision
+        from mentor.ui.stage_work.submission import render_submission
+
+        {"drafting": render_drafting, "revision": render_revision, "submission": render_submission}[stage_id](
+            project, cfg
+        )
     else:
         st.caption(t("workspace.later_tools"))
 

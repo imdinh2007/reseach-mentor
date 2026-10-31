@@ -2,7 +2,7 @@ from mentor.config import load_config
 from mentor.files.extract import DraftPart
 from mentor.llm.context import build_messages
 from mentor.models import Message, Project
-from mentor.writing.feedback import draft_feedback_request
+from mentor.writing.feedback import draft_feedback_request, strict_review_request
 
 
 def test_feedback_marker_and_excerpt_language():
@@ -14,6 +14,16 @@ def test_feedback_marker_and_excerpt_language():
     assert "chat history" not in model.lower()
     _, english = draft_feedback_request("draft.docx", part, 4, "en")
     assert "Reply in Vietnamese" not in english
+
+
+def test_strict_review_contains_only_fixed_instruction_and_one_part():
+    part = DraftPart(2, 4, 5, "Chosen part only")
+    display, model = strict_review_request("secret-name.docx", part, 3, ["novelty", "claims"], "vi")
+    assert "secret-name.docx" in display
+    assert "novelty, claims" in model
+    assert "3–6" in model and "Chosen part only" in model
+    assert "secret-name" not in model
+    assert "project" not in model.lower()
 
 
 def test_build_messages_override_only_replaces_latest_user_message():

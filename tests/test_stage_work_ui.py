@@ -3,7 +3,7 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 from mentor.config import load_config
-from mentor.models import Message
+from mentor.models import Message, ReferenceTemplate
 from mentor.ui.stage_work.topic_gap import _keep_idea
 
 
@@ -31,6 +31,308 @@ def test_all_stage_workspaces_load_in_both_languages_without_exceptions():
             app.run()
             assert not app.exception, (language, stage, app.exception)
             assert not app.session_state.get("stage_suggest_cache")
+
+
+def test_stage_6h_pages_load_with_outline_matrix_templates_and_session_draft():
+    for language in ("en", "vi"):
+        app = _app(language).run()
+        project = app.session_state.project
+        project.stage_work["outline"] = {
+            "sections": [
+                {
+                    "id": "sec-intro",
+                    "heading": "Introduction",
+                    "target_words": 100,
+                    "type_section_id": "introduction",
+                }
+            ],
+            "word_limit": 100,
+        }
+        project.stage_work["literature_review"] = {
+            "sources": [
+                {
+                    "id": "src-1",
+                    "title": "A sample paper",
+                    "doi": "10.123/example",
+                    "venue": "Example Journal",
+                    "finding": "A result",
+                }
+            ]
+        }
+        project.references.append(
+            ReferenceTemplate(
+                title="Template paper",
+                url="https://example.org",
+                license="CC BY",
+                source="test",
+                structure_summary="",
+                doi="10.123/template",
+                venue="Example Journal",
+            )
+        )
+        app.session_state["draft"] = {
+            "filename": "sample.txt",
+            "kind": "txt",
+            "text": "Introduction\nA short example draft.",
+            "char_count": 34,
+            "word_count": 5,
+            "truncated": False,
+            "page_limited": False,
+            "sha256": "fixture",
+        }
+        for stage in ("drafting", "revision", "submission"):
+            project.current_stage_id = stage
+            app.run()
+            assert not app.exception, (language, stage, app.exception)
+
+
+def test_stage_6h_local_log_and_count_buttons_work_in_both_languages_without_llm_calls():
+    class Spy:
+        def stream_chat(self, *args, **kwargs):
+            raise AssertionError("local stage work called the model")
+
+        def complete_json(self, *args, **kwargs):
+            raise AssertionError("local stage work called the model")
+
+    for language in ("en", "vi"):
+        app = _app(language).run()
+        project = app.session_state.project
+        project.current_stage_id = "drafting"
+        project.stage_work["outline"] = {
+            "paper_type": "empirical_imrad",
+            "sections": [{"id": "s1", "heading": "Methods", "target_words": 100}],
+        }
+        app.session_state.chat_client = Spy()
+        app.run()
+        app.number_input(key="sw6-words-s1").set_value(18).run()
+        app.button(key="sw6-save-s1").click().run()
+        assert app.session_state.project.stage_work["drafting"]["tracker"]["s1"]["current_words"] == 18
+        app.session_state["draft"] = {
+            "filename": "count.txt", "kind": "txt", "text": "Methods\none two three",
+            "char_count": 23, "word_count": 4, "truncated": False,
+            "page_limited": False, "sha256": "count-fixture",
+        }
+        app.run()
+        app.button(key="sw6-count-s1").click().run()
+        assert app.session_state.project.stage_work["drafting"]["tracker"]["s1"]["current_words"] == 3
+        assert app.number_input(key="sw6-words-s1").value == 3
+        app.button(key="sw6-save-s1").click().run()
+        assert app.session_state.project.stage_work["drafting"]["tracker"]["s1"]["current_words"] == 3
+        app.text_area(key="sw6-paste-s1").set_value("four five").run()
+        app.button(key="sw6-paste-count-s1").click().run()
+        assert app.number_input(key="sw6-words-s1").value == 2
+        assert app.session_state.project.stage_work["drafting"]["tracker"]["s1"]["current_words"] == 2
+        app.session_state["draft"]["text"] = "Other section\nwords here"
+        app.run()
+        assert app.button(key="sw6-count-s1").disabled
+        assert app.session_state.project.stage_work["drafting"]["tracker"]["s1"]["current_words"] == 2
+        app.button(key="sw6-log-add").click().run()
+        app.button(key="sw6-log-add").click().run()
+        rows = app.session_state.project.stage_work["drafting"]["log"]
+        assert len(rows) == 2 and rows[0]["id"] != rows[1]["id"]
+        app.button(key=f"sw6-del-{rows[0]['id']}").click().run()
+        app.button(key="sw6-log-add").click().run()
+        rows = app.session_state.project.stage_work["drafting"]["log"]
+        assert len(rows) == 2 and len({row["id"] for row in rows}) == 2
+        assert len({f"sw6-del-{row['id']}" for row in rows}) == 2
+        app.session_state.ui_language = "vi" if language == "en" else "en"
+        app.run()
+        assert not app.exception
+
+
+def test_saved_custom_function_selector_is_initialised_for_move_callback():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "drafting"
+    project.stage_work["outline"] = {
+        "sections": [{"id": "custom", "heading": "Local section", "target_words": 50, "type_section_id": ""}]
+    }
+    project.stage_work["drafting"] = {"section_functions": {"custom": "methods"}}
+    app.run()
+    assert app.selectbox(key="sw6-function-custom").value == "methods"
+    app.checkbox(key="sw6-move-custom-0").check().run()
+    assert app.session_state.project.stage_work["drafting"]["moves"]["custom"] == [0]
+
+
+def test_strict_review_criteria_ids_survive_language_switch():
+    app = _app("en").run()
+    project = app.session_state.project
+    project.current_stage_id = "revision"
+    app.session_state["draft"] = {
+        "filename": "draft.txt", "kind": "txt", "text": "A short draft.",
+        "char_count": 14, "word_count": 3, "truncated": False, "page_limited": False,
+        "sha256": "fixture",
+    }
+    app.run()
+    app.multiselect(key="sw7-criteria").set_value(["rigour"]).run()
+    selected = app.session_state["sw7-criteria"]
+    app.session_state.ui_language = "vi"
+    app.run()
+    assert app.session_state["sw7-criteria"] == selected
+
+
+def test_oversized_venue_prefill_is_rejected_before_mutating_saved_fields():
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "submission"
+    long_name = "J" * 201
+    project.stage_work["literature_review"] = {
+        "sources": [{"id": "long", "title": "Long venue paper", "venue": long_name}]
+    }
+    app.run()
+    app.button(key=f"sw8-use-venue-{long_name.casefold()}").click().run()
+    assert "name" not in project.stage_work["submission"].get("journal", {})
+    assert project.stage_work["submission"].get("cover", {}) == {}
+    assert app.error
+
+
+def test_student_markdown_in_table_cells_is_escaped():
+    hostile = "![image](https://example.org/pixel)"
+    app = _app().run()
+    project = app.session_state.project
+    project.current_stage_id = "drafting"
+    project.stage_work["outline"] = {
+        "sections": [{"id": "s", "heading": hostile, "target_words": 10}]
+    }
+    app.run()
+    assert hostile not in app.table[0].value.iloc[0, 0]
+    assert r"\!\[image\]" in app.table[0].value.iloc[0, 0]
+
+    project.current_stage_id = "revision"
+    project.stage_work["revision"] = {
+        "responses": [{"id": "r", "reviewer": "R1", "comment": hostile, "status": "done"}]
+    }
+    app.run()
+    assert hostile not in app.table[0].value.iloc[0, 1]
+    assert r"\!\[image\]" in app.table[0].value.iloc[0, 1]
+
+
+def test_enum_ids_survive_language_switch():
+    app = _app("en").run()
+    project = app.session_state.project
+    project.current_stage_id = "revision"
+    project.stage_work["revision"] = {
+        "responses": [{"id": "r", "reviewer": "R1", "comment": "A comment", "status": "done"}]
+    }
+    app.session_state["sw7-response-edit-id"] = "r"
+    app.session_state["sw7-response-status"] = "done"
+    app.run()
+    assert app.selectbox(key="sw7-response-status").value == "done"
+    app.session_state["sw7-citation-style"] = "numeric"
+    app.session_state.ui_language = "vi"
+    app.run()
+    assert app.selectbox(key="sw7-response-status").value == "done"
+    assert app.radio(key="sw7-citation-style").value == "numeric"
+
+
+def test_diagnostics_render_abbreviation_and_preview_compactly():
+    from mentor.stages_work.diagnostics import diagnose
+
+    app = _app("en").run()
+    app.session_state.project.current_stage_id = "revision"
+    app.session_state["sw7-result-diagnostics"] = diagnose(
+        "BMI is reported. It may help. Results suggest change."
+    )
+    app.run()
+    rendered = [item.value for item in app.text]
+    assert any("BMI — BMI is reported." in value for value in rendered)
+
+
+def test_diagnostics_render_hedges_and_boosters_as_one_line():
+    from mentor.stages_work.diagnostics import diagnose
+
+    app = _app("en").run()
+    app.session_state.project.current_stage_id = "revision"
+    app.session_state["sw7-result-diagnostics"] = diagnose(
+        "It may help. Results suggest change. It clearly supports this."
+    )
+    app.run()
+    rendered = [item.value for item in app.text]
+    assert any("Hedges: 2 — may (1), suggest (1)" in value for value in rendered)
+    assert not any(value == "Hedges: 2" for value in rendered)
+    assert any("Boosters: 1 — clearly (1)" in value for value in rendered)
+
+
+def test_revision_and_submission_save_delete_flows_work_in_en_and_vi():
+    class Spy:
+        def stream_chat(self, *args, **kwargs):
+            raise AssertionError("a local revision or submission action called the model")
+
+        def complete_json(self, *args, **kwargs):
+            raise AssertionError("a local revision or submission action called the model")
+
+    for language in ("en", "vi"):
+        app = _app(language).run()
+        app.session_state.chat_client = Spy()
+        project = app.session_state.project
+        project.current_stage_id = "revision"
+        app.run()
+        app.radio(key="sw7-source-diagnostics").set_value("paste").run()
+        app.text_area(key="sw7-paste-diagnostics").set_value(
+            "One useful sentence.\nReferences\nBMJ. 2020. WHO. SPSS."
+        ).run()
+        app.button(key="sw7-run-diagnostics").click().run()
+        assert app.session_state.project.stage_work["revision"]["diagnostics"]["words"] == 3
+        app.radio(key="sw7-source-citations").set_value("paste").run()
+        app.text_area(key="sw7-paste-citations").set_value(
+            "Claim (Smith, 2020).\nReferences\nSmith, J. (2020). Study."
+        ).run()
+        app.button(key="sw7-run-citations").click().run()
+        assert app.session_state.project.stage_work["revision"]["citation_check"]["cited"] == 1
+        app.text_area(key="sw7-log-change").set_value("Clarified the method").run()
+        app.button(key="sw7-add-log").click().run()
+        app.button(key="sw7-add-log").click().run()
+        rows = app.session_state.project.stage_work["revision"]["log"]
+        assert len(rows) == 2 and len({row["id"] for row in rows}) == 2
+        app.button(key=f"sw7-del-log-{rows[0]['id']}").click().run()
+        app.button(key="sw7-add-log").click().run()
+        rows = app.session_state.project.stage_work["revision"]["log"]
+        assert len(rows) == 2 and len({row["id"] for row in rows}) == 2
+        app.text_area(key="sw7-response-comment").set_value("Please clarify the sample.").run()
+        app.text_area(key="sw7-response-response").set_value("We added details.").run()
+        app.button(key="sw7-save-response").click().run()
+        app.button(key="sw7-save-response").click().run()
+        responses = app.session_state.project.stage_work["revision"]["responses"]
+        assert len(responses) == 2 and len({row["id"] for row in responses}) == 2
+        app.button(key=f"sw7-del-response-{responses[0]['id']}").click().run()
+        app.button(key="sw7-save-response").click().run()
+        responses = app.session_state.project.stage_work["revision"]["responses"]
+        assert len(responses) == 2 and len({row["id"] for row in responses}) == 2
+
+        project.current_stage_id = "submission"
+        app.run()
+        app.text_area(key="sw8-abstract").set_value("Short.").run()
+        app.button(key="sw8-abstract-save").click().run()
+        assert (
+            app.session_state.project.stage_work["submission"]["abstract"]
+            == "Short."
+        )
+        app.text_input(key="sw8-title").set_value("A useful research title").run()
+        app.button(key="sw8-title-save").click().run()
+        assert app.session_state.project.stage_work["submission"]["title"] == "A useful research title"
+        assert app.session_state["sw8-cover-manuscript_title"] == "A useful research title"
+        project.stage_work["literature_review"] = {
+            "sources": [{"id": "src", "title": "Example paper", "venue": "Example Journal"}]
+        }
+        app.run()
+        app.button(key="sw8-use-venue-example journal").click().run()
+        assert app.session_state["sw8-cover-journal"] == "Example Journal"
+        assert app.session_state.project.stage_work["submission"]["cover"]["journal"] == "Example Journal"
+        app.text_input(key="sw8-journal-url").set_value("https://[bad").run()
+        app.button(key="sw8-journal-save").click().run()
+        assert not app.exception
+        assert "url" not in app.session_state.project.stage_work["submission"].get("journal", {})
+        assert app.error
+        app.text_input(key="sw8-journal-url").set_value("").run()
+        app.number_input(key="sw8-journal-word-limit").set_value(5000).run()
+        app.button(key="sw8-journal-save").click().run()
+        assert app.session_state.project.stage_work["submission"]["journal"]["word_limit"] == 5000
+        app.number_input(key="sw8-journal-word-limit").set_value(0).run()
+        app.button(key="sw8-journal-save").click().run()
+        assert "word_limit" not in app.session_state.project.stage_work["submission"]["journal"]
+        app.session_state.ui_language = "vi" if language == "en" else "en"
+        app.run()
+        assert not app.exception
 
 
 def test_starter_question_prefills_but_does_not_send_and_mark_done_advances():

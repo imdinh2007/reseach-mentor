@@ -23,7 +23,7 @@ def test_preloaded_draft_part_picker_and_paragraph_copy(tmp_path, monkeypatch):
     assert any("Only the first 3000 characters" in item.value for item in app.info)
 
 
-def test_part_change_scopes_paragraphs_and_feedback_uses_selected_part(tmp_path, monkeypatch):
+def test_part_change_scopes_paragraphs_without_extra_stage_6h_model_call(tmp_path, monkeypatch):
     client = FakeClient([["Feedback reply."]])
     app = make_app(tmp_path, monkeypatch, client)
     app.session_state.project.current_stage_id = "drafting"
@@ -41,11 +41,9 @@ def test_part_change_scopes_paragraphs_and_feedback_uses_selected_part(tmp_path,
     part_picker.select(2).run()
     paragraph_picker = next(item for item in app.selectbox if item.key == "draft-paragraph")
     assert paragraph_picker.options[0].startswith("¶2")
-    app.button(key="draft-feedback").click().run()
     assert not app.exception
-    assert len(client.messages) == 1
-    assert "Second paragraph" in client.messages[0][-1]["content"]
-    assert "First paragraph" not in client.messages[0][-1]["content"]
+    assert not any(button.key == "draft-feedback" for button in app.button)
+    assert client.messages == []
 
 
 def test_preview_escapes_student_markdown_and_keeps_paragraph_gap(tmp_path, monkeypatch):

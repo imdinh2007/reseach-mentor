@@ -42,6 +42,23 @@ STAGES_HARD_LIMITS = {
     "max_criteria": 30, "criterion_chars": 600, "max_search_log": 60, "query_chars": 4000,
     "max_prisma_reasons": 30, "max_sections": 30, "max_claims": 40, "claim_chars": 1000,
     "max_figures": 20, "max_word_limit": 200000,
+    "long_sentence_words": 100,
+    "section_text_chars": 60000,
+    "max_log_entries": 400,
+    "log_note_chars": 1000,
+    "max_revision_log": 200,
+    "change_chars": 1000,
+    "max_review_comments": 150,
+    "review_text_chars": 5000,
+    "abstract_chars": 6000,
+    "abstract_word_limit": 1000,
+    "title_chars": 600,
+    "max_keywords": 10,
+    "max_journals": 50,
+    "cover_field_chars": 2000,
+    "max_authors": 50,
+    "declaration_note_chars": 1000,
+    "max_issues_shown": 200,
 }
 
 

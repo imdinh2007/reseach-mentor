@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6g (stage 3 Literature review + stage 4 Methodology hub + stage 5 Outline)
+# HANDOFF — after Stage 6h (stage 6 Drafting + stage 7 Revision + stage 8 Submission)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,49 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6g — sol: APPROVE after 2 luna fix loops + 1 targeted luna fix round, sol-verified)
+## Done (Stage 6h — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
+- Workspace tabs: stage 6 Section tracker · Moves & phrases · Writing log; stage 7 Draft checks · Citations · Strict
+  reviewer · Revision log · Response to reviewers; stage 8 Journal finder · Fit check · Abstract · Title & keywords ·
+  Cover letter · Declarations · Export. All local, 0 tokens, except the strict-review button (one isolated call:
+  fixed instruction + the selected draft part only, via `strict_review_request` in `mentor/writing/feedback.py` +
+  `queue_draft_feedback`; isolation survives a retryable failure + Retry). Context line unchanged (no 6h text).
+- Page order on stages 6–8: draft card right after the progress row, before the workspace card (tools read the fresh
+  `st.session_state["draft"]`); `mentor/ui/stage_work/draft_source.py` returns the uploaded draft + text.
+- Shared text helpers in `mentor/stages_work/drafting.py`: `count_words`, `strip_heading_number` (arabic `2` / `2.1`,
+  UPPERCASE roman or single capital + `.`/`)` only), `split_body_references` (LAST references heading) — used by the
+  tracker, diagnostics UI and citations. `section_word_counts`, `writing_streak`, `section_progress`.
+- Stage 6: tracker reads `stage_work["outline"]["sections"]`; summary table + progress bar first, one selected-section
+  editor (manual / count from uploaded draft / paste; counting disabled when the heading isn't found); moves per
+  section from `paper_types.json` or `section_functions.json` (custom sections pick a function; changing it clears
+  ticks); phrase section → phrase selectbox → one "Add to writing assistant"; writing log with streak.
+- Stage 7: `diagnostics.py::diagnose` (words, sentences, average, passive share, long sentences, hedges / boosters /
+  first person from `diagnostics_words.json`, repeated + weak words, abbreviations defined by initials over ≤ 8 words
+  incl. plurals / COVID-19 / B2B, figure + table ranges vs lists and order) on the body only; previews cut at word
+  boundaries. `citations.py::check_citations` author-year (et al., &, organisations, narrative co-authors, diacritics,
+  particles, page locators stripped, years 1900–2099 / n.d. + suffix) and numeric (gaps ≤ 999, order of first
+  citations, unusual numbers, `_safe_int` ≤ 4 digits); auto picks the style with more occurrences (tie → author-year);
+  mismatched years are not also reported as unused. Saved summaries only (counts / enums). Revision log + response
+  table (one-row editor, Editor fallback, Markdown export).
+- Stage 8: `count_venues` (dedupe DOI / normalised title, preprint servers last, never a quartile / ranking; static
+  Scopus / DOAJ / Think. Check. Submit. links once, SJR per row), fit check (`journal_fit.json`, URL validator shared
+  by save + loader, word limit vs outline + tracker, reference style vs last citation check), `check_abstract`
+  (structured labels at line start or with a colon anywhere), `check_title`, `keyword_candidates`, cover letter
+  (prefills follow untouched fields), declarations (`declarations.json`, CRediT), Markdown package export.
+- Auto checklist rules: sections_drafted · moves_checked · writing_logged · diagnostics_run · citations_checked ·
+  revision_logged · journal_fit_done · abstract_checked · declarations_done.
+- Loaders `clean_drafting` / `clean_revision` / `clean_submission`: type-checked, calendar-valid dates, unknown ids
+  filtered before caps, bad field drops only that field. Enum selectboxes / multiselects store canonical ids and
+  translate via `format_func` (language switch never resets them). Every "Use …" prefill is cap-checked before any
+  state changes (localized error).
+- `[stages]` adds long_sentence_words 35 · section_text_chars 20000 · max_log_entries 120 · log_note_chars 200 ·
+  max_revision_log 60 · change_chars 300 · max_review_comments 40 · review_text_chars 1500 · abstract_chars 3000 ·
+  abstract_word_limit 250 · title_chars 300 · max_keywords 6 · max_journals 15 · cover_field_chars 600 ·
+  max_authors 15 · declaration_note_chars 300 · max_issues_shown 30.
+- 774 tests green, ruff clean. Orchestrator probes after every pass (citations both styles, oversized numbers, page
+  ranges, organisations, figures, abbreviations, abstracts, streak, section counts); Chromium 1440 / 390 en + vi on
+  stages 6–8, every tab + Check buttons: no exceptions, no horizontal page scroll.
+
+## Done earlier (Stage 6g — sol: APPROVE after 2 luna fix loops + 1 targeted luna fix round, sol-verified)
 - All 6g tools are local, 0 tokens (no optional call). Workspace tabs: stage 3 Search strategy · Source matrix ·
   Theme map · Review structure · PRISMA counter; stage 4 Overview · Methods Lab; stage 5 Paper type · Word budget ·
   Outline editor · Export. Stages 6–8 still show "More tools … later update".
@@ -141,11 +183,25 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
   `stage_suggest_cache` (LRU, both optional calls), `sw-gap-ideas`, `sw-rq-suggestions`, `topic_gap_search_active`,
   per-action error flags `sw-*-too-long` / `sw-*-error`, `workspace-starter-clicked`, `details_auto_opened`,
   `chat-show-all`. Stage 7 persists `Project.stage_work`.
+- Stage 6h: session keys `sw6-*` / `sw7-*` / `sw8-*` widget keys + stage 6/7/8 tab keys; pasted section / diagnose
+  text is session-only. Saved: `stage_work["drafting"]` (tracker per section id, move ticks, functions, log),
+  `["revision"]` (diagnostics + citation_check summaries, reviewer ticks, revision log, responses),
+  `["submission"]` (journal, abstract, title, keywords, cover, declarations). Stage 7 persists all of it; 6e's Guide
+  describes the stage 6–8 tools.
 - Stage 6g: session keys `sw3-*` / `sw4-*` / `sw5-*` widget keys, `sw-methodology-tab` (+ stage 3 / 5 tab keys),
   `sw3-selected-source`, budget-source sync state; `reference_structures` feeds the stage 5 budget (session-only until
   stage 7). Stage 6 (drafting) reads `stage_work["outline"]["sections"]` (heading, target_words, claims) for the
   section tracker; stage 7 citation check can read `stage_work["literature_review"]["sources"]`. Stage 7 persists
   `Project.stage_work`.
+
+## Files (Stage 6h)
+New: `mentor/stages_work/{citations,diagnostics,drafting,revision,submission}.py mentor/ui/stage_work/{draft_source,
+drafting,revision,submission}.py data/stages/{declarations,diagnostics_words,journal_fit,reviewer_checklist,
+section_functions}.json tests/test_stage_work_{drafting,revision,submission}.py`.
+Changed: `config.toml data/stages/workspace.json mentor/{config,i18n,models}.py mentor/pages/mentor.py
+mentor/stages_work/{checklist,content,model}.py mentor/ui/{chat,upload}.py mentor/ui/stage_work/workspace.py
+mentor/writing/feedback.py tests/test_{config,draft_card_ui,draft_feedback,draft_feedback_ui,stage_work_ui}.py`
+(+ PLAN.md, HANDOFF.md).
 
 ## Files (Stage 6g)
 New: `mentor/stages_work/{literature,alignment,outline}.py mentor/ui/stage_work/{literature_review,methodology,outline}.py
@@ -156,6 +212,10 @@ mentor/ui/references.py mentor/ui/stage_work/{workspace,topic_gap}.py tests/fixt
 tests/test_{config,i18n,references_ui,scholar,scholar_regressions,stage_work_logic,stage_work_ui}.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 6h leftovers (non-blocking): diagnostics / citation checks are heuristics (labelled "check flagged items by
+  hand"); reviewer checklist, section functions, declarations and phrases are our own wording, not reviewed by a
+  methods lecturer / native vi teacher; strict review not exercised against a live API; venue counts use only the
+  student's own sources (no live journal lookup).
 - Stage 6g leftovers (non-blocking): guide shares and alignment rules are our own rough rules (labelled as a guide;
   not reviewed by a methods lecturer); PRISMA counter covers the databases-and-registers path only; the embedded
   Lab keeps its two user-triggered optional review calls (6c/6d); stage 5 reference shares use only structures opened
@@ -246,10 +306,7 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 6h — stage 6 Drafting + stage 7 Revision + stage 8 Submission (spec in PLAN.md 6h;
-"Token budget rules")
-Stage 6: section tracker from the stage 5 outline (target vs current words), moves checklist per section, Gym phrase
-shortcuts, writing log. Stage 7: local draft diagnostics, citation ↔ reference list check (author-year + numeric),
-strict-reviewer checklist (prefills chat), revision log, response-to-reviewers table. Stage 8: journal finder from
-OpenAlex source metadata (never claim a quartile), fit checklist, abstract checker, title + keywords helper, cover
-letter template, declarations checklist (CRediT), submission package export. Then 6e, 7, 7b, 8. All UI en + vi.
+## Next: Stage 6e — Guide page (spec in PLAN.md 6e; layout pattern from `guide-reference.png`)
+Static, 0 tokens, en + vi: left topic list (selectbox ≤ 640 px, topic in `st.query_params`), topic header, section
+link row, per section Example mock + Try it → Steps / Notes columns with cost badges; topics cover the finished stage
+1–8 workspaces. Then 7, 7b, 8.

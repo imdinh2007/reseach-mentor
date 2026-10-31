@@ -68,12 +68,23 @@ def test_defaults_load_from_project_config() -> None:
         "claim_chars=1001",
         "max_figures=21",
         "max_word_limit=200001",
+        "section_text_chars=60001",
+        "abstract_chars=6001",
+        "max_issues_shown=201",
         "unknown_setting=1",
     ],
 )
 def test_stages_config_rejects_hard_limit_and_unknown_keys(tmp_path: Path, setting: str) -> None:
     with pytest.raises(ConfigError):
         load_config(write_config(tmp_path, f"[stages]\n{setting}"))
+
+
+def test_new_stage_limits_have_spec_defaults() -> None:
+    cfg = load_config()
+    assert cfg.stages.long_sentence_words == 35
+    assert cfg.stages.section_text_chars == 20000
+    assert cfg.stages.abstract_chars == 3000
+    assert cfg.stages.max_issues_shown == 30
 
 
 @pytest.mark.parametrize(

@@ -40,6 +40,15 @@ def load_workspace() -> dict:
         "outline_sections",
         "word_budget_set",
         "claims_linked",
+        "sections_drafted",
+        "moves_checked",
+        "writing_logged",
+        "diagnostics_run",
+        "citations_checked",
+        "revision_logged",
+        "journal_fit_done",
+        "abstract_checked",
+        "declarations_done",
     }
     for stage_id, item in value.items():
         if not isinstance(item, dict) or not item.get("goal") or not item.get("goal_vi"):
@@ -252,3 +261,28 @@ def load_paper_types() -> list[dict]:
         if any(len(section_ids) > 2 for section_ids in move_sections.values()):
             raise ValueError("a move is repeated across too many sections")
     return items
+
+
+def section_moves(section: dict, paper_type: str | None, function_id: str | None = None) -> list[dict]:
+    """Resolve moves using both the saved paper type and section id."""
+    if paper_type and section.get("type_section_id"):
+        row = next((p for p in load_paper_types() if p.get("id") == paper_type), None)
+        if row:
+            typed = next(
+                (s for s in row.get("sections", []) if s.get("id") == section["type_section_id"]),
+                None,
+            )
+            if typed:
+                return typed.get("moves", [])
+    if function_id:
+        import json
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parents[2] / "data/stages/section_functions.json"
+        row = next(
+            (s for s in json.loads(path.read_text(encoding="utf-8")) if s.get("id") == function_id),
+            None,
+        )
+        if row:
+            return row.get("moves", [])
+    return []

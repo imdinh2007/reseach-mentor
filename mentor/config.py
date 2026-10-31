@@ -194,6 +194,23 @@ class StagesConfig:
     claim_chars: int = 300
     max_figures: int = 5
     max_word_limit: int = 50000
+    long_sentence_words: int = 35
+    section_text_chars: int = 20000
+    max_log_entries: int = 120
+    log_note_chars: int = 200
+    max_revision_log: int = 60
+    change_chars: int = 300
+    max_review_comments: int = 40
+    review_text_chars: int = 1500
+    abstract_chars: int = 3000
+    abstract_word_limit: int = 250
+    title_chars: int = 300
+    max_keywords: int = 6
+    max_journals: int = 15
+    cover_field_chars: int = 600
+    max_authors: int = 15
+    declaration_note_chars: int = 300
+    max_issues_shown: int = 30
 
 
 @dataclass(frozen=True)
