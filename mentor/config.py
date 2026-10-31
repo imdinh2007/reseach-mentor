@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from dotenv.parser import parse_stream
 
 from mentor.i18n import translate
-from mentor.models import METHODS_HARD_LIMITS
+from mentor.models import METHODS_HARD_LIMITS, STAGES_HARD_LIMITS
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT / "config.toml"
@@ -165,6 +165,24 @@ class MethodsConfig:
 
 
 @dataclass(frozen=True)
+class StagesConfig:
+    context_chars: int = 400
+    gap_angles_max_tokens: int = 400
+    rq_suggest_max_tokens: int = 500
+    cache_entries: int = 50
+    max_concepts: int = 6
+    max_synonyms: int = 8
+    term_chars: int = 60
+    slot_chars: int = 300
+    statement_chars: int = 600
+    max_gap_notes: int = 30
+    note_chars: int = 1000
+    max_sub_questions: int = 5
+    max_ideas: int = 10
+    question_chars: int = 300
+
+
+@dataclass(frozen=True)
 class AppConfig:
     llm: LLMConfig
     anthropic: AnthropicConfig
@@ -176,6 +194,7 @@ class AppConfig:
     upload: UploadConfig
     gym: GymConfig
     methods: MethodsConfig
+    stages: StagesConfig
     root: Path
 
 
@@ -190,6 +209,7 @@ _DEFAULTS = {
     "upload": UploadConfig,
     "gym": GymConfig,
     "methods": MethodsConfig,
+    "stages": StagesConfig,
 }
 _KEYS = {
     "llm": {
@@ -248,6 +268,7 @@ _KEYS = {
         "topic_field_chars",
     },
     "methods": set(MethodsConfig.__dataclass_fields__),
+    "stages": set(StagesConfig.__dataclass_fields__),
 }
 
 
@@ -394,6 +415,11 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                         config_path,
                         f"[methods].{key} must be at most {METHODS_HARD_LIMITS[key]}",
                     )
+                if section == "stages" and key in STAGES_HARD_LIMITS and value > STAGES_HARD_LIMITS[key]:
+                    raise _config_error(
+                        config_path,
+                        f"[stages].{key} must be at most {STAGES_HARD_LIMITS[key]}",
+                    )
                 if value < minimum:
                     reason = (
                         " because Haiku 5.5 thinks by default and thinking counts toward max_tokens"
@@ -432,6 +458,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         upload=configs["upload"],
         gym=configs["gym"],
         methods=configs["methods"],
+        stages=configs["stages"],
         root=config_path.parent,
     )
 

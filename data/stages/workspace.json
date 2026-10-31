@@ -1,0 +1,305 @@
+{
+  "topic_gap": {
+    "goal": "Focus a research topic and identify a gap worth investigating.",
+    "goal_vi": "Thu hẹp đề tài và xác định khoảng trống đáng nghiên cứu.",
+    "produce": [
+      {
+        "id": "topic",
+        "label": "A focused topic",
+        "label_vi": "Đề tài tập trung",
+        "auto": "focused_topic_ok"
+      },
+      {
+        "id": "keywords",
+        "label": "A searchable keyword set",
+        "label_vi": "Bộ từ khóa có thể tìm kiếm",
+        "auto": "keywords_ready"
+      },
+      {
+        "id": "papers",
+        "label": "Notes on missing research",
+        "label_vi": "Ghi chú về nghiên cứu còn thiếu",
+        "auto": "papers_noted"
+      },
+      {
+        "id": "gap",
+        "label": "A gap statement",
+        "label_vi": "Phát biểu khoảng trống",
+        "auto": "gap_statement_ok"
+      },
+      {
+        "id": "significance",
+        "label": "A significance check",
+        "label_vi": "Kiểm tra ý nghĩa"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How can I narrow this topic?",
+        "text_vi": "Làm thế nào để thu hẹp đề tài này?"
+      },
+      {
+        "text": "What makes a research gap convincing?",
+        "text_vi": "Điều gì tạo nên khoảng trống nghiên cứu thuyết phục?"
+      },
+      {
+        "text": "How should I search for related studies?",
+        "text_vi": "Tôi nên tìm các nghiên cứu liên quan thế nào?"
+      }
+    ]
+  },
+  "research_questions": {
+    "goal": "Turn the gap into clear, answerable research questions.",
+    "goal_vi": "Chuyển khoảng trống thành câu hỏi nghiên cứu có thể trả lời.",
+    "produce": [
+      {
+        "id": "main_rq",
+        "label": "A checked main research question",
+        "label_vi": "Câu hỏi nghiên cứu chính đã kiểm tra",
+        "auto": "main_rq_ok"
+      },
+      {
+        "id": "sub_rqs",
+        "label": "At least one sub-question",
+        "label_vi": "Ít nhất một câu hỏi phụ",
+        "auto": "sub_rqs_set"
+      },
+      {
+        "id": "finer",
+        "label": "A FINER check",
+        "label_vi": "Đánh giá FINER",
+        "auto": "finer_done"
+      },
+      {
+        "id": "hypotheses",
+        "label": "Hypotheses when needed",
+        "label_vi": "Giả thuyết khi cần",
+        "auto": "hypotheses_set"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How can I turn my gap into a research question?",
+        "text_vi": "Làm sao chuyển khoảng trống thành câu hỏi nghiên cứu?"
+      },
+      {
+        "text": "Which framework fits my question?",
+        "text_vi": "Khung nào phù hợp với câu hỏi của tôi?"
+      },
+      {
+        "text": "How can I make this question measurable?",
+        "text_vi": "Làm sao khiến câu hỏi này có thể đo lường?"
+      }
+    ]
+  },
+  "literature_review": {
+    "goal": "Gather and organize relevant sources into a coherent review.",
+    "goal_vi": "Tìm và sắp xếp nguồn liên quan thành tổng quan mạch lạc.",
+    "produce": [
+      {
+        "id": "search",
+        "label": "A search strategy",
+        "label_vi": "Chiến lược tìm kiếm"
+      },
+      {
+        "id": "sources",
+        "label": "A source matrix",
+        "label_vi": "Ma trận nguồn"
+      },
+      {
+        "id": "themes",
+        "label": "A theme map",
+        "label_vi": "Bản đồ chủ đề"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How do I organise my sources by theme instead of summarising them one by one?",
+        "text_vi": "Làm sao sắp xếp nguồn theo chủ đề thay vì tóm tắt từng bài?"
+      },
+      {
+        "text": "Which studies should I compare to explain where findings agree or differ?",
+        "text_vi": "Tôi nên so sánh nghiên cứu nào để giải thích điểm giống và khác?"
+      },
+      {
+        "text": "How can I tell whether my search has missed an important perspective?",
+        "text_vi": "Làm sao biết liệu tôi đã bỏ sót một góc nhìn quan trọng?"
+      }
+    ]
+  },
+  "methodology": {
+    "goal": "Choose methods that fit the question and plan how to use them.",
+    "goal_vi": "Chọn phương pháp phù hợp với câu hỏi và lập kế hoạch sử dụng.",
+    "produce": [
+      {
+        "id": "approach",
+        "label": "A methodological approach",
+        "label_vi": "Cách tiếp cận phương pháp"
+      },
+      {
+        "id": "design",
+        "label": "A research design",
+        "label_vi": "Thiết kế nghiên cứu"
+      },
+      {
+        "id": "analysis",
+        "label": "An analysis plan",
+        "label_vi": "Kế hoạch phân tích"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How do I choose a method that can answer my research question?",
+        "text_vi": "Làm sao chọn phương pháp có thể trả lời câu hỏi nghiên cứu?"
+      },
+      {
+        "text": "What should I explain so someone else could repeat my study?",
+        "text_vi": "Tôi cần giải thích gì để người khác có thể lặp lại nghiên cứu?"
+      },
+      {
+        "text": "How can I make my sampling and analysis choices fit together?",
+        "text_vi": "Làm sao để cách chọn mẫu và phân tích phù hợp với nhau?"
+      }
+    ]
+  },
+  "outline": {
+    "goal": "Plan a structure that fits the paper type and contribution.",
+    "goal_vi": "Lập cấu trúc phù hợp với loại bài và đóng góp.",
+    "produce": [
+      {
+        "id": "type",
+        "label": "A paper type",
+        "label_vi": "Loại bài báo"
+      },
+      {
+        "id": "sections",
+        "label": "A section outline",
+        "label_vi": "Dàn ý các phần"
+      },
+      {
+        "id": "claims",
+        "label": "Key section claims",
+        "label_vi": "Luận điểm chính của từng phần"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How do I arrange my sections so each one supports the main claim?",
+        "text_vi": "Làm sao sắp xếp các phần để mỗi phần hỗ trợ luận điểm chính?"
+      },
+      {
+        "text": "What belongs in my introduction, and what should wait for the discussion?",
+        "text_vi": "Phần nào nên có trong mở đầu và phần nào để dành cho thảo luận?"
+      },
+      {
+        "text": "How can I check that my outline has a clear argument from start to finish?",
+        "text_vi": "Làm sao kiểm tra dàn ý có lập luận rõ ràng xuyên suốt?"
+      }
+    ]
+  },
+  "drafting": {
+    "goal": "Build the paper section by section from the outline.",
+    "goal_vi": "Viết bài theo từng phần dựa trên dàn ý.",
+    "produce": [
+      {
+        "id": "sections",
+        "label": "Drafted sections",
+        "label_vi": "Các phần bản thảo"
+      },
+      {
+        "id": "moves",
+        "label": "Section moves checked",
+        "label_vi": "Các bước viết theo phần đã kiểm tra"
+      },
+      {
+        "id": "log",
+        "label": "A writing log",
+        "label_vi": "Nhật ký viết"
+      }
+    ],
+    "starters": [
+      {
+        "text": "Which section should I draft first with the evidence I already have?",
+        "text_vi": "Tôi nên viết phần nào trước với bằng chứng mình đã có?"
+      },
+      {
+        "text": "How do I turn one outline point into a focused academic paragraph?",
+        "text_vi": "Làm sao phát triển một ý trong dàn ý thành đoạn văn học thuật tập trung?"
+      },
+      {
+        "text": "How can I connect my evidence to the claim in each paragraph?",
+        "text_vi": "Làm sao liên kết bằng chứng với luận điểm trong từng đoạn?"
+      }
+    ]
+  },
+  "revision": {
+    "goal": "Strengthen clarity, logic, evidence, and academic tone.",
+    "goal_vi": "Cải thiện độ rõ ràng, lập luận, bằng chứng và văn phong học thuật.",
+    "produce": [
+      {
+        "id": "diagnostics",
+        "label": "Local draft checks",
+        "label_vi": "Kiểm tra bản nháp cục bộ"
+      },
+      {
+        "id": "citations",
+        "label": "Citation consistency checked",
+        "label_vi": "Đã kiểm tra tính nhất quán trích dẫn"
+      },
+      {
+        "id": "log",
+        "label": "A revision log",
+        "label_vi": "Nhật ký chỉnh sửa"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How do I find places where my claim is stronger than the evidence?",
+        "text_vi": "Làm sao tìm chỗ luận điểm mạnh hơn bằng chứng?"
+      },
+      {
+        "text": "Which revisions would make my argument easier for a reader to follow?",
+        "text_vi": "Chỉnh sửa nào giúp người đọc theo dõi lập luận dễ hơn?"
+      },
+      {
+        "text": "How can I check that every citation supports the sentence around it?",
+        "text_vi": "Làm sao kiểm tra mỗi trích dẫn hỗ trợ câu văn xung quanh?"
+      }
+    ]
+  },
+  "submission": {
+    "goal": "Prepare the manuscript and submission materials for a suitable venue.",
+    "goal_vi": "Chuẩn bị bản thảo và tài liệu nộp cho tạp chí phù hợp.",
+    "produce": [
+      {
+        "id": "fit",
+        "label": "A journal fit check",
+        "label_vi": "Đánh giá mức độ phù hợp tạp chí"
+      },
+      {
+        "id": "abstract",
+        "label": "A checked abstract",
+        "label_vi": "Tóm tắt đã kiểm tra"
+      },
+      {
+        "id": "declarations",
+        "label": "Submission declarations",
+        "label_vi": "Các tuyên bố khi nộp bài"
+      }
+    ],
+    "starters": [
+      {
+        "text": "How do I check that this journal publishes work like mine?",
+        "text_vi": "Làm sao kiểm tra tạp chí này có đăng nghiên cứu như của tôi?"
+      },
+      {
+        "text": "What should I include in a cover letter for this manuscript?",
+        "text_vi": "Tôi nên đưa nội dung gì vào thư gửi kèm bản thảo?"
+      },
+      {
+        "text": "How can I check the submission rules before I upload my files?",
+        "text_vi": "Làm sao kiểm tra quy định nộp bài trước khi tải tệp lên?"
+      }
+    ]
+  }
+}

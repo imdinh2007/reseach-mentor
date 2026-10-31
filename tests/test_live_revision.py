@@ -18,6 +18,7 @@ def test_stage_five_apply_bumps_live_editor_revision(tmp_path, monkeypatch):
 
 def test_draft_copy_bumps_live_editor_revision(tmp_path, monkeypatch):
     app = make_app(tmp_path, monkeypatch, FakeClient())
+    app.session_state.project.current_stage_id = "drafting"
     paragraph = "A copied paragraph from a draft."
     app.session_state["draft"] = {
         "filename": "draft.txt", "kind": "txt", "text": paragraph, "char_count": len(paragraph),

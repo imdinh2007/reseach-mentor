@@ -40,6 +40,15 @@ def test_defaults_load_from_project_config() -> None:
     assert cfg.upload.max_bytes == 10_000_000
     assert cfg.gym.grade_max_tokens == 400
     assert cfg.gym.daily_mix_size == 10
+    assert cfg.stages.context_chars == 400
+    assert cfg.stages.gap_angles_max_tokens == 400
+    assert cfg.stages.rq_suggest_max_tokens == 500
+
+
+@pytest.mark.parametrize("setting", ["cache_entries=501", "max_concepts=11", "unknown_setting=1"])
+def test_stages_config_rejects_hard_limit_and_unknown_keys(tmp_path: Path, setting: str) -> None:
+    with pytest.raises(ConfigError):
+        load_config(write_config(tmp_path, f"[stages]\n{setting}"))
 
 
 @pytest.mark.parametrize(

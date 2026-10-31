@@ -1,0 +1,402 @@
+[
+  {
+    "id": "descriptive_01",
+    "question": "What study habits are most common among first-year university students?",
+    "question_vi": "Những thói quen học tập nào phổ biến nhất ở sinh viên năm nhất đại học?",
+    "type": "descriptive",
+    "framework": "peo",
+    "field": "education",
+    "why": "Identifies study habits as the topic and first-year university students as the population.",
+    "why_vi": "Nêu thói quen học tập là chủ đề và sinh viên năm nhất đại học là nhóm nghiên cứu."
+  },
+  {
+    "id": "descriptive_02",
+    "question": "What is the reading frequency among adult language learners?",
+    "question_vi": "Tần suất đọc của người trưởng thành học ngôn ngữ là bao nhiêu?",
+    "type": "descriptive",
+    "framework": "peo",
+    "field": "linguistics",
+    "why": "Names reading frequency as a measurable outcome for adult language learners.",
+    "why_vi": "Nêu tần suất đọc là kết quả có thể đo lường ở người trưởng thành học ngôn ngữ."
+  },
+  {
+    "id": "descriptive_03",
+    "question": "Which support services are used most often by rural patients in community clinics?",
+    "question_vi": "Những dịch vụ hỗ trợ nào được bệnh nhân nông thôn sử dụng nhiều nhất tại các phòng khám cộng đồng?",
+    "type": "descriptive",
+    "framework": "peo",
+    "field": "health",
+    "why": "Names the support services being counted and identifies rural patients in community clinics.",
+    "why_vi": "Nêu dịch vụ hỗ trợ được khảo sát và nhóm bệnh nhân nông thôn tại phòng khám cộng đồng."
+  },
+  {
+    "id": "descriptive_04",
+    "question": "What levels of job satisfaction are reported among public school teachers?",
+    "question_vi": "Giáo viên trường công báo cáo mức độ hài lòng công việc như thế nào?",
+    "type": "descriptive",
+    "framework": "peo",
+    "field": "education",
+    "why": "Specifies job satisfaction as the measured outcome and public school teachers as the population.",
+    "why_vi": "Nêu mức hài lòng công việc và nhóm giáo viên trường công."
+  },
+  {
+    "id": "descriptive_05",
+    "question": "How frequently do small firms use digital bookkeeping tools in coastal towns?",
+    "question_vi": "Các doanh nghiệp nhỏ ở thị trấn ven biển sử dụng công cụ kế toán số thường xuyên đến mức nào?",
+    "type": "descriptive",
+    "framework": "peo",
+    "field": "business",
+    "why": "Measures how often small firms use digital bookkeeping tools and names their coastal town setting.",
+    "why_vi": "Đo tần suất doanh nghiệp nhỏ dùng công cụ kế toán số tại thị trấn ven biển."
+  },
+  {
+    "id": "comparative_01",
+    "question": "How do mathematics test scores differ between students using spaced practice and those using rereading?",
+    "question_vi": "Điểm kiểm tra toán khác nhau thế nào giữa học sinh dùng ôn tập ngắt quãng và học sinh đọc lại?",
+    "type": "comparative",
+    "framework": "pico",
+    "field": "education",
+    "why": "Names mathematics test scores and compares students using spaced practice with students who reread.",
+    "why_vi": "Nêu điểm kiểm tra toán và so sánh nhóm học cách quãng với nhóm đọc lại tài liệu."
+  },
+  {
+    "id": "comparative_02",
+    "question": "How does appointment attendance differ between clinics using text reminders and clinics using phone calls?",
+    "question_vi": "Mức độ tham dự cuộc hẹn khác nhau thế nào giữa phòng khám dùng tin nhắn nhắc và phòng khám gọi điện?",
+    "type": "comparative",
+    "framework": "pico",
+    "field": "health",
+    "why": "Names appointment attendance and contrasts clinics that send text reminders with clinics that call patients.",
+    "why_vi": "So sánh việc tham dự cuộc hẹn giữa phòng khám nhắn tin và phòng khám gọi điện."
+  },
+  {
+    "id": "comparative_03",
+    "question": "How do customer retention rates compare between subscriptions billed monthly and those billed annually?",
+    "question_vi": "Tỷ lệ duy trì khách hàng khác nhau thế nào giữa gói thuê bao thanh toán theo tháng và theo năm?",
+    "type": "comparative",
+    "framework": "pico",
+    "field": "business",
+    "why": "Names customer retention as the outcome and contrasts monthly with annual subscription billing.",
+    "why_vi": "So sánh tỷ lệ duy trì khách hàng giữa hình thức thanh toán tháng và năm."
+  },
+  {
+    "id": "comparative_04",
+    "question": "How do battery lifetimes differ between two low-cost sensor designs in field tests?",
+    "question_vi": "Tuổi thọ pin khác nhau thế nào giữa hai thiết kế cảm biến giá rẻ trong thử nghiệm thực địa?",
+    "type": "comparative",
+    "framework": "pico",
+    "field": "computing / engineering",
+    "why": "Compares battery lifetimes for two low-cost sensor designs under field-test conditions.",
+    "why_vi": "So sánh thời lượng pin của hai thiết kế cảm biến giá thấp trong điều kiện thử nghiệm thực địa."
+  },
+  {
+    "id": "comparative_05",
+    "question": "How do civic participation rates differ between urban and rural young adults?",
+    "question_vi": "Tỷ lệ tham gia công dân khác nhau thế nào giữa người trẻ ở thành thị và nông thôn?",
+    "type": "comparative",
+    "framework": "pico",
+    "field": "social sciences",
+    "why": "Names civic participation rates and compares young adults in urban and rural areas.",
+    "why_vi": "So sánh tỷ lệ tham gia hoạt động công dân của người trẻ thành thị và nông thôn."
+  },
+  {
+    "id": "comparative_06",
+    "question": "How do water quality scores differ between restored and unrestored wetlands in coastal regions?",
+    "question_vi": "Chỉ số chất lượng nước khác nhau thế nào giữa vùng đất ngập nước được phục hồi và chưa phục hồi ở ven biển?",
+    "type": "comparative",
+    "framework": "pico",
+    "field": "environment",
+    "why": "Names water quality scores and compares restored with unrestored coastal wetlands.",
+    "why_vi": "So sánh điểm chất lượng nước tại vùng đất ngập nước ven biển đã và chưa phục hồi."
+  },
+  {
+    "id": "relational_01",
+    "question": "What is the relationship between study time and exam scores among undergraduate nursing students?",
+    "question_vi": "Thời gian học có liên hệ thế nào với điểm thi ở sinh viên điều dưỡng đại học?",
+    "type": "relational",
+    "framework": "peo",
+    "field": "education",
+    "why": "Links study time with exam scores in the clearly named population of undergraduate nursing students.",
+    "why_vi": "Liên hệ thời gian học với điểm thi trong nhóm sinh viên điều dưỡng bậc đại học."
+  },
+  {
+    "id": "relational_02",
+    "question": "How is sleep duration associated with self-reported anxiety among emergency nurses?",
+    "question_vi": "Thời lượng ngủ liên hệ thế nào với mức lo âu tự báo cáo của điều dưỡng cấp cứu?",
+    "type": "relational",
+    "framework": "peo",
+    "field": "health",
+    "why": "Pairs sleep duration with self-reported anxiety and specifies emergency nurses as the population.",
+    "why_vi": "Kết nối thời lượng ngủ với mức lo âu tự báo cáo và xác định nhóm điều dưỡng cấp cứu."
+  },
+  {
+    "id": "relational_03",
+    "question": "What relationship exists between delivery speed and customer satisfaction among online shoppers?",
+    "question_vi": "Tốc độ giao hàng có liên hệ thế nào với mức hài lòng của khách mua sắm trực tuyến?",
+    "type": "relational",
+    "framework": "peo",
+    "field": "business",
+    "why": "Relates delivery speed to customer satisfaction among the specific group of online shoppers.",
+    "why_vi": "Liên hệ tốc độ giao hàng với mức hài lòng của nhóm khách mua sắm trực tuyến."
+  },
+  {
+    "id": "relational_04",
+    "question": "How is processor temperature associated with energy use in embedded devices?",
+    "question_vi": "Nhiệt độ bộ xử lý liên hệ thế nào với mức tiêu thụ năng lượng ở thiết bị nhúng?",
+    "type": "relational",
+    "framework": "peo",
+    "field": "computing / engineering",
+    "why": "Examines the association between processor temperature and energy use in embedded devices.",
+    "why_vi": "Khảo sát liên hệ giữa nhiệt độ bộ xử lý và mức dùng năng lượng ở thiết bị nhúng."
+  },
+  {
+    "id": "relational_05",
+    "question": "What is the relationship between neighborhood trust and volunteering among older adults?",
+    "question_vi": "Niềm tin trong khu dân cư liên hệ thế nào với hoạt động tình nguyện của người cao tuổi?",
+    "type": "relational",
+    "framework": "peo",
+    "field": "social sciences",
+    "why": "Links neighborhood trust with volunteering and identifies older adults as the population.",
+    "why_vi": "Liên hệ niềm tin trong khu dân cư với hoạt động tình nguyện ở nhóm người cao tuổi."
+  },
+  {
+    "id": "relational_06",
+    "question": "How is tree canopy cover associated with summer surface temperatures in urban neighborhoods?",
+    "question_vi": "Độ che phủ tán cây liên hệ thế nào với nhiệt độ bề mặt mùa hè ở các khu dân cư đô thị?",
+    "type": "relational",
+    "framework": "peo",
+    "field": "environment",
+    "why": "Associates tree canopy cover with summer surface temperatures in urban neighborhoods.",
+    "why_vi": "Liên hệ độ che phủ tán cây với nhiệt độ bề mặt mùa hè ở khu dân cư đô thị."
+  },
+  {
+    "id": "causal_effect_01",
+    "question": "What is the effect of spaced vocabulary practice on word retention among adult language learners?",
+    "question_vi": "Việc luyện từ vựng cách quãng ảnh hưởng thế nào đến khả năng ghi nhớ từ của người trưởng thành học ngôn ngữ?",
+    "type": "causal_effect",
+    "framework": "pico",
+    "field": "linguistics",
+    "why": "Names spaced vocabulary practice, word retention, and adult language learners as the intervention, outcome, and population.",
+    "why_vi": "Nêu can thiệp học từ, kết quả ghi nhớ và nhóm người trưởng thành học ngôn ngữ."
+  },
+  {
+    "id": "causal_effect_02",
+    "question": "What is the effect of reminder messages on appointment attendance rates among rural patients?",
+    "question_vi": "Tin nhắn nhắc lịch tác động thế nào đến tỷ lệ tham dự cuộc hẹn của bệnh nhân nông thôn?",
+    "type": "causal_effect",
+    "framework": "pico",
+    "field": "health",
+    "why": "Names reminder messages as the intervention, attendance rates as the outcome, and rural patients as the group.",
+    "why_vi": "Nêu tin nhắn nhắc lịch, tỷ lệ tham dự và nhóm bệnh nhân nông thôn."
+  },
+  {
+    "id": "causal_effect_03",
+    "question": "What is the effect of transparent pricing on purchase rates among online shoppers?",
+    "question_vi": "Giá cả minh bạch tác động thế nào đến tỷ lệ mua hàng của khách trực tuyến?",
+    "type": "causal_effect",
+    "framework": "pico",
+    "field": "business",
+    "why": "Connects transparent pricing with purchase rates among online shoppers.",
+    "why_vi": "Khảo sát giá cả minh bạch và tỷ lệ mua hàng của khách trực tuyến."
+  },
+  {
+    "id": "causal_effect_04",
+    "question": "What is the effect of adaptive sampling on sensor accuracy in low-power devices?",
+    "question_vi": "Lấy mẫu thích ứng tác động thế nào đến độ chính xác cảm biến ở thiết bị công suất thấp?",
+    "type": "causal_effect",
+    "framework": "pico",
+    "field": "computing / engineering",
+    "why": "Names adaptive sampling as the intervention and sensor accuracy in low-power devices as the outcome and setting.",
+    "why_vi": "Nêu lấy mẫu thích ứng và độ chính xác cảm biến ở thiết bị công suất thấp."
+  },
+  {
+    "id": "causal_effect_05",
+    "question": "What is the effect of community meetings on participation rates among residents?",
+    "question_vi": "Các cuộc họp cộng đồng tác động thế nào đến tỷ lệ tham gia của cư dân?",
+    "type": "causal_effect",
+    "framework": "pico",
+    "field": "social sciences",
+    "why": "Specifies community meetings, participation rates, and residents as the intervention, outcome, and population.",
+    "why_vi": "Nêu cuộc họp cộng đồng, tỷ lệ tham gia và nhóm cư dân."
+  },
+  {
+    "id": "causal_effect_06",
+    "question": "What is the effect of wetland restoration on water quality scores among coastal streams?",
+    "question_vi": "Việc phục hồi đất ngập nước ảnh hưởng thế nào đến điểm chất lượng nước ở các dòng suối ven biển?",
+    "type": "causal_effect",
+    "framework": "pico",
+    "field": "environment",
+    "why": "Names wetland restoration and water quality scores for coastal streams as the intervention and measured outcome.",
+    "why_vi": "Nêu phục hồi đất ngập nước và điểm chất lượng nước ở các dòng suối ven biển."
+  },
+  {
+    "id": "experience_01",
+    "question": "How do first-generation students describe their transition to university in the first semester?",
+    "question_vi": "Sinh viên thế hệ đầu mô tả quá trình chuyển tiếp vào đại học trong học kỳ đầu ra sao?",
+    "type": "experience",
+    "framework": "spider",
+    "field": "education",
+    "why": "Names first-generation students and asks them to describe a defined transition during their first semester.",
+    "why_vi": "Xác định nhóm sinh viên thế hệ đầu và hỏi về quá trình chuyển tiếp trong học kỳ đầu tiên."
+  },
+  {
+    "id": "experience_02",
+    "question": "How do caregivers describe support during home-based recovery in rural clinics?",
+    "question_vi": "Người chăm sóc mô tả hỗ trợ trong quá trình hồi phục tại nhà ở các phòng khám nông thôn ra sao?",
+    "type": "experience",
+    "framework": "spider",
+    "field": "health",
+    "why": "Centers caregivers and asks how they experience support during recovery at home.",
+    "why_vi": "Tập trung vào người chăm sóc và hỏi về trải nghiệm hỗ trợ trong quá trình hồi phục tại nhà."
+  },
+  {
+    "id": "experience_03",
+    "question": "How do small business owners describe their experience adopting digital payment systems in local markets?",
+    "question_vi": "Chủ doanh nghiệp nhỏ mô tả trải nghiệm áp dụng hệ thống thanh toán số tại các chợ địa phương như thế nào?",
+    "type": "experience",
+    "framework": "spider",
+    "field": "business",
+    "why": "Identifies small business owners and asks about their experience adopting digital payment systems.",
+    "why_vi": "Xác định chủ doanh nghiệp nhỏ và hỏi về trải nghiệm áp dụng hệ thống thanh toán số."
+  },
+  {
+    "id": "experience_04",
+    "question": "How do engineers describe debugging safety-critical software in aerospace teams?",
+    "question_vi": "Kỹ sư mô tả việc gỡ lỗi phần mềm trọng yếu về an toàn trong nhóm hàng không ra sao?",
+    "type": "experience",
+    "framework": "spider",
+    "field": "computing / engineering",
+    "why": "Names engineers as the population and debugging safety-critical software as the experience of interest.",
+    "why_vi": "Nêu trải nghiệm gỡ lỗi phần mềm trọng yếu về an toàn của các kỹ sư."
+  },
+  {
+    "id": "experience_05",
+    "question": "How do residents describe changes to public space after a new transit route in their neighborhood?",
+    "question_vi": "Cư dân mô tả thay đổi không gian công cộng sau tuyến giao thông mới trong khu phố thế nào?",
+    "type": "experience",
+    "framework": "spider",
+    "field": "social sciences",
+    "why": "Identifies residents and asks about perceived public-space changes after a specific transit-route change.",
+    "why_vi": "Xác định cư dân và hỏi về thay đổi không gian công cộng sau khi có tuyến giao thông mới."
+  },
+  {
+    "id": "experience_06",
+    "question": "How is flood preparedness described among coastal residents after repeated river flooding?",
+    "question_vi": "Việc chuẩn bị ứng phó lũ lụt được cư dân ven biển mô tả thế nào sau nhiều lần ngập sông?",
+    "type": "experience",
+    "framework": "spider",
+    "field": "environment",
+    "why": "Focuses on coastal residents' descriptions of flood preparedness after repeated river flooding.",
+    "why_vi": "Tìm hiểu cách cư dân ven biển chuẩn bị ứng phó sau nhiều đợt lũ sông."
+  },
+  {
+    "id": "process_01",
+    "question": "How do beginner language learners revise written drafts after teacher feedback in university courses?",
+    "question_vi": "Người mới học ngôn ngữ chỉnh sửa bản viết sau phản hồi của giáo viên trong khóa học đại học như thế nào?",
+    "type": "process",
+    "framework": "spider",
+    "field": "linguistics",
+    "why": "Names beginner language learners, teacher feedback, and draft revision as the process under study.",
+    "why_vi": "Nêu quy trình chỉnh sửa, nguồn phản hồi và nhóm người mới học ngôn ngữ."
+  },
+  {
+    "id": "process_02",
+    "question": "How do patients navigate referrals between primary care clinics?",
+    "question_vi": "Bệnh nhân điều hướng quy trình chuyển tuyến giữa các phòng khám chăm sóc ban đầu thế nào?",
+    "type": "process",
+    "framework": "spider",
+    "field": "health",
+    "why": "Names patients as the people navigating referrals and locates the process between primary care clinics.",
+    "why_vi": "Nêu bệnh nhân là người thực hiện quy trình chuyển tuyến giữa các phòng khám chăm sóc ban đầu."
+  },
+  {
+    "id": "process_03",
+    "question": "How do small retailers adopt inventory software over time in local markets?",
+    "question_vi": "Các nhà bán lẻ nhỏ áp dụng phần mềm tồn kho theo thời gian tại chợ địa phương ra sao?",
+    "type": "process",
+    "framework": "spider",
+    "field": "business",
+    "why": "Identifies small retailers and examines their adoption of inventory software over time.",
+    "why_vi": "Khảo sát quá trình nhà bán lẻ nhỏ áp dụng phần mềm quản lý tồn kho."
+  },
+  {
+    "id": "process_04",
+    "question": "How do teams test firmware before deploying sensor networks in industrial settings?",
+    "question_vi": "Các nhóm kiểm thử chương trình cơ sở trước khi triển khai mạng cảm biến trong môi trường công nghiệp thế nào?",
+    "type": "process",
+    "framework": "spider",
+    "field": "computing / engineering",
+    "why": "Names teams and asks about the testing sequence before sensor-network deployment in industry.",
+    "why_vi": "Hỏi về trình tự kiểm thử mạng cảm biến trước khi triển khai trong công nghiệp."
+  },
+  {
+    "id": "process_05",
+    "question": "How do neighborhood groups organize flood preparedness activities in coastal towns?",
+    "question_vi": "Các nhóm khu phố tổ chức hoạt động chuẩn bị ứng phó lũ lụt ở thị trấn ven biển ra sao?",
+    "type": "process",
+    "framework": "spider",
+    "field": "social sciences",
+    "why": "Names neighborhood groups and asks how they organize flood-preparedness activities in coastal towns.",
+    "why_vi": "Hỏi cách các nhóm khu phố tổ chức ứng phó lũ tại thị trấn ven biển."
+  },
+  {
+    "id": "process_06",
+    "question": "How do novice translators revise machine-generated drafts in language services?",
+    "question_vi": "Biên dịch viên mới chỉnh sửa bản nháp do máy tạo trong dịch vụ ngôn ngữ thế nào?",
+    "type": "process",
+    "framework": "spider",
+    "field": "linguistics",
+    "why": "Identifies novice translators and the sequence of revising machine-generated drafts in language services.",
+    "why_vi": "Khảo sát cách biên dịch viên mới chỉnh sửa bản nháp do máy tạo."
+  },
+  {
+    "id": "evaluation_01",
+    "question": "How well does a peer tutoring program meet the study needs of first-year students?",
+    "question_vi": "Chương trình kèm cặp đồng đẳng đáp ứng nhu cầu học tập của sinh viên năm nhất tốt đến mức nào?",
+    "type": "evaluation",
+    "framework": "pico",
+    "field": "education",
+    "why": "Names a peer tutoring program, the study needs it aims to meet, and first-year students as its population.",
+    "why_vi": "Nêu chương trình kèm cặp đồng đẳng, nhu cầu học tập cần đáp ứng và nhóm sinh viên năm nhất."
+  },
+  {
+    "id": "evaluation_02",
+    "question": "How well does a discharge support program meet the needs of older patients?",
+    "question_vi": "Chương trình hỗ trợ xuất viện đáp ứng nhu cầu của bệnh nhân lớn tuổi tốt đến mức nào?",
+    "type": "evaluation",
+    "framework": "pico",
+    "field": "health",
+    "why": "Sets older patients as the population and their care needs as the criterion for evaluating discharge support.",
+    "why_vi": "Đánh giá hỗ trợ xuất viện theo nhu cầu chăm sóc của bệnh nhân lớn tuổi."
+  },
+  {
+    "id": "evaluation_03",
+    "question": "How well does a cashless checkout system serve customers at local markets?",
+    "question_vi": "Hệ thống thanh toán không tiền mặt phục vụ khách hàng tại chợ địa phương tốt đến mức nào?",
+    "type": "evaluation",
+    "framework": "pico",
+    "field": "business",
+    "why": "Identifies customers at local markets and asks how well the cashless checkout system serves them.",
+    "why_vi": "Đánh giá hệ thống thanh toán không tiền mặt phục vụ khách tại chợ địa phương ra sao."
+  },
+  {
+    "id": "evaluation_04",
+    "question": "How well does a fault alert system detect overheating in battery packs?",
+    "question_vi": "Hệ thống cảnh báo lỗi phát hiện tình trạng quá nhiệt trong bộ pin tốt đến mức nào?",
+    "type": "evaluation",
+    "framework": "pico",
+    "field": "computing / engineering",
+    "why": "Names overheating detection as the criterion for assessing a fault-alert system in battery packs.",
+    "why_vi": "Nêu khả năng phát hiện quá nhiệt là tiêu chí đánh giá hệ thống cảnh báo lỗi trong bộ pin."
+  },
+  {
+    "id": "evaluation_05",
+    "question": "How well does a public consultation process include renters in planning decisions?",
+    "question_vi": "Quy trình tham vấn công chúng đưa người thuê nhà vào quyết định quy hoạch tốt đến mức nào?",
+    "type": "evaluation",
+    "framework": "pico",
+    "field": "social sciences",
+    "why": "Names renters as the population and their inclusion in planning decisions as the evaluation criterion.",
+    "why_vi": "Đánh giá mức độ người thuê nhà tham gia quyết định quy hoạch."
+  }
+]

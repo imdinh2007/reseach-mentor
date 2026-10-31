@@ -58,6 +58,7 @@ def _save_details(project: Project, values: tuple[str, str, str, str, str, date 
     project.updated_at = datetime.now(UTC).isoformat()
     st.session_state.details_deadline_past = bool(deadline and deadline < date.today())
     st.session_state.details_errors = {}
+    st.session_state.details_auto_opened = False
     _clear_form_values()
     st.toast(t("form.saved"))
     st.rerun()
@@ -75,6 +76,7 @@ def render_project_form(project: Project) -> None:
             if not st.session_state.get("editing_details", False):
                 if st.button(t("summary.edit"), key="edit-details", type="secondary", width="content"):
                     st.session_state.editing_details = True
+                    st.session_state.details_auto_opened = False
                     st.session_state.details_errors = {}
                     st.rerun()
         if not st.session_state.get("editing_details", False):

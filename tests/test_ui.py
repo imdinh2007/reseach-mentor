@@ -44,9 +44,9 @@ def test_app_runs_without_key_and_stage_button_works(tmp_path, monkeypatch) -> N
     assert any("DEEPSEEK_API_KEY" in item.value for item in app.markdown)
     assistant_title = next(item.value for item in app.markdown if "Writing assistant" in item.value)
     assert ":material" not in assistant_title
-    summary_text = " ".join(item.value for item in app.markdown)
-    assert all(label in summary_text for label in ("Field", "Topic", "Level", "Target journal", "Deadline"))
-    assert "Not set yet" in summary_text
+    assert app.session_state.editing_details
+    labels = {item.label for group in (app.text_input, app.text_area, app.selectbox) for item in group}
+    assert {"Field", "Research topic", "Academic level"} <= labels
     app.button(key="stage-literature_review").click().run()
     assert not app.exception
     assert any("Stage 3 of 8 · Literature review" in item.value for item in app.markdown)

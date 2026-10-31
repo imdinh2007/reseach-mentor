@@ -1,0 +1,16 @@
+[
+  {"type":"descriptive","framework":"peo","templates":["What patterns of {exposure} occur among {population}?","How common is {exposure} among {population}?"]},
+  {"type":"descriptive","framework":"pico","templates":["What is the distribution of {outcome} among {population}{time_phrase}?","What is the frequency of {intervention} for {population}{time_phrase}?"]},
+  {"type":"descriptive","framework":"pcc","templates":["How do {population} describe {concept} in {context}?","What forms of {concept} occur among {population} in {context}?"]},
+  {"type":"comparative","framework":"pico","templates":["How do {population} receiving {intervention} and those receiving {comparison} differ in {outcome}{time_phrase}?","What is the difference in {outcome} between {population} receiving {intervention} and those receiving {comparison}{time_phrase}?"]},
+  {"type":"comparative","framework":"peo","templates":["How do {population} reporting {exposure} and those not reporting it differ in {outcome}?","What is the difference in {outcome} between {population} reporting {exposure} and those not reporting it?"]},
+  {"type":"relational","framework":"peo","templates":["What is the relationship between {exposure} and {outcome} among {population}?","How is {exposure} associated with {outcome} among {population}?"]},
+  {"type":"relational","framework":"pico","templates":["What is the relationship between {intervention} and {outcome} among {population}?","How is {intervention} associated with {outcome} among {population}?"]},
+  {"type":"causal_effect","framework":"pico","templates":["What is the effect of {intervention} on {outcome} among {population}{time_phrase}?","To what extent does {intervention} change {outcome} among {population}{time_phrase}?"]},
+  {"type":"experience","framework":"spider","templates":["How do {sample} describe their experiences of {phenomenon}?","What experiences of {phenomenon} do {sample} describe?"]},
+  {"type":"experience","framework":"peo","templates":["How do {population} describe their experiences of {exposure}?","What experiences of {exposure} do {population} describe?"]},
+  {"type":"process","framework":"spider","templates":["How do {sample} describe their process for {phenomenon}?","What steps do {sample} follow for {phenomenon}?"]},
+  {"type":"process","framework":"pcc","templates":["How do {population} describe the process of {concept} in {context}?","What steps do {population} take during {concept} in {context}?"]},
+  {"type":"evaluation","framework":"pico","templates":["To what extent does {intervention} meet its intended goals for {outcome} among {population}?","What changes in {outcome} are reported among {population} receiving {intervention}{time_phrase}?"]},
+  {"type":"evaluation","framework":"peo","templates":["How closely does the intended goal of {exposure} align with {outcome} among {population}?","What outcomes are reported among {population} experiencing {exposure}?"]}
+]

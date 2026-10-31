@@ -45,6 +45,7 @@ def render_header(project: Project) -> None:
         label = t("header.cta_edit") if project.details.is_complete() else t("header.cta_setup")
         if st.button(label, key="header-cta", type="primary", use_container_width=True):
             st.session_state.editing_details = True
+            st.session_state.details_auto_opened = False
             st.session_state.details_errors = {}
             st.rerun()
 

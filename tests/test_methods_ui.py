@@ -10,10 +10,12 @@ def test_methods_page_loads_in_both_languages_without_a_model_call():
         app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
         app.session_state["ui_language"] = language
         app.run()
-        app.switch_page("mentor/pages/methods.py").run()
+        app.session_state.project.current_stage_id = "methodology"
+        app.run()
         assert not app.exception
         assert any(
-            "Methods" in str(element.value) or "phương pháp" in str(element.value) for element in app.title
+            "Methods" in str(element.value) or "phương pháp" in str(element.value)
+            for element in app.subheader
         )
         assert not app.session_state.get("methods_dataset")
 
@@ -27,7 +29,8 @@ def test_each_mode_renders_without_exceptions():
             app.session_state["methods-area"] = area
             app.session_state[f"methods-mode-{area}"] = mode
             app.run()
-            app.switch_page("mentor/pages/methods.py").run()
+            app.session_state.project.current_stage_id = "methodology"
+            app.run()
             assert not app.exception
 
 
@@ -44,7 +47,8 @@ def test_qualitative_and_planning_modes_render_in_both_languages():
                 app.session_state["methods-area"] = area
                 app.session_state[f"methods-mode-{area}"] = mode
                 app.run()
-                app.switch_page("mentor/pages/methods.py").run()
+                app.session_state.project.current_stage_id = "methodology"
+                app.run()
                 assert not app.exception, (language, area, mode, app.exception)
 
 
@@ -53,7 +57,8 @@ def test_transcript_anonymise_check_code_and_views_flow():
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "transcripts"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.text_input(key="methods-new-transcript-name").set_value("Interview 1").run()
     app.text_area(key="methods-new-transcript-text").set_value(
         "Participant described an event. Contact alice@example.edu."
@@ -84,7 +89,8 @@ def test_saved_guide_metadata_is_loaded_and_accepted_wording_updates_widget_stat
     }
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "interview"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     assert app.radio(key="methods-guide-kind").value == "focus_group"
     assert app.selectbox(key="methods-guide-purpose").value == "decisions"
     item = app.session_state["methods-guide-items"][0]
@@ -109,7 +115,8 @@ def test_oversized_guide_fix_does_not_replace_saved_question():
     app.session_state.project.methods.interview_guide = {
         "kind": "interview", "purpose": "experiences", "items": [{"section": "main", "text": "Question?"}]
     }
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.run()
     item = app.session_state["methods-guide-items"][0]
     digest = hashlib.sha256(b'["Question?"]').hexdigest()
@@ -155,7 +162,8 @@ def test_oversized_memo_is_rejected_and_memo_listing_shows_date_and_links(monkey
     ]
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "coding"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-coding-view").set_value("memos").run()
     app.text_area(key="methods-memo-text").set_value("12345678901").run()
     app.selectbox(key="methods-memo-code").set_value(methods.codebook[0]).run()
@@ -184,7 +192,8 @@ def test_frequency_display_disambiguates_transcript_label_collisions():
     methods.codings = [{"transcript_id": "tr", "segment": 0, "code_ids": ["c"]}]
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "coding"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-coding-view").set_value("views").run()
     headings = list(app.dataframe[0].value.columns)
     assert len(headings) == len(set(headings))
@@ -211,7 +220,8 @@ def test_coding_row_ceiling_rejects_new_assignment_without_changing_saved_rows(m
     methods.codings = [{"transcript_id": "tr", "segment": 0, "code_ids": ["c"]}]
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "coding"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-coding-view").set_value("code").run()
     app.selectbox(key="coding-page-tr").set_value(1).run()
     app.multiselect(key="coding-tr-10").set_value([methods.codebook[0]]).run()
@@ -226,7 +236,8 @@ def test_transcript_replacements_keep_latest_edit_and_review_keys_track_text_rev
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "transcripts"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.text_input(key="methods-new-transcript-name").set_value("Interview").run()
     app.text_area(key="methods-new-transcript-text").set_value("Contact alice@example.edu.").run()
     app.button(key="methods-transcript-add").click().run()
@@ -254,7 +265,8 @@ def test_manual_trust_tick_persists_across_reruns_and_can_be_unticked():
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "trust"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     widget = "trust-credibility-triangulation"
     app.checkbox(key=widget).check().run()
     assert app.session_state.project.methods.trust["triangulation"] is True
@@ -268,7 +280,8 @@ def test_duplicate_audit_trail_controls_share_one_saved_choice():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "trust"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     keys = [box.key for box in app.checkbox if box.key.endswith("-audit_trail")]
     assert len(keys) == 2
     app.checkbox(key=keys[0]).check().run()
@@ -286,7 +299,8 @@ def test_anonymisation_growth_past_configured_limit_is_rejected_without_data_los
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "transcripts"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.text_input(key="methods-new-transcript-name").set_value("Short").run()
     app.text_area(key="methods-new-transcript-text").set_value("x@a.co").run()
     app.button(key="methods-transcript-add").click().run()
@@ -308,7 +322,8 @@ def test_guide_metadata_survives_switching_tools_and_back():
     }
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "interview"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     assert app.radio(key="methods-guide-kind").value == "focus_group"
     app.segmented_control(key="methods-mode-qual").set_value("coding").run()
     app.segmented_control(key="methods-mode-qual").set_value("interview").run()
@@ -324,7 +339,8 @@ def test_memo_is_rendered_as_literal_text_not_markdown():
     ]
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "coding"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-coding-view").set_value("memos").run()
     assert marker in [str(item.value) for item in app.text]
     assert not any(marker in str(item.value) for item in app.markdown)
@@ -336,7 +352,8 @@ def test_empty_guide_has_no_txt_export_and_empty_review_fix_has_no_action():
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "interview"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     assert not any(button.key == "methods-guide-txt" for button in app.get("download_button"))
     app.session_state["methods-guide-items"] = [{"section": "main", "text": "How did it happen?"}]
     digest = hashlib.sha256(b'["How did it happen?"]').hexdigest()
@@ -394,7 +411,8 @@ def test_agreement_summary_requires_explicit_save_action():
     app.session_state["methods-agreement-pending"] = {"n": 2, "percent": 1.0}
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "agreement"
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     assert app.session_state.project.methods.agreement == {"n": 1, "percent": 0.5}
     app.button(key="methods-save-agreement").click().run()
     assert app.session_state.project.methods.agreement == {"n": 2, "percent": 1.0}
@@ -421,7 +439,8 @@ def test_interview_review_sends_only_guide_questions_once(monkeypatch):
     app.session_state.project.methods.transcripts = [
         {"id": "t", "name": "PRIVATE_NAME_6D", "text": "PRIVATE_TRANSCRIPT_6D"}
     ]
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     assert calls == []
     app.button(key="methods-guide-review").click().run()
     app.button(key="methods-guide-review").click().run()
@@ -433,19 +452,20 @@ def test_interview_review_sends_only_guide_questions_once(monkeypatch):
     assert "INTERVIEW_FAKE_KEY_6D" not in str(app)
 
 
-def test_methodology_stage_shows_the_lab_cta_only_on_mentor():
+def test_methodology_workspace_embeds_the_methods_lab():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     app.session_state.project.current_stage_id = "methodology"
     app.run()
-    assert any(button.key == "open-methods-lab" for button in app.button)
+    assert any(button.key == "methods-recommend" for button in app.button)
     app.session_state.project.current_stage_id = "topic_gap"
     app.run()
-    assert not any(button.key == "open-methods-lab" for button in app.button)
+    assert not any(button.key == "methods-recommend" for button in app.button)
 
 
 def test_demo_loads_and_runs_a_local_test():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()
     app.segmented_control(key="methods-mode-quant").set_value("analysis").run()
     app.button(key="methods-demo").click().run()
@@ -457,7 +477,8 @@ def test_demo_loads_and_runs_a_local_test():
 
 def test_recommendations_and_power_results_can_be_saved_after_reruns():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.button(key="methods-recommend").click().run()
     app.button(key="save-design-descriptive_survey").click().run()
     assert app.session_state.project.methods.design_id == "descriptive_survey"
@@ -470,7 +491,8 @@ def test_recommendations_and_power_results_can_be_saved_after_reruns():
 
 def test_survey_items_persist_across_mode_switch_and_clear_resets_dataset():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()
     app.segmented_control(key="methods-mode-quant").set_value("survey").run()
     app.text_area(key="methods-items").set_value("How clear was the course?").run()
@@ -492,7 +514,8 @@ def test_survey_items_persist_across_mode_switch_and_clear_resets_dataset():
 
 def test_review_findings_are_invalidated_when_survey_text_changes():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()
     app.segmented_control(key="methods-mode-quant").set_value("survey").run()
     old_text = "How clear was the course?"
@@ -519,7 +542,8 @@ def test_duplicate_survey_items_have_stable_keys_and_restore_each_saved_reverse_
     app.session_state["methods-area"] = "quant"
     app.session_state["methods-mode-quant"] = "survey"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.text_area(key="methods-items").set_value(f"{item}\n{item}").run()
     import json
 
@@ -545,7 +569,8 @@ def test_dataset_state_survives_mode_widget_recreation():
     app.session_state.methods_column_types = {"score": "numeric"}
     app.session_state.methods_upload_active = True
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()
     app.segmented_control(key="methods-mode-quant").set_value("chooser").run()
     app.segmented_control(key="methods-area").set_value("quant").run()
@@ -570,7 +595,8 @@ def test_categorical_columns_named_count_and_percent_render_safely():
         "Score": "numeric",
     }
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     assert not app.exception
     assert any("Count" in str(frame.value) for frame in app.dataframe)
     assert any("Percent" in str(frame.value) for frame in app.dataframe)
@@ -605,7 +631,8 @@ def test_no_llm_factory_calls_on_load_and_review_path_keeps_output_safe(monkeypa
             app.session_state["methods-area"] = "quant"
             app.session_state["methods-mode-quant"] = mode
             app.run()
-            app.switch_page("mentor/pages/methods.py").run()
+            app.session_state.project.current_stage_id = "methodology"
+            app.run()
             assert not app.exception
     for area, modes in {
         "plan": ("mixed", "planner"),
@@ -616,12 +643,14 @@ def test_no_llm_factory_calls_on_load_and_review_path_keeps_output_safe(monkeypa
             app.session_state["methods-area"] = area
             app.session_state[f"methods-mode-{area}"] = mode
             app.run()
-            app.switch_page("mentor/pages/methods.py").run()
+            app.session_state.project.current_stage_id = "methodology"
+            app.run()
             assert not app.exception
     assert calls == []
 
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()
     app.segmented_control(key="methods-mode-quant").set_value("survey").run()
     app.text_area(key="methods-items").set_value("How clear was the course?").run()
@@ -665,7 +694,8 @@ def test_demo_runs_group_tests_chi_square_and_regression_through_ui():
         app.session_state["methods-run-outcome"] = outcome
         app.session_state["methods-run-group"] = "group"
         app.run()
-        app.switch_page("mentor/pages/methods.py").run()
+        app.session_state.project.current_stage_id = "methodology"
+        app.run()
         app.button(key="methods-demo").click().run()
         app.button(key="methods-run").click().run()
         assert not app.exception
@@ -685,7 +715,8 @@ def test_fisher_zero_cell_renders_and_saves_through_complete_ui_path():
     app.session_state.methods_dataset_hash = "fisher-zero-cell"
     app.session_state.methods_column_types = {"Treatment": "categorical", "Outcome": "categorical"}
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.button(key="methods-run").click().run()
 
     assert not app.exception
@@ -722,7 +753,8 @@ def test_mcnemar_paired_binary_reading_renders_in_english_and_vietnamese():
         app.session_state.methods_dataset_hash = f"mcnemar-{language}"
         app.session_state.methods_column_types = {"Before": "categorical", "After": "categorical"}
         app.run()
-        app.switch_page("mentor/pages/methods.py").run()
+        app.session_state.project.current_stage_id = "methodology"
+        app.run()
         app.button(key="methods-run").click().run()
 
         assert not app.exception
@@ -748,7 +780,8 @@ def test_mixed_xlsx_like_frame_display_does_not_log_uploaded_values_or_column_na
     app.session_state.methods_column_types = {secret_column: "categorical"}
     with caplog.at_level(logging.INFO, logger="streamlit"):
         app.run()
-        app.switch_page("mentor/pages/methods.py").run()
+        app.session_state.project.current_stage_id = "methodology"
+        app.run()
     assert not app.exception
     logs = "\n".join(record.getMessage() for record in caplog.records if record.name.startswith("streamlit"))
     assert secret_value not in logs
@@ -760,7 +793,8 @@ def test_estimated_sample_is_rendered_for_every_power_kind():
     app.session_state["methods-area"] = "quant"
     app.session_state["methods-mode-quant"] = "power"
     app.run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     for kind in ("independent", "paired", "anova", "proportions", "correlation", "survey"):
         app.selectbox(key="methods-power-type").set_value(kind).run()
         app.button(key="methods-calculate").click().run()
@@ -772,7 +806,8 @@ def test_estimated_sample_is_rendered_for_every_power_kind():
 
 def test_survey_item_over_500_characters_shows_error_and_does_not_save():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
-    app.switch_page("mentor/pages/methods.py").run()
+    app.session_state.project.current_stage_id = "methodology"
+    app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()
     app.segmented_control(key="methods-mode-quant").set_value("survey").run()
     app.session_state.project.methods.survey = {

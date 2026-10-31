@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6d (Methods Lab: qualitative + mixed toolkit + methods planner)
+# HANDOFF — after Stage 6f (stage workspaces framework + stage 1 Topic & gap + stage 2 Research questions)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,51 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6d — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
+## Done (Stage 6f — sol: APPROVE after 2 luna fix loops + 1 targeted luna fix round, sol-verified)
+- **Methods Lab left the top menu**: menu = Mentor · Writing Gym · My progress; `mentor/pages/methods.py` deleted,
+  stage-4 CTA / `switch_page` gone. The whole Lab renders inside the stage 4 workspace via
+  `render_methods_page(cfg, embedded=True)` (subheader instead of title; same keys / `go_to_mode`). `_chooser` now
+  initialises each `method-<key>` widget from `project.methods.chooser_answers`.
+- Mentor page order: header → progress row (progress card + project form; on stage 1 the form auto-opens in edit mode
+  while details are incomplete — `details_auto_opened`, closed again when leaving stage 1 unless the student opened it)
+  → **workspace card** (`card-workspace`: goal · "What you'll produce" checklist — auto items rendered as text marks
+  "· auto", manual ticks saved in `stage_work[stage]["ticks"]` · tool tabs · 3 starter buttons · "Mark stage done →
+  next stage") → chat + writing assistant → references card on stages 1/3/5, draft card on 6/7/8 → stage progress card.
+- Starter buttons only prefill: callback sets `st.session_state["chat-input"]` (chat_input is a trigger widget;
+  a str set in state is pushed into the field, nothing is sent). No-key caption differs before/after a click
+  (`workspace-starter-clicked`).
+- Chat shows the current stage's messages; toggle `chat-show-all` shows all (original indexes kept for keys);
+  model context unchanged.
+- `Project.stage_work: dict[stage_id, dict]` loaded by `mentor/stages_work/model.py::clean_stage_work` with
+  `STAGES_HARD_LIMITS` (models.py) — malformed fields dropped, never the whole project; unique ids for concepts /
+  synonyms / notes / ideas / sub-RQs; `significance` + `finer` whitelisted. `StagesConfig` rejects values above the
+  hard limits.
+- `## Stage work` context line (`mentor/stages_work/context.py`, ≤ `[stages].context_chars` 400): focused topic (90),
+  gap (140), main RQ (140), sub-RQs (`{id, text}` rows), paper type (reserved for 6g). Nothing else.
+- Stage 1 tools (`mentor/ui/stage_work/topic_gap.py`, logic `topic.py` / `keywords.py`): topic narrower + `check_topic`
+  (missing population / context, > 3 concepts, vague, > 30 words; whole-word en + vi lists); keyword builder
+  `build_query` for scopus / wos / scholar / openalex (quoting, wildcard strip before dedupe for openalex / scholar,
+  Scholar 256-char warning) + `simple_query` (used by the gap finder, shares `reference_search_cache` via
+  `mentor.scholar.search.search_cache_key`); gap finder (7 Miles 2017 gap types incl. *contradictory-evidence*
+  gap, per-paper notes); gap statement template + `check_gap_statement`; significance ticks. *Optional call*
+  `suggest_gap_angles` (topic, field, level, ≤ 6 main terms only; data in `<<< >>>`; enums; invalid → error, not cached).
+- Stage 2 tools (`research_questions.py`, logic `questions.py`): question finder (7 types × PICO(T) / PEO / SPIDER /
+  PCC with each framework's own slot names; slots of other frameworks preserved; `build_candidates` from
+  `rq_templates.json`, candidates shown with their issues); 40-example bank (hand-written whys, en + vi, 7 fields,
+  all 7 types); `check_question` (yes/no, double, no population — active framework's group slot or cue words,
+  vague outcome with simple plural normalisation, value-laden, > 30 words); FINER ticks; `build_hypotheses`
+  (comparative "in the <group> group"); main RQ + ≤ 5 sub-RQs; alignment view; RQ type pre-fills the chooser aim
+  (only if no aim saved). *Optional call* `suggest_questions` (focused topic + gap statement + level only).
+- All state-writing buttons use `on_click` callbacks; keyed widgets are initialised from saved data, never also
+  given `index=`/`value=`; checkers stay silent on empty fields; generated text over its cap is rejected with an error
+  shown beside the action.
+- `[stages]` config: context_chars 400 · gap_angles_max_tokens 400 · rq_suggest_max_tokens 500 · cache_entries 50 ·
+  max_concepts 6 · max_synonyms 8 · term_chars 60 · slot_chars 300 · statement_chars 600 · max_gap_notes 30 ·
+  note_chars 1000 · max_sub_questions 5 · max_ideas 10 · question_chars 300.
+- 651 tests green, ruff clean. Chromium 1440/390 on all 8 stages: no exceptions, no horizontal page scroll.
+  Orchestrator re-probed checker / templates / queries / hypotheses / content after every pass.
+
+## Done earlier (Stage 6d — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
 - Methods Lab navigation is now two-level: `methods-area` segmented control **Plan · Quantitative · Qualitative**,
   then a tool picker per area (Plan: Method chooser · Mixed methods · Methods section planner; Quantitative: the 6c
   tools; Qualitative: Approach guide · Interview guide · Transcripts · Coding · Inter-coder agreement ·
@@ -49,38 +93,6 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
 - 619 tests green, ruff clean, Chromium 1440/390: all 13 tools, no exceptions, no horizontal page scroll. κ reference
   tables (0.4 / 0.1304 / 0.2593) and anonymiser fixtures re-checked by the orchestrator after every pass.
 
-## Done earlier (Stage 6c — sol: APPROVE after 2 luna fix loops + 2 targeted luna fixes, sol-verified)
-- New nav page **Methods Lab** (`mentor/pages/methods.py` → `mentor/ui/methods.py::render_methods_page`), order
-  Mentor · Methods Lab · Writing Gym · My progress; Mentor page shows an "Open the Methods Lab" CTA only on stage 4
-  (`methodology`). Modes via `st.segmented_control` key `methods-mode`: chooser · tests · power · analysis · survey.
-  Card layout like 6b. All strings en + vi.
-- `mentor/methods/`: `chooser.py` (method chooser rule table → approach + 2–3 designs filtered by intervention /
-  data / approach; test chooser explicit mapping table incl. one-sample, paired non-normal → Wilcoxon, relationship →
-  Pearson/Spearman, repeated-measures / count notes "beyond this tool"), `power.py` (scipy nct/ncf exact searches;
-  reference values: d .5 → 64/group, ratio 2 → 48/96, d_z .5 → 34, **h .2 → 393/group** (spec's 197 was wrong:
-  Var(2·asin√p) = 1/n per group), r .3 → 85, f .25 k 3 → 53/group, survey 385 / FPC N=1000 → 278 / 30 % → 927
-  invitations; `n_complete` vs invitations), `analysis.py` (CSV utf-8-sig/cp1252 + delimiter sniff + single-column,
-  XLSX zip-size + dimension caps before iterating, openpyxl read_only/data_only, type inference, missing report,
-  descriptives, Shapiro/Levene per group, `format_p`), `stats_tests.py` (`run_test` for 19 runnable tests with one
-  shared input guard + non-finite guard → `AnalysisError`; effect sizes d/g/d_z, rank-biserial + r = Z/√N
-  (tie-corrected), η²/ω², ε² = H/(n−1), φ/V, w, OR, R²/adj R²; Welch ANOVA df2, Tukey / Games-Howell / Dunn+Holm;
-  regression with dummy coding, width checked before `get_dummies`; evidence-sensitive APA fill-in templates;
-  `reading_key` + params translated in the UI; Fisher ∞ OR → statistic None + `effect_note "infinite"`),
-  `survey.py` (linter kinds, reverse coding, Cronbach's α + item-total + α-if-deleted, Markdown/CSV export with
-  formula escaping), `review.py` (optional ONE `complete_json` call, `REVIEW_INSTRUCTION` fixed first, quoted-fix
-  convention, tolerant row parser, cache by sha256(items, language), `[methods].review_max_tokens` 600),
-  `content.py` (validated loaders for `data/methods/{designs(16),tests(20),scales(5)}.json`; `demo.csv` 180 synthetic
-  rows with modest effects, `pre_passed`/`passed` pair for McNemar, q1–q6 α ≈ .82 with q4 reversed).
-- `Project.methods` = `MethodsPlan` (approach, chooser_answers, design_id, test_id, power ≤ 10, results ≤ 20 — test id
-  + numbers only, survey {scale_id, points, na, items[{text ≤ 500, reverse}]}); tolerant nested validation; old
-  projects load. `build_messages` adds one `## Methods Lab plan` line (≤ `[methods].context_chars` 300, int sample
-  = completes) after the stage section.
-- `[methods]` config: max_upload_bytes 10 MB · max_xlsx_unzipped_bytes 60 MB · max_rows 50 000 · max_columns 100 ·
-  alpha .05 · shapiro_max_n 5000 · review_max_tokens 600 · review_max_items 30 · review_item_chars 300 ·
-  cache_entries 50 · context_chars 300 · max_survey_items 60. New deps: scipy 1.18.1, openpyxl 3.1.5.
-- 528 tests green, ruff clean. Chromium 1440/390, all five modes: no exceptions, no horizontal page scroll.
-  Stats independently re-computed by the orchestrator (Welch t/df, Welch ANOVA df2, ε², r = Z/√N, α, regression F).
-
 ## Contracts later stages use (Stage 1–5 contracts unchanged unless noted)
 - Server-side text changes go through `set_assistant_text(value)` (assistant_panel.py): writes `assistant-text` +
   the language widget key and bumps `assistant_text_rev` (the editor only replaces its text when rev changes).
@@ -113,16 +125,29 @@ spec in the luna prompt, full sol re-checks after each fix loop (a token-saving 
   built from stable ids (`transcript-text-<id>`, `coding-<id>…`, `planner-tick-<id>`, twin trust keys per criterion
   sharing one saved value). Stage 7 persists `Project.methods`; transcripts in hosted mode only with the student's
   "Save transcripts" opt-in (default off) — see PLAN 6d privacy.
+- Stage 6f: workspace content per stage in `data/stages/workspace.json` (`goal`, `produce` items with optional `auto`
+  rule id from `mentor/stages_work/checklist.py::AUTO_RULES`, 3 `starters`) — 6g/6h add tool tabs in
+  `mentor/ui/stage_work/workspace.py::_render_tools`, auto rules, and fill `stage_work[...]` with a `clean_<stage>`
+  loader in `model.py`. Stage 3 reuses `keywords.build_query` with `stage_work["topic_gap"]["concepts"]`; stage 5
+  writes `stage_work["outline"]["paper_type"]` (already read by the context line). Session keys: `sw-*` widget keys,
+  `stage_suggest_cache` (LRU, both optional calls), `sw-gap-ideas`, `sw-rq-suggestions`, `topic_gap_search_active`,
+  per-action error flags `sw-*-too-long` / `sw-*-error`, `workspace-starter-clicked`, `details_auto_opened`,
+  `chat-show-all`. Stage 7 persists `Project.stage_work`.
 
-## Files (Stage 6d)
-New: `mentor/textsafe.py mentor/methods/{planner,qual}.py mentor/ui/{methods_plan,methods_qual}.py
-data/methods/{approaches,interview_bank,mixed,planner}.json tests/test_methods_{planner,qual}.py`.
-Changed: `config.toml mentor/{config,i18n,models}.py mentor/files/extract.py (transcript-cap extraction)
-mentor/gym/stats.py mentor/llm/context.py mentor/methods/{content,survey}.py mentor/pages/mentor.py
-mentor/ui/methods.py tests/test_gym_stats.py tests/test_methods_{analysis,config_context,content,ui}.py
-tests/test_models.py` (+ PLAN.md, HANDOFF.md).
+## Files (Stage 6f)
+New: `mentor/stages_work/{__init__,model,content,checklist,context,topic,keywords,questions,suggest}.py
+mentor/ui/stage_work/{__init__,workspace,topic_gap,research_questions}.py
+data/stages/{workspace,gap_types,rq_templates,rq_examples}.json tests/test_stage_work_{logic,model_suggest,ui}.py`.
+Changed: `app.py config.toml mentor/{config,i18n,models}.py mentor/llm/context.py mentor/pages/mentor.py
+mentor/scholar/search.py mentor/ui/{cards,chat,methods,project_form,references}.py tests/test_{config,draft_card_ui,
+live_editor_ui,live_revision,methods_ui,ui}.py`. Deleted: `mentor/pages/methods.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 6f leftovers (non-blocking): checker / topic word lists are heuristics (e.g. "effect … on stress" is flagged
+  vague — "stress" isn't a measure word; vi checks are phrase lists); a few templates still read stiffly ("How common
+  is rotating night shifts…", evaluation × PEO "How closely does the intended goal of …"); stage 1/2 content is ours,
+  not reviewed by a methods lecturer / native vi teacher; both optional calls not exercised against a live API;
+  stages 3, 5–8 show "More tools … later update" until 6g/6h.
 - Stage 6d leftovers (non-blocking): the name detector is a heuristic (students review every flag; non-English
   names at sentence start with no mid-sentence repeat are missed by design); 6d content is our own but not reviewed
   by a methods lecturer or a native vi teacher; interview-guide "Review my questions" not exercised against a live
@@ -162,6 +187,11 @@ tests/test_models.py` (+ PLAN.md, HANDOFF.md).
 - Stage 5 leftovers still open: uploader hint not translatable; PDF paragraph heuristic approximate; S4 cosmetics.
 
 ## Gotchas
+- Keyed Streamlit widgets ignore later changes to `value=`/`index=` (state wins) — read-only computed ticks must not be
+  keyed widgets; set state for a widget only in callbacks or before it renders in that run.
+- `st.chat_input` can be prefilled by setting `st.session_state["chat-input"] = text` before it renders (no send).
+- Screenshot harness (this session): `scratchpad/shot.py URL OUTDIR 1440 390` clicks each sidebar stage and captures
+  full height by growing the viewport to the `stMain` scrollHeight (the document itself is only viewport-tall).
 - Prompt files built with an unquoted heredoc (`<<EOF`) run backticks as shell commands — use `<<'EOF'` or escape.
 - Streamlit's Arrow fallback logs offending cell values at INFO: always render uploaded frames via `_display_frame`.
 - Streamlit caches imported `mentor.*` modules in a running server: restart it after code edits before screenshots.
@@ -192,11 +222,10 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 6f — stage workspaces framework + stage 1 Topic & gap + stage 2 Research questions (spec in PLAN.md
-6f–6h; "Token budget rules")
-Framework: workspace card per stage on the Mentor page (goal, "what you'll produce" checklist with auto + manual
-ticks, tool tabs, starter questions that prefill the chat, "Mark stage done"), chat filtered to the current stage
-(toggle "Show all stages"), `Project.stage_work`, one capped `## Stage work` context line, content in
-`data/stages/*.json`, logic `mentor/stages_work/`, UI `mentor/ui/stage_work/`. **Methods Lab leaves the top menu**
-and renders inside the stage 4 workspace (delete `mentor/pages/methods.py`, drop the stage 4 CTA / `switch_page`).
-Then 6g, 6h, 6e, 7, 7b, 8. All new UI strings en + vi.
+## Next: Stage 6g — stage 3 Literature review + stage 4 Methodology hub + stage 5 Outline (spec in PLAN.md 6g;
+"Token budget rules")
+Stage 3: search strategy (reuse stage 1 concepts + `build_query`, inclusion / exclusion, databases, date range,
+search-log export), synthesis matrix (CSV / Markdown / RIS), theme map, review-structure templates, PRISMA-style
+counter. Stage 4: hub card above the embedded Lab (plan summary, RQ ↔ design alignment rules, planner progress).
+Stage 5: paper type → section skeleton (CARS moves), word budget, outline editor; headings + paper type into the
+context line (capped). Then 6h, 6e, 7, 7b, 8. All new UI strings en + vi.

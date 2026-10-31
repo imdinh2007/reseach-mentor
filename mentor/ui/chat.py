@@ -161,9 +161,9 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
     ):
         override = pending.get("model_text") or attachment.get("model_text")
     guarded = GuardedStream(
-        client.stream_chat(build_messages(
-            system_prompt=prompt, project=project, cfg=cfg, latest_user_override=override
-        ))
+        client.stream_chat(
+            build_messages(system_prompt=prompt, project=project, cfg=cfg, latest_user_override=override)
+        )
     )
     pending["stream"] = guarded
     with history:
@@ -194,8 +194,11 @@ def queue_draft_feedback(cfg: AppConfig, display_text: str, model_text: str) -> 
     st.session_state.chat_warning = None
     st.session_state.pop("chat_attachment", None)
     st.session_state.chat_pending = {
-        "text": display_text, "started": False, "registered": False,
-        "stream": None, "model_text": model_text,
+        "text": display_text,
+        "started": False,
+        "registered": False,
+        "stream": None,
+        "model_text": model_text,
     }
     return True
 
@@ -226,6 +229,7 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
             ),
             pill_title=t("chat.counter_help", limit=str(cfg.memory.reset_every_requests)),
         )
+        show_all = st.toggle(t("chat.show_all"), key="chat-show-all", value=False)
         prompt: str | None = st.session_state.get("chat_system_prompt")
         prompt_error = False
         if prompt is None:
@@ -238,9 +242,19 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
 
         history = st.container(height=460, key="chat-history")
         with history:
-            if project.messages:
-                for index, message in enumerate(project.messages):
+            visible = [
+                (index, message)
+                for index, message in enumerate(project.messages)
+                if show_all or message.stage_id == project.current_stage_id
+            ]
+            if visible:
+                for index, message in visible:
                     _render_message(message, index)
+            elif project.messages:
+                st.markdown(
+                    f'<div class="mentor-empty">{escape(t("chat.stage_empty"))}</div>',
+                    unsafe_allow_html=True,
+                )
             else:
                 st.markdown(
                     f'<div class="mentor-empty">{escape(t("chat.empty"))}</div>',

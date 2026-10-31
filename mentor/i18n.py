@@ -10,7 +10,6 @@ DEFAULT_LANGUAGE = "en"
 STRINGS: dict[str, dict[str, str]] = {
     "en": {
         "nav.mentor": "Mentor",
-        "nav.methods": "Methods Lab",
         "nav.gym": "Writing Gym",
         "nav.progress": "My progress",
         "methods.title": "Research Methods Lab",
@@ -29,7 +28,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "methods.access": "What sample access do you have?",
         "methods.intervene": "Can you assign or change a condition?",
         "methods.recommend": "Get recommendation",
-        "methods.open": "Open the Methods Lab",
         "methods.recommendation": "Suggested approach: {approach}",
         "methods.upload": "Upload CSV or XLSX",
         "methods.demo": "Use demo dataset",
@@ -235,7 +233,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "methods.review": "Review my questions",
         "methods.export": "Questionnaire export",
         "methods.template": "Template — fill in the [brackets]",
-        "methods.cta": "Choose a method and try the local tools.",
         "methods.data_empty": "The dataset is empty or has no header row.",
         "methods.data_too_large": "The dataset exceeds an upload, row or column limit.",
         "methods.csv_encoding": "The CSV encoding could not be read.",
@@ -794,7 +791,6 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "vi": {
         "nav.mentor": "Cố vấn",
-        "nav.methods": "Phòng phương pháp",
         "nav.gym": "Phòng luyện viết",
         "nav.progress": "Tiến độ của tôi",
         "methods.title": "Phòng phương pháp nghiên cứu",
@@ -814,7 +810,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "methods.access": "Bạn tiếp cận mẫu ở mức nào?",
         "methods.intervene": "Bạn có thể phân bổ hoặc thay đổi điều kiện không?",
         "methods.recommend": "Nhận gợi ý",
-        "methods.open": "Mở Phòng phương pháp",
         "methods.recommendation": "Hướng tiếp cận gợi ý: {approach}",
         "methods.upload": "Tải CSV hoặc XLSX",
         "methods.demo": "Dùng bộ dữ liệu minh họa",
@@ -1010,7 +1005,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "methods.review": "Nhận xét câu hỏi",
         "methods.export": "Xuất bảng hỏi",
         "methods.template": "Mẫu — điền nội dung trong [ngoặc vuông]",
-        "methods.cta": "Chọn phương pháp và thử các công cụ cục bộ.",
         "methods.data_empty": "Bộ dữ liệu trống hoặc không có hàng tiêu đề.",
         "methods.data_too_large": "Bộ dữ liệu vượt quá giới hạn dung lượng, số hàng hoặc cột.",
         "methods.csv_encoding": "Không thể đọc bảng mã của tệp CSV.",
@@ -1862,6 +1856,343 @@ _METHODS_NEW = {
 for _key, (_en, _vi) in _METHODS_NEW.items():
     STRINGS["en"][_key] = _en
     STRINGS["vi"][_key] = _vi
+
+_STAGE_WORK_NEW = {
+    "chat.show_all": ("Show all stages", "Hiện tất cả giai đoạn"),
+    "chat.stage_empty": ("No messages in this stage yet.", "Chưa có tin nhắn nào trong giai đoạn này."),
+    "workspace.heading": ("Stage {number} workspace · {title}", "Không gian giai đoạn {number} · {title}"),
+    "workspace.produce": ("What you'll produce", "Sản phẩm cần hoàn thành"),
+    "workspace.auto_hint": (
+        "Completed automatically from saved work",
+        "Tự động hoàn thành từ nội dung đã lưu",
+    ),
+    "workspace.done_count": ("{done} of {total} done", "Đã hoàn thành {done}/{total}"),
+    "workspace.starters": ("Start with a question", "Bắt đầu bằng một câu hỏi"),
+    "workspace.later_tools": (
+        "More tools for this stage arrive in a later update.",
+        "Công cụ cho giai đoạn này sẽ có trong bản cập nhật sau.",
+    ),
+    "workspace.chat_needs_key": (
+        "Chat needs an API key — starter questions will wait in the input box.",
+        "Chat cần khóa API — câu hỏi gợi ý sẽ chờ trong ô nhập.",
+    ),
+    "workspace.chat_needs_key_after_click": (
+        "Chat needs an API key. Your question is still ready in the input box.",
+        "Chat cần khóa API. Câu hỏi vẫn được điền sẵn trong ô nhập.",
+    ),
+    "workspace.mark_done": ("Mark stage done → next stage", "Đánh dấu hoàn tất → giai đoạn tiếp theo"),
+    "workspace.mark_done_last": ("Mark stage done", "Đánh dấu hoàn tất giai đoạn"),
+    "workspace.methods_lab": ("Methods Lab", "Phòng phương pháp"),
+    "workspace.build_topic": ("Build my topic sentence", "Tạo câu đề tài"),
+    "workspace.broad_area": ("Broad area", "Lĩnh vực rộng"),
+    "workspace.sub_area": ("Sub-area", "Lĩnh vực cụ thể"),
+    "workspace.population": ("Population", "Đối tượng nghiên cứu"),
+    "workspace.context": (
+        "Context (setting, place, or time)",
+        "Bối cảnh (môi trường, địa điểm hoặc thời gian)",
+    ),
+    "workspace.angle": ("Research angle", "Góc nghiên cứu"),
+    "workspace.focused_topic": ("Focused topic sentence", "Câu đề tài đã thu hẹp"),
+    "workspace.main_term": ("Main term", "Thuật ngữ chính"),
+    "workspace.synonym": ("Synonym", "Từ đồng nghĩa"),
+    "workspace.add_concept": ("Add concept", "Thêm khái niệm"),
+    "workspace.syntax": ("Search syntax", "Cú pháp tìm kiếm"),
+    "workspace.add_synonym": ("Add synonym", "Thêm từ đồng nghĩa"),
+    "workspace.concept_cap": ("The concept limit has been reached.", "Đã đạt giới hạn số khái niệm."),
+    "workspace.synonym_cap": ("The synonym limit has been reached.", "Đã đạt giới hạn số từ đồng nghĩa."),
+    "workspace.scholar_limit": (
+        "Google Scholar's query limit is 256 characters.",
+        "Giới hạn truy vấn Google Scholar là 256 ký tự.",
+    ),
+    "workspace.wildcard_note": (
+        "This search does not support wildcard symbols.",
+        "Tìm kiếm này không hỗ trợ ký tự đại diện.",
+    ),
+    "workspace.add_keywords": (
+        "Add a concept to build search strings.",
+        "Thêm khái niệm để tạo chuỗi tìm kiếm.",
+    ),
+    "workspace.choose_gap": ("Pursue this gap type", "Chọn dạng khoảng trống này"),
+    "workspace.selected_gap": ("Selected gap type: {title}", "Dạng khoảng trống đã chọn: {title}"),
+    "workspace.search_later": ("Find recent papers", "Tìm bài báo gần đây"),
+    "workspace.gap_search_placeholder": (
+        "Add keywords to enable a paper search.",
+        "Thêm từ khóa để bật tìm kiếm bài báo.",
+    ),
+    "workspace.search_papers": ("Find recent papers", "Tìm bài báo gần đây"),
+    "workspace.searching_papers": ("Searching open-access sources…", "Đang tìm trong các nguồn truy cập mở…"),
+    "workspace.no_papers": (
+        "No recent open-access papers were found.",
+        "Không tìm thấy bài báo truy cập mở gần đây.",
+    ),
+    "workspace.add_paper_note": ("Add note", "Thêm ghi chú"),
+    "workspace.add_manual_note": ("Add a paper note by hand", "Thêm ghi chú bài báo thủ công"),
+    "workspace.paper_title": ("Paper title", "Tiêu đề bài báo"),
+    "workspace.paper_url": ("Paper URL", "Liên kết bài báo"),
+    "workspace.paper_doi": ("DOI", "DOI"),
+    "workspace.paper_year": ("Year", "Năm"),
+    "workspace.missing_note": (
+        "What's missing or named as future work?",
+        "Điều gì còn thiếu hoặc được nêu là hướng nghiên cứu tiếp theo?",
+    ),
+    "workspace.remove_note": ("Remove note", "Xóa ghi chú"),
+    "workspace.note_cap": ("The paper-note limit has been reached.", "Đã đạt giới hạn số ghi chú bài báo."),
+    "workspace.known": ("What research has shown", "Nghiên cứu đã cho thấy điều gì"),
+    "workspace.unknown": ("What is little known", "Điều gì còn ít được biết đến"),
+    "workspace.why": ("Why it matters", "Vì sao điều đó quan trọng"),
+    "workspace.gap_hint.known": (
+        "Summarize established findings that relate to this topic.",
+        "Tóm tắt các phát hiện đã được xác lập liên quan đến đề tài.",
+    ),
+    "workspace.gap_hint.unknown": (
+        "Name the specific question or group that remains understudied.",
+        "Nêu câu hỏi hoặc nhóm cụ thể còn ít được nghiên cứu.",
+    ),
+    "workspace.gap_hint.gap_context": (
+        "Identify the population, setting, or period.",
+        "Nêu đối tượng, bối cảnh hoặc giai đoạn thời gian.",
+    ),
+    "workspace.gap_hint.why": (
+        "Explain who may use the evidence and for what decision.",
+        "Giải thích ai có thể dùng bằng chứng và để đưa ra quyết định nào.",
+    ),
+    "workspace.gap_source": (
+        "Gap categories follow Miles (2017); examples here are invented.",
+        "Các dạng khoảng trống theo Miles (2017); ví dụ ở đây được tạo để minh họa.",
+    ),
+    "workspace.build_statement": ("Build gap statement", "Tạo phát biểu khoảng trống"),
+    "workspace.gap_statement": ("Edit the gap statement", "Chỉnh sửa phát biểu khoảng trống"),
+    "workspace.significance.benefit": (
+        "Who benefits from this research?",
+        "Ai được hưởng lợi từ nghiên cứu này?",
+    ),
+    "workspace.significance.change": ("What could change?", "Điều gì có thể thay đổi?"),
+    "workspace.significance.now": ("Why is this timely?", "Vì sao nghiên cứu cần thực hiện lúc này?"),
+    "workspace.significance.note": ("Optional note", "Ghi chú không bắt buộc"),
+    "workspace.topic_tab.topic": ("Topic narrower", "Thu hẹp đề tài"),
+    "workspace.topic_tab.keywords": ("Keywords", "Từ khóa"),
+    "workspace.topic_tab.finder": ("Gap finder", "Tìm khoảng trống"),
+    "workspace.topic_tab.statement": ("Gap statement", "Phát biểu khoảng trống"),
+    "workspace.topic_tab.significance": ("Significance", "Ý nghĩa"),
+    "workspace.question_type": ("Question type", "Loại câu hỏi"),
+    "workspace.framework": ("Framework", "Khung câu hỏi"),
+    "workspace.slot": ("{name}", "{name}"),
+    "workspace.main_rq": ("Main research question", "Câu hỏi nghiên cứu chính"),
+    "workspace.use_main": ("Use as main RQ", "Dùng làm câu hỏi chính"),
+    "workspace.add_sub": ("Add as sub-question", "Thêm làm câu hỏi phụ"),
+    "workspace.cap_sub": ("The sub-question limit has been reached.", "Đã đạt giới hạn số câu hỏi phụ."),
+    "workspace.examples_placeholder": ("Examples will appear here.", "Ví dụ sẽ hiển thị tại đây."),
+    "workspace.finer.feasible": (
+        "Feasible with available time and resources",
+        "Khả thi với thời gian và nguồn lực hiện có",
+    ),
+    "workspace.finer.interesting": (
+        "Interesting to the researcher and readers",
+        "Có ý nghĩa với người nghiên cứu và độc giả",
+    ),
+    "workspace.finer.novel": ("Adds a useful contribution", "Đóng góp điều hữu ích"),
+    "workspace.finer.ethical": ("Can be conducted ethically", "Có thể thực hiện một cách có đạo đức"),
+    "workspace.finer.relevant": (
+        "Relevant to the field and its needs",
+        "Phù hợp với lĩnh vực và nhu cầu thực tế",
+    ),
+    "workspace.hyp_group": (
+        "Group or predictor (e.g. simulation-based training)",
+        "Nhóm hoặc biến dự báo (ví dụ: huấn luyện bằng mô phỏng)",
+    ),
+    "workspace.hyp_group_causal": (
+        "Intervention (enter a noun phrase)",
+        "Can thiệp (nhập một cụm danh từ)",
+    ),
+    "workspace.hyp_comparison": (
+        "Comparison group (e.g. usual training)",
+        "Nhóm so sánh (ví dụ: huấn luyện thông thường)",
+    ),
+    "workspace.hyp_outcome": ("Outcome", "Kết quả"),
+    "workspace.hyp_population": ("Population", "Đối tượng nghiên cứu"),
+    "workspace.direction": ("Expected direction", "Hướng dự kiến"),
+    "workspace.direction.higher": ("Higher", "Cao hơn"),
+    "workspace.direction.lower": ("Lower", "Thấp hơn"),
+    "workspace.direction.positive": ("Positive relationship", "Mối quan hệ dương"),
+    "workspace.direction.negative": ("Negative relationship", "Mối quan hệ âm"),
+    "workspace.direction.non_directional": ("Non-directional", "Không định hướng"),
+    "workspace.build_hypotheses": ("Build hypotheses", "Tạo giả thuyết"),
+    "workspace.h1": ("Alternative hypothesis", "Giả thuyết đối"),
+    "workspace.h0": ("Null hypothesis", "Giả thuyết không"),
+    "workspace.hypotheses_tab_hint": (
+        "Use the hypothesis builder in Check my question.",
+        "Dùng công cụ tạo giả thuyết trong mục Kiểm tra câu hỏi.",
+    ),
+    "workspace.add_sub_question": ("Add sub-question", "Thêm câu hỏi phụ"),
+    "workspace.remove_sub_question": ("Remove sub-question", "Xóa câu hỏi phụ"),
+    "workspace.sub_question": ("Sub-question", "Câu hỏi phụ"),
+    "workspace.alignment": (
+        "Alignment: gap → questions → method",
+        "Liên kết: khoảng trống → câu hỏi → phương pháp",
+    ),
+    "workspace.alignment_gap_empty": ("No gap statement saved yet.", "Chưa lưu phát biểu khoảng trống."),
+    "workspace.alignment_rq_empty": (
+        "No main research question saved yet.",
+        "Chưa lưu câu hỏi nghiên cứu chính.",
+    ),
+    "workspace.decide_stage4": ("Decide in stage 4", "Quyết định ở giai đoạn 4"),
+    "workspace.go_stage4": ("Go to stage 4", "Đi đến giai đoạn 4"),
+    "workspace.rq_tab.finder": ("Question finder", "Tìm câu hỏi"),
+    "workspace.rq_tab.examples": ("Examples", "Ví dụ"),
+    "workspace.rq_tab.checker": ("Check my question", "Kiểm tra câu hỏi"),
+    "workspace.rq_tab.hypotheses": ("Hypotheses", "Giả thuyết"),
+    "workspace.rq_tab.mine": ("My questions", "Câu hỏi của tôi"),
+    "workspace.filter_type": ("Filter by question type", "Lọc theo loại câu hỏi"),
+    "workspace.filter_field": ("Filter by field", "Lọc theo lĩnh vực"),
+    "workspace.all_types": ("All types", "Tất cả loại"),
+    "workspace.all_fields": ("All fields", "Tất cả lĩnh vực"),
+    "workspace.hypotheses_not_needed": (
+        "Hypotheses are not needed for this question type.",
+        "Loại câu hỏi này không cần giả thuyết.",
+    ),
+    "workspace.suggest_angles": ("Suggest gap angles", "Gợi ý hướng tìm khoảng trống"),
+    "workspace.suggest_questions": ("Suggest questions from my gap", "Gợi ý câu hỏi từ khoảng trống"),
+    "workspace.suggest_needs_key": (
+        "Set an API key to use optional suggestions.",
+        "Cần có khóa API để dùng gợi ý tùy chọn.",
+    ),
+    "workspace.suggest_needs_input": (
+        "Add a {field} before requesting suggestions.",
+        "Hãy thêm {field} trước khi yêu cầu gợi ý.",
+    ),
+    "workspace.suggest_field.topic": ("focused topic", "đề tài đã thu hẹp"),
+    "workspace.suggest_field.gap": ("gap statement", "phát biểu khoảng trống"),
+    "workspace.suggest_error": (
+        "Suggestions could not be read. Please try again.",
+        "Không đọc được gợi ý. Vui lòng thử lại.",
+    ),
+    "workspace.ideas_not_facts": (
+        "Ideas to check in the literature — not facts",
+        "Ý tưởng cần kiểm tra trong tài liệu — chưa phải sự thật đã xác minh",
+    ),
+    "workspace.keep_idea": ("Keep this idea", "Lưu ý tưởng này"),
+    "workspace.idea_cap": ("The idea limit has been reached.", "Đã đạt giới hạn số ý tưởng."),
+    "workspace.remove_idea": ("Remove idea", "Xóa ý tưởng"),
+    "workspace.remove_concept": ("Remove concept", "Xóa khái niệm"),
+    "workspace.remove_synonym": ("Remove synonym", "Xóa từ đồng nghĩa"),
+    "workspace.auto_suffix": ("auto", "tự động"),
+    "workspace.generated_too_long": (
+        "The generated text exceeds the saved character limit and was not saved.",
+        "Văn bản tạo ra vượt quá giới hạn ký tự nên chưa được lưu.",
+    ),
+    "workspace.suggestion_check_failed": (
+        "This suggestion did not pass the local question check.",
+        "Gợi ý chưa vượt qua bước kiểm tra câu hỏi.",
+    ),
+    "workspace.slot.population": ("Population", "Đối tượng nghiên cứu"),
+    "workspace.slot.sample": ("Sample", "Mẫu nghiên cứu"),
+    "workspace.slot.intervention": ("Intervention", "Can thiệp"),
+    "workspace.slot.exposure": ("Exposure", "Phơi nhiễm"),
+    "workspace.slot.comparison": ("Comparison", "So sánh"),
+    "workspace.slot.outcome": ("Outcome", "Kết quả"),
+    "workspace.slot.time": ("Time", "Thời gian"),
+    "workspace.slot.phenomenon": ("Phenomenon", "Hiện tượng"),
+    "workspace.slot.design": ("Design", "Thiết kế"),
+    "workspace.slot.evaluation": ("Evaluation", "Đánh giá"),
+    "workspace.slot.research_type": ("Research type", "Loại nghiên cứu"),
+    "workspace.slot.concept": ("Concept", "Khái niệm"),
+    "workspace.slot.context": ("Context", "Bối cảnh"),
+    "topic.population_hint": (
+        "Use a specific group of people or units.",
+        "Nêu rõ nhóm người hoặc đơn vị cụ thể.",
+    ),
+    "topic.context_hint": ("Name a setting, place, or period.", "Nêu môi trường, địa điểm hoặc thời gian."),
+    "topic.gap_slot_hint": ("Add a concrete detail to each slot.", "Bổ sung chi tiết cụ thể cho từng ô."),
+    "topic.gap_same_hint": (
+        "Separate what is established from what remains unknown.",
+        "Tách điều đã được xác lập khỏi điều còn chưa biết.",
+    ),
+    "topic.gap_long_hint": ("Keep the template concise and specific.", "Giữ mẫu câu ngắn gọn và cụ thể."),
+    "topic.gap_contrast_hint": (
+        "State how existing knowledge differs from the unknown.",
+        "Nêu điểm khác biệt giữa điều đã biết và điều chưa biết.",
+    ),
+}
+for _kind, _text in {
+    "yes_no": ("This is phrased as a yes/no question.", "Câu hỏi này có dạng trả lời có hoặc không."),
+    "double": ("This appears to ask more than one question.", "Câu hỏi này có vẻ đang hỏi nhiều điều."),
+    "population": ("Name the population or setting.", "Hãy nêu đối tượng hoặc bối cảnh nghiên cứu."),
+    "vague": ("Name the outcome you will measure.", "Hãy nêu kết quả sẽ được đo lường."),
+    "value": ("Avoid asking what people should do.", "Tránh hỏi mọi người nên làm gì."),
+    "long": ("Shorten the question to 30 words or fewer.", "Rút gọn câu hỏi còn tối đa 30 từ."),
+}.items():
+    _STAGE_WORK_NEW[f"rq.{_kind}"] = _text
+    _STAGE_WORK_NEW[f"rq.{_kind}_hint"] = _text
+_RQ_HINTS = {
+    "yes_no": (
+        "Reframe it as a question about amount, pattern, or difference.",
+        "Đặt lại câu hỏi theo mức độ, mô hình hoặc khác biệt.",
+    ),
+    "double": ("Split the ideas or keep one question.", "Tách ý hoặc chỉ giữ một câu hỏi."),
+    "population": ("Add who or where the question concerns.", "Nêu ai hoặc nơi nào là trọng tâm."),
+    "vague": (
+        "Specify an observable outcome such as a score or rate.",
+        "Nêu kết quả quan sát được như điểm số hoặc tỷ lệ.",
+    ),
+    "value": ("Ask what happens or what evidence shows.", "Hỏi điều gì xảy ra hoặc bằng chứng cho thấy gì."),
+    "long": (
+        "Keep one focused question with a clear outcome.",
+        "Giữ một câu hỏi tập trung với kết quả rõ ràng.",
+    ),
+}
+for _kind, (_en, _vi) in _RQ_HINTS.items():
+    _STAGE_WORK_NEW[f"rq.{_kind}_hint"] = (_en, _vi)
+for _kind, _text in {
+    "population_missing": ("Add the population.", "Bổ sung đối tượng nghiên cứu."),
+    "context_missing": ("Add the setting or context.", "Bổ sung môi trường hoặc bối cảnh."),
+    "too_many": ("This topic contains more than three concepts.", "Đề tài có hơn ba khái niệm."),
+    "vague": (
+        "This topic is too broad or uses a vague phrase.",
+        "Đề tài còn quá rộng hoặc dùng cụm từ mơ hồ.",
+    ),
+    "long": ("Shorten the topic to 30 words or fewer.", "Rút gọn đề tài còn tối đa 30 từ."),
+    "gap_slot_missing": (
+        "Fill each gap-statement slot with at least three words.",
+        "Điền mỗi ô bằng ít nhất ba từ.",
+    ),
+    "gap_same": ("The known and unknown parts should differ.", "Phần đã biết và chưa biết cần khác nhau."),
+    "gap_long": (
+        "Shorten the gap statement to 60 words or fewer.",
+        "Rút gọn phát biểu khoảng trống còn tối đa 60 từ.",
+    ),
+    "gap_contrast": (
+        "Add a contrast marker such as 'although' or 'however'.",
+        "Thêm từ nối tương phản như 'mặc dù' hoặc 'tuy nhiên'.",
+    ),
+}.items():
+    _STAGE_WORK_NEW[f"topic.{_kind}"] = _text
+    _STAGE_WORK_NEW[f"topic.{_kind}_hint"] = _text
+for _key, (_en, _vi) in _STAGE_WORK_NEW.items():
+    STRINGS["en"][_key] = _en
+    STRINGS["vi"][_key] = _vi
+for _key, (_en, _vi) in {
+    "all": ("All types", "Tất cả loại"),
+    "descriptive": ("Descriptive", "Mô tả"),
+    "comparative": ("Comparative", "So sánh"),
+    "relational": ("Relational", "Tương quan"),
+    "causal_effect": ("Causal effect", "Tác động nhân quả"),
+    "experience": ("Experience", "Trải nghiệm"),
+    "process": ("Process", "Quy trình"),
+    "evaluation": ("Evaluation", "Đánh giá"),
+}.items():
+    STRINGS["en"][f"workspace.rq_type.{_key}"] = _en
+    STRINGS["vi"][f"workspace.rq_type.{_key}"] = _vi
+for _key, (_en, _vi) in {
+    "education": ("Education", "Giáo dục"),
+    "health": ("Health", "Y tế"),
+    "business": ("Business", "Kinh doanh"),
+    "computing / engineering": ("Computing / engineering", "Tin học / kỹ thuật"),
+    "social sciences": ("Social sciences", "Khoa học xã hội"),
+    "environment": ("Environment", "Môi trường"),
+    "linguistics": ("Linguistics", "Ngôn ngữ học"),
+}.items():
+    STRINGS["en"][f"workspace.field.{_key}"] = _en
+    STRINGS["vi"][f"workspace.field.{_key}"] = _vi
 
 
 def translate(lang: str, key: str, **fmt: str) -> str:

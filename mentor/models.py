@@ -23,6 +23,23 @@ METHODS_HARD_LIMITS = {
     "guide_item_chars": GUIDE_QUESTION_MAX_CHARS, "segment_rows": 20_000,
 }
 
+STAGES_HARD_LIMITS = {
+    "context_chars": 1000,
+    "gap_angles_max_tokens": 2000,
+    "rq_suggest_max_tokens": 2000,
+    "cache_entries": 500,
+    "max_concepts": 10,
+    "max_synonyms": 15,
+    "term_chars": 120,
+    "slot_chars": 1000,
+    "statement_chars": 2000,
+    "max_gap_notes": 100,
+    "note_chars": 4000,
+    "max_sub_questions": 10,
+    "max_ideas": 30,
+    "question_chars": 600,
+}
+
 
 def stage_progress_counts(progress: dict[str, int], current_stage_id: str) -> dict[str, int]:
     """Count completed, active, and untouched stages for the dashboard."""
@@ -114,6 +131,7 @@ class Project:
     memory_updated_at: str | None = None
     references: list[ReferenceTemplate] = field(default_factory=list)
     methods: MethodsPlan = field(default_factory=MethodsPlan)
+    stage_work: dict[str, dict] = field(default_factory=dict)
     spelling_dictionary: list[str] = field(default_factory=list)
     requests_since_reset: int = 0
     context_start_index: int = 0
@@ -146,6 +164,7 @@ class Project:
             "memory_updated_at": self.memory_updated_at,
             "references": [asdict(reference) for reference in self.references],
             "methods": asdict(self.methods),
+            "stage_work": self.stage_work,
             "spelling_dictionary": list(self.spelling_dictionary),
             "requests_since_reset": self.requests_since_reset,
             "context_start_index": self.context_start_index,
@@ -231,6 +250,9 @@ class Project:
                 )
             raw_methods = data.get("methods", {})
             methods = _methods_plan(raw_methods)
+            from mentor.stages_work.model import clean_stage_work
+
+            stage_work = clean_stage_work(data.get("stage_work", {}), STAGES_HARD_LIMITS)
             spelling_dictionary = data.get("spelling_dictionary", [])
             if (
                 not isinstance(spelling_dictionary, list)
@@ -262,6 +284,7 @@ class Project:
                 memory_updated_at=_nullable_iso(data.get("memory_updated_at"), "memory_updated_at"),
                 references=references,
                 methods=methods,
+                stage_work=stage_work,
                 spelling_dictionary=spelling_dictionary,
                 requests_since_reset=requests,
                 context_start_index=context_start,

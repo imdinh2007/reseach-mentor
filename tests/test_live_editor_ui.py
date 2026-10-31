@@ -23,7 +23,7 @@ def test_live_toggle_is_translated_and_stage_five_textarea_remains_available(tmp
     app.session_state["ui_language"] = "vi"
     app.run()
     assert any(toggle.label == "Kiểm tra trực tiếp" for toggle in app.toggle)
-    app.toggle[0].set_value(True).run()
+    app.toggle(key="assistant-live-vi").set_value(True).run()
     assert not app.exception
     assert any("Chính tả được kiểm tra" in caption.value for caption in app.caption)
 

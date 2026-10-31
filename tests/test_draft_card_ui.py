@@ -5,6 +5,7 @@ import mentor.ui.upload as upload_ui
 
 def test_preloaded_draft_part_picker_and_paragraph_copy(tmp_path, monkeypatch):
     app = make_app(tmp_path, monkeypatch, FakeClient([ ["answer"] ]))
+    app.session_state.project.current_stage_id = "drafting"
     first = "First sentence. " + "a" * 3980
     second = "Second sentence. " + "b" * 3980
     text = first + "\n\n" + second
@@ -25,6 +26,7 @@ def test_preloaded_draft_part_picker_and_paragraph_copy(tmp_path, monkeypatch):
 def test_part_change_scopes_paragraphs_and_feedback_uses_selected_part(tmp_path, monkeypatch):
     client = FakeClient([["Feedback reply."]])
     app = make_app(tmp_path, monkeypatch, client)
+    app.session_state.project.current_stage_id = "drafting"
     first = "First paragraph " + "a" * 3900
     second = "Second paragraph " + "b" * 3900
     text = first + "\n\n" + second
@@ -48,6 +50,7 @@ def test_part_change_scopes_paragraphs_and_feedback_uses_selected_part(tmp_path,
 
 def test_preview_escapes_student_markdown_and_keeps_paragraph_gap(tmp_path, monkeypatch):
     app = make_app(tmp_path, monkeypatch, FakeClient())
+    app.session_state.project.current_stage_id = "drafting"
     app.session_state["draft"] = {
         "filename": "draft.txt", "kind": "txt",
         "text": "# heading *bold* [link](url) <script>x</script>\n\nSecond",
@@ -80,6 +83,8 @@ def test_paragraph_copy_never_exceeds_limit_including_boundary_punctuation(monke
 
 def test_upload_failure_is_reused_for_same_file_and_retried_for_renamed_file(tmp_path, monkeypatch):
     app = make_app(tmp_path, monkeypatch, FakeClient())
+    app.session_state.project.current_stage_id = "drafting"
+    app.run()
     attempts = []
 
     def reject(filename, data, _cfg):

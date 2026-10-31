@@ -6,14 +6,23 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from hashlib import sha256
 
 import httpx
 
 from mentor.scholar import arxiv, core, doaj, europepmc, openalex, semantic_scholar
-from mentor.scholar.base import Paper, SourceError, normalise_title, usable_url, user_agent
+from mentor.scholar.base import Paper, SourceError, clean_query, normalise_title, usable_url, user_agent
 from mentor.scholar.ranking import rank
 
 SOURCES = (openalex, core, doaj, semantic_scholar, arxiv, europepmc)
+
+
+def search_cache_key(query: str, from_year: int, keys: dict[str, str]) -> str:
+    """Share one cache key across the references card and stage 1 gap finder."""
+    material = f"{clean_query(query).casefold()}|{from_year}|" + "|".join(
+        f"{name}:{bool(value)}" for name, value in sorted(keys.items())
+    )
+    return sha256(material.encode()).hexdigest()
 
 
 class _CountingClient:
@@ -82,8 +91,11 @@ def _merge(old, new):
         old.abstract = new.abstract
     if new.title.casefold() < old.title.casefold():
         old.title = new.title
-    if not old.is_preprint and not new.is_preprint and new.venue and (
-        not old.venue or new.venue.casefold() < old.venue.casefold()
+    if (
+        not old.is_preprint
+        and not new.is_preprint
+        and new.venue
+        and (not old.venue or new.venue.casefold() < old.venue.casefold())
     ):
         old.venue = new.venue
     return old
@@ -153,8 +165,11 @@ def search_all(
             key = root(index)
             merged[key] = _merge(merged[key], paper) if key in merged else paper
         for paper in merged.values():
-            stable_id = paper.doi or paper.arxiv_id or paper.pmcid or (
-                f"{normalise_title(paper.title)}:{paper.year or ''}"
+            stable_id = (
+                paper.doi
+                or paper.arxiv_id
+                or paper.pmcid
+                or (f"{normalise_title(paper.title)}:{paper.year or ''}")
             )
             kind = "doi" if paper.doi else "arxiv" if paper.arxiv_id else "pmcid" if paper.pmcid else "title"
             paper.key = f"{kind}:{stable_id.casefold()}"

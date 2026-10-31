@@ -1,0 +1,79 @@
+[
+  {
+    "id": "evidence",
+    "title": "Evidence (contradictory findings) gap",
+    "title_vi": "Khoảng trống bằng chứng (phát hiện trái chiều)",
+    "definition": "Relevant studies report findings that conflict, and the reasons for their disagreement are not yet clear.",
+    "definition_vi": "Các nghiên cứu liên quan đưa ra kết quả trái ngược và nguyên nhân bất đồng chưa được làm rõ.",
+    "example": "Several trials report that a reading program improves fluency, while other similar trials find no improvement.",
+    "example_vi": "Một số thử nghiệm cho thấy chương trình đọc cải thiện độ lưu loát, trong khi thử nghiệm tương tự khác không thấy cải thiện.",
+    "question": "Why do findings on this question disagree?",
+    "question_vi": "Vì sao các phát hiện về câu hỏi này không thống nhất?"
+  },
+  {
+    "id": "knowledge",
+    "title": "Knowledge-void gap",
+    "title_vi": "Khoảng trống tri thức chưa được khám phá",
+    "definition": "A topic, group, or relationship has not yet been studied enough to establish what is known.",
+    "definition_vi": "Một chủ đề, nhóm hoặc mối quan hệ chưa được nghiên cứu đủ để xác định điều đã biết.",
+    "example": "No published study has examined how evening classes affect attendance among adult learners.",
+    "example_vi": "Chưa có nghiên cứu công bố nào xem xét lớp học buổi tối ảnh hưởng thế nào đến chuyên cần của người học trưởng thành.",
+    "question": "What important area has not yet been studied?",
+    "question_vi": "Lĩnh vực quan trọng nào vẫn chưa được nghiên cứu?"
+  },
+  {
+    "id": "practical",
+    "title": "Practical-knowledge gap",
+    "title_vi": "Khoảng trống tri thức thực hành",
+    "definition": "Professional practice differs from what research recommends, or practitioners lack evidence to apply those recommendations.",
+    "definition_vi": "Thực hành chuyên môn khác với khuyến nghị nghiên cứu, hoặc người hành nghề thiếu bằng chứng để áp dụng khuyến nghị.",
+    "example": "Teachers are advised to give frequent feedback, but local classrooms rarely have time or guidance to do so.",
+    "example_vi": "Giáo viên được khuyến nghị phản hồi thường xuyên nhưng lớp học địa phương hiếm khi có thời gian hoặc hướng dẫn để thực hiện.",
+    "question": "Where does professional practice differ from research guidance?",
+    "question_vi": "Thực hành chuyên môn khác với hướng dẫn nghiên cứu ở điểm nào?"
+  },
+  {
+    "id": "methodological",
+    "title": "Methodological gap",
+    "title_vi": "Khoảng trống phương pháp",
+    "definition": "A topic has been studied with methods that leave an important limitation.",
+    "definition_vi": "Chủ đề đã được nghiên cứu bằng phương pháp còn bỏ sót một hạn chế quan trọng.",
+    "example": "Earlier surveys relied on one self-report measure and no interviews.",
+    "example_vi": "Khảo sát trước đây chỉ dùng một thước đo tự báo cáo và không có phỏng vấn.",
+    "question": "Which method limitation should be addressed?",
+    "question_vi": "Hạn chế phương pháp nào cần được khắc phục?"
+  },
+  {
+    "id": "empirical",
+    "title": "Empirical gap",
+    "title_vi": "Khoảng trống thực nghiệm",
+    "definition": "A claim needs testing in a new setting, time, or dataset.",
+    "definition_vi": "Một nhận định cần được kiểm chứng ở bối cảnh, thời điểm hoặc bộ dữ liệu mới.",
+    "example": "A finding from one city has not been checked in smaller towns.",
+    "example_vi": "Phát hiện tại một thành phố chưa được kiểm tra ở các thị trấn nhỏ hơn.",
+    "question": "Where should the finding be tested?",
+    "question_vi": "Nên kiểm tra phát hiện ở đâu?"
+  },
+  {
+    "id": "theoretical",
+    "title": "Theoretical gap",
+    "title_vi": "Khoảng trống lý thuyết",
+    "definition": "Existing concepts or theories do not fully explain the observed pattern.",
+    "definition_vi": "Các khái niệm hoặc lý thuyết hiện có chưa giải thích đầy đủ một khuôn mẫu quan sát được.",
+    "example": "Current models do not explain why the same feedback helps one group more.",
+    "example_vi": "Mô hình hiện tại chưa giải thích vì sao cùng phản hồi lại giúp một nhóm nhiều hơn.",
+    "question": "Which explanation remains incomplete?",
+    "question_vi": "Lời giải thích nào vẫn chưa hoàn chỉnh?"
+  },
+  {
+    "id": "population",
+    "title": "Population gap",
+    "title_vi": "Khoảng trống nhóm dân số",
+    "definition": "A relevant group is absent or underrepresented in the evidence.",
+    "definition_vi": "Một nhóm liên quan chưa xuất hiện hoặc ít được đại diện trong bằng chứng.",
+    "example": "Most studies exclude part-time adult learners.",
+    "example_vi": "Phần lớn nghiên cứu loại trừ người học trưởng thành bán thời gian.",
+    "question": "Which group is missing from the evidence?",
+    "question_vi": "Nhóm nào còn thiếu trong bằng chứng?"
+  }
+]

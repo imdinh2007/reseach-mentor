@@ -192,6 +192,8 @@ def _chooser(project) -> None:
     }
     answers = {}
     for key, (label, values) in options.items():
+        default = project.methods.chooser_answers.get(key, values[0])
+        st.session_state.setdefault(f"method-{key}", default if default in values else values[0])
         answers[key] = st.selectbox(
             label, values, format_func=lambda value: t(labels[value]), key=f"method-{key}"
         )
@@ -1227,9 +1229,9 @@ def _survey(project, cfg: AppConfig) -> None:
         st.toast(t("methods.saved_confirmation"))
 
 
-def render_methods_page(cfg: AppConfig) -> None:
+def render_methods_page(cfg: AppConfig, *, embedded: bool = False) -> None:
     """Render the page without creating a client or making calls on page load."""
-    st.title(t("methods.title"))
+    (st.subheader if embedded else st.title)(t("methods.title"))
     st.caption(t("methods.subtitle"))
     area, mode = _mode_picker()
     project = st.session_state.project

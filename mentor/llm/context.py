@@ -52,6 +52,12 @@ def build_messages(
     stage = stage_by_id(project.current_stage_id)
     sections.append(f"## Current stage: {stage.number} of 8 — {stage.title}\n{stage.summary}")
 
+    from mentor.stages_work.context import stage_work_line
+
+    stage_work = stage_work_line(project, cfg)
+    if stage_work:
+        sections.append("## Stage work\n" + stage_work)
+
     plan = project.methods
     if (
         plan.approach

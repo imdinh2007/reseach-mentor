@@ -41,7 +41,6 @@ if "project" not in st.session_state:
 inject_css()
 pages = [
     st.Page("mentor/pages/mentor.py", title=t("nav.mentor"), icon=":material/school:", default=True),
-    st.Page("mentor/pages/methods.py", title=t("nav.methods"), icon=":material/science:"),
     st.Page("mentor/pages/gym.py", title=t("nav.gym"), icon=":material/edit_note:"),
     st.Page("mentor/pages/progress.py", title=t("nav.progress"), icon=":material/monitoring:"),
 ]

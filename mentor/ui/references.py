@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from datetime import date
-from hashlib import sha256
 from html import escape
 
 import httpx
@@ -13,8 +12,8 @@ import streamlit as st
 from mentor.config import scholar_keys
 from mentor.i18n import t
 from mentor.models import Project, ReferenceTemplate
-from mentor.scholar.base import clean_query, usable_url
-from mentor.scholar.search import search_all
+from mentor.scholar.base import usable_url
+from mentor.scholar.search import search_all, search_cache_key
 from mentor.scholar.structure import structure_for, summarise
 from mentor.ui.cards import render_heading
 
@@ -39,13 +38,6 @@ def _structure(paper, cfg, client):
     result = structure_for(paper, cfg, client)
     cache[paper.key] = result
     return result
-
-
-def _cache_key(query, from_year, keys):
-    material = f"{clean_query(query).casefold()}|{from_year}|" + "|".join(
-        f"{k}:{bool(v)}" for k, v in sorted(keys.items())
-    )
-    return sha256(material.encode()).hexdigest()
 
 
 def _render_status(result, cfg):
@@ -166,7 +158,7 @@ def render_references_card(project: Project, cfg) -> None:
         keys = scholar_keys(cfg)
         from_year = date.today().year - cfg.scholar.recent_years
         if search_clicked:
-            key = _cache_key(query, from_year, keys)
+            key = search_cache_key(query, from_year, keys)
             cache = st.session_state.setdefault("reference_search_cache", OrderedDict())
             if key in cache:
                 cache.move_to_end(key)

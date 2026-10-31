@@ -35,14 +35,18 @@ mentor/
   gym/                      (6b) bank.py (load/validate data/gym/*.json + NAWL csv) · drill.py (paraphrase grading) ·
                             srs.py (Leitner boxes) · quiz.py (gap-fill / collocation / phrase items) · stats.py (report)
   pages/                    (6b) mentor.py (today's dashboard) · gym.py (Writing Gym) · progress.py (My progress) ·
-                            (6c) methods.py (Methods Lab)
+                            (6c) methods.py (Methods Lab — removed in 6f, embedded in stage 4)
   ui/guide.py               (6e) Guide page: topic list, section links, example mocks, steps + notes
   methods/                  (6c) chooser.py · power.py · analysis.py · survey.py (linter, α) · review.py (optional call) ·
                             (6d) qual.py (segments, anonymiser, codes, κ, saturation) · planner.py
+  stages_work/              (6f) model.py (tolerant stage_work loader) · content.py · checklist.py (auto rules) ·
+                            context.py (## Stage work line) · topic.py · keywords.py · questions.py · suggest.py
+  ui/stage_work/            (6f) workspace.py (card per stage) · topic_gap.py · research_questions.py
   textsafe.py               (6d) csv_safe / csv_unsafe / markdown_escape (shared by exports)
   ui/methods_qual.py · ui/methods_plan.py  (6d) qualitative tools · plan area (mixed, planner)
 data/methods/               (6c) designs.json · tests.json · scales.json · demo.csv · (6d) approaches.json ·
                             interview_bank.json · mixed.json · planner.json (our own content)
+data/stages/                (6f) workspace.json · gap_types.json · rq_templates.json · rq_examples.json (our own)
 data/guide/                 (6e) guide.json (en + vi how-to content)
 data/gym/                   (6b) sentences.json · upgrades.json · gapfill.json · phrases.json (our own content)
 data/vocab/                 (6b) NAWL_12_with_en_definitions.csv + SOURCE.md (CC BY-SA 4.0 attribution)
@@ -498,6 +502,10 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S6f: after 2 luna fix loops + 1 targeted luna round (Streamlit state via callbacks, keyed auto ticks, whole-word
+  checkers, framework-own slot names, loader hardening, Miles contradictory-evidence gap, hand-written example
+  notes, active-framework slots in the checker, plural normalisation, idea cap); sol-verified. Heuristic word lists;
+  a few stiff templates; optional calls untested live.
 - S6d: after 2 luna fix loops, 2 targeted luna fix rounds (transcript upload truncation at the 40 000 context cap,
   silent cap slicing → reject, CSV code-name normalisation, agreement from 2×2 counts, O(n log n) anonymiser,
   email-over-name precedence, placeholder spans, twin Audit-trail state, memo metadata escaping); sol-verified. Shared

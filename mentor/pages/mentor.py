@@ -2,42 +2,38 @@
 
 import streamlit as st
 
-from mentor.i18n import t
 from mentor.ui.assistant_panel import render_assistant_card
 from mentor.ui.cards import render_header, render_progress_card, render_stage_progress_card
 from mentor.ui.chat import render_chat_card
 from mentor.ui.project_form import render_project_form
 from mentor.ui.references import render_references_card
+from mentor.ui.stage_work.workspace import render_workspace
 from mentor.ui.upload import render_draft_card
 
 project = st.session_state.project
 config = st.session_state["_app_config"]
 
-
-def _open_methods_lab() -> None:
-    from mentor.ui.methods import go_to_mode
-
-    go_to_mode("chooser")
-
-
-if project.current_stage_id == "methodology":
-    with st.container(border=True):
-        st.caption(t("methods.cta"))
-        if st.button(t("methods.open"), key="open-methods-lab", type="primary", on_click=_open_methods_lab):
-            st.switch_page("mentor/pages/methods.py")
-
-
 render_header(project)
+if project.current_stage_id == "topic_gap" and not project.details.is_complete():
+    if "editing_details" not in st.session_state:
+        st.session_state.editing_details = True
+        st.session_state.details_auto_opened = True
+elif st.session_state.get("details_auto_opened"):
+    st.session_state.editing_details = False
+    st.session_state.details_auto_opened = False
 progress_col, summary_col = st.columns([1, 1], gap="medium")
 with progress_col:
     render_progress_card(project)
 with summary_col:
     render_project_form(project)
-render_stage_progress_card(project)
+render_workspace(project, config)
 chat_col, assistant_col = st.columns([2, 1], gap="medium")
 with chat_col:
     render_chat_card(project, config)
 with assistant_col:
     render_assistant_card(project, config)
-render_draft_card(project, config)
-render_references_card(project, config)
+if project.current_stage_id in {"drafting", "revision", "submission"}:
+    render_draft_card(project, config)
+if project.current_stage_id in {"topic_gap", "literature_review", "outline"}:
+    render_references_card(project, config)
+render_stage_progress_card(project)

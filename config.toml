@@ -100,3 +100,19 @@ note_chars = 2000
 max_guide_items = 40
 max_codebook_bytes = 1000000
 max_coding_rows = 20000
+
+[stages]
+context_chars = 400
+gap_angles_max_tokens = 400
+rq_suggest_max_tokens = 500
+cache_entries = 50
+max_concepts = 6
+max_synonyms = 8
+term_chars = 60
+slot_chars = 300
+statement_chars = 600
+max_gap_notes = 30
+note_chars = 1000
+max_sub_questions = 5
+max_ideas = 10
+question_chars = 300
