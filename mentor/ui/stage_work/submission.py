@@ -186,9 +186,10 @@ def render_submission(project, cfg):
             for row in project.stage_work.get("literature_review", {}).get("sources", [])
         ]
         papers.extend({"venue": row.venue, "title": row.title, "doi": row.doi} for row in project.references)
-        active = st.session_state.get("reference_active_search")
-        cached = st.session_state.get("reference_search_cache", {}).get(active, {})
-        papers.extend(getattr(cached, "papers", cached.get("papers", []) if isinstance(cached, dict) else []))
+        from mentor.ui.references import active_reference_result
+
+        active = active_reference_result()
+        papers.extend(getattr(active, "papers", active.get("papers", []) if isinstance(active, dict) else []))
         venues = count_venues(papers)
         if not venues:
             st.info(t("submission.empty_venues"))

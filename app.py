@@ -43,6 +43,7 @@ pages = [
     st.Page("mentor/pages/mentor.py", title=t("nav.mentor"), icon=":material/school:", default=True),
     st.Page("mentor/pages/gym.py", title=t("nav.gym"), icon=":material/edit_note:"),
     st.Page("mentor/pages/progress.py", title=t("nav.progress"), icon=":material/monitoring:"),
+    st.Page("mentor/pages/guide.py", title=t("nav.guide"), icon=":material/help:"),
 ]
 current_page = st.navigation(pages, position="top")
 render_sidebar(st.session_state.project, config, show_stages=current_page.title == t("nav.mentor"))

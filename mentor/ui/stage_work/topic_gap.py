@@ -294,9 +294,9 @@ def _gap_finder(project, cfg):
         args=(query, cfg),
         kwargs={"active_key": "topic_gap_search_active"},
     )
-    result = st.session_state.get("reference_search_cache", {}).get(
-        st.session_state.get("topic_gap_search_active")
-    )
+    from mentor.ui.references import active_reference_result
+
+    result = active_reference_result("topic_gap_search_active")
     if result:
         if not result.papers:
             st.caption(t("workspace.no_papers"))

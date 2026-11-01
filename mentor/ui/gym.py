@@ -14,6 +14,7 @@ import streamlit as st
 
 from mentor.gym.bank import BankError, Banks, load_banks
 from mentor.gym.drill import GradeError, generate_topic_sentences, grade_paraphrase
+from mentor.gym.modes import GYM_MODES
 from mentor.gym.quiz import daily_mix, shuffled_options
 from mentor.gym.srs import due_cards, review
 from mentor.gym.store import SessionPracticeStore
@@ -23,7 +24,7 @@ from mentor.llm.client import LLMError
 from mentor.ui.cards import render_heading
 from mentor.ui.llm_session import get_session_client
 
-MODES = ("drill", "cards", "gapfill", "phrases", "weak", "daily")
+MODES = GYM_MODES
 MODE_KEYS = dict(
     zip(MODES, ("gym.drill", "gym.cards", "gym.gapfill", "gym.phrases", "gym.weak", "gym.daily"),
         strict=True)

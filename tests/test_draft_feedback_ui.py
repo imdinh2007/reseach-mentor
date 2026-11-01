@@ -105,6 +105,62 @@ def test_isolated_strict_review_uses_only_system_and_selected_excerpt(tmp_path, 
     assert all("Earlier project question" not in item["content"] for item in sent)
 
 
+def test_feedback_refreshes_memory_at_boundary_but_strict_review_does_not(tmp_path, monkeypatch):
+    from test_chat import make_app
+
+    ordinary_client = FakeClient([["Feedback reply."]])
+    ordinary_complete = []
+    original_complete = ordinary_client.complete
+
+    def track_complete(*args, **kwargs):
+        ordinary_complete.append(args[0])
+        return original_complete(*args, **kwargs)
+
+    ordinary_client.complete = track_complete
+    ordinary_root = tmp_path / "ordinary"
+    ordinary_root.mkdir()
+    ordinary = make_app(ordinary_root, monkeypatch, ordinary_client)
+    ordinary.session_state.project.requests_since_reset = 2  # test config refreshes every 2 requests
+    ordinary.session_state.chat_pending = {
+        "text": "Per-part feedback",
+        "started": False,
+        "registered": False,
+        "stream": None,
+        "model_text": "Feedback instruction\n<<<\nSelected part\n>>>",
+        "isolated": False,
+    }
+    ordinary.run()
+    assert len(ordinary_complete) == 1
+    assert len(ordinary_client.messages) == 1
+    assert ordinary.session_state.project.requests_since_reset == 1
+
+    strict_client = FakeClient([["Strict review reply."]])
+    strict_complete = []
+    original_strict_complete = strict_client.complete
+
+    def track_strict_complete(*args, **kwargs):
+        strict_complete.append(args[0])
+        return original_strict_complete(*args, **kwargs)
+
+    strict_client.complete = track_strict_complete
+    strict_root = tmp_path / "strict"
+    strict_root.mkdir()
+    strict = make_app(strict_root, monkeypatch, strict_client)
+    strict.session_state.project.requests_since_reset = 2
+    strict.session_state.chat_pending = {
+        "text": "Strict review",
+        "started": False,
+        "registered": False,
+        "stream": None,
+        "model_text": "Fixed instruction\n<<<\nSelected part\n>>>",
+        "isolated": True,
+    }
+    strict.run()
+    assert strict_complete == []
+    assert len(strict_client.messages) == 1
+    assert strict.session_state.project.requests_since_reset == 3
+
+
 def test_strict_review_button_and_retry_send_only_selected_part(tmp_path, monkeypatch):
     client = FakeClient(
         [[LLMError("error.generic", retryable=True)], ["Recovered strict review."]]

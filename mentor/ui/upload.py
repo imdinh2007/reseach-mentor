@@ -148,18 +148,23 @@ def render_draft_card(project: Project, cfg: AppConfig) -> None:
         if not key_available:
             env_name = api_key_env_for(cfg, provider)
             st.caption(t("assistant.key_hint", env_name=env_name))
-        if project.current_stage_id not in {"drafting", "revision", "submission"}:
-            feedback_clicked = st.button(
-                t("draft.feedback"),
-                key="draft-feedback",
-                type="primary",
-                disabled=not key_available or pending,
+        feedback_clicked = st.button(
+            t("draft.feedback"),
+            key="draft-feedback",
+            type="primary",
+            disabled=not key_available or pending,
+        )
+        st.caption(
+            t(
+                "draft.feedback_caption",
+                chars=f"{len(part.text):,}",
+                every=str(cfg.memory.reset_every_requests),
             )
-            st.caption(t("draft.feedback_caption", chars=f"{len(part.text):,}"))
-            if feedback_clicked:
-                display, model = draft_feedback_request(draft.filename, part, len(parts), lang)
-                if queue_draft_feedback(cfg, display, model):
-                    st.rerun()
+        )
+        if feedback_clicked:
+            display, model = draft_feedback_request(draft.filename, part, len(parts), lang)
+            if queue_draft_feedback(cfg, display, model):
+                st.rerun()
 
         paragraph_key = "draft-paragraph"
         paragraph_options = list(enumerate(paragraphs, 1))[part.first_paragraph - 1 : part.last_paragraph]

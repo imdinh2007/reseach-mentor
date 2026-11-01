@@ -551,8 +551,9 @@ def _render_matrix(project, cfg):
             args=(project, "sources", row["id"]),
         )
         st.caption(t("sw3.checked_hint"))
-    active = st.session_state.get("reference_active_search")
-    result = st.session_state.get("reference_search_cache", {}).get(active)
+    from mentor.ui.references import active_reference_result
+
+    result = active_reference_result()
     if result and result.papers:
         st.markdown(f"**{t('sw3.latest_search')}**")
         for i, paper in enumerate(result.papers):

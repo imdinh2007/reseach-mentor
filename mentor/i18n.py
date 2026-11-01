@@ -229,7 +229,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "methods.items": "Questions, one per line",
         "methods.scale": "Response scale",
         "methods.points": "Scale points",
-        "methods.lint": "Check wording",
         "methods.review": "Review my questions",
         "methods.export": "Questionnaire export",
         "methods.template": "Template — fill in the [brackets]",
@@ -716,7 +715,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "draft.preview": "Selected part preview",
         "draft.feedback": "Ask the mentor about this part",
         "draft.feedback_caption": (
-            "Sends this part (about {chars} characters) once; later messages only refer to it."
+            "Sends this part (about {chars} characters) with normal Mentor chat context; "
+            "when the request counter reaches {every}, memory refresh can add a second AI call."
         ),
         "draft.feedback_marker": (
             "📎 Feedback request: {name} — part {part} of {total} "
@@ -1001,7 +1001,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "methods.items": "Câu hỏi, mỗi dòng một câu",
         "methods.scale": "Thang trả lời",
         "methods.points": "Số mức thang đo",
-        "methods.lint": "Kiểm tra câu chữ",
         "methods.review": "Nhận xét câu hỏi",
         "methods.export": "Xuất bảng hỏi",
         "methods.template": "Mẫu — điền nội dung trong [ngoặc vuông]",
@@ -1484,7 +1483,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "draft.preview": "Xem trước phần đã chọn",
         "draft.feedback": "Hỏi cố vấn về phần này",
         "draft.feedback_caption": (
-            "Gửi phần này (khoảng {chars} ký tự) một lần; các tin nhắn sau chỉ nhắc đến phần đó."
+            "Gửi phần này (khoảng {chars} ký tự) cùng ngữ cảnh chat Cố vấn thông thường; "
+            "khi bộ đếm yêu cầu chạm {every}, làm mới ghi nhớ có thể cần thêm một lượt gọi AI."
         ),
         "draft.feedback_marker": (
             "📎 Yêu cầu góp ý: {name} — phần {part}/{total} (đoạn {first}–{last}, {chars} ký tự)"
@@ -3185,3 +3185,170 @@ STRINGS["vi"].update(
 )
 STRINGS["en"].update({"revision.top_items": "Frequent items: {items}"})
 STRINGS["vi"].update({"revision.top_items": "Các mục thường gặp: {items}"})
+
+# Guide (stage 6e): page chrome plus the sample text shown inside the static example mocks.
+# Interface labels inside the mocks reuse the real keys above; only sample content lives here.
+_GUIDE = {
+    "nav.guide": ("Guide", "Hướng dẫn"),
+    "guide.subtitle": (
+        "How each part of the app works, what it costs, and where to start.",
+        "Cách dùng từng phần của ứng dụng, chi phí AI và nên bắt đầu từ đâu.",
+    ),
+    "guide.topic": ("Topic", "Chủ đề"),
+    "guide.on_this_page": ("On this page", "Trong trang này"),
+    "guide.example": ("Example", "Ví dụ"),
+    "guide.try": ("Try it", "Thử ngay"),
+    "guide.steps": ("Steps", "Các bước"),
+    "guide.notes": ("Notes", "Lưu ý"),
+    "guide.cost.free": ("Free — runs on your computer", "Miễn phí — chạy trên máy của bạn"),
+    "guide.cost.call": ("1 AI call", "1 lượt gọi AI"),
+    "guide.cost.chat": ("AI chat", "Trò chuyện AI"),
+    "guide.hint": ("New here? Start with the guide", "Bạn mới dùng? Bắt đầu với hướng dẫn"),
+    "guide.hide": ("Hide", "Ẩn"),
+    "guide.mock.student": (
+        "Is my gap specific enough: new graduate nurses in Vietnam?",
+        "Khoảng trống “điều dưỡng mới tốt nghiệp ở Việt Nam” đã đủ cụ thể chưa?",
+    ),
+    "guide.mock.mentor": (
+        "Closer. Name the outcome too — confidence, skills or retention?",
+        "Gần được rồi. Hãy nêu cả biến kết quả: sự tự tin, kỹ năng hay tỷ lệ ở lại?",
+    ),
+    "guide.mock.time_1": ("Oct 31, 14:02", "31/10, 14:02"),
+    "guide.mock.time_2": ("Oct 31, 14:02", "31/10, 14:02"),
+    "guide.mock.routine_chat": ("Ask about your next decision", "Hỏi về quyết định tiếp theo"),
+    "guide.mock.routine_gym": ("Daily mix · 10 short items", "Bài luyện hằng ngày · 10 bài ngắn"),
+    "guide.mock.goal": (
+        "Focus a research topic and identify a gap worth investigating.",
+        "Thu hẹp đề tài và xác định khoảng trống đáng nghiên cứu.",
+    ),
+    "guide.mock.produce_auto_done": ("A focused topic", "Đề tài tập trung"),
+    "guide.mock.produce_auto_todo": ("A searchable keyword set", "Bộ từ khóa có thể tìm kiếm"),
+    "guide.mock.produce_manual": ("A significance check", "Kiểm tra ý nghĩa"),
+    "guide.mock.starter": ("How can I narrow this topic?", "Làm thế nào để thu hẹp đề tài này?"),
+    "guide.mock.matrix_method": ("Method", "Phương pháp"),
+    "guide.mock.matrix_finding": ("Finding", "Kết quả chính"),
+    "guide.mock.matrix_source_1": ("Nguyen et al. (2023)", "Nguyen và cộng sự (2023)"),
+    "guide.mock.matrix_source_2": ("Smith & Lee (2022)", "Smith & Lee (2022)"),
+    "guide.mock.matrix_method_1": ("Quasi-experiment", "Bán thực nghiệm"),
+    "guide.mock.matrix_method_2": ("Survey", "Khảo sát"),
+    "guide.mock.matrix_finding_1": ("Confidence rose after 4 weeks", "Tự tin tăng sau 4 tuần"),
+    "guide.mock.matrix_finding_2": ("No change in skills", "Kỹ năng không đổi"),
+    "guide.mock.journal": ("Example Journal of Nursing Education", "Example Journal of Nursing Education"),
+    "guide.mock.journal_meta": ("3 of your sources · ISSN 0000-0000", "3 nguồn của bạn · ISSN 0000-0000"),
+    "guide.mock.weak_label": ("Too broad", "Quá rộng"),
+    "guide.mock.weak_q": ("Write my literature review.", "Viết giúp tôi phần tổng quan tài liệu."),
+    "guide.mock.strong_label": ("Specific", "Cụ thể"),
+    "guide.mock.strong_q": (
+        "My gap: few studies on simulation training for new graduate nurses in Vietnam. "
+        "Should I compare it with usual training, or follow one group over time? "
+        "What does each choice cost me?",
+        "Khoảng trống của tôi: ít nghiên cứu về đào tạo mô phỏng cho điều dưỡng mới tốt nghiệp ở Việt Nam. "
+        "Nên so sánh với cách đào tạo thông thường, hay theo dõi một nhóm theo thời gian? "
+        "Mỗi cách đánh đổi gì?",
+    ),
+    "guide.mock.memory_q": (
+        "Which sampling method fits my question?",
+        "Cách chọn mẫu nào hợp với câu hỏi của tôi?",
+    ),
+    "guide.mock.live_lead": ("The ", "The "),
+    "guide.mock.live_spelling": ("reserch", "reserch"),
+    "guide.mock.live_middle": (
+        " results show that simulation training ",
+        " results show that simulation training ",
+    ),
+    "guide.mock.live_grammar": ("improve", "improve"),
+    "guide.mock.live_tail": (" confidence.", " confidence."),
+    "guide.mock.live_grammar_fix": ("improves", "improves"),
+    "guide.mock.live_spelling_fix": ("research", "research"),
+    "guide.mock.live_reason": ("Subject–verb agreement", "Hòa hợp chủ ngữ – động từ"),
+    "guide.mock.sugg_original": ("a lot of studies", "a lot of studies"),
+    "guide.mock.sugg_fix": ("many studies", "many studies"),
+    "guide.mock.sugg_reason": ("More formal wording", "Cách diễn đạt trang trọng hơn"),
+    "guide.mock.criterion_1": ("Novelty", "Tính mới"),
+    "guide.mock.criterion_2": ("Rigour of methods", "Độ chặt chẽ của phương pháp"),
+    "guide.mock.criterion_3": ("Limitations stated", "Đã nêu hạn chế"),
+    "guide.mock.article": (
+        "Simulation-based training and confidence in newly graduated nurses",
+        "Simulation-based training and confidence in newly graduated nurses",
+    ),
+    "guide.mock.article_2": (
+        "Debriefing styles in nursing simulation: a scoping review",
+        "Debriefing styles in nursing simulation: a scoping review",
+    ),
+    "guide.mock.article_meta": ("Example Nursing Journal · 2024", "Example Nursing Journal · 2024"),
+    "guide.mock.survey_item_1": (
+        "How satisfied are you with the training and the trainers?",
+        "Bạn hài lòng thế nào với khóa đào tạo và giảng viên?",
+    ),
+    "guide.mock.survey_item_2": (
+        "I feel confident giving an injection on my own.",
+        "Tôi tự tin khi tự mình tiêm cho người bệnh.",
+    ),
+    "guide.mock.transcript_name": ("Interview 03", "Phỏng vấn 03"),
+    "guide.mock.transcript_lead": ("“In the first month ", "“Tháng đầu tiên "),
+    "guide.mock.transcript_coded": (
+        "I was scared of every night shift",
+        "ca đêm nào tôi cũng sợ",
+    ),
+    "guide.mock.transcript_tail": (
+        ", but the simulation days helped.”",
+        ", nhưng những buổi mô phỏng đã giúp tôi.”",
+    ),
+    "guide.mock.code_1": ("Early anxiety", "Lo lắng ban đầu"),
+    "guide.mock.code_2": ("Night shifts", "Ca đêm"),
+    "guide.mock.planner_item_1": ("Design and rationale", "Thiết kế và cơ sở lựa chọn"),
+    "guide.mock.planner_item_2": ("Participants and sampling", "Người tham gia và chọn mẫu"),
+    "guide.mock.planner_item_3": ("Data analysis", "Phân tích dữ liệu"),
+    "guide.mock.drill_sentence": (
+        "Lots of students don't really like doing group work online.",
+        "Lots of students don't really like doing group work online.",
+    ),
+    "guide.mock.drill_answer": (
+        "Many students report a negative attitude towards online group work.",
+        "Many students report a negative attitude towards online group work.",
+    ),
+    "guide.mock.card_word": ("show", "show"),
+    "guide.mock.card_answer": ("demonstrate · indicate · reveal", "demonstrate · indicate · reveal"),
+    "guide.mock.card_example": (
+        "The results demonstrate a clear trend.",
+        "The results demonstrate a clear trend. (cho thấy)",
+    ),
+    "guide.mock.gap_sentence": (
+        "The findings ____ that early feedback may improve retention.",
+        "The findings ____ that early feedback may improve retention.",
+    ),
+    "guide.mock.gap_option_1": ("suggest", "suggest"),
+    "guide.mock.gap_option_2": ("prove", "prove"),
+    "guide.mock.gap_option_3": ("say", "say"),
+    "guide.mock.weak_word_1": ("a lot of", "a lot of"),
+    "guide.mock.weak_fix_1": ("considerable", "considerable"),
+    "guide.mock.weak_word_2": ("get better", "get better"),
+    "guide.mock.weak_fix_2": ("improve", "improve"),
+    "guide.mock.cache_again": (
+        "Same paragraph, same checks, same model",
+        "Cùng đoạn văn, cùng mục kiểm tra, cùng mô hình",
+    ),
+    "guide.mock.cache_reused": ("Reused · 0 calls", "Dùng lại · 0 lượt gọi"),
+    "guide.mock.sent": ("Sent to the AI", "Gửi cho AI"),
+    "guide.mock.local": ("Never sent", "Không bao giờ gửi"),
+    "guide.mock.sent_1": ("Your chat message + project context", "Tin nhắn chat + bối cảnh dự án"),
+    "guide.mock.sent_2": ("The paragraph or sentences you check", "Đoạn văn hoặc các câu bạn kiểm tra"),
+    "guide.mock.sent_3": ("The draft part you send for review", "Phần bản nháp bạn gửi phản biện"),
+    "guide.mock.local_1": ("Datasets in Data analysis", "Bộ dữ liệu trong Phân tích dữ liệu"),
+    "guide.mock.local_2": ("Interview transcripts", "Bản ghi phỏng vấn"),
+    "guide.mock.local_3": (
+        "Your API key (never in message text)",
+        "API key (không nằm trong nội dung tin nhắn)",
+    ),
+    "guide.mock.session": ("This browser session", "Phiên trình duyệt này"),
+    "guide.mock.disk": ("Files on the computer running the app", "Tệp trên máy chạy ứng dụng"),
+    "guide.mock.session_1": ("Project details and stage work", "Thông tin dự án và nội dung các giai đoạn"),
+    "guide.mock.session_2": ("Chat history and checks", "Lịch sử chat và kết quả kiểm tra"),
+    "guide.mock.session_3": ("Writing Gym practice history", "Lịch sử luyện tập ở Phòng luyện viết"),
+    "guide.mock.disk_1": (".env — the key you saved", ".env — key bạn đã lưu"),
+    "guide.mock.disk_2": ("memory.md — the chat summary", "memory.md — bản tóm tắt cuộc trò chuyện"),
+    "guide.mock.ai_disclosure": ("AI-use disclosure", "Khai báo sử dụng AI"),
+}
+for _key, (_en, _vi) in _GUIDE.items():
+    STRINGS["en"][_key] = _en
+    STRINGS["vi"][_key] = _vi

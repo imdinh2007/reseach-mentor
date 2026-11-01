@@ -1,3 +1,4 @@
+import pytest
 from test_chat import FakeClient, make_app
 
 import mentor.ui.upload as upload_ui
@@ -42,8 +43,27 @@ def test_part_change_scopes_paragraphs_without_extra_stage_6h_model_call(tmp_pat
     paragraph_picker = next(item for item in app.selectbox if item.key == "draft-paragraph")
     assert paragraph_picker.options[0].startswith("¶2")
     assert not app.exception
-    assert not any(button.key == "draft-feedback" for button in app.button)
+    assert any(button.key == "draft-feedback" for button in app.button)
     assert client.messages == []
+
+
+@pytest.mark.parametrize("stage", ["drafting", "revision", "submission"])
+def test_part_feedback_is_available_and_queues_a_request_on_stages_6_to_8(tmp_path, monkeypatch, stage):
+    client = FakeClient([["Part feedback."]])
+    app = make_app(tmp_path, monkeypatch, client)
+    app.session_state.project.current_stage_id = stage
+    app.session_state["draft"] = {
+        "filename": "draft.txt", "kind": "txt", "text": "A draft paragraph.",
+        "char_count": 18, "word_count": 3, "truncated": False, "page_limited": False, "sha256": stage,
+    }
+    app.run()
+    button = next(button for button in app.button if button.key == "draft-feedback")
+    assert any("18 characters" in item.value for item in app.caption)
+    assert any("request counter reaches 2" in item.value for item in app.caption)
+    button.click().run()
+    assert not app.exception
+    assert len(client.messages) == 1
+    assert "A draft paragraph." in client.messages[0][-1]["content"]
 
 
 def test_preview_escapes_student_markdown_and_keeps_paragraph_gap(tmp_path, monkeypatch):

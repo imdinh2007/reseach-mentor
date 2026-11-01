@@ -63,7 +63,7 @@ def test_reference_search_cache_and_template_actions_make_no_llm_calls(tmp_path,
         abstract="This study explores crop health.",
         sources=("OpenAlex",),
     )
-    statuses = {"OpenAlex": SourceStatus(count=1), "CORE": SourceStatus(error="needs_key")}
+    statuses = {"OpenAlex": SourceStatus(count=1), "CORE": SourceStatus(count=0)}
     app.session_state.project.references = [
         ReferenceTemplate(
             hostile,
@@ -93,7 +93,7 @@ def test_reference_search_cache_and_template_actions_make_no_llm_calls(tmp_path,
     assert {link for body in parsed_html for link in body.links} == {paper.link}
     rendered_text = "\n".join("".join(body.text) for body in parsed_html)
     assert "OpenAlex: 1" in rendered_text
-    assert "CORE_API_KEY" in rendered_text
+    assert "CORE: 0" in rendered_text
     collapsed_hostile = " ".join(hostile.split())
     assert collapsed_hostile in rendered_text
     assert "License [Read](https://untrusted.example/path) https://untrusted.example/x" in rendered_text
@@ -128,6 +128,40 @@ def test_reference_search_cache_and_template_actions_make_no_llm_calls(tmp_path,
     app.button(key="reference-template-remove-0").click().run()
     assert len(app.session_state.project.references) == 2
     assert llm.messages == []
+
+
+def test_failed_reference_search_is_shown_but_same_query_retries(tmp_path, monkeypatch):
+    app = make_app(tmp_path, monkeypatch, FakeClient())
+    app.run()
+    app.text_input(key="reference-query").set_value("retry query").run()
+    calls = []
+
+    def failed(query, cfg, **kwargs):
+        calls.append(query)
+        return SearchResult([], {"OpenAlex": SourceStatus(error="timeout")})
+
+    monkeypatch.setattr(references_ui, "search_all", failed)
+    app.button(key="reference-search").click().run()
+    assert calls == ["retry query"]
+    assert "reference_active_search" in app.session_state
+    app.button(key="reference-search").click().run()
+    assert calls == ["retry query", "retry query"]
+
+
+def test_successful_reference_search_is_reused_from_cache(tmp_path, monkeypatch):
+    app = make_app(tmp_path, monkeypatch, FakeClient())
+    app.run()
+    app.text_input(key="reference-query").set_value("cached query").run()
+    calls = []
+    monkeypatch.setattr(
+        references_ui,
+        "search_all",
+        lambda query, cfg, **kwargs: calls.append(query)
+        or SearchResult([], {"OpenAlex": SourceStatus(count=0)}),
+    )
+    app.button(key="reference-search").click().run()
+    app.button(key="reference-search").click().run()
+    assert calls == ["cached query"]
 
 
 def test_reference_query_uses_setdefault_and_widget_has_no_value_argument():

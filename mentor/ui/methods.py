@@ -28,6 +28,7 @@ from mentor.methods.analysis import (
 )
 from mentor.methods.chooser import recommend_approach, recommend_test
 from mentor.methods.content import load_designs, load_scales, load_tests
+from mentor.methods.modes import METHOD_MODES
 from mentor.methods.power import (
     EFFECT_CONVENTIONS,
     PowerError,
@@ -42,7 +43,7 @@ from mentor.methods.review import ReviewError, review_items
 from mentor.methods.stats_tests import result_markdown, run_test
 from mentor.methods.survey import cronbach_alpha, export_csv, export_markdown, lint_item, reverse_code
 
-MODES = ("chooser", "tests", "power", "analysis", "survey")
+MODES = METHOD_MODES
 MODE_KEYS = {
     "chooser": "methods.chooser",
     "tests": "methods.tests",

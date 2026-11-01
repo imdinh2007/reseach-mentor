@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6h (stage 6 Drafting + stage 7 Revision + stage 8 Submission)
+# HANDOFF — after Stage 6e (Guide page)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,30 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6h — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
+## Done (Stage 6e Guide — sol: APPROVE after 2 luna fix loops + 1 targeted luna round, verified 2026-11-01)
+- Guide page (last nav item, vi "Hướng dẫn"): `mentor/pages/guide.py` → `mentor/ui/guide.py` (topic list card /
+  ≤ 640 px selectbox, `st.query_params["topic"]`, header, section link row, Example mocks + Try it, Steps gutter +
+  Notes with cost badge `free|call|chat`), CSS `GUIDE_CSS` in `mentor/ui/theme.py`, loader + `validate_guide` in
+  `mentor/guide/content.py`, content `data/guide/guide.json` (12 topics, 48 sections, en + vi), Mentor-page
+  dismissible hint. 0 tokens; content escaped (HTML) and topic button titles `markdown_escape`d.
+- **guide.json is generated** by `.scratch/build_guide.py.txt` (en/vi pairs; git-ignored work folder). Edit the
+  generator, run `.venv/bin/python .scratch/build_guide.py.txt`, never hand-edit the JSON. Rules: 2–7 sections per
+  topic, steps 2–8, notes 1–5, labels quoted exactly as `mentor/i18n.py`, every claim checked against code.
+  **Keeping it true:** every later stage that changes a feature updates its guide topic (PLAN 6e); the tab-inventory
+  test (`tests/test_guide.py`) discovers real `st.tabs` labels and fails when a workspace tab is missing from the guide.
+- User decision 2026-11-01: "Ask the mentor about this part" restored on stages 6–8 (`mentor/ui/upload.py`); it is a
+  normal chat send (chat context + possible memory refresh = cost `chat`; caption shows
+  `cfg.memory.reset_every_requests`), unlike the isolated Strict reviewer (exactly 1 call).
+- Reference search: results where any source errored (incl. CORE `needs_key`) are no longer cached, so the same query
+  retries; every surface reads `active_reference_result(active_key)` in `mentor/ui/references.py` (stores the latest
+  result per surface in `reference_active_results`), never `reference_search_cache` directly.
+- `methods.lint` i18n key removed (no "Check wording" button exists; survey wording flags are automatic).
+- Tests 795 green, ruff clean. Seeded app for screenshots: `bash .scratch/restart.sh` (port 8600), then
+  `.venv/bin/python .scratch/shotg.py OUTDIR WIDTH en|vi [topic …]`. Reviews/prompts: `.scratch/{sol,luna}_6e*.md`.
+- Possible follow-up (not a sol finding): the per-part button is explained only in a note of the draft topic's
+  strict-reviewer section; the "Upload your draft" section (badge Free) shows the button in its mock but no step.
+
+## Done earlier (Stage 6h — sol: APPROVE after 2 luna fix loops + 2 targeted luna fix rounds, sol-verified)
 - Workspace tabs: stage 6 Section tracker · Moves & phrases · Writing log; stage 7 Draft checks · Citations · Strict
   reviewer · Revision log · Response to reviewers; stage 8 Journal finder · Fit check · Abstract · Title & keywords ·
   Cover letter · Declarations · Export. All local, 0 tokens, except the strict-review button (one isolated call:
@@ -306,7 +329,8 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 6e — Guide page (spec in PLAN.md 6e; layout pattern from `guide-reference.png`)
-Static, 0 tokens, en + vi: left topic list (selectbox ≤ 640 px, topic in `st.query_params`), topic header, section
-link row, per section Example mock + Try it → Steps / Notes columns with cost badges; topics cover the finished stage
-1–8 workspaces. Then 7, 7b, 8.
+## Next: Stage 7 — Save & export (spec in PLAN.md 7)
+Storage behind `mentor/storage/backend.py` `ProjectStore` (FileStore local; hosted option B per PLAN). Update the
+Guide in the same stage (saving & export; remove "Saving projects across sessions arrives in a later update").
+Then 7b, 8. Welcome-page design (Opus agent) was stopped by the user; the visuvate.com design clone was dropped —
+don't restart either unless asked.

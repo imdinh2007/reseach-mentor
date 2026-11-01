@@ -29,11 +29,23 @@ def run_reference_search(query: str, cfg, *, active_key: str = "reference_active
     cache = st.session_state.setdefault("reference_search_cache", OrderedDict())
     if cache_key in cache:
         cache.move_to_end(cache_key)
+        result = cache[cache_key]
     else:
-        cache[cache_key] = search_all(query, cfg, keys=keys, today=date.today())
+        result = search_all(query, cfg, keys=keys, today=date.today())
+        if not any(status.error for status in result.statuses.values()):
+            cache[cache_key] = result
+    active_results = st.session_state.setdefault("reference_active_results", {})
+    active_results[active_key] = result
     while len(cache) > cfg.scholar.cache_entries:
         cache.popitem(last=False)
     st.session_state[active_key] = cache_key
+
+
+def active_reference_result(active_key: str = "reference_active_search"):
+    """Return the latest result for this surface, including transient failures."""
+    return st.session_state.get("reference_active_results", {}).get(active_key) or st.session_state.get(
+        "reference_search_cache", {}
+    ).get(st.session_state.get(active_key))
 
 
 def _search_callback(cfg) -> None:
@@ -183,8 +195,7 @@ def render_references_card(project: Project, cfg) -> None:
             on_click=_search_callback,
             args=(cfg,),
         )
-        active = st.session_state.get("reference_active_search")
-        result = st.session_state.get("reference_search_cache", {}).get(active)
+        result = active_reference_result()
         if not result:
             return
         _render_status(result, cfg)

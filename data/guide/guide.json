@@ -1,0 +1,2014 @@
+{
+ "topics": [
+  {
+   "id": "start",
+   "icon": "rocket_launch",
+   "title": {
+    "en": "Start here",
+    "vi": "Bắt đầu"
+   },
+   "lead": {
+    "en": "Ten minutes from opening the app to your first useful answer from the mentor.",
+    "vi": "Mười phút từ lúc mở ứng dụng đến câu trả lời hữu ích đầu tiên của cố vấn."
+   },
+   "sections": [
+    {
+     "id": "setup-sidebar",
+     "title": {
+      "en": "Set the language, model and key",
+      "vi": "Chọn ngôn ngữ, mô hình và key"
+     },
+     "example": "sidebar-setup",
+     "steps": {
+      "en": [
+       "At the bottom of the sidebar, pick English or Tiếng Việt in “Language / Ngôn ngữ”. The page you are on stays open.",
+       "Under “MENTOR MODEL”, choose “DeepSeek Flash” or “Claude Haiku 5.5”. “(no key)” after a name means that model has no key yet.",
+       "Paste the key into the field below it (for example “DeepSeek Flash API key”) and press Enter or “Save key”.",
+       "When it works, the sidebar shows “Key loaded from DEEPSEEK_API_KEY” and a “Forget key” button."
+      ],
+      "vi": [
+       "Ở cuối thanh bên, chọn English hoặc Tiếng Việt trong “Language / Ngôn ngữ”. Trang bạn đang mở vẫn giữ nguyên.",
+       "Trong mục “MÔ HÌNH CỐ VẤN”, chọn “DeepSeek Flash” hoặc “Claude Haiku 5.5”. Chữ “(chưa có key)” sau tên nghĩa là mô hình đó chưa có key.",
+       "Dán key vào ô bên dưới (ví dụ “API key DeepSeek Flash”) rồi nhấn Enter hoặc “Lưu key”.",
+       "Khi thành công, thanh bên hiện “Đã nạp key từ DEEPSEEK_API_KEY” và nút “Xóa key”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "The key is stored only in the .env file on the computer that runs the app, and it is never put into the text sent to the AI.",
+       "Each model needs its own key. Switching model may show “(no key)” again.",
+       "No key yet? Every free tool still works: stage workspaces, live spelling, the Methods Lab, reference search and most of the Writing Gym.",
+       "The interface language does not set the mentor's language: it replies in the language of your latest message, and keeps text meant for the paper in English."
+      ],
+      "vi": [
+       "Key chỉ được lưu trong tệp .env trên máy chạy ứng dụng và không bao giờ nằm trong nội dung gửi cho AI.",
+       "Mỗi mô hình cần key riêng. Khi đổi mô hình, bạn có thể lại thấy “(chưa có key)”.",
+       "Chưa có key? Mọi công cụ miễn phí vẫn dùng được: không gian các giai đoạn, kiểm tra chính tả trực tiếp, Phòng phương pháp, tìm bài báo và phần lớn Phòng luyện viết.",
+       "Ngôn ngữ giao diện không quyết định ngôn ngữ của cố vấn: cố vấn trả lời theo ngôn ngữ trong tin nhắn gần nhất của bạn, còn phần dành cho bài báo vẫn viết bằng tiếng Anh."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "first-question",
+     "title": {
+      "en": "Your project and your first question",
+      "vi": "Dự án và câu hỏi đầu tiên"
+     },
+     "example": "chat-bubbles",
+     "steps": {
+      "en": [
+       "Open “Mentor” in the top menu. On stage 1 the “Project summary” card opens in edit mode until your details are complete.",
+       "Fill in “Project name”, “Field”, “Research topic” and “Academic level”, then press “Save”. Journal and deadline are optional.",
+       "In the sidebar under “PAPER WORKFLOW”, click the stage you are really at. Most people start at “Topic & research gap”.",
+       "Read the goal in the stage workspace card, then click a button under “Start with a question”. It only fills the chat box.",
+       "Add your own topic to the question, then press Enter in “Message your mentor…”."
+      ],
+      "vi": [
+       "Mở “Cố vấn” trên menu. Ở giai đoạn 1, thẻ “Tóm tắt dự án” tự mở chế độ chỉnh sửa cho đến khi bạn điền đủ thông tin.",
+       "Điền “Tên dự án”, “Lĩnh vực”, “Chủ đề nghiên cứu” và “Bậc học”, rồi nhấn “Lưu”. Tạp chí và hạn hoàn thành có thể bổ sung sau.",
+       "Trong thanh bên, mục “CÁC GIAI ĐOẠN”, bấm vào giai đoạn bạn thực sự đang làm. Đa số bắt đầu từ “Chủ đề & khoảng trống”.",
+       "Đọc mục tiêu trong thẻ không gian của giai đoạn, rồi bấm một nút trong “Bắt đầu bằng một câu hỏi”. Nút này chỉ điền sẵn câu hỏi vào ô chat.",
+       "Thêm đề tài của bạn vào câu hỏi, rồi nhấn Enter trong ô “Nhắn cho cố vấn…”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "“Project name”, “Field” and “Research topic” are required, and a level must be chosen before “Save” works.",
+       "A deadline turns on the “Days to deadline” count in “Research progress”.",
+       "Without a key the starter question waits in the chat box until you add one."
+      ],
+      "vi": [
+       "“Tên dự án”, “Lĩnh vực” và “Chủ đề nghiên cứu” là bắt buộc, và phải chọn bậc học thì mới lưu được.",
+       "Khi có hạn hoàn thành, thẻ “Tiến độ nghiên cứu” sẽ đếm “Số ngày còn lại”.",
+       "Nếu chưa có key, câu hỏi gợi ý vẫn nằm chờ trong ô chat cho đến khi bạn thêm key."
+      ]
+     },
+     "cost": "chat",
+     "try": {
+      "page": "mentor",
+      "stage": "topic_gap"
+     }
+    },
+    {
+     "id": "suggested-routine",
+     "title": {
+      "en": "Suggested routine",
+      "vi": "Nhịp làm việc gợi ý"
+     },
+     "example": "routine",
+     "steps": {
+      "en": [
+       "Open “Mentor” on your current stage and ask about the one decision you need to make next.",
+       "Do the work in the stage workspace tabs, and tick “What you'll produce” items you have really finished.",
+       "Paste one paragraph you wrote today into “Writing assistant”, fix the underlined words, then press “Check paragraph” once.",
+       "Finish with “Daily mix” in “Writing Gym”: ten short items picked for today."
+      ],
+      "vi": [
+       "Mở “Cố vấn” ở giai đoạn hiện tại và hỏi về đúng một quyết định bạn cần đưa ra tiếp theo.",
+       "Làm việc trong các tab của giai đoạn và chỉ đánh dấu những mục “Sản phẩm cần hoàn thành” bạn thật sự đã xong.",
+       "Dán một đoạn bạn viết hôm nay vào “Hỗ trợ viết”, sửa các từ bị gạch chân, rồi nhấn “Kiểm tra đoạn văn” một lần.",
+       "Kết thúc bằng “Bài luyện hằng ngày” trong “Phòng luyện viết”: mười bài ngắn được chọn cho hôm nay."
+      ]
+     },
+     "notes": {
+      "en": [
+       "A session may use chat calls, and each “Ask the mentor about this part” click on stages 6–8 can use one chat call plus a memory-refresh call at the 15-request boundary. Stage 7 strict review is one isolated call per part; paragraph checks, live-grammar batches and a paid “Daily mix” drill also use AI. Other listed tools are local.",
+       "Your work lasts for this browser session only: reloading the page starts again from empty. Saving projects arrives in a later update.",
+       "Use the exports in each workspace (CSV, Markdown, RIS) to keep what matters before you close the tab."
+      ],
+      "vi": [
+       "Một phiên có thể tốn lượt chat; mỗi lần nhấn “Hỏi cố vấn về phần này” ở giai đoạn 6–8 có thể dùng một lượt chat và thêm một lượt làm mới ghi nhớ khi chạm mốc 15 yêu cầu. Phản biện nghiêm khắc ở giai đoạn 7 là một lượt gọi riêng cho mỗi phần; kiểm tra đoạn văn, mỗi lô ngữ pháp trực tiếp và bài luyện AI trong “Bài luyện hằng ngày” cũng dùng AI. Các công cụ còn lại chạy cục bộ.",
+       "Dữ liệu chỉ tồn tại trong phiên trình duyệt này: tải lại trang là bắt đầu lại từ đầu. Tính năng lưu dự án sẽ có trong bản cập nhật sau.",
+       "Hãy dùng các nút tải xuống trong từng không gian (CSV, Markdown, RIS) để giữ lại những gì quan trọng trước khi đóng tab."
+      ]
+     },
+     "cost": "chat",
+     "try": {
+      "page": "mentor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stages",
+   "icon": "account_tree",
+   "title": {
+    "en": "Project & stages",
+    "vi": "Dự án & các giai đoạn"
+   },
+   "lead": {
+    "en": "Eight stages take you from a rough idea to a submitted paper. Each stage page has its own workspace and tools.",
+    "vi": "Tám giai đoạn đưa bạn từ ý tưởng sơ khởi đến bài nộp. Mỗi giai đoạn có không gian làm việc và công cụ riêng."
+   },
+   "sections": [
+    {
+     "id": "stage-basics",
+     "title": {
+      "en": "Stages, progress and the workspace card",
+      "vi": "Giai đoạn, tiến độ và thẻ không gian"
+     },
+     "example": "workspace-card",
+     "steps": {
+      "en": [
+       "The sidebar lists the eight stages under “PAPER WORKFLOW” on the Mentor page; the active one is the purple pill.",
+       "“Research progress” shows the overall ring and the Done / In progress / Not started counts.",
+       "In the workspace card, items marked “· auto” in “What you'll produce” tick themselves from your saved work; tick the others yourself.",
+       "Buttons under “Start with a question” only fill the chat box; edit the question and send it yourself.",
+       "“Mark stage done → next stage” sets the stage to 100% and opens the next one.",
+       "To adjust a percentage by hand, use the slider in “Stage progress” at the bottom of the page."
+      ],
+      "vi": [
+       "Trên trang Cố vấn, thanh bên liệt kê tám giai đoạn trong “CÁC GIAI ĐOẠN”; giai đoạn đang mở có nền tím.",
+       "Thẻ “Tiến độ nghiên cứu” hiển thị vòng tiến độ tổng và số giai đoạn Hoàn thành / Đang thực hiện / Chưa bắt đầu.",
+       "Trong thẻ không gian, các mục có chữ “· tự động” ở “Sản phẩm cần hoàn thành” tự được đánh dấu dựa trên nội dung đã lưu; các mục còn lại bạn tự tích.",
+       "Các nút trong “Bắt đầu bằng một câu hỏi” chỉ điền sẵn ô chat; bạn sửa lại câu hỏi rồi tự gửi.",
+       "“Đánh dấu hoàn tất → giai đoạn tiếp theo” đặt giai đoạn này thành 100% và mở giai đoạn kế tiếp.",
+       "Muốn chỉnh phần trăm thủ công, dùng thanh trượt trong thẻ “Tiến độ giai đoạn” ở cuối trang."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Stages are a guide, not a lock: you can open any stage at any time.",
+       "“Mark stage done → next stage” does not check the list for you, so look at it honestly first.",
+       "The mentor always knows which stage is open, so switch stage before asking a stage-specific question."
+      ],
+      "vi": [
+       "Các giai đoạn chỉ để định hướng, không bị khóa: bạn mở giai đoạn nào cũng được.",
+       "Nút đánh dấu hoàn tất không tự kiểm tra danh sách, nên hãy tự rà soát trung thực trước.",
+       "Cố vấn luôn biết bạn đang ở giai đoạn nào, vì vậy hãy chuyển đúng giai đoạn trước khi hỏi câu hỏi riêng cho giai đoạn đó."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
+     "id": "stage-pair-12",
+     "title": {
+      "en": "Stages 1–2: topic, gap and questions",
+      "vi": "Giai đoạn 1–2: đề tài, khoảng trống và câu hỏi"
+     },
+     "example": "workspace-tabs",
+     "steps": {
+      "en": [
+       "Stage 1 “Topic narrower”: fill area, population, context and angle, then “Build my topic sentence”.",
+       "“Keywords”: add concepts and synonyms; the tab builds a search string for Scopus, Web of Science, Google Scholar or OpenAlex.",
+       "“Gap finder”: choose one of seven gap types, press “Find recent papers” and note what each paper leaves open.",
+       "“Gap statement” turns known / little known / why it matters into one statement; “Significance” checks who benefits.",
+       "Stage 2 “Question finder”: pick a question type and framework (PICO, PEO, SPIDER or PCC), fill the slots, then “Use as main RQ” or “Add as sub-question”.",
+       "Then use “Examples” (40 sample questions), “Check my question” (local checker + FINER), “Hypotheses” and “My questions”."
+      ],
+      "vi": [
+       "Giai đoạn 1, tab “Thu hẹp đề tài”: điền lĩnh vực, đối tượng, bối cảnh, góc nghiên cứu rồi nhấn “Tạo câu đề tài”.",
+       "Tab “Từ khóa”: thêm khái niệm và từ đồng nghĩa; tab sẽ tạo chuỗi tìm kiếm cho Scopus, Web of Science, Google Scholar hoặc OpenAlex.",
+       "Tab “Tìm khoảng trống”: chọn một trong bảy dạng khoảng trống, nhấn “Tìm bài báo gần đây” và ghi chú điều mỗi bài còn bỏ ngỏ.",
+       "Tab “Phát biểu khoảng trống” ghép điều đã biết / còn ít biết / vì sao quan trọng thành một câu; tab “Ý nghĩa” giúp xác định ai hưởng lợi.",
+       "Giai đoạn 2, tab “Tìm câu hỏi”: chọn loại câu hỏi và khung (PICO, PEO, SPIDER hoặc PCC), điền các ô rồi chọn “Dùng làm câu hỏi chính” hoặc “Thêm làm câu hỏi phụ”.",
+       "Sau đó dùng “Ví dụ” (40 câu hỏi mẫu), “Kiểm tra câu hỏi” (bộ kiểm tra cục bộ + FINER), “Giả thuyết” và “Câu hỏi của tôi”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Two buttons cost 1 AI call each: “Suggest gap angles” in “Gap finder” and “Suggest questions from my gap” in “My questions”. Everything else here is local.",
+       "Suggestions are ideas to check in the literature, not facts.",
+       "The checker flags yes/no questions, two questions in one, a missing population, vague outcomes and questions over 30 words."
+      ],
+      "vi": [
+       "Hai nút tốn 1 lượt gọi AI mỗi lần: “Gợi ý hướng tìm khoảng trống” trong tab Tìm khoảng trống và “Gợi ý câu hỏi từ khoảng trống” trong tab Câu hỏi của tôi. Mọi thứ khác đều chạy cục bộ.",
+       "Gợi ý chỉ là ý tưởng cần kiểm chứng trong tài liệu, chưa phải sự thật.",
+       "Bộ kiểm tra cảnh báo câu hỏi có/không, hai câu hỏi gộp một, thiếu đối tượng, kết quả mơ hồ và câu dài quá 30 từ."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "topic_gap"
+     }
+    },
+    {
+     "id": "stage-3",
+     "title": {
+      "en": "Stage 3: literature review",
+      "vi": "Giai đoạn 3: tổng quan tài liệu"
+     },
+     "example": "source-matrix",
+     "steps": {
+      "en": [
+       "“Search strategy”: see your stage 1 keywords as search strings, set inclusion criteria, databases and years, and keep a search log.",
+       "“Use my keywords in the reference search” fills the search box of the “Reference articles” card below.",
+       "“Source matrix”: add a source from searches, templates or gap notes (or “Add a source by hand”), then fill method, sample, finding and limitation. A duplicate DOI is rejected; when the incoming source has no DOI, an exact normalized title match is rejected. Rejected rows are not merged.",
+       "Tick “I opened and checked it” only after reading the paper; export with “Download RIS for Zotero / Mendeley” or CSV / Markdown.",
+       "“Theme map” groups sources by theme and flags themes with fewer than two sources.",
+       "“Review structure” suggests a layout for your review; “PRISMA counter” counts records for a PRISMA 2020 flow diagram."
+      ],
+      "vi": [
+       "Tab “Chiến lược tìm kiếm”: xem từ khóa giai đoạn 1 dưới dạng chuỗi tìm kiếm, đặt tiêu chí chọn, cơ sở dữ liệu, khoảng năm và ghi nhật ký tìm kiếm.",
+       "Nút “Dùng từ khóa của tôi trong tìm kiếm tài liệu” điền sẵn ô tìm kiếm của thẻ “Bài báo tham khảo” bên dưới.",
+       "Tab “Ma trận nguồn”: thêm nguồn từ kết quả tìm kiếm, mẫu đã lưu hoặc ghi chú khoảng trống (hoặc “Thêm nguồn thủ công”), rồi điền phương pháp, mẫu, kết quả và hạn chế. DOI trùng sẽ bị từ chối; nếu nguồn mới không có DOI, tiêu đề đã chuẩn hóa trùng khớp chính xác sẽ bị từ chối. Hàng bị từ chối không được gộp.",
+       "Chỉ tích “Tôi đã mở và kiểm tra nguồn này” khi đã đọc bài; xuất bằng “Tải RIS cho Zotero / Mendeley” hoặc CSV / Markdown.",
+       "Tab “Bản đồ chủ đề” nhóm nguồn theo chủ đề và cảnh báo chủ đề có ít hơn hai nguồn.",
+       "Tab “Cấu trúc tổng quan” gợi ý bố cục bài tổng quan; tab “Bộ đếm PRISMA” đếm số bản ghi cho sơ đồ PRISMA 2020."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local: no AI call. Duplicate sources are rejected rather than merged; title matching is used only when the incoming source has no DOI.",
+       "A thin theme can be a real gap — or a sign you should search more.",
+       "The PRISMA counter covers the databases-and-registers path, for systematic or scoping reviews."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ, không gọi AI. Nguồn trùng bị từ chối chứ không gộp; chỉ so khớp tiêu đề khi nguồn được thêm vào không có DOI.",
+       "Chủ đề ít nguồn có thể là khoảng trống thật — hoặc là dấu hiệu bạn cần tìm thêm.",
+       "Bộ đếm PRISMA chỉ bao gồm luồng cơ sở dữ liệu và sổ đăng ký, dành cho tổng quan hệ thống hoặc tổng quan phạm vi."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "literature_review"
+     }
+    },
+    {
+     "id": "stage-45",
+     "title": {
+      "en": "Stages 4–5: methodology and outline",
+      "vi": "Giai đoạn 4–5: phương pháp và dàn ý"
+     },
+     "example": "word-budget",
+     "steps": {
+      "en": [
+       "Stage 4 “Overview” shows your approach, design, statistical test and sample size, each with an “Open” button to its tool.",
+       "It also checks whether your design fits the main question type from stage 2. The tools themselves live in the “Methods Lab” tab.",
+       "Stage 5 “Paper type”: choose one of six types (empirical IMRaD, systematic, scoping or narrative review, conceptual paper, case report) and press “Build my outline from this type”.",
+       "“Word budget”: enter the journal's “Word limit” and press “Apply to my outline” to split it across sections.",
+       "“Outline editor”: rename sections, add claims linked to your source matrix, and plan figures and tables.",
+       "“Export”: “Download outline Markdown”."
+      ],
+      "vi": [
+       "Giai đoạn 4, tab “Tổng quan” hiển thị cách tiếp cận, thiết kế, phép kiểm định và cỡ mẫu, mỗi mục có nút “Mở” dẫn đến công cụ tương ứng.",
+       "Tab này cũng kiểm tra thiết kế có hợp với loại câu hỏi chính ở giai đoạn 2 không. Các công cụ nằm trong tab “Phòng phương pháp”.",
+       "Giai đoạn 5, tab “Loại bài”: chọn một trong sáu loại (nghiên cứu thực nghiệm IMRaD, tổng quan hệ thống, tổng quan phạm vi, tổng quan tường thuật, bài khái niệm, báo cáo ca) rồi nhấn “Tạo dàn ý theo loại bài này”.",
+       "Tab “Ngân sách từ”: nhập “Giới hạn số từ” của tạp chí rồi nhấn “Áp dụng vào dàn ý” để chia cho từng mục.",
+       "Tab “Chỉnh sửa dàn ý”: đổi tên mục, thêm luận điểm gắn với nguồn trong ma trận và lên kế hoạch hình, bảng.",
+       "Tab “Xuất”: “Tải Markdown dàn ý”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local. The paper type and outline headings are added to the mentor's context.",
+       "The word budget is a rough guide for main text only; your journal's rules come first.",
+       "If you opened article structures this session, the budget can use their section shares instead."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ. Loại bài và các tiêu đề trong dàn ý được đưa vào ngữ cảnh của cố vấn.",
+       "Ngân sách từ chỉ là ước lượng cho phần nội dung chính; quy định của tạp chí luôn được ưu tiên.",
+       "Nếu trong phiên này bạn đã xem cấu trúc bài báo, ngân sách từ có thể dùng tỷ lệ các mục của những bài đó."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "outline"
+     }
+    },
+    {
+     "id": "stage-6",
+     "title": {
+      "en": "Stage 6: drafting",
+      "vi": "Giai đoạn 6: viết bản nháp"
+     },
+     "example": "section-tracker",
+     "steps": {
+      "en": [
+       "“Section tracker” lists the sections of your stage 5 outline with their target and current words.",
+       "Pick a section and update its count by hand, with “Count from uploaded draft” or with “Count pasted text”.",
+       "“Moves & phrases”: tick the moves each section should make, choose a phrase and press “Add to writing assistant”.",
+       "“Writing log”: “Add log entry” after each session and watch your writing streak."
+      ],
+      "vi": [
+       "Tab “Theo dõi mục” liệt kê các mục trong dàn ý giai đoạn 5 kèm số từ mục tiêu và số từ hiện có.",
+       "Chọn một mục rồi cập nhật số từ thủ công, bằng “Đếm từ bản thảo đã tải” hoặc “Đếm văn bản đã dán”.",
+       "Tab “Bước viết & cụm từ”: tích các bước nội dung mỗi mục cần có, chọn một cụm từ rồi nhấn “Thêm vào trợ lý viết”.",
+       "Tab “Nhật ký viết”: nhấn “Thêm nhật ký” sau mỗi buổi viết và theo dõi chuỗi ngày viết."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local. Sections that pass their budget are marked “Over budget”.",
+       "Counting from the draft needs the section heading to appear in the uploaded file.",
+       "No sections yet? Build an outline in stage 5 first."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ. Mục vượt ngân sách sẽ có nhãn “Vượt mục tiêu”.",
+       "Muốn đếm từ bản thảo, tiêu đề mục phải xuất hiện trong tệp đã tải lên.",
+       "Chưa có mục nào? Hãy tạo dàn ý ở giai đoạn 5 trước."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "drafting"
+     }
+    },
+    {
+     "id": "stage-7",
+     "title": {
+      "en": "Stage 7: revision",
+      "vi": "Giai đoạn 7: chỉnh sửa"
+     },
+     "example": "draft-checks",
+     "steps": {
+      "en": [
+       "“Draft checks”: choose the text source (uploaded draft, selected part or pasted text) and press “Check”.",
+       "You get word and sentence counts, long sentences, passive share, hedges, repeated words, undefined abbreviations and figure / table order.",
+       "“Citations”: paste the reference list to find cited-but-not-listed, listed-but-never-cited and year mismatches.",
+       "“Strict reviewer”: judge your draft against a reviewer checklist, then optionally ask the mentor for a strict review of one part.",
+       "“Revision log” and “Response to reviewers” record each change, its reason and your reply; both export as Markdown."
+      ],
+      "vi": [
+       "Tab “Kiểm tra bản thảo”: chọn nguồn văn bản (bản thảo đã tải, phần đang chọn hoặc văn bản dán) rồi nhấn “Kiểm tra”.",
+       "Kết quả gồm số từ, số câu, câu dài, tỷ lệ bị động, từ dè dặt, từ lặp, từ viết tắt chưa định nghĩa và thứ tự hình / bảng.",
+       "Tab “Trích dẫn”: dán danh sách tài liệu để tìm mục trích dẫn nhưng không có trong danh sách, có trong danh sách nhưng không trích dẫn, và năm không khớp.",
+       "Tab “Phản biện nghiêm khắc”: tự đánh giá bản thảo theo danh sách tiêu chí, rồi nếu muốn thì nhờ cố vấn phản biện một phần.",
+       "Tab “Nhật ký chỉnh sửa” và “Phản hồi phản biện” ghi lại từng thay đổi, lý do và câu trả lời của bạn; cả hai xuất được Markdown."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Only the strict review costs 1 AI call; all other checks run on your computer.",
+       "The checks are heuristics: treat each flag as a place to look, not a verdict."
+      ],
+      "vi": [
+       "Chỉ phản biện nghiêm khắc tốn 1 lượt gọi AI; mọi kiểm tra khác chạy trên máy bạn.",
+       "Các kiểm tra dựa trên heuristic: mỗi cảnh báo là chỗ cần xem lại, không phải kết luận."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "revision"
+     }
+    },
+    {
+     "id": "stage-8",
+     "title": {
+      "en": "Stage 8: submission",
+      "vi": "Giai đoạn 8: nộp bài"
+     },
+     "example": "journal-finder",
+     "steps": {
+      "en": [
+       "“Journal finder” lists journals that appear in your own sources, with ISSN and an “SJR” link; “Use as target journal” saves one.",
+       "“Fit check” compares the journal's word limit with your outline and draft, and its reference style with your last citation check.",
+       "“Abstract” checks length and structure; “Title & keywords” checks the title and your keywords.",
+       "“Cover letter” builds a letter from a few fields (download .txt or .md).",
+       "“Declarations” lists ethics, consent, conflicts, funding, data, CRediT, AI use and more; set each to To do, Done or Not applicable.",
+       "“Export”: “Download Markdown checklist” collects everything in one file."
+      ],
+      "vi": [
+       "Tab “Tìm tạp chí” liệt kê các tạp chí có trong nguồn của chính bạn, kèm ISSN và liên kết “SJR”; nút “Dùng làm tạp chí mục tiêu” để lưu lựa chọn.",
+       "Tab “Độ phù hợp” so sánh giới hạn số từ của tạp chí với dàn ý, bản thảo và so kiểu trích dẫn với lần kiểm tra trích dẫn gần nhất.",
+       "Tab “Tóm tắt” kiểm tra độ dài và cấu trúc; tab “Tiêu đề & từ khóa” kiểm tra tiêu đề và từ khóa.",
+       "Tab “Thư xin đăng” tạo thư từ vài trường thông tin (tải .txt hoặc .md).",
+       "Tab “Khai báo” liệt kê đạo đức, đồng thuận, xung đột lợi ích, tài trợ, dữ liệu, CRediT, sử dụng AI…; đặt từng mục là Cần làm, Hoàn tất hoặc Không áp dụng.",
+       "Tab “Xuất”: “Tải danh sách Markdown” gom mọi thứ vào một tệp."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local. The app never states a quartile or ranking: check the journal on SJR or Scopus Sources yourself.",
+       "The journal list can use saved templates, sources in the stage 3 matrix and the active reference search; all three are available by stage 5."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ. Ứng dụng không bao giờ nêu phân vị hay xếp hạng: hãy tự kiểm tra tạp chí trên SJR hoặc Scopus Sources.",
+       "Danh sách tạp chí lấy dữ liệu từ bài mẫu đã lưu, nguồn trong ma trận giai đoạn 3 và lượt tìm kiếm tham khảo đang hoạt động; cả ba nguồn đều có thể dùng trước hoặc tại giai đoạn 5."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "submission"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chat",
+   "icon": "forum",
+   "title": {
+    "en": "Mentor chat",
+    "vi": "Trò chuyện với cố vấn"
+   },
+   "lead": {
+    "en": "The mentor helps you think through decisions about your own paper. Each message is one AI request.",
+    "vi": "Cố vấn giúp bạn suy nghĩ thấu đáo các quyết định cho bài của chính bạn. Mỗi tin nhắn là một lượt gọi AI."
+   },
+   "sections": [
+    {
+     "id": "chat-ask",
+     "title": {
+      "en": "Ask questions that get useful answers",
+      "vi": "Đặt câu hỏi để nhận câu trả lời hữu ích"
+     },
+     "example": "question-compare",
+     "steps": {
+      "en": [
+       "Name the decision you face, not just the topic: \"Should I compare groups or follow one group over time?\"",
+       "Paste the exact sentence, question or plan you want judged, rather than describing it.",
+       "Ask for options and trade-offs, or for the weakest point and how to fix it.",
+       "Ask one thing per message and follow up, instead of packing five questions together.",
+       "Press Enter in “Message your mentor…”. Wait for the reply to finish before sending again."
+      ],
+      "vi": [
+       "Nêu quyết định bạn đang phân vân, không chỉ nêu đề tài: \"Nên so sánh hai nhóm hay theo dõi một nhóm theo thời gian?\"",
+       "Dán nguyên văn câu, câu hỏi hoặc kế hoạch bạn muốn được nhận xét thay vì mô tả lại.",
+       "Hỏi về các phương án và sự đánh đổi, hoặc điểm yếu nhất và cách khắc phục.",
+       "Mỗi tin nhắn hỏi một ý rồi hỏi tiếp, đừng gộp năm câu hỏi vào một lần.",
+       "Nhấn Enter trong ô “Nhắn cho cố vấn…”. Chờ câu trả lời hiện xong rồi mới gửi tiếp."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Skip requests like \"Write my literature review\": the mentor is set up to guide you, and it won't write the paper for you.",
+       "You don't need to repeat your topic or stage. Each message can include selected, shortened summaries of saved decisions; it does not send all stage work.",
+       "Ask in Vietnamese if you like: the mentor replies in Vietnamese and keeps example wording for the paper in English.",
+       "Open and check every source the mentor mentions before you cite it."
+      ],
+      "vi": [
+       "Đừng yêu cầu kiểu \"Viết giúp tôi phần tổng quan\": cố vấn được thiết lập để hướng dẫn, không viết bài thay bạn.",
+       "Bạn không cần nhắc lại đề tài hay giai đoạn. Mỗi tin nhắn có thể kèm một số tóm tắt rút gọn của quyết định đã lưu; không phải toàn bộ nội dung các giai đoạn.",
+       "Bạn có thể hỏi bằng tiếng Việt: cố vấn sẽ trả lời bằng tiếng Việt và giữ các câu mẫu cho bài báo bằng tiếng Anh.",
+       "Hãy mở và kiểm tra mọi nguồn cố vấn nhắc đến trước khi trích dẫn."
+      ]
+     },
+     "cost": "chat",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
+     "id": "chat-context",
+     "title": {
+      "en": "What the mentor remembers",
+      "vi": "Cố vấn nhớ những gì"
+     },
+     "example": "memory-notice",
+     "steps": {
+      "en": [
+       "The chat shows messages from the current stage only. Turn on “Show all stages” to see the whole conversation.",
+       "Each message can include project details, the current stage, selected and truncated summaries of saved decisions, the Methods Lab plan, template summaries, a memory summary and up to 10 recent messages. Matrices, logs and submission work are excluded; a leading assistant message may be removed from that recent window.",
+       "Older messages in the same session go along as a short digest.",
+       "The pill “0 / 15 requests” counts your messages since the last refresh.",
+       "At 15, your next message first triggers one extra AI call that writes a summary of decisions, open questions and key feedback.",
+       "The chat then shows “Context refreshed to keep replies fast…”. Your messages stay visible; the mentor works from the summary."
+      ],
+      "vi": [
+       "Khung chat chỉ hiện tin nhắn của giai đoạn hiện tại. Bật “Hiện tất cả giai đoạn” để xem toàn bộ cuộc trò chuyện.",
+       "Mỗi tin nhắn có thể gồm thông tin dự án, giai đoạn hiện tại, các tóm tắt đã chọn và rút gọn của quyết định đã lưu, kế hoạch Phòng phương pháp, tóm tắt bài mẫu, bản tóm tắt ghi nhớ và tối đa 10 tin nhắn gần đây. Ma trận, nhật ký và công việc nộp bài bị loại trừ; tin nhắn đầu cửa sổ gần đây có thể bị bỏ nếu đó là tin nhắn của trợ lý.",
+       "Các tin nhắn cũ hơn trong cùng phiên được gửi dưới dạng bản rút gọn.",
+       "Nhãn “0/15 lượt hỏi” đếm số tin nhắn của bạn kể từ lần làm mới gần nhất.",
+       "Khi đủ 15, tin nhắn tiếp theo sẽ kích hoạt thêm một lượt gọi AI để viết bản tóm tắt các quyết định, câu hỏi còn mở và góp ý chính.",
+       "Sau đó khung chat hiện thông báo “Đã làm mới ngữ cảnh để phản hồi nhanh hơn…”. Tin nhắn cũ vẫn hiển thị; cố vấn làm việc dựa trên bản tóm tắt."
+      ]
+     },
+     "notes": {
+      "en": [
+       "“Show all stages” changes only what you see; the mentor's context is the same either way.",
+       "The 10 recent messages include both yours and the mentor's.",
+       "The summary is also saved as memory.md in the projects folder on the computer running the app.",
+       "If the summary fails you see a warning, the chat continues with recent messages, and it retries next time."
+      ],
+      "vi": [
+       "“Hiện tất cả giai đoạn” chỉ thay đổi những gì bạn thấy; ngữ cảnh gửi cho cố vấn vẫn như nhau.",
+       "10 tin nhắn gần nhất gồm cả tin của bạn lẫn của cố vấn.",
+       "Bản tóm tắt cũng được lưu thành tệp memory.md trong thư mục projects trên máy chạy ứng dụng.",
+       "Nếu tóm tắt thất bại, bạn sẽ thấy cảnh báo; cuộc trò chuyện vẫn tiếp tục với các tin nhắn gần đây và lần sau sẽ thử lại."
+      ]
+     },
+     "cost": "chat",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
+     "id": "chat-retry",
+     "title": {
+      "en": "When a reply fails: Retry",
+      "vi": "Khi phản hồi lỗi: Thử lại"
+     },
+     "example": "retry-banner",
+     "steps": {
+      "en": [
+       "If the service is busy, times out or the connection drops, a red message appears under the chat.",
+       "Your question stays in the chat. Press “Retry” to send it again without retyping.",
+       "If a reply stops halfway, the partial text is kept and marked “(reply interrupted)”; ask again to continue.",
+       "If the key is rejected, Retry won't help: fix the key in the sidebar first."
+      ],
+      "vi": [
+       "Nếu dịch vụ bận, quá thời gian chờ hoặc mất kết nối, một thông báo đỏ sẽ hiện dưới khung chat.",
+       "Câu hỏi của bạn vẫn còn trong khung chat. Nhấn “Thử lại” để gửi lại mà không cần gõ lại.",
+       "Nếu câu trả lời dừng giữa chừng, phần đã nhận được giữ lại kèm dòng “(reply interrupted)”; hãy hỏi lại để tiếp tục.",
+       "Nếu key bị từ chối, nút Thử lại không giúp được: hãy sửa key ở thanh bên trước."
+      ]
+     },
+     "notes": {
+      "en": [
+       "The app already retries busy errors and timeouts a few times by itself before it shows the message.",
+       "Each Retry is a new request and costs the same as a message.",
+       "“Retry” appears only when your last message has no answer and the error can be retried."
+      ],
+      "vi": [
+       "Ứng dụng đã tự thử lại vài lần với lỗi bận và quá thời gian chờ trước khi hiện thông báo.",
+       "Mỗi lần Thử lại là một yêu cầu mới, tốn như một tin nhắn.",
+       "Nút “Thử lại” chỉ hiện khi tin nhắn cuối của bạn chưa có câu trả lời và lỗi đó có thể thử lại."
+      ]
+     },
+     "cost": "chat",
+     "try": {
+      "page": "mentor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "icon": "spellcheck",
+   "title": {
+    "en": "Writing assistant",
+    "vi": "Hỗ trợ viết"
+   },
+   "lead": {
+    "en": "Underlines while you type, plus a one-click check for grammar, tone and clarity. You decide every edit.",
+    "vi": "Gạch chân lỗi khi bạn gõ, cùng nút kiểm tra ngữ pháp, văn phong và độ rõ ràng. Mọi chỉnh sửa do bạn quyết định."
+   },
+   "sections": [
+    {
+     "id": "live-check",
+     "title": {
+      "en": "Live check while you type",
+      "vi": "Kiểm tra trực tiếp khi gõ"
+     },
+     "example": "live-underline",
+     "steps": {
+      "en": [
+       "In “Writing assistant” on the Mentor page, keep “Live check” on (it is on by default) and type or paste one paragraph.",
+       "A moment after you pause, unknown words get a red wavy underline. Spelling is checked on your computer.",
+       "Grammar is checked by the AI: changed sentences are sent in one batch at most every 20 seconds, and issues get a blue underline.",
+       "The line under the editor counts what was found, for example “1 spelling · 1 grammar”."
+      ],
+      "vi": [
+       "Trong thẻ “Hỗ trợ viết” ở trang Cố vấn, giữ “Kiểm tra trực tiếp” ở trạng thái bật (mặc định đã bật) rồi gõ hoặc dán một đoạn văn.",
+       "Một lúc sau khi bạn ngừng gõ, từ sai chính tả được gạch chân lượn sóng màu đỏ. Chính tả được kiểm tra ngay trên máy bạn.",
+       "Ngữ pháp do AI kiểm tra: các câu đã thay đổi được gửi thành một lô, nhiều nhất mỗi 20 giây một lần, và lỗi được gạch chân màu xanh.",
+       "Dòng dưới ô soạn thảo đếm số lỗi tìm được, ví dụ “1 lỗi chính tả · 1 lỗi ngữ pháp”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Spelling is free; each grammar batch is 1 AI call with only the changed sentences (up to 20 sentences or 3,000 characters).",
+       "Unchanged sentences and sentences under three words are never sent.",
+       "Without a key you get “Spelling only — add an API key for grammar checks.”",
+       "Spelling checks English only, so names and technical terms can be flagged."
+      ],
+      "vi": [
+       "Chính tả miễn phí; mỗi lô ngữ pháp là 1 lượt gọi AI, chỉ gồm các câu đã thay đổi (tối đa 20 câu hoặc 3.000 ký tự).",
+       "Câu không thay đổi và câu ngắn hơn ba từ sẽ không bao giờ được gửi.",
+       "Khi chưa có key, bạn sẽ thấy “Chỉ kiểm tra chính tả — thêm API key để kiểm tra ngữ pháp.”",
+       "Bộ kiểm tra chính tả chỉ dành cho tiếng Anh nên tên riêng và thuật ngữ chuyên ngành có thể bị đánh dấu."
+      ]
+     },
+     "cost": "call",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
+     "id": "live-actions",
+     "title": {
+      "en": "Accept, Ignore or Add to dictionary",
+      "vi": "Chấp nhận, Bỏ qua hoặc Thêm vào từ điển"
+     },
+     "example": "live-popover",
+     "steps": {
+      "en": [
+       "Hover over or click an underlined word to open its card.",
+       "Grammar card: read the reason, then “Accept” to apply the fix or “Ignore” to hide it.",
+       "Spelling card: click one of up to three suggested spellings, or “Ignore”.",
+       "Use “Add to dictionary” for names, technical terms and abbreviations so they stop being flagged.",
+       "Press Esc to close the card."
+      ],
+      "vi": [
+       "Rê chuột hoặc bấm vào từ bị gạch chân để mở thẻ gợi ý.",
+       "Thẻ ngữ pháp: đọc lý do, rồi chọn “Chấp nhận” để sửa hoặc “Bỏ qua” để ẩn gợi ý.",
+       "Thẻ chính tả: bấm một trong tối đa ba cách viết được gợi ý, hoặc “Bỏ qua”.",
+       "Dùng “Thêm vào từ điển” cho tên riêng, thuật ngữ và từ viết tắt để chúng không bị đánh dấu nữa.",
+       "Nhấn Esc để đóng thẻ."
+      ]
+     },
+     "notes": {
+      "en": [
+       "These actions make no AI call.",
+       "Ignoring a spelling mark stops that word being flagged for the rest of the session.",
+       "Your dictionary belongs to the project; like the project, it lasts for this session for now."
+      ],
+      "vi": [
+       "Các thao tác này không gọi AI.",
+       "Bỏ qua một lỗi chính tả sẽ khiến từ đó không bị đánh dấu nữa trong suốt phiên làm việc.",
+       "Từ điển gắn với dự án; giống dự án, hiện tại nó chỉ tồn tại trong phiên này."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
+     "id": "paragraph-check",
+     "title": {
+      "en": "Check paragraph: grammar, tone and clarity",
+      "vi": "Kiểm tra đoạn văn: ngữ pháp, văn phong, độ rõ ràng"
+     },
+     "example": "suggestion-card",
+     "steps": {
+      "en": [
+       "Put one paragraph in the editor; the counter shows “… / 3000 characters · only this paragraph is sent”.",
+       "Choose the checks: “Grammar & spelling”, “Academic tone”, “Clarity”. All three are on by default.",
+       "Press “Check paragraph”.",
+       "Each suggestion shows the original crossed out, the fix and a reason. Press “Apply” or “Dismiss”.",
+       "Copy the improved paragraph back into your own document."
+      ],
+      "vi": [
+       "Đặt một đoạn văn vào ô soạn thảo; bộ đếm hiển thị “… / 3000 ký tự · chỉ gửi đoạn văn này”.",
+       "Chọn mục kiểm tra: “Ngữ pháp & chính tả”, “Văn phong học thuật”, “Độ rõ ràng”. Mặc định cả ba đều được chọn.",
+       "Nhấn “Kiểm tra đoạn văn”.",
+       "Mỗi gợi ý hiện phần gốc bị gạch, phần sửa và lý do. Nhấn “Áp dụng” hoặc “Ẩn gợi ý”.",
+       "Chép đoạn văn đã sửa trở lại tài liệu của bạn."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Checking the same paragraph again with the same checks and model reuses the stored answer, with no new call.",
+       "Suggestions that don't match your text are skipped, and the card tells you how many.",
+       "Dismiss any fix that changes your meaning or makes your claim stronger than your evidence.",
+       "The assistant does not touch your file; on stages 6–8 “Check in writing assistant” copies a paragraph from your draft."
+      ],
+      "vi": [
+       "Kiểm tra lại cùng đoạn văn với cùng mục kiểm tra và cùng mô hình sẽ dùng lại kết quả đã có, không gọi AI lần nữa.",
+       "Gợi ý không khớp với văn bản sẽ bị bỏ qua, và thẻ sẽ cho biết số lượng.",
+       "Hãy bỏ qua mọi gợi ý làm đổi ý của bạn hoặc khiến nhận định mạnh hơn bằng chứng.",
+       "Trợ lý không sửa tệp của bạn; ở giai đoạn 6–8, nút “Kiểm tra bằng trợ lý viết” chép một đoạn từ bản nháp sang."
+      ]
+     },
+     "cost": "call",
+     "try": {
+      "page": "mentor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "draft",
+   "icon": "upload_file",
+   "title": {
+    "en": "Draft upload & feedback",
+    "vi": "Tải bản nháp & nhận góp ý"
+   },
+   "lead": {
+    "en": "From stage 6 on, upload your draft once and use it across drafting, revision and submission.",
+    "vi": "Từ giai đoạn 6, tải bản nháp lên một lần và dùng chung cho viết, chỉnh sửa và nộp bài."
+   },
+   "sections": [
+    {
+     "id": "draft-upload",
+     "title": {
+      "en": "Upload your draft",
+      "vi": "Tải bản nháp lên"
+     },
+     "example": "draft-parts",
+     "steps": {
+      "en": [
+       "Open stage 6, 7 or 8: the “Your draft” card appears under the progress row.",
+       "Upload a .docx, .pdf or .txt file of up to 10 MB.",
+       "The card shows the file name, word count and number of parts; parts follow paragraph breaks and hold up to about 6,000 characters.",
+       "Pick a part (“Part 1 of 3 · paragraphs 1–14”) and read the preview.",
+       "Choose a paragraph and press “Check in writing assistant” to work on it there."
+      ],
+      "vi": [
+       "Mở giai đoạn 6, 7 hoặc 8: thẻ “Bản nháp của bạn” xuất hiện ngay dưới hàng tiến độ.",
+       "Tải lên tệp .docx, .pdf hoặc .txt, tối đa 10 MB.",
+       "Thẻ hiển thị tên tệp, số từ và số phần; các phần được chia theo đoạn văn, mỗi phần khoảng tối đa 6.000 ký tự.",
+       "Chọn một phần (“Phần 1/3 · đoạn 1–14”) và xem trước nội dung.",
+       "Chọn một đoạn văn rồi nhấn “Kiểm tra bằng trợ lý viết” để chỉnh sửa đoạn đó."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Uploading makes no AI call. The stage 6–8 tools count and check your draft on your computer.",
+       "PDFs: only the first 80 pages are read; scanned PDFs need OCR; remove any password first.",
+       "Only the first 40,000 characters are loaded, and the card warns you when a draft is cut.",
+       "The file is read for this session and not saved by the app."
+      ],
+      "vi": [
+       "Việc tải lên không gọi AI. Công cụ ở giai đoạn 6–8 đếm và kiểm tra bản nháp ngay trên máy bạn.",
+       "Với PDF: chỉ đọc 80 trang đầu; PDF dạng ảnh quét cần OCR trước; hãy gỡ mật khẩu nếu có.",
+       "Chỉ 40.000 ký tự đầu tiên được nạp, và thẻ sẽ báo khi bản nháp bị cắt bớt.",
+       "Tệp chỉ được đọc trong phiên này, ứng dụng không lưu lại."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "drafting"
+     }
+    },
+    {
+     "id": "strict-review",
+     "title": {
+      "en": "Part-by-part feedback from the strict reviewer",
+      "vi": "Góp ý từng phần với người phản biện nghiêm khắc"
+     },
+     "example": "strict-review",
+     "steps": {
+      "en": [
+       "Upload your draft and select the part you want reviewed in “Your draft”.",
+       "Open stage 7 “Revision”, tab “Strict reviewer”, and go through the checklist yourself first.",
+       "In “Review criteria”, keep the criteria you want the reviewer to focus on.",
+       "Press “Ask the mentor to review this part as a strict reviewer”. The review appears in the chat.",
+       "Pick the next part and repeat; record what you change in “Revision log”."
+      ],
+      "vi": [
+       "Tải bản nháp lên và chọn phần muốn được phản biện trong thẻ “Bản nháp của bạn”.",
+       "Mở giai đoạn 7 “Chỉnh sửa”, tab “Phản biện nghiêm khắc”, và tự rà soát theo danh sách tiêu chí trước.",
+       "Trong “Tiêu chí phản biện”, giữ lại các tiêu chí bạn muốn người phản biện tập trung.",
+       "Nhấn “Nhờ người hướng dẫn phản biện nghiêm khắc phần này”. Nhận xét sẽ hiện trong khung chat.",
+       "Chọn phần tiếp theo và làm lại; ghi các thay đổi vào “Nhật ký chỉnh sửa”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "“Ask the mentor about this part” uses normal Mentor chat: it sends the selected part with normal chat context and may need a second AI call for memory refresh when the request counter reaches 15. “Strict reviewer” is isolated: exactly 1 call with only fixed instructions and the selected part.",
+       "The reviewer names the 3–6 most serious problems with short quotes; it does not rewrite your text.",
+       "Either button is disabled without a key or while the mentor is still replying.",
+       "If the request fails, “Retry” in the chat sends the same part again."
+      ],
+      "vi": [
+       "“Hỏi cố vấn về phần này” dùng khung chat Cố vấn thông thường: gửi phần đã chọn cùng ngữ cảnh chat và có thể cần lượt gọi AI thứ hai để làm mới ghi nhớ khi bộ đếm yêu cầu chạm 15. “Phản biện nghiêm khắc” chạy riêng: đúng 1 lượt gọi, chỉ gửi hướng dẫn cố định và phần đã chọn.",
+       "Người phản biện nêu 3–6 vấn đề nghiêm trọng nhất kèm trích dẫn ngắn; không viết lại văn bản của bạn.",
+       "Cả hai nút đều bị vô hiệu khi chưa có key hoặc khi cố vấn đang trả lời.",
+       "Nếu yêu cầu lỗi, nút “Thử lại” trong khung chat sẽ gửi lại đúng phần đó."
+      ]
+     },
+     "cost": "chat",
+     "try": {
+      "page": "mentor",
+      "stage": "revision"
+     }
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "icon": "menu_book",
+   "title": {
+    "en": "Reference articles",
+    "vi": "Bài báo tham khảo"
+   },
+   "lead": {
+    "en": "Find open-access papers in your field and learn from how they are built — structure and style, never facts or wording.",
+    "vi": "Tìm bài báo truy cập mở trong lĩnh vực của bạn và học cách chúng được xây dựng — cấu trúc và văn phong, không lấy dữ kiện hay câu chữ."
+   },
+   "sections": [
+    {
+     "id": "ref-search",
+     "title": {
+      "en": "Search open sources",
+      "vi": "Tìm trong các nguồn mở"
+     },
+     "example": "reference-row",
+     "steps": {
+      "en": [
+       "The “Reference articles” card appears on stages 1, 3 and 5. “Topic and field” starts with your project topic and field.",
+       "Press “Search”: OpenAlex, CORE, DOAJ, Semantic Scholar, arXiv and Europe PMC are searched together — open access only, last five years.",
+       "Up to 15 results show the title link, venue, year, citations, the sources that found it, and a licence pill.",
+       "Read “Source status” to see how many results each source returned, or why it was skipped."
+      ],
+      "vi": [
+       "Thẻ “Bài báo tham khảo” xuất hiện ở giai đoạn 1, 3 và 5. Ô “Chủ đề và lĩnh vực” được điền sẵn từ đề tài và lĩnh vực của dự án.",
+       "Nhấn “Tìm kiếm”: OpenAlex, CORE, DOAJ, Semantic Scholar, arXiv và Europe PMC được tìm cùng lúc — chỉ bài truy cập mở, trong năm năm gần nhất.",
+       "Tối đa 15 kết quả, mỗi kết quả có tiêu đề kèm liên kết, nơi đăng, năm, số trích dẫn, nguồn tìm thấy và nhãn giấy phép.",
+       "Xem “Trạng thái nguồn” để biết mỗi nguồn trả về bao nhiêu kết quả hoặc vì sao bị bỏ qua."
+      ]
+     },
+     "notes": {
+      "en": [
+       "No AI call: only your query goes to the scholarly sources. A result is reused only when every source succeeds and the query and available-key state match; a skipped or failed source means the search can run again.",
+       "English queries work best.",
+       "CORE needs a free key (CORE_API_KEY) and is skipped without one; Semantic Scholar is often busy without a key.",
+       "In stage 3, “Use my keywords in the reference search” fills the box with your stage 1 keywords."
+      ],
+      "vi": [
+       "Không gọi AI: chỉ truy vấn của bạn được gửi đến các nguồn học thuật. Chỉ dùng lại kết quả khi mọi nguồn đều thành công và truy vấn cùng trạng thái key không đổi; nếu có nguồn bị bỏ qua hoặc lỗi, lượt tìm có thể chạy lại.",
+       "Truy vấn tiếng Anh thường cho kết quả tốt hơn.",
+       "CORE cần key miễn phí (CORE_API_KEY) và bị bỏ qua nếu thiếu; Semantic Scholar thường báo bận khi không có key.",
+       "Ở giai đoạn 3, nút “Dùng từ khóa của tôi trong tìm kiếm tài liệu” điền sẵn từ khóa giai đoạn 1 vào ô tìm kiếm."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "literature_review"
+     }
+    },
+    {
+     "id": "ref-structure",
+     "title": {
+      "en": "See how an article is built",
+      "vi": "Xem cấu trúc một bài báo"
+     },
+     "example": "structure-view",
+     "steps": {
+      "en": [
+       "Press “Structure” on a result. The app fetches the open full text and analyses it on your computer.",
+       "Read “Sections and approximate length”, “Introduction moves”, “Methods organisation” and “Contribution statement”.",
+       "Compare it with your plan: how long is each section, and where does the gap appear in the introduction?"
+      ],
+      "vi": [
+       "Nhấn “Cấu trúc” ở một kết quả. Ứng dụng tải toàn văn truy cập mở và phân tích ngay trên máy bạn.",
+       "Xem “Các phần và độ dài ước tính”, “Diễn tiến phần mở đầu”, “Tổ chức phương pháp” và “Cách nêu đóng góp”.",
+       "So sánh với kế hoạch của bạn: mỗi phần dài bao nhiêu, và khoảng trống xuất hiện ở đâu trong phần mở đầu?"
+      ]
+     },
+     "notes": {
+      "en": [
+       "No AI call. Only the structure is shown; the article text is not stored.",
+       "Without full text you see “Abstract only; full text was unavailable.”",
+       "Headings found in PDFs and plain web pages are a best guess; Europe PMC and arXiv give the cleanest results."
+      ],
+      "vi": [
+       "Không gọi AI. Chỉ hiển thị cấu trúc; nội dung bài báo không được lưu.",
+       "Khi không có toàn văn, bạn sẽ thấy “Chỉ có tóm tắt; không truy cập được toàn văn.”",
+       "Tiêu đề lấy từ PDF và trang web thông thường chỉ là ước đoán; Europe PMC và arXiv cho kết quả rõ ràng nhất."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "outline"
+     }
+    },
+    {
+     "id": "ref-templates",
+     "title": {
+      "en": "Save up to three templates",
+      "vi": "Lưu tối đa ba bài mẫu"
+     },
+     "example": "template-list",
+     "steps": {
+      "en": [
+       "Press “Use as template” on an article whose structure fits the paper you are writing.",
+       "Saved templates appear at the top of the card as “Templates (n/3)” with their licence pill.",
+       "“Remove” frees a slot; you can keep three at a time."
+      ],
+      "vi": [
+       "Nhấn “Dùng làm mẫu” ở bài báo có cấu trúc phù hợp với bài bạn đang viết.",
+       "Các mẫu đã lưu hiện ở đầu thẻ với tiêu đề “Mẫu (n/3)” kèm nhãn giấy phép.",
+       "Nhấn “Xóa” để giải phóng một chỗ; mỗi lúc giữ được ba mẫu."
+      ]
+     },
+     "notes": {
+      "en": [
+       "After saving, the mentor sees each template's title, licence and structure summary with every chat message.",
+       "Keep only the templates you use: each one makes every chat message longer.",
+       "Check the licence pill before reusing anything from an article; “License not stated” means check the article page."
+      ],
+      "vi": [
+       "Sau khi lưu, cố vấn nhận được tiêu đề, giấy phép và tóm tắt cấu trúc của từng mẫu trong mọi tin nhắn chat.",
+       "Chỉ giữ những mẫu bạn thật sự dùng: mỗi mẫu làm mọi tin nhắn chat dài thêm.",
+       "Xem nhãn giấy phép trước khi dùng lại bất cứ nội dung gì; “Chưa nêu giấy phép” nghĩa là bạn cần kiểm tra trên trang bài báo."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "topic_gap"
+     }
+    },
+    {
+     "id": "ref-rankings",
+     "title": {
+      "en": "Journal rankings: check them yourself",
+      "vi": "Xếp hạng tạp chí: hãy tự kiểm tra"
+     },
+     "example": "journal-finder",
+     "steps": {
+      "en": [
+       "Treat every result as unranked: the app never says a journal is Q1 or gives a quartile.",
+       "Look the journal up on SCImago (SJR) or Scopus Sources; in stage 8 “Journal finder” each journal has an “SJR” link.",
+       "Before you submit, check the journal with Think. Check. Submit."
+      ],
+      "vi": [
+       "Hãy xem mọi kết quả là chưa xếp hạng: ứng dụng không bao giờ nói tạp chí thuộc Q1 hay nêu phân vị.",
+       "Tra tạp chí trên SCImago (SJR) hoặc Scopus Sources; trong tab “Tìm tạp chí” ở giai đoạn 8, mỗi tạp chí có liên kết “SJR”.",
+       "Trước khi nộp, hãy kiểm tra tạp chí bằng Think. Check. Submit."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Free sources don't publish quartiles, so any rank you see elsewhere needs checking.",
+       "If the mentor mentions a journal's rank, verify it on SJR before relying on it."
+      ],
+      "vi": [
+       "Các nguồn miễn phí không cung cấp phân vị, nên mọi xếp hạng bạn thấy ở nơi khác đều cần kiểm chứng.",
+       "Nếu cố vấn nhắc đến xếp hạng của tạp chí, hãy kiểm tra lại trên SJR trước khi tin dùng."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "submission"
+     }
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "icon": "science",
+   "title": {
+    "en": "Methods Lab",
+    "vi": "Phòng phương pháp"
+   },
+   "lead": {
+    "en": "Tools that compute, check and explain your methods, inside stage 4. They never write your methods or results for you.",
+    "vi": "Bộ công cụ tính toán, kiểm tra và giải thích phương pháp, nằm trong giai đoạn 4. Chúng không bao giờ viết phần phương pháp hay kết quả thay bạn."
+   },
+   "sections": [
+    {
+     "id": "methods-chooser",
+     "title": {
+      "en": "Method chooser and test chooser",
+      "vi": "Chọn phương pháp và chọn kiểm định"
+     },
+     "example": "lab-modes",
+     "steps": {
+      "en": [
+       "Open stage 4, tab “Methods Lab”. “Area” switches between “Plan”, “Quantitative” and “Qualitative”.",
+       "“Method chooser”: answer what you want to learn, your data, time, sample access and whether you can assign conditions, then “Get recommendation”.",
+       "Read the suggested approach and the designs that fit; “Save to my plan” keeps your choice.",
+       "“Test chooser” (in “Quantitative”): give the outcome type, number of groups, pairing, predictors and normality to get a suggested test and an alternative."
+      ],
+      "vi": [
+       "Mở giai đoạn 4, tab “Phòng phương pháp”. Mục “Khu vực” chuyển giữa “Kế hoạch”, “Định lượng” và “Định tính”.",
+       "“Chọn phương pháp”: trả lời bạn muốn tìm hiểu gì, loại dữ liệu, thời gian, khả năng tiếp cận mẫu và có thể phân bổ điều kiện hay không, rồi nhấn “Nhận gợi ý”.",
+       "Đọc hướng tiếp cận được gợi ý và các thiết kế phù hợp; nhấn “Lưu vào kế hoạch” để giữ lựa chọn.",
+       "“Chọn kiểm định” (trong “Định lượng”): nhập loại biến kết quả, số nhóm, ghép cặp, biến dự đoán và tính chuẩn để nhận kiểm định gợi ý cùng phương án thay thế."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local, no AI call.",
+       "Your stage 2 question type pre-fills the chooser's aim if you haven't answered it yet.",
+       "The saved approach, design and test are sent to the mentor as your plan, so it can comment on them."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ, không gọi AI.",
+       "Loại câu hỏi ở giai đoạn 2 sẽ điền sẵn mục tiêu cho bộ chọn nếu bạn chưa trả lời.",
+       "Cách tiếp cận, thiết kế và kiểm định đã lưu được gửi cho cố vấn như kế hoạch của bạn để cố vấn nhận xét."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "methodology",
+      "mode": "chooser"
+     }
+    },
+    {
+     "id": "methods-power",
+     "title": {
+      "en": "Sample size & power",
+      "vi": "Cỡ mẫu và lực kiểm định"
+     },
+     "example": "power-result",
+     "steps": {
+      "en": [
+       "Choose “Sample size & power” and a “Calculation type”: two independent means, paired means, two proportions, correlation, one-way ANOVA or survey proportion.",
+       "For the five hypothesis-test types, set “Significance level (α)” and “Target power” and enter an effect size. For “Survey proportion”, those two settings are not used: set confidence, margin of error, expected proportion, population (if known) and response rate instead.",
+       "“Estimate d from a prior study” only displays d; copy that value into the effect-size field before calculating.",
+       "Press “Calculate sample size”, read the assumptions, then “Save to my plan”."
+      ],
+      "vi": [
+       "Chọn “Cỡ mẫu và lực kiểm định” và “Loại tính toán”: hai trung bình độc lập, trung bình ghép cặp, hai tỷ lệ, tương quan, ANOVA một yếu tố hoặc tỷ lệ khảo sát.",
+       "Với năm loại kiểm định giả thuyết, hãy đặt “Mức ý nghĩa (α)” và “Lực kiểm định mục tiêu”, rồi nhập kích thước tác động. Với “Tỷ lệ khảo sát”, hai thiết lập này không được dùng: thay vào đó hãy đặt mức tin cậy, sai số, tỷ lệ dự kiến, quy mô tổng thể (nếu biết) và tỷ lệ phản hồi.",
+       "“Ước tính d từ nghiên cứu trước” chỉ hiển thị d; hãy chép giá trị đó vào ô kích thước tác động trước khi tính.",
+       "Nhấn “Tính cỡ mẫu”, đọc các giả định, rồi nhấn “Lưu vào kế hoạch”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local. Prefer an effect size from earlier studies or a pilot; small / medium / large conventions are a last resort.",
+       "For surveys, the result also shows how many invitations you need for your expected response rate.",
+       "The last saved sample size appears in stage 4 “Overview”."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ. Nên lấy kích thước tác động từ nghiên cứu trước hoặc nghiên cứu thử; quy ước nhỏ / vừa / lớn chỉ là lựa chọn cuối cùng.",
+       "Với khảo sát, kết quả còn cho biết cần gửi bao nhiêu lời mời theo tỷ lệ phản hồi dự kiến.",
+       "Cỡ mẫu được lưu gần nhất sẽ hiện trong tab “Tổng quan” của giai đoạn 4."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "methodology",
+      "mode": "power"
+     }
+    },
+    {
+     "id": "methods-analysis",
+     "title": {
+      "en": "Data analysis on your computer",
+      "vi": "Phân tích dữ liệu trên máy của bạn"
+     },
+     "example": "data-local",
+     "steps": {
+      "en": [
+       "Choose “Data analysis”, then “Upload CSV or XLSX” — or “Use demo dataset” to practise.",
+       "Check “Column types” (numeric, Likert, categorical, ID) and the “Descriptive summary”.",
+       "Pick the test and the outcome / grouping columns, then press “Run analysis”.",
+       "Read the result, effect size, assumption checks and the plain-language reading, then “Save to my plan” if you want it in your plan.",
+       "After uploading a dataset, switch to “Survey toolkit” to select Likert items, calculate Cronbach's α and reverse-code selected items."
+      ],
+      "vi": [
+       "Chọn “Phân tích dữ liệu”, rồi “Tải CSV hoặc XLSX” — hoặc “Dùng bộ dữ liệu minh họa” để luyện tập.",
+       "Kiểm tra “Kiểu dữ liệu cột” (số, Likert, phân loại, ID) và “Thống kê mô tả”.",
+       "Chọn kiểm định cùng cột kết quả và cột phân nhóm, rồi nhấn “Chạy phân tích”.",
+       "Đọc kết quả, kích thước tác động, kiểm tra giả định và phần diễn giải dễ hiểu, rồi nhấn “Lưu vào kế hoạch” nếu muốn.",
+       "Sau khi tải bộ dữ liệu lên, chuyển sang “Công cụ khảo sát” để chọn mục Likert, tính Cronbach's α và đảo mã các mục đã chọn."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Your dataset stays on this computer: it is never sent to the AI, saved in the project or logged.",
+       "Limits: 10 MB, 50,000 rows and 100 columns.",
+       "A result describes your sample; it does not prove a cause."
+      ],
+      "vi": [
+       "Bộ dữ liệu ở lại trên máy này: không bao giờ được gửi cho AI, không lưu vào dự án và không ghi nhật ký.",
+       "Giới hạn: 10 MB, 50.000 dòng và 100 cột.",
+       "Kết quả mô tả mẫu của bạn; nó không chứng minh quan hệ nhân quả."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "methodology",
+      "mode": "analysis"
+     }
+    },
+    {
+     "id": "methods-survey",
+     "title": {
+      "en": "Survey toolkit",
+      "vi": "Công cụ khảo sát"
+     },
+     "example": "survey-lint",
+     "steps": {
+      "en": [
+       "Choose “Survey toolkit” and type your items in “Questions, one per line”.",
+       "Set the “Response scale” and “Scale points”; tick “Include a Not applicable option” if some people can't answer.",
+       "As you enter items, the toolkit automatically shows local wording flags for double-barrelled, negative, leading, absolute or jargon-heavy items and items over 25 words.",
+       "Optionally press “Review my questions” for an AI review, and “Use this wording” to accept a suggestion. Review is enabled only for at most 30 items, each no longer than 300 characters.",
+       "Export the questionnaire as Markdown or CSV."
+      ],
+      "vi": [
+       "Chọn “Công cụ khảo sát” và nhập câu hỏi vào ô “Câu hỏi, mỗi dòng một câu”.",
+       "Chọn “Thang trả lời” và “Số mức thang đo”; tích “Thêm lựa chọn Không áp dụng” nếu có người không thể trả lời.",
+       "Khi bạn nhập câu hỏi, bộ công cụ tự hiện cảnh báo cục bộ với câu hỏi gộp hai ý, phủ định, dẫn dắt, dùng từ tuyệt đối hoặc biệt ngữ, và câu dài quá 25 từ.",
+       "Nếu muốn, nhấn “Nhận xét câu hỏi” để AI nhận xét, rồi chọn “Dùng cách diễn đạt này” để nhận gợi ý. Chỉ bật nhận xét khi có tối đa 30 mục và mỗi mục không quá 300 ký tự.",
+       "Xuất bảng hỏi dạng Markdown hoặc CSV."
+      ]
+     },
+     "notes": {
+      "en": [
+       "“Review my questions” costs 1 AI call and sends only your items; everything else is local.",
+       "A repeated review is reused only when the item list and review language match; changing either can make a new AI call.",
+       "The local flags are word heuristics: read each item yourself too."
+      ],
+      "vi": [
+       "“Nhận xét câu hỏi” tốn 1 lượt gọi AI và chỉ gửi các câu hỏi; mọi thứ khác chạy cục bộ.",
+       "Kết quả nhận xét chỉ được dùng lại khi danh sách mục và ngôn ngữ nhận xét giống nhau; đổi một trong hai có thể tạo lượt gọi AI mới.",
+       "Cảnh báo cục bộ dựa trên quy tắc từ ngữ: bạn vẫn nên tự đọc lại từng câu."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "methodology",
+      "mode": "survey"
+     }
+    },
+    {
+     "id": "methods-qual",
+     "title": {
+      "en": "Qualitative tools and coding",
+      "vi": "Công cụ định tính và mã hóa"
+     },
+     "example": "coding-segment",
+     "steps": {
+      "en": [
+       "In “Qualitative”, start with “Approach guide” (e.g. reflexive thematic analysis, grounded theory) and “Interview guide” for your questions.",
+       "“Transcripts”: paste or upload .txt / .docx, then replace names that are flagged and press “Mark as checked”.",
+       "“Coding”: build a codebook (“Add code” or “Import codebook CSV”), code segments, write memos and group codes into themes.",
+       "“Inter-coder agreement”: upload a second coder's CSV and press “Compare coding” to get Cohen's κ.",
+       "“Trustworthiness” helps you plan credibility, transferability, dependability and confirmability."
+      ],
+      "vi": [
+       "Trong “Định tính”, bắt đầu với “Hướng dẫn phương pháp” (ví dụ phân tích chủ đề phản tư, lý thuyết nền) và “Hướng dẫn phỏng vấn” để soạn câu hỏi.",
+       "“Bản ghi phỏng vấn”: dán hoặc tải tệp .txt / .docx, thay thế các tên bị đánh dấu rồi nhấn “Đánh dấu đã kiểm tra”.",
+       "“Mã hóa”: xây dựng sổ mã (“Thêm mã” hoặc “Nhập CSV sổ mã”), gán mã cho từng đoạn, viết ghi chú và gom mã thành chủ đề.",
+       "“Mức độ nhất trí giữa người mã hóa”: tải CSV của người mã hóa thứ hai và nhấn “So sánh mã hóa” để có κ của Cohen.",
+       "“Độ tin cậy định tính” giúp bạn lên kế hoạch cho tính xác tín, khả năng chuyển giao, tính ổn định và tính xác nhận."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Transcripts stay on this device and are never sent to the AI.",
+       "Only “Review my questions” in “Interview guide” costs 1 AI call; it sends your interview questions only and is enabled for at most 30 items of up to 300 characters each.",
+       "The name detector is a heuristic: read every transcript yourself before you mark it checked.",
+       "Discuss disagreements and refine the codebook; don't just chase a high κ."
+      ],
+      "vi": [
+       "Bản ghi được lưu trên thiết bị này và không bao giờ được gửi cho AI.",
+       "Chỉ nút “Nhận xét câu hỏi” trong “Hướng dẫn phỏng vấn” tốn 1 lượt gọi AI; nút chỉ gửi câu hỏi phỏng vấn và bật khi có tối đa 30 mục, mỗi mục không quá 300 ký tự.",
+       "Bộ phát hiện tên chỉ là heuristic: hãy tự đọc từng bản ghi trước khi đánh dấu đã kiểm tra.",
+       "Hãy thảo luận các điểm bất đồng và hoàn thiện sổ mã, đừng chỉ chạy theo κ cao."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "methodology",
+      "mode": "transcripts"
+     }
+    },
+    {
+     "id": "methods-planner",
+     "title": {
+      "en": "Methods section planner",
+      "vi": "Lập dàn ý phần phương pháp"
+     },
+     "example": "planner-list",
+     "steps": {
+      "en": [
+       "In “Plan”, choose “Methods section planner” and set “Plan for approach”.",
+       "Work down the checklist of what a methods section needs; “Open tool” jumps to the tool for an item.",
+       "Items you completed in other tools tick themselves; the bar shows how many are done.",
+       "“Download outline” gives a Markdown skeleton to write from; the ethics part offers “Download consent template” and a data-management checklist."
+      ],
+      "vi": [
+       "Trong “Kế hoạch”, chọn “Lập dàn ý phần phương pháp” và đặt “Lập kế hoạch theo hướng”.",
+       "Đi lần lượt theo danh sách những gì phần phương pháp cần có; “Mở công cụ” dẫn đến công cụ cho từng mục.",
+       "Mục đã hoàn thành ở công cụ khác sẽ tự được đánh dấu; thanh tiến độ cho biết đã xong bao nhiêu.",
+       "“Tải dàn ý” cho bạn khung Markdown để bắt đầu viết; phần đạo đức có “Tải mẫu đồng thuận” và danh sách quản lý dữ liệu."
+      ]
+     },
+     "notes": {
+      "en": [
+       "All local. “Mixed methods” in the same area helps you pick a mixed design and build a joint display.",
+       "The consent template must be adapted to your institution; your ethics committee's form comes first.",
+       "Stage 4 “Overview” shows the planner's progress too."
+      ],
+      "vi": [
+       "Tất cả chạy cục bộ. Mục “Phương pháp hỗn hợp” cùng khu vực giúp chọn thiết kế hỗn hợp và lập bảng tích hợp.",
+       "Mẫu đồng thuận cần điều chỉnh theo quy định của trường; biểu mẫu của hội đồng đạo đức luôn được ưu tiên.",
+       "Tab “Tổng quan” của giai đoạn 4 cũng hiển thị tiến độ của bảng kế hoạch."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "methodology",
+      "mode": "planner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gym",
+   "icon": "edit_note",
+   "title": {
+    "en": "Writing Gym",
+    "vi": "Phòng luyện viết"
+   },
+   "lead": {
+    "en": "Short practice for academic English: paraphrasing, vocabulary and the phrases each part of a paper needs.",
+    "vi": "Luyện tiếng Anh học thuật trong thời gian ngắn: viết lại câu, từ vựng và các cụm từ cho từng phần của bài báo."
+   },
+   "sections": [
+    {
+     "id": "gym-drill",
+     "title": {
+      "en": "Make it academic",
+      "vi": "Viết theo văn phong học thuật"
+     },
+     "example": "gym-card",
+     "steps": {
+      "en": [
+       "Open “Writing Gym”, choose “Make it academic”, and filter by “Skill” or “Difficulty” if you like.",
+       "Rewrite the informal sentence in “Your academic paraphrase”, keeping its meaning.",
+       "Press “Submit” to get a score out of 100, a band and up to five issues. Pass with 80 or more and the original meaning preserved.",
+       "Below 80, revise and submit again. After three tries or a pass, “Show an example” unlocks.",
+       "“Next” (after a pass) or “New sentence” gives you another sentence."
+      ],
+      "vi": [
+       "Mở “Phòng luyện viết”, chọn “Viết theo văn phong học thuật”, và lọc theo “Kỹ năng” hoặc “Độ khó” nếu muốn.",
+       "Viết lại câu văn thân mật vào ô “Câu viết lại của bạn”, giữ nguyên ý nghĩa.",
+       "Nhấn “Gửi bài” để nhận điểm trên 100, mức đánh giá và tối đa năm lỗi. Đạt khi từ 80 điểm trở lên và giữ nguyên ý nghĩa ban đầu.",
+       "Dưới 80 điểm, sửa rồi gửi lại. Sau ba lần thử hoặc khi đạt, nút “Xem câu mẫu” sẽ mở.",
+       "“Tiếp theo” (sau khi đạt) hoặc “Câu mới” sẽ đưa ra câu khác."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Each “Submit” can cost 1 AI call. A cached grade is reused only when the original sentence, your paraphrase and feedback language all match.",
+       "A near-copy of the original is stopped on your computer, with no call: “Try changing the informal parts.”",
+       "“More on my topic” asks the AI once for practice sentences from your field and topic.",
+       "A word-choice or register issue that comes up twice is added to “My weak words”.",
+       "A changed meaning keeps “Next” disabled even with a score above 80."
+      ],
+      "vi": [
+       "Mỗi lần “Gửi bài” có thể tốn 1 lượt gọi AI. Chỉ dùng lại điểm đã lưu khi câu gốc, câu viết lại và ngôn ngữ phản hồi đều giống nhau.",
+       "Câu gần như chép lại bản gốc sẽ bị chặn ngay trên máy, không gọi AI: “Hãy thay đổi các phần diễn đạt thân mật.”",
+       "“Thêm câu theo đề tài” gọi AI một lần để lấy câu luyện tập theo lĩnh vực và đề tài của bạn.",
+       "Lỗi chọn từ hoặc văn phong lặp lại hai lần sẽ được thêm vào “Từ cần ôn tập”.",
+       "Nếu ý nghĩa bị thay đổi, “Tiếp theo” vẫn bị khóa dù điểm trên 80."
+      ]
+     },
+     "cost": "call",
+     "try": {
+      "page": "gym",
+      "mode": "drill"
+     }
+    },
+    {
+     "id": "gym-cards",
+     "title": {
+      "en": "Word cards",
+      "vi": "Thẻ từ vựng"
+     },
+     "example": "word-card",
+     "steps": {
+      "en": [
+       "Choose “Word cards” and a “Deck”: “Word upgrades”, “Academic words (NAWL)” or “All words”.",
+       "Read the prompt, try to recall the answer, then press “Show answer”.",
+       "Rate yourself “Again”, “Hard”, “Good” or “Easy”; the rating decides when the card comes back."
+      ],
+      "vi": [
+       "Chọn “Thẻ từ vựng” và một “Bộ thẻ”: “Từ nâng cấp”, “Từ học thuật (NAWL)” hoặc “Tất cả từ”.",
+       "Đọc câu hỏi, cố nhớ đáp án, rồi nhấn “Xem đáp án”.",
+       "Tự đánh giá “Làm lại”, “Khó”, “Tốt” hoặc “Dễ”; mức đánh giá quyết định khi nào thẻ quay lại."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Free and local. Cards move through five Leitner boxes; box 5 counts as “Words mastered” in My progress.",
+       "“Again” also adds the word to “My weak words”.",
+       "Up to 10 new cards a day; when nothing is due you'll see “Nothing due right now.”"
+      ],
+      "vi": [
+       "Miễn phí và chạy cục bộ. Thẻ đi qua năm hộp Leitner; hộp 5 được tính là “Số từ đã thành thạo” trong Tiến độ của tôi.",
+       "Chọn “Làm lại” cũng thêm từ đó vào “Từ cần ôn tập”.",
+       "Mỗi ngày có tối đa 10 thẻ mới; khi chưa có thẻ đến hạn bạn sẽ thấy “Chưa có thẻ nào đến hạn.”"
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "gym",
+      "mode": "cards"
+     }
+    },
+    {
+     "id": "gym-quiz",
+     "title": {
+      "en": "Choose the best word",
+      "vi": "Chọn từ phù hợp nhất"
+     },
+     "example": "gap-quiz",
+     "steps": {
+      "en": [
+       "“Choose the best word”: pick the word that fits the academic sentence and press “Submit”.",
+       "Read the explanation shown under the answer, then press “Next”."
+      ],
+      "vi": [
+       "“Chọn từ phù hợp nhất”: chọn từ hợp với câu học thuật rồi nhấn “Gửi bài”.",
+       "Đọc phần giải thích hiển thị dưới đáp án, rồi nhấn “Tiếp theo”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Free and local.",
+       "Wrong answers go to “My weak words” for review."
+      ],
+      "vi": [
+       "Miễn phí và chạy cục bộ.",
+       "Câu trả lời sai được đưa vào “Từ cần ôn tập” để ôn lại."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "gym",
+      "mode": "gapfill"
+     }
+    },
+    {
+     "id": "gym-phrases",
+     "title": {
+      "en": "Phrases by section",
+      "vi": "Cụm từ theo phần bài báo"
+     },
+     "example": "gap-quiz",
+     "steps": {
+      "en": [
+       "Choose “Phrases by section”, then select a “Paper section” such as Hedging, Research gap or Limitations.",
+       "Use “Browse phrases” to read each phrase with its use, or try the “Phrase quiz”."
+      ],
+      "vi": [
+       "Chọn “Cụm từ theo phần bài báo”, rồi chọn “Phần bài báo” như Diễn đạt dè dặt, Khoảng trống nghiên cứu hoặc Hạn chế.",
+       "Dùng “Duyệt cụm từ” để đọc từng cụm từ cùng cách dùng, hoặc thử “Đố cụm từ”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Free and local; wrong quiz answers go to “My weak words”.",
+       "In stage 6, “Moves & phrases” can send a phrase straight to the writing assistant."
+      ],
+      "vi": [
+       "Miễn phí và chạy cục bộ; đáp án sai được đưa vào “Từ cần ôn tập”.",
+       "Ở giai đoạn 6, tab “Bước viết & cụm từ” có thể gửi cụm từ thẳng sang trợ lý viết."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "gym",
+      "mode": "phrases"
+     }
+    },
+    {
+     "id": "gym-weak",
+     "title": {
+      "en": "My weak words",
+      "vi": "Từ cần ôn tập"
+     },
+     "example": "weak-words",
+     "steps": {
+      "en": [
+       "Choose “My weak words” to see each missed item with its better form.",
+       "Press “I know it now” when it has stuck, or “Still learning” to keep it in rotation.",
+       "“Remove” deletes an item you don't need."
+      ],
+      "vi": [
+       "Chọn “Từ cần ôn tập” để xem từng mục bạn làm sai kèm cách viết tốt hơn.",
+       "Nhấn “Tôi đã nhớ” khi đã thuộc, hoặc “Tôi vẫn đang học” để tiếp tục ôn.",
+       "“Xóa” để bỏ mục không cần thiết."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Items come from missed gap-fill and phrase questions, cards rated “Again” and word-choice issues that repeat in your drills.",
+       "Up to two weak words are mixed into each Daily mix."
+      ],
+      "vi": [
+       "Các mục đến từ câu điền từ và câu cụm từ làm sai, thẻ được đánh giá “Làm lại” và lỗi chọn từ lặp lại khi viết lại câu.",
+       "Mỗi bài luyện hằng ngày có tối đa hai từ cần ôn."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "gym",
+      "mode": "weak"
+     }
+    },
+    {
+     "id": "gym-daily",
+     "title": {
+      "en": "Daily mix",
+      "vi": "Bài luyện hằng ngày"
+     },
+     "example": "daily-mix",
+     "steps": {
+      "en": [
+       "Choose “Daily mix”: ten items picked for today.",
+       "It starts with word cards that are due, then up to two weak words, then alternating gap-fill and phrase questions.",
+       "With an API key, the last item is one “Make it academic” drill.",
+       "Keep going until “Today's practice mix is complete.”; the streak counts the days you practise."
+      ],
+      "vi": [
+       "Chọn “Bài luyện hằng ngày”: mười bài được chọn cho hôm nay.",
+       "Bài luyện bắt đầu với thẻ từ đến hạn, tiếp theo là tối đa hai từ cần ôn, rồi xen kẽ câu điền từ và câu cụm từ.",
+       "Nếu có API key, bài cuối cùng là một bài “Viết theo văn phong học thuật”.",
+       "Làm tiếp cho đến khi thấy “Bạn đã hoàn thành bài luyện hôm nay.”; chuỗi ngày đếm số ngày bạn luyện tập."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Free, except the final drill: its “Submit” costs 1 AI call.",
+       "The mix is built once per day; coming back later continues where you stopped."
+      ],
+      "vi": [
+       "Miễn phí, trừ bài viết lại cuối cùng: mỗi lần “Gửi bài” tốn 1 lượt gọi AI.",
+       "Bài luyện được tạo một lần mỗi ngày; quay lại sau bạn sẽ làm tiếp từ chỗ đã dừng."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "gym",
+      "mode": "daily"
+     }
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "icon": "monitoring",
+   "title": {
+    "en": "My progress",
+    "vi": "Tiến độ của tôi"
+   },
+   "lead": {
+    "en": "A summary of your Writing Gym practice and the skill to work on next.",
+    "vi": "Tổng kết việc luyện tập ở Phòng luyện viết và kỹ năng nên luyện tiếp."
+   },
+   "sections": [
+    {
+     "id": "progress-numbers",
+     "title": {
+      "en": "Read your numbers",
+      "vi": "Đọc các chỉ số"
+     },
+     "example": "progress-tiles",
+     "steps": {
+      "en": [
+       "Open “My progress” in the top menu. Before your first practice it offers “Go to Writing Gym”.",
+       "Five tiles: “Attempts”, “Average drill score”, “Streak (days)”, “Practice time (min)” and “Words mastered”.",
+       "Charts: “Drill score trend” (with the pass line), “Pass rate by skill”, “Most common issue kinds” and “Words by Leitner box”.",
+       "Open “Show table” under a chart to see its numbers."
+      ],
+      "vi": [
+       "Mở “Tiến độ của tôi” trên menu. Trước lần luyện đầu tiên, trang hiện nút “Mở Phòng luyện viết”.",
+       "Năm ô chỉ số: “Số lần luyện”, “Điểm viết lại trung bình”, “Chuỗi ngày”, “Thời gian luyện (phút)” và “Số từ đã thành thạo”.",
+       "Biểu đồ: “Xu hướng điểm viết lại” (có đường điểm đạt), “Tỷ lệ đạt theo kỹ năng”, “Các loại lỗi thường gặp” và “Số từ theo hộp Leitner”.",
+       "Mở “Xem bảng dữ liệu” dưới mỗi biểu đồ để xem số liệu."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Computed on your computer; no AI call.",
+       "“Average drill score” uses only “Make it academic” attempts.",
+       "Practice history lasts for this session only for now."
+      ],
+      "vi": [
+       "Được tính trên máy bạn; không gọi AI.",
+       "“Điểm viết lại trung bình” chỉ tính các lần luyện “Viết theo văn phong học thuật”.",
+       "Hiện tại lịch sử luyện tập chỉ tồn tại trong phiên này."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "progress"
+     }
+    },
+    {
+     "id": "progress-focus",
+     "title": {
+      "en": "Focus next and download",
+      "vi": "Kỹ năng nên luyện và tải dữ liệu"
+     },
+     "example": "focus-chips",
+     "steps": {
+      "en": [
+       "“Focus next” shows up to three skills with your lowest drill pass rate.",
+       "Click a skill to open “Make it academic” filtered to that skill.",
+       "“Download CSV” saves your practice history: time, mode, item, skill, score, pass, issue kinds and seconds."
+      ],
+      "vi": [
+       "“Kỹ năng nên luyện” hiển thị tối đa ba kỹ năng có tỷ lệ đạt thấp nhất.",
+       "Bấm vào một kỹ năng để mở “Viết theo văn phong học thuật” đã lọc theo kỹ năng đó.",
+       "“Tải CSV” lưu lịch sử luyện tập: thời gian, chế độ, câu luyện, kỹ năng, điểm, đạt hay không, loại lỗi và số giây."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Skills you haven't practised yet fill the list until you have drill results.",
+       "The CSV holds no text you wrote.",
+       "Download the CSV before you close the tab if you want to keep a record."
+      ],
+      "vi": [
+       "Khi chưa có kết quả viết lại câu, danh sách được lấp bằng các kỹ năng bạn chưa luyện.",
+       "Tệp CSV không chứa văn bản bạn đã viết.",
+       "Hãy tải CSV trước khi đóng tab nếu muốn giữ lại lịch sử."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "progress"
+     }
+    }
+   ]
+  },
+  {
+   "id": "costs",
+   "icon": "savings",
+   "title": {
+    "en": "Save AI costs",
+    "vi": "Tiết kiệm chi phí AI"
+   },
+   "lead": {
+    "en": "Most of the app runs on your computer. Here is what calls the AI, and how to avoid paying twice.",
+    "vi": "Phần lớn ứng dụng chạy trên máy bạn. Dưới đây là những gì có gọi AI và cách tránh trả tiền hai lần."
+   },
+   "sections": [
+    {
+     "id": "cost-kinds",
+     "title": {
+      "en": "Free, 1 AI call or AI chat",
+      "vi": "Miễn phí, 1 lượt gọi AI hay trò chuyện AI"
+     },
+     "example": "cost-badges",
+     "steps": {
+      "en": [
+       "Free: stage workspace tools, live spelling, draft and citation checks, Methods Lab calculations and analysis, Gym cards and quizzes, My progress.",
+       "Reference search and article structure are free too: they ask open scholarly sources, not the AI.",
+       "1 AI call: “Check paragraph”, each live grammar batch, the strict review, each drill “Submit”, “More on my topic”, the two suggest buttons and each “Review my questions”.",
+       "AI chat: every message and every Retry, plus one extra summary call every 15 messages."
+      ],
+      "vi": [
+       "Miễn phí: công cụ trong các giai đoạn, kiểm tra chính tả trực tiếp, kiểm tra bản thảo và trích dẫn, tính toán và phân tích ở Phòng phương pháp, thẻ từ và câu đố trong Phòng luyện viết, Tiến độ của tôi.",
+       "Tìm bài báo và xem cấu trúc bài cũng miễn phí: chúng hỏi các nguồn học thuật mở, không hỏi AI.",
+       "1 lượt gọi AI: “Kiểm tra đoạn văn”, mỗi lô kiểm tra ngữ pháp trực tiếp, phản biện nghiêm khắc, mỗi lần “Gửi bài” khi viết lại câu, “Thêm câu theo đề tài”, hai nút gợi ý và mỗi lần “Nhận xét câu hỏi”.",
+       "Trò chuyện AI: mỗi tin nhắn và mỗi lần Thử lại, cộng thêm một lượt tóm tắt sau mỗi 15 tin nhắn."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Every section of this Guide shows its badge next to the notes.",
+       "Chat messages are the largest requests because each one carries your project context and recent messages.",
+       "Buttons that call the AI stay disabled until a key is set."
+      ],
+      "vi": [
+       "Mỗi mục trong Hướng dẫn này đều có nhãn chi phí bên cạnh phần lưu ý.",
+       "Tin nhắn chat là yêu cầu lớn nhất vì mỗi tin gửi kèm ngữ cảnh dự án và các tin nhắn gần đây.",
+       "Các nút có gọi AI sẽ bị vô hiệu cho đến khi bạn thêm key."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "cost-cache",
+     "title": {
+      "en": "When repeat checks reuse a result",
+      "vi": "Khi nào kiểm tra lặp lại dùng lại kết quả"
+     },
+     "example": "cache-hit",
+     "steps": {
+      "en": [
+       "Checking the same paragraph with the same checks and model reuses the stored answer.",
+       "A drill grade also depends on the original sentence and feedback language; question review depends on review language. Search results are reused only after every source succeeds and the query and available-key state match.",
+       "Live check sends only sentences that changed; the others come from the cache."
+      ],
+      "vi": [
+       "Kiểm tra cùng đoạn văn với cùng mục kiểm tra và cùng mô hình sẽ dùng lại kết quả đã lưu.",
+       "Điểm bài luyện còn phụ thuộc câu gốc và ngôn ngữ phản hồi; nhận xét câu hỏi phụ thuộc ngôn ngữ nhận xét. Chỉ dùng lại kết quả tìm kiếm khi mọi nguồn đều thành công, truy vấn và trạng thái key không đổi.",
+       "Kiểm tra trực tiếp chỉ gửi những câu đã thay đổi; các câu khác lấy từ bộ nhớ đệm."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Change one word and it is new text: finish editing before you press the button.",
+       "Cached grades, question reviews and paragraph/live checks depend on their inputs and settings; a changed original sentence, feedback language, review language, checks or model can require a new call.",
+       "Caches last for this session and keep a limited number of entries; the oldest go first."
+      ],
+      "vi": [
+       "Chỉ cần đổi một từ là thành văn bản mới: hãy sửa xong rồi mới nhấn nút.",
+       "Điểm, nhận xét câu hỏi và kiểm tra đoạn văn/trực tiếp chỉ được lưu đệm theo đầu vào và thiết lập; đổi câu gốc, ngôn ngữ phản hồi/nhận xét, mục kiểm tra hoặc mô hình có thể cần gọi AI mới.",
+       "Bộ nhớ đệm chỉ tồn tại trong phiên và có giới hạn số mục; mục cũ nhất bị xóa trước."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "cost-live",
+     "title": {
+      "en": "Why live check waits",
+      "vi": "Vì sao kiểm tra trực tiếp phải chờ"
+     },
+     "example": "live-underline",
+     "steps": {
+      "en": [
+       "Live check waits until you pause typing, then sends at most one grammar batch every 20 seconds by default.",
+       "Each batch holds only changed sentences, up to 20 sentences or 3,000 characters; the rest wait for the next round.",
+       "To pay only when you choose, switch “Live check” off and use “Check paragraph”."
+      ],
+      "vi": [
+       "Kiểm tra trực tiếp chờ bạn ngừng gõ, rồi mặc định gửi nhiều nhất một lô ngữ pháp mỗi 20 giây.",
+       "Mỗi lô chỉ gồm các câu đã thay đổi, tối đa 20 câu hoặc 3.000 ký tự; phần còn lại chờ lượt sau.",
+       "Muốn chỉ trả phí khi bạn chủ động, hãy tắt “Kiểm tra trực tiếp” và dùng “Kiểm tra đoạn văn”."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Without the wait, steady typing would send a request every few seconds.",
+       "Grammar checks also pause while the mentor is replying.",
+       "With “Live check” off there are no underlines at all, spelling included."
+      ],
+      "vi": [
+       "Nếu không chờ, việc gõ liên tục sẽ gửi yêu cầu sau mỗi vài giây.",
+       "Kiểm tra ngữ pháp cũng tạm dừng khi cố vấn đang trả lời.",
+       "Khi tắt “Kiểm tra trực tiếp” sẽ không còn gạch chân nào, kể cả lỗi chính tả."
+      ]
+     },
+     "cost": "call",
+     "try": {
+      "page": "mentor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "icon": "lock",
+   "title": {
+    "en": "Privacy & academic integrity",
+    "vi": "Quyền riêng tư & liêm chính học thuật"
+   },
+   "lead": {
+    "en": "What leaves your computer, what is kept and for how long, and how to use AI help honestly.",
+    "vi": "Dữ liệu nào rời khỏi máy bạn, dữ liệu nào được giữ và trong bao lâu, và cách dùng AI một cách trung thực."
+   },
+   "sections": [
+    {
+     "id": "privacy-sent",
+     "title": {
+      "en": "What is sent to the AI",
+      "vi": "Những gì được gửi cho AI"
+     },
+     "example": "privacy-split",
+     "steps": {
+      "en": [
+       "A chat message sends your message and can include project details, the current stage, selected and truncated summaries of saved decisions, Methods Lab plan, template summaries, memory summary and up to 10 recent messages. Matrices, logs and submission work are excluded. Per-part Mentor feedback uses this same context and adds the selected excerpt.",
+       "A paragraph check sends that paragraph; a live grammar check sends only the changed sentences.",
+       "Strict reviewer sends one draft part with fixed instructions and no chat context; suggest buttons send only the fields they need, such as your topic and gap.",
+       "Never sent: datasets in “Data analysis”, interview transcripts, your whole uploaded file, and your API key as message text."
+      ],
+      "vi": [
+       "Tin nhắn chat gửi nội dung tin và có thể gồm thông tin dự án, giai đoạn hiện tại, một số tóm tắt rút gọn của quyết định đã lưu, kế hoạch Phòng phương pháp, tóm tắt bài mẫu, ghi nhớ và tối đa 10 tin nhắn gần đây. Ma trận, nhật ký và công việc nộp bài bị loại trừ. Góp ý từng phần của Cố vấn dùng cùng ngữ cảnh này và kèm đoạn bản thảo đã chọn.",
+       "Kiểm tra đoạn văn chỉ gửi đoạn văn đó; kiểm tra ngữ pháp trực tiếp chỉ gửi các câu đã thay đổi.",
+       "Phản biện nghiêm khắc gửi một phần bản nháp kèm hướng dẫn cố định, không kèm ngữ cảnh chat; các nút gợi ý chỉ gửi những trường cần thiết, như đề tài và khoảng trống.",
+       "Không bao giờ gửi: bộ dữ liệu trong “Phân tích dữ liệu”, bản ghi phỏng vấn, toàn bộ tệp đã tải lên, và API key trong nội dung tin nhắn."
+      ]
+     },
+     "notes": {
+      "en": [
+       "From the Methods Lab only your saved choices go to the mentor (approach, design, test, planned sample size), never the data.",
+       "Reference search sends only your query to scholarly sources; a search with a skipped or failed source is not cached for reuse.",
+       "Remove participants' names and identifying details before you paste text into the chat or the writing assistant."
+      ],
+      "vi": [
+       "Từ Phòng phương pháp, chỉ các lựa chọn đã lưu (cách tiếp cận, thiết kế, kiểm định, cỡ mẫu dự kiến) được gửi cho cố vấn, không bao giờ gửi dữ liệu.",
+       "Tìm bài báo chỉ gửi truy vấn của bạn đến các nguồn học thuật; lượt tìm có nguồn bị bỏ qua hoặc gặp lỗi sẽ không được lưu để dùng lại.",
+       "Hãy xóa tên và thông tin nhận diện người tham gia trước khi dán văn bản vào khung chat hoặc trợ lý viết."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "privacy-stored",
+     "title": {
+      "en": "What is kept, and for how long",
+      "vi": "Những gì được giữ lại và trong bao lâu"
+     },
+     "example": "session-storage",
+     "steps": {
+      "en": [
+       "Your project, stage work, chat, checks and practice history live in this browser session.",
+       "Reloading the page or closing the tab ends the session and clears them. Saving across sessions arrives in a later update.",
+       "Two files are written on the computer running the app: .env (the key you saved) and memory.md (the chat summary).",
+       "Keep what matters with the downloads: workspace exports and “Download CSV” on My progress."
+      ],
+      "vi": [
+       "Dự án, nội dung các giai đoạn, cuộc trò chuyện, kết quả kiểm tra và lịch sử luyện tập nằm trong phiên trình duyệt này.",
+       "Tải lại trang hoặc đóng tab sẽ kết thúc phiên và xóa hết. Tính năng lưu giữa các phiên sẽ có trong bản cập nhật sau.",
+       "Hai tệp được ghi trên máy chạy ứng dụng: .env (key bạn đã lưu) và memory.md (bản tóm tắt cuộc trò chuyện).",
+       "Giữ lại những gì quan trọng bằng các nút tải xuống: tệp xuất trong các giai đoạn và “Tải CSV” ở Tiến độ của tôi."
+      ]
+     },
+     "notes": {
+      "en": [
+       "“Forget key” removes the key from .env.",
+       "Uploaded drafts, datasets and transcripts are read in memory; the app does not save them as files."
+      ],
+      "vi": [
+       "Nút “Xóa key” sẽ xóa key khỏi tệp .env.",
+       "Bản nháp, bộ dữ liệu và bản ghi tải lên chỉ được đọc trong bộ nhớ; ứng dụng không lưu chúng thành tệp."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "integrity",
+     "title": {
+      "en": "Academic integrity",
+      "vi": "Liêm chính học thuật"
+     },
+     "example": "integrity",
+     "steps": {
+      "en": [
+       "Use the mentor to think: ask for options, weaknesses and next steps. It guides you and won't write the paper for you.",
+       "If you ask for example wording, it is marked as a draft for you to revise; rewrite it in your own words.",
+       "Never cite a source you have not opened; check its DOI, authors, year and journal.",
+       "Use reference templates for structure and style only, never for facts or wording.",
+       "In stage 8 “Declarations”, complete “AI-use disclosure” to match your journal's policy."
+      ],
+      "vi": [
+       "Dùng cố vấn để suy nghĩ: hỏi về phương án, điểm yếu và bước tiếp theo. Cố vấn hướng dẫn chứ không viết bài thay bạn.",
+       "Nếu bạn xin câu mẫu, cố vấn sẽ ghi rõ đó là bản nháp để bạn sửa; hãy viết lại bằng lời của chính bạn.",
+       "Không bao giờ trích dẫn nguồn bạn chưa mở; hãy kiểm tra DOI, tác giả, năm và tạp chí.",
+       "Chỉ dùng bài mẫu cho cấu trúc và văn phong, không lấy dữ kiện hay câu chữ.",
+       "Ở giai đoạn 8, tab “Khai báo”, điền mục “Khai báo sử dụng AI” theo chính sách của tạp chí."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Disclose AI help wherever your journal asks for it; some journals restrict AI-generated text.",
+       "Your supervisor's and your university's rules come first."
+      ],
+      "vi": [
+       "Hãy khai báo việc dùng AI ở mọi chỗ tạp chí yêu cầu; một số tạp chí hạn chế văn bản do AI tạo ra.",
+       "Quy định của người hướng dẫn và của trường luôn được ưu tiên."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "submission"
+     }
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "icon": "help",
+   "title": {
+    "en": "Troubleshooting / FAQ",
+    "vi": "Xử lý sự cố / Hỏi đáp"
+   },
+   "lead": {
+    "en": "Quick fixes for the problems students meet most often.",
+    "vi": "Cách xử lý nhanh những sự cố sinh viên hay gặp nhất."
+   },
+   "sections": [
+    {
+     "id": "faq-key",
+     "title": {
+      "en": "The chat box is greyed out",
+      "vi": "Ô chat bị mờ, không gõ được"
+     },
+     "example": "key-box",
+     "steps": {
+      "en": [
+       "Look at the sidebar: “(no key)” after the model name means that model has no key.",
+       "Paste the key into the key field and press Enter, or add DEEPSEEK_API_KEY / ANTHROPIC_API_KEY to the app's .env file.",
+       "“That doesn't look like an API key” can mean spaces, line breaks, an invalid length or unsupported characters; paste a single-line key with supported characters.",
+       "“The API key was rejected” can mean the provider refused it, or that the key has an invalid length or unsupported characters; check the provider and paste a valid key."
+      ],
+      "vi": [
+       "Xem thanh bên: chữ “(chưa có key)” sau tên mô hình nghĩa là mô hình đó chưa có key.",
+       "Dán key vào ô key rồi nhấn Enter, hoặc thêm DEEPSEEK_API_KEY / ANTHROPIC_API_KEY vào tệp .env của ứng dụng.",
+       "Thông báo “API key chưa đúng định dạng” có thể do khoảng trắng, xuống dòng, độ dài không hợp lệ hoặc ký tự không được hỗ trợ; hãy dán key một dòng với các ký tự hợp lệ.",
+       "Thông báo “API key không hợp lệ” có thể do nhà cung cấp từ chối, độ dài key không hợp lệ hoặc có ký tự không được hỗ trợ; hãy kiểm tra với nhà cung cấp và dán key hợp lệ."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Without a key all free tools still work, and live check runs spelling only.",
+       "The chat box is also disabled while a reply is being written."
+      ],
+      "vi": [
+       "Không có key, mọi công cụ miễn phí vẫn hoạt động và kiểm tra trực tiếp chỉ kiểm tra chính tả.",
+       "Ô chat cũng bị khóa trong lúc cố vấn đang trả lời."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "faq-errors",
+     "title": {
+      "en": "Busy, timeout or unreadable reply",
+      "vi": "Dịch vụ bận, quá thời gian hoặc phản hồi lỗi"
+     },
+     "example": "error-states",
+     "steps": {
+      "en": [
+       "Chat: press “Retry” under the error.",
+       "“Check paragraph”, suggest buttons and drills: press the button again; failed results are not cached.",
+       "Live check shows “Grammar check paused: …”; edit the text to try again.",
+       "“The requested model was not found” means the model name in config.toml needs checking."
+      ],
+      "vi": [
+       "Khung chat: nhấn “Thử lại” dưới thông báo lỗi.",
+       "“Kiểm tra đoạn văn”, các nút gợi ý và bài viết lại câu: nhấn lại nút; kết quả lỗi không được lưu đệm.",
+       "Kiểm tra trực tiếp hiện “Đã tạm dừng kiểm tra ngữ pháp: …”; sửa văn bản để thử lại.",
+       "Thông báo “Không tìm thấy mô hình” nghĩa là cần kiểm tra tên mô hình trong config.toml."
+      ]
+     },
+     "notes": {
+      "en": [
+       "\"Busy\" usually means a rate limit: wait a minute before trying again.",
+       "The app already retries a few times by itself before it shows an error."
+      ],
+      "vi": [
+       "\"Bận\" thường là do giới hạn tần suất: hãy chờ khoảng một phút rồi thử lại.",
+       "Ứng dụng đã tự thử lại vài lần trước khi hiện thông báo lỗi."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "faq-underlines",
+     "title": {
+      "en": "No underlines in the editor",
+      "vi": "Không thấy gạch chân trong ô soạn thảo"
+     },
+     "example": "browser-support",
+     "steps": {
+      "en": [
+       "Check that “Live check” is on in “Writing assistant”.",
+       "Underlines need the CSS Custom Highlight API: Chrome 105+, Safari 17.2+ or Firefox 140+. Update or switch browser.",
+       "In older browsers the status line still counts issues, but nothing is underlined or clickable."
+      ],
+      "vi": [
+       "Kiểm tra “Kiểm tra trực tiếp” đã bật trong thẻ “Hỗ trợ viết”.",
+       "Gạch chân cần CSS Custom Highlight API: Chrome 105+, Safari 17.2+ hoặc Firefox 140+. Hãy cập nhật hoặc đổi trình duyệt.",
+       "Ở trình duyệt cũ, dòng trạng thái vẫn đếm lỗi nhưng không có gạch chân và không bấm vào được."
+      ]
+     },
+     "notes": {
+      "en": [
+       "“Check paragraph” works in any browser.",
+       "Grammar underlines need a key; spelling underlines don't."
+      ],
+      "vi": [
+       "“Kiểm tra đoạn văn” hoạt động trên mọi trình duyệt.",
+       "Gạch chân ngữ pháp cần key; gạch chân chính tả thì không."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
+     "id": "faq-upload",
+     "title": {
+      "en": "An upload is refused",
+      "vi": "Tệp tải lên bị từ chối"
+     },
+     "example": "upload-errors",
+     "steps": {
+      "en": [
+       "Drafts must be .docx, .pdf or .txt and at most 10 MB.",
+       "“No text was found” can mean a scanned PDF or empty extracted content in a PDF, DOCX or TXT file; run OCR for scans or check that the document contains text.",
+       "A password-protected PDF must be unlocked and uploaded again.",
+       "Long files are cut: only the first 80 PDF pages and the first 40,000 characters are used, with a warning."
+      ],
+      "vi": [
+       "Bản nháp phải là .docx, .pdf hoặc .txt và tối đa 10 MB.",
+       "“Không tìm thấy văn bản” có thể do PDF dạng ảnh quét hoặc nội dung trích xuất từ PDF, DOCX hay TXT bị trống; hãy chạy OCR với tệp quét hoặc kiểm tra tệp có văn bản.",
+       "PDF có mật khẩu cần được gỡ mật khẩu rồi tải lại.",
+       "Tệp dài sẽ bị cắt: chỉ dùng 80 trang PDF đầu và 40.000 ký tự đầu, kèm cảnh báo."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Methods Lab datasets: CSV or XLSX, up to 10 MB, 50,000 rows and 100 columns.",
+       "Transcripts: .txt or .docx, up to 200,000 characters each and 30 in total."
+      ],
+      "vi": [
+       "Bộ dữ liệu ở Phòng phương pháp: CSV hoặc XLSX, tối đa 10 MB, 50.000 dòng và 100 cột.",
+       "Bản ghi phỏng vấn: .txt hoặc .docx, tối đa 200.000 ký tự mỗi bản và 30 bản."
+      ]
+     },
+     "cost": "free"
+    },
+    {
+     "id": "faq-search",
+     "title": {
+      "en": "A search source was skipped",
+      "vi": "Một nguồn tìm kiếm bị bỏ qua"
+     },
+     "example": "source-status",
+     "steps": {
+      "en": [
+       "Read “Source status” under the search: each source shows a count or a reason.",
+       "“needs a free key” (CORE): add CORE_API_KEY to the app's .env file, then search again.",
+       "“busy or rate limited” or “timed out”: the other sources still answer; search again in a minute.",
+       "“No open access articles matched this query.”: use fewer, broader English terms."
+      ],
+      "vi": [
+       "Xem “Trạng thái nguồn” dưới ô tìm kiếm: mỗi nguồn hiện số kết quả hoặc lý do.",
+       "“cần khóa miễn phí” (CORE): thêm CORE_API_KEY vào tệp .env của ứng dụng rồi tìm lại.",
+       "“đang bận hoặc giới hạn tần suất” hay “hết thời gian chờ”: các nguồn khác vẫn trả kết quả; hãy tìm lại sau một phút.",
+       "“Không tìm thấy bài báo truy cập mở phù hợp.”: dùng ít từ hơn, rộng hơn và bằng tiếng Anh."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Optional free keys: CORE_API_KEY, SEMANTIC_SCHOLAR_API_KEY and OPENALEX_API_KEY.",
+       "Results cover the last five years only."
+      ],
+      "vi": [
+       "Các key miễn phí không bắt buộc: CORE_API_KEY, SEMANTIC_SCHOLAR_API_KEY và OPENALEX_API_KEY.",
+       "Kết quả chỉ gồm năm năm gần nhất."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor",
+      "stage": "literature_review"
+     }
+    },
+    {
+     "id": "faq-lost",
+     "title": {
+      "en": "My work disappeared",
+      "vi": "Công việc của tôi biến mất"
+     },
+     "example": "session-storage",
+     "steps": {
+      "en": [
+       "Reloading the page, closing the tab or restarting the app starts a new, empty session.",
+       "Move between pages with the top menu and the sidebar, not the browser's reload button.",
+       "Before you stop, download what you need: matrix, outline, logs, cover letter, practice CSV."
+      ],
+      "vi": [
+       "Tải lại trang, đóng tab hoặc khởi động lại ứng dụng sẽ mở một phiên mới, trống.",
+       "Hãy chuyển trang bằng menu trên cùng và thanh bên, không dùng nút tải lại của trình duyệt.",
+       "Trước khi nghỉ, hãy tải về những gì cần giữ: ma trận nguồn, dàn ý, nhật ký, thư xin đăng, CSV luyện tập."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Saving projects across sessions arrives in a later update.",
+       "Your saved key in .env and memory.md stay on disk."
+      ],
+      "vi": [
+       "Tính năng lưu dự án giữa các phiên sẽ có trong bản cập nhật sau.",
+       "Key đã lưu trong .env và tệp memory.md vẫn còn trên ổ đĩa."
+      ]
+     },
+     "cost": "free"
+    }
+   ]
+  }
+ ]
+}
