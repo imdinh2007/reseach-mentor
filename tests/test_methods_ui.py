@@ -113,7 +113,9 @@ def test_oversized_guide_fix_does_not_replace_saved_question():
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "interview"
     app.session_state.project.methods.interview_guide = {
-        "kind": "interview", "purpose": "experiences", "items": [{"section": "main", "text": "Question?"}]
+        "kind": "interview",
+        "purpose": "experiences",
+        "items": [{"section": "main", "text": "Question?"}],
     }
     app.session_state.project.current_stage_id = "methodology"
     app.run()
@@ -136,7 +138,9 @@ def test_exact_guide_question_cap_survives_project_save_load():
     wording = "x" * GUIDE_QUESTION_MAX_CHARS
     project = Project.new("Guide cap")
     project.methods.interview_guide = {
-        "kind": "interview", "purpose": "experiences", "items": [{"section": "main", "text": wording}]
+        "kind": "interview",
+        "purpose": "experiences",
+        "items": [{"section": "main", "text": wording}],
     }
     restored = Project.from_dict(project.to_dict())
     assert restored.methods.interview_guide["items"][0]["text"] == wording
@@ -147,14 +151,18 @@ def test_oversized_memo_is_rejected_and_memo_listing_shows_date_and_links(monkey
 
     base = load_config()
     monkeypatch.setattr(
-        "mentor.config.load_config", lambda: replace(base, methods=replace(base.methods, note_chars=10))
+        "mentor.config.load_config", lambda *args: replace(base, methods=replace(base.methods, note_chars=10))
     )
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     methods = app.session_state.project.methods
     methods.codebook = [
         {
-            "id": "c", "name": "![x](https://example.invalid/p)", "definition": "", "include": "",
-            "exclude": "", "example": ""
+            "id": "c",
+            "name": "![x](https://example.invalid/p)",
+            "definition": "",
+            "include": "",
+            "exclude": "",
+            "example": "",
         }
     ]
     methods.transcripts = [
@@ -175,8 +183,7 @@ def test_oversized_memo_is_rejected_and_memo_listing_shows_date_and_links(monkey
     ]
     app.run()
     assert any(
-        "2026-10-31 · ![x](https://example.invalid/p) · Interview 1" in str(item.value)
-        for item in app.text
+        "2026-10-31 · ![x](https://example.invalid/p) · Interview 1" in str(item.value) for item in app.text
     )
 
 
@@ -206,17 +213,22 @@ def test_coding_row_ceiling_rejects_new_assignment_without_changing_saved_rows(m
     base = load_config()
     monkeypatch.setattr(
         "mentor.config.load_config",
-        lambda: replace(base, methods=replace(base.methods, max_coding_rows=1)),
+        lambda *args: replace(base, methods=replace(base.methods, max_coding_rows=1)),
     )
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     methods = app.session_state.project.methods
     methods.codebook = [
         {"id": "c", "name": "Context", "definition": "", "include": "", "exclude": "", "example": ""}
     ]
-    methods.transcripts = [{
-        "id": "tr", "name": "Interview", "text": "\n\n".join(str(i) for i in range(11)),
-        "segment_mode": "paragraph", "checked": True,
-    }]
+    methods.transcripts = [
+        {
+            "id": "tr",
+            "name": "Interview",
+            "text": "\n\n".join(str(i) for i in range(11)),
+            "segment_mode": "paragraph",
+            "checked": True,
+        }
+    ]
     methods.codings = [{"transcript_id": "tr", "segment": 0, "code_ids": ["c"]}]
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "coding"
@@ -260,6 +272,103 @@ def test_transcript_replacements_keep_latest_edit_and_review_keys_track_text_rev
     assert not app.exception
 
 
+def test_matching_and_mismatching_reupload_restore_widget_text_without_touching_codings(monkeypatch):
+    from types import SimpleNamespace
+
+    from mentor.ui import methods_qual
+
+    state = {"transcript-text-t1": ""}
+    monkeypatch.setattr(methods_qual, "st", SimpleNamespace(session_state=state))
+    transcript = {
+        "id": "t1",
+        "name": "Interview",
+        "text": "",
+        "segment_mode": "paragraph",
+        "text_omitted": True,
+        "segment_count": 2,
+    }
+    text = "First paragraph.\n\nSecond paragraph."
+    assert methods_qual._restore_omitted_transcript(transcript, text)
+    assert state["transcript-text-t1"] == text and transcript["text"] == text
+    before = dict(transcript)
+    assert not methods_qual._restore_omitted_transcript(transcript, "Only one paragraph.")
+    assert transcript == before
+
+
+def test_hosted_transcript_reupload_persists_through_two_app_reruns():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    project = app.session_state.project
+    project.current_stage_id = "methodology"
+    project.methods.transcripts = [
+        {
+            "id": "hosted-one",
+            "name": "Interview.txt",
+            "text": "",
+            "text_omitted": True,
+            "segment_mode": "paragraph",
+            "segment_count": 2,
+        }
+    ]
+    project.methods.codebook = [{"id": "c1", "name": "Topic"}]
+    project.methods.codings = [{"transcript_id": "hosted-one", "segment": 1, "code_ids": ["c1"]}]
+    app.session_state["methods-area"] = "qual"
+    app.session_state["methods-mode-qual"] = "transcripts"
+    app.run()
+    assert any("Transcript text was not saved" in str(message.value) for message in app.info)
+    text = "First paragraph.\n\nSecond paragraph."
+    app.file_uploader(key="methods-transcript-upload").set_value(
+        ("Interview.txt", text.encode(), "text/plain")
+    )
+    app.button(key="methods-transcript-add").click().run()
+    transcript = app.session_state.project.methods.transcripts[0]
+    assert transcript["text"] == text
+    assert app.session_state["transcript-text-hosted-one"] == text
+    assert app.session_state.project.methods.codings == [
+        {"transcript_id": "hosted-one", "segment": 1, "code_ids": ["c1"]}
+    ]
+    app.run()
+    assert app.session_state.project.methods.transcripts[0]["text"] == text
+    assert app.session_state.project.methods.codings[0]["transcript_id"] == "hosted-one"
+
+
+def test_mismatching_hosted_transcript_reupload_changes_nothing():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    project = app.session_state.project
+    project.current_stage_id = "methodology"
+    project.methods.transcripts = [
+        {
+            "id": "hosted-one",
+            "name": "Interview.txt",
+            "text": "",
+            "text_omitted": True,
+            "segment_mode": "paragraph",
+            "segment_count": 2,
+        }
+    ]
+    project.methods.codings = [{"transcript_id": "hosted-one", "segment": 1, "code_ids": []}]
+    app.session_state["methods-area"] = "qual"
+    app.session_state["methods-mode-qual"] = "transcripts"
+    app.run()
+    app.file_uploader(key="methods-transcript-upload").set_value(
+        ("Interview.txt", b"One paragraph.", "text/plain")
+    )
+    app.button(key="methods-transcript-add").click().run()
+    transcript = app.session_state.project.methods.transcripts[0]
+    assert transcript["text"] == "" and transcript["text_omitted"] is True
+    assert app.session_state.project.methods.codings == [
+        {"transcript_id": "hosted-one", "segment": 1, "code_ids": []}
+    ]
+    assert any("does not match" in str(error.value) for error in app.error)
+
+
 def test_manual_trust_tick_persists_across_reruns_and_can_be_unticked():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     app.session_state["methods-area"] = "qual"
@@ -294,7 +403,7 @@ def test_anonymisation_growth_past_configured_limit_is_rejected_without_data_los
 
     base = load_config()
     small_config = replace(base, methods=replace(base.methods, max_transcript_chars=6))
-    monkeypatch.setattr("mentor.config.load_config", lambda: small_config)
+    monkeypatch.setattr("mentor.config.load_config", lambda *args: small_config)
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "transcripts"
@@ -318,7 +427,9 @@ def test_anonymisation_growth_past_configured_limit_is_rejected_without_data_los
 def test_guide_metadata_survives_switching_tools_and_back():
     app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
     app.session_state.project.methods.interview_guide = {
-        "kind": "focus_group", "purpose": "decisions", "items": []
+        "kind": "focus_group",
+        "purpose": "decisions",
+        "items": [],
     }
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "interview"
@@ -640,6 +751,7 @@ def test_no_llm_factory_calls_on_load_and_review_path_keeps_output_safe(monkeypa
     }.items():
         for mode in modes:
             app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+            app.session_state["ui_language"] = "en"
             app.session_state["methods-area"] = area
             app.session_state[f"methods-mode-{area}"] = mode
             app.run()
@@ -648,7 +760,9 @@ def test_no_llm_factory_calls_on_load_and_review_path_keeps_output_safe(monkeypa
             assert not app.exception
     assert calls == []
 
-    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["ui_language"] = "en"
+    app.run()
     app.session_state.project.current_stage_id = "methodology"
     app.run()
     app.segmented_control(key="methods-area").set_value("quant").run()

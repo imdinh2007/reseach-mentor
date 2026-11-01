@@ -148,8 +148,7 @@ def _translated_contribution(value):
     return t(f"references.contribution.{location}.{form}") if location and form else value
 
 
-@st.fragment
-def render_references_card(project: Project, cfg) -> None:
+def _render_references_card_body(project: Project, cfg) -> None:
     """Render search, locally analysed structures, and up to three saved templates."""
     with st.container(key="card-references"):
         render_heading("menu_book", t("card.references.title"))
@@ -299,3 +298,10 @@ def render_references_card(project: Project, cfg) -> None:
                         f"<p><strong>{_html_text(t('references.contribution'))}:</strong> "
                         f"{_html_text(_translated_contribution(structure.contribution))}</p></div>"
                     )
+
+
+@st.fragment
+def render_references_card(project: Project, cfg) -> None:
+    from mentor.ui.persistence import run_persisted_fragment
+
+    run_persisted_fragment(_render_references_card_body, project, cfg)

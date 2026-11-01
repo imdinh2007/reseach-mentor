@@ -167,7 +167,7 @@ def test_successful_reference_search_is_reused_from_cache(tmp_path, monkeypatch)
 def test_reference_query_uses_setdefault_and_widget_has_no_value_argument():
     import inspect
 
-    source = inspect.getsource(references_ui.render_references_card)
+    source = inspect.getsource(references_ui._render_references_card_body)
     assert 'setdefault("reference-query", query_default)' in source
     query_widget = next(line for line in source.splitlines() if "text_input(t(\"references.query\")" in line)
     assert "value=" not in query_widget

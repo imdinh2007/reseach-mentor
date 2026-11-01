@@ -12,7 +12,7 @@ import streamlit as st
 
 from mentor.gym.srs import mastered_count
 from mentor.gym.stats import attempts_csv, focus_next, pass_rates, streak_days
-from mentor.gym.store import SessionPracticeStore
+from mentor.gym.store import practice_store
 from mentor.i18n import t
 
 ACCENT = "#6D5DF6"
@@ -151,7 +151,7 @@ def render_progress_page(cfg) -> None:
     st.markdown(f'<div class="mentor-page-header"><h1>{t("progress.title")}</h1>'
                 f'<div class="mentor-subline">{t("progress.subtitle")}</div></div>',
                 unsafe_allow_html=True)
-    store = SessionPracticeStore()
+    store = practice_store()
     attempts, srs = store.attempts(), store.load_state("srs_state")
     if not attempts:
         with st.container(key="card-progress-empty"):

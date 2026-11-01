@@ -53,6 +53,17 @@ def _text_hash(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _restore_omitted_transcript(transcript, text: str) -> bool:
+    """Restore matching hosted text without disturbing its saved codings."""
+    if len(segment(text, transcript["segment_mode"]).segments) != transcript.get("segment_count"):
+        return False
+    transcript["text"] = text
+    transcript.pop("text_omitted", None)
+    transcript.pop("segment_count", None)
+    st.session_state[f"transcript-text-{transcript['id']}"] = text
+    return True
+
+
 def _identifier_choice_key(transcript_id, kind, value):
     digest = hashlib.sha256(f"{kind}\0{value.casefold()}".encode()).hexdigest()[:16]
     return f"anonymise-{transcript_id}-{digest}"
@@ -256,7 +267,22 @@ def _interview(plan, cfg):
 
 
 def _transcripts(plan, cfg):
-    st.caption(t("methods.transcript_privacy"))
+    from mentor.methods.qual import segment
+
+    project = st.session_state.project
+    if cfg.storage.backend == "sql":
+        st.session_state.setdefault("methods-save-transcripts", project.save_transcripts)
+        st.checkbox(
+            t("methods.save_transcripts"),
+            key="methods-save-transcripts",
+            on_change=_save_transcripts_preference,
+            args=(project,),
+        )
+        st.caption(
+            t("methods.transcripts_database" if project.save_transcripts else "methods.transcripts_tab_only")
+        )
+    else:
+        st.caption(t("methods.transcripts_local"))
     name = st.text_input(t("methods.transcript_name"), key="methods-new-transcript-name", max_chars=120)
     paste = st.text_area(
         t("methods.transcript_text"),
@@ -281,6 +307,17 @@ def _transcripts(plan, cfg):
             except Exception as exc:
                 st.error(_upload_error_text(exc))
                 return
+        if upload and text.strip():
+            restore_name = name.strip() or upload.name
+            omitted = next(
+                (tr for tr in plan.transcripts if tr.get("text_omitted") and tr["name"] == restore_name),
+                None,
+            )
+            if omitted:
+                if not _restore_omitted_transcript(omitted, text):
+                    st.error(t("methods.transcript_mismatch"))
+                    return
+                st.rerun()
         if (
             text.strip()
             and len(text) <= cfg.methods.max_transcript_chars
@@ -315,6 +352,8 @@ def _transcripts(plan, cfg):
                 f"{t('methods.transcript_segments', count=len(segmented.segments))} · "
                 f"{t(f'methods.transcript_status.{status}')}"
             )
+            if not tr["text"]:
+                st.info(t("methods.transcript_not_saved"))
             transcript_text_key = f"transcript-text-{tr['id']}"
             text_kwargs = {"value": tr["text"]} if transcript_text_key not in st.session_state else {}
             newtext = st.text_area(
@@ -383,11 +422,7 @@ def _transcripts(plan, cfg):
                 st.error(changed_notice)
             remaining = bool(flags)
             review_key = f"review-flags-{tr['id']}-{text_hash}"
-            reviewed = (
-                st.checkbox(t("methods.review_remaining"), key=review_key)
-                if remaining
-                else False
-            )
+            reviewed = st.checkbox(t("methods.review_remaining"), key=review_key) if remaining else False
             if st.button(
                 t("methods.mark_checked"), key=f"checked-{tr['id']}", disabled=remaining and not reviewed
             ):
@@ -420,6 +455,11 @@ def _transcripts(plan, cfg):
                 st.rerun()
 
 
+def _save_transcripts_preference(project):
+    """Keep the transcript storage choice on the project for its next autosave."""
+    project.save_transcripts = bool(st.session_state.get("methods-save-transcripts", False))
+
+
 def _apply_transcript_replacements(plan, transcript_id, expected_hash, flags, choice_keys, cap):
     transcript = next((item for item in plan.transcripts if item["id"] == transcript_id), None)
     if transcript is not None:
@@ -427,9 +467,7 @@ def _apply_transcript_replacements(plan, transcript_id, expected_hash, flags, ch
         if not _review_is_current(text, expected_hash):
             st.session_state["methods-anonymise-error"] = t("methods.text_changed_review")
             return
-        choices = {
-            value: st.session_state.get(key, "") for value, key in choice_keys.items()
-        }
+        choices = {value: st.session_state.get(key, "") for value, key in choice_keys.items()}
         updated = apply_replacements(text, flags, choices)
         if len(updated) > cap:
             st.session_state["methods-anonymise-error"] = t("methods.limit_reject")
@@ -492,7 +530,7 @@ def _coding(plan, cfg):
                 {
                     "id": _id(),
                     "name": unique_name(name, [x["name"] for x in plan.codebook], 80),
-                        "definition": definition,
+                    "definition": definition,
                     "include": "",
                     "exclude": "",
                     "example": "",
@@ -578,7 +616,7 @@ def _coding(plan, cfg):
                 {
                     "id": _id(),
                     "name": unique_name(new_name, [x["name"] for x in plan.codebook], 80),
-                        "definition": new_definition,
+                    "definition": new_definition,
                     "include": "",
                     "exclude": "",
                     "example": "",
@@ -612,16 +650,17 @@ def _coding(plan, cfg):
             if existing_row is not None:
                 plan.codings.remove(existing_row)
             if selected and (existing_row is not None or len(plan.codings) < cfg.methods.max_coding_rows):
-                plan.codings.append({
-                    "transcript_id": tr["id"], "segment": seg.index,
-                    "code_ids": [c["id"] for c in selected],
-                })
+                plan.codings.append(
+                    {
+                        "transcript_id": tr["id"],
+                        "segment": seg.index,
+                        "code_ids": [c["id"] for c in selected],
+                    }
+                )
             elif selected:
                 st.error(t("methods.limit_reject"))
     elif view == "memos":
-        text = st.text_area(
-            t("methods.memo_text"), key="methods-memo-text", max_chars=cfg.methods.note_chars
-        )
+        text = st.text_area(t("methods.memo_text"), key="methods-memo-text", max_chars=cfg.methods.note_chars)
         memo_transcript = st.selectbox(
             t("methods.transcript_pick"),
             [""] + plan.transcripts,
@@ -711,7 +750,9 @@ def _coding(plan, cfg):
             unique_labels.append(candidate)
         frequency_rows = [
             {
-                "__code": v["name"], "__segments": v["total"], "__transcripts": v["transcripts"],
+                "__code": v["name"],
+                "__segments": v["total"],
+                "__transcripts": v["transcripts"],
                 **{f"t:{tr['id']}": v["by_transcript"].get(tr["name"], 0) for tr in plan.transcripts},
             }
             for v in freq.values()
@@ -916,9 +957,7 @@ def _trust(plan, cfg):
                 hint = strategy["hint_vi" if st.session_state.ui_language == "vi" else "hint"]
                 widget_key = f"trust-{criterion}-{strategy_id}"
                 twin_keys = [
-                    f"trust-{row['criterion']}-{row['id']}"
-                    for row in strategies
-                    if row["id"] == strategy_id
+                    f"trust-{row['criterion']}-{row['id']}" for row in strategies if row["id"] == strategy_id
                 ]
                 if is_auto:
                     st.session_state[widget_key] = auto_done

@@ -57,7 +57,8 @@ def _apply(index: int) -> None:
         st.session_state["assistant_not_found"] = index
         return
     rebased, invalidated = rebase_suggestions_after_apply(
-        suggestions, index,
+        suggestions,
+        index,
         applied_indices={i for i, applied in enumerate(result["applied"]) if applied},
         dismissed_indices={i for i, dismissed in enumerate(result["dismissed"]) if dismissed},
     )
@@ -79,13 +80,19 @@ def _check(text: str, kinds: list[str], cfg: AppConfig) -> None:
         client = get_session_client(cfg)
         provider = st.session_state.get("llm_provider", cfg.llm.provider)
         result = check_paragraph(
-            client, text, kinds, cfg, cache=st.session_state.setdefault("assistant_cache", {}),
+            client,
+            text,
+            kinds,
+            cfg,
+            cache=st.session_state.setdefault("assistant_cache", {}),
             cache_scope=f"{provider}:{cfg.anthropic.model if provider == 'anthropic' else cfg.llm.model}",
         )
         st.session_state.assistant_result = {
             "text_sha": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-            "suggestions": [asdict(item) for item in result.suggestions], "dropped": result.dropped,
-            "applied": [False] * len(result.suggestions), "dismissed": [False] * len(result.suggestions),
+            "suggestions": [asdict(item) for item in result.suggestions],
+            "dropped": result.dropped,
+            "applied": [False] * len(result.suggestions),
+            "dismissed": [False] * len(result.suggestions),
         }
         st.session_state.assistant_error = None
         st.session_state.assistant_not_found = None
@@ -93,8 +100,7 @@ def _check(text: str, kinds: list[str], cfg: AppConfig) -> None:
         st.session_state.assistant_error = {"key": error.message_key, "params": error.params}
 
 
-@st.fragment
-def render_assistant_card(project: Project, cfg: AppConfig) -> None:
+def _render_assistant_card_body(project: Project, cfg: AppConfig) -> None:
     """Render paragraph entry, local state, and explicit check controls."""
     lang = current_language()
     widget_key = f"assistant-text-{lang}"
@@ -124,15 +130,24 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
             st.caption(t("live.caption", seconds=str(cfg.assistant.live_check_seconds)))
         else:
             st.text_area(
-                t("assistant.paragraph_label"), key=widget_key, height=180,
-                max_chars=cfg.assistant.max_paragraph_chars, placeholder=t("assistant.placeholder"),
-                on_change=_sync_text, args=(widget_key,),
+                t("assistant.paragraph_label"),
+                key=widget_key,
+                height=180,
+                max_chars=cfg.assistant.max_paragraph_chars,
+                placeholder=t("assistant.placeholder"),
+                on_change=_sync_text,
+                args=(widget_key,),
             )
         text = st.session_state.get("assistant-text", "")
         st.caption(t("assistant.char_count", n=str(len(text)), limit=str(cfg.assistant.max_paragraph_chars)))
         selected_labels = st.pills(
-            t("assistant.checks"), list(labels.values()), selection_mode="multi", key=kinds_key,
-            label_visibility="collapsed", on_change=_sync_kinds, args=(kinds_key, labels),
+            t("assistant.checks"),
+            list(labels.values()),
+            selection_mode="multi",
+            key=kinds_key,
+            label_visibility="collapsed",
+            on_change=_sync_kinds,
+            args=(kinds_key, labels),
         )
         selected = [kind for kind, label in labels.items() if label in selected_labels]
         st.session_state.assistant_kinds = selected
@@ -140,11 +155,13 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
             env_name = api_key_env_for(cfg, provider)
             st.markdown(
                 f'<div class="mentor-muted mentor-key-hint">'
-                f'{escape(t("assistant.key_hint", env_name=env_name))}</div>',
+                f"{escape(t('assistant.key_hint', env_name=env_name))}</div>",
                 unsafe_allow_html=True,
             )
         clicked = st.button(
-            t("assistant.check"), key="assistant-check", type="primary",
+            t("assistant.check"),
+            key="assistant-check",
+            type="primary",
             disabled=not key_available or not text.strip() or not selected or pending,
         )
         if clicked:
@@ -164,8 +181,7 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
                         unsafe_allow_html=True,
                     )
                 results = (
-                    st.container(height=420, key="assistant-results")
-                    if len(visible) > 2 else nullcontext()
+                    st.container(height=420, key="assistant-results") if len(visible) > 2 else nullcontext()
                 )
                 with results:
                     for index in visible:
@@ -175,7 +191,7 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
                             st.markdown(
                                 f'<span class="mentor-chip-{item["kind"]}">{kind_label}</span>'
                                 f'<div class="mentor-suggestion"><del>{escape(item["original"])}</del> → '
-                                f'<strong>{escape(item["fix"])}</strong></div>'
+                                f"<strong>{escape(item['fix'])}</strong></div>"
                                 f'<div class="mentor-suggestion-reason">{escape(item["reason"])}</div>',
                                 unsafe_allow_html=True,
                             )
@@ -183,15 +199,32 @@ def render_assistant_card(project: Project, cfg: AppConfig) -> None:
                                 st.caption(t("assistant.applied"))
                             else:
                                 with st.container(
-                                    horizontal=True, wrap=False, gap="small",
+                                    horizontal=True,
+                                    wrap=False,
+                                    gap="small",
                                     key=f"assistant-actions-{index}",
                                 ):
-                                    st.button(t("assistant.apply"), key=f"assistant-apply-{index}",
-                                              on_click=_apply, args=(index,),
-                                              disabled=st.session_state.get("assistant_not_found") == index)
-                                    st.button(t("assistant.dismiss"), key=f"assistant-dismiss-{index}",
-                                              on_click=_dismiss, args=(index,))
+                                    st.button(
+                                        t("assistant.apply"),
+                                        key=f"assistant-apply-{index}",
+                                        on_click=_apply,
+                                        args=(index,),
+                                        disabled=st.session_state.get("assistant_not_found") == index,
+                                    )
+                                    st.button(
+                                        t("assistant.dismiss"),
+                                        key=f"assistant-dismiss-{index}",
+                                        on_click=_dismiss,
+                                        args=(index,),
+                                    )
                             if st.session_state.get("assistant_not_found") == index:
                                 st.caption(t("assistant.not_found"))
                 if result["dropped"]:
                     st.caption(t("assistant.skipped", n=str(result["dropped"])))
+
+
+@st.fragment
+def render_assistant_card(project: Project, cfg: AppConfig) -> None:
+    from mentor.ui.persistence import run_persisted_fragment
+
+    run_persisted_fragment(_render_assistant_card_body, project, cfg)

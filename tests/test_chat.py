@@ -129,7 +129,9 @@ def test_reset_writes_memory_and_adds_notice(tmp_path, monkeypatch) -> None:
     project = app.session_state.project
 
     assert "Context refreshed to keep replies fast." in text_values(app)
-    assert (tmp_path / "projects" / "my-research-paper" / "memory.md").exists()
+    saved = list((tmp_path / "projects").glob("local/*/memory.md"))
+    assert len(saved) == 1
+    assert "A compact research summary." in saved[0].read_text(encoding="utf-8")
     assert project.requests_since_reset == 1
     assert any("1 / 2 requests" in item.value for item in app.markdown)
     assert len(client.messages) == 3

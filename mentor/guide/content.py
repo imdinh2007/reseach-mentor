@@ -53,6 +53,7 @@ MOCK_IDS = (
     "cache-hit",
     "privacy-split",
     "session-storage",
+    "projects-menu",
     "integrity",
     "key-box",
     "error-states",

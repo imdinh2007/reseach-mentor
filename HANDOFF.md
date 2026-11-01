@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 6e (Guide page)
+# HANDOFF — after Stage 7 (Save & export)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,51 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 6e Guide — sol: APPROVE after 2 luna fix loops + 1 targeted luna round, verified 2026-11-01)
+## Done (Stage 7 Save & export — APPROVE after 2 luna fix loops + 2 targeted luna rounds, verified 2026-11-01)
+**Review note:** sol rounds 1–4 by `gpt-6.1-sol`; the final re-check (round 5) was done by the orchestrator (Opus 5.5)
+in sol's place because codex was near its 5 h usage limit — user decision for **this stage only**; from 7b on sol
+reviews again. Record: `.scratch/opus_7_r5_out.md`.
+- Storage behind `mentor/storage/`: `backend.py` (`ProjectStore` / `PracticeStore` protocols, `ProjectMeta`,
+  `StoreError(kind, used_bytes)` — safe messages only, id `^[0-9a-f]{32}$` + owner validated before any IO),
+  `file_store.py` (`<projects_dir>/<local | u-sha24>/<id>/{project.json, meta.json, memory.md}`,
+  `practice_attempts.jsonl`, `state/<name>.json`; atomic writes; listing reads validated `meta.json`, rebuilds it from
+  project.json), `sql_store.py` (SQLAlchemy Core; `projects(owner_email, id PK…)`, `practice_attempts(… attempt_id
+  NOT NULL, unique (email, attempt_id))`, `user_state(email, name, value_json)` — replaces PLAN's `practice_state`;
+  `make_engine` normalises `postgres://` → `postgresql+psycopg://`, `pool_pre_ping`; `__init__` inspects columns and
+  refuses an incompatible schema — **no migrations exist; schema changes from 7b on need one**), `factory.py`,
+  `owner.py::current_owner()` (= `"local"`; 7b returns the signed-in email), `snapshot.py::project_for_storage`
+  (sql without `project.save_transcripts`: text emptied, `segment_count` + `text_omitted` kept so codings survive),
+  `caches.py` (codecs for the 6 paid caches, rebuild `CheckResult`/`Grade`/`DrillSentence`, full schema + enum checks).
+- `Project.id` + `save_transcripts`, `SCHEMA_VERSION = 2` (v1 accepted → new id); `to_dict` deep-copies nested data.
+- `mentor/ui/persistence.py` is the only UI module touching stores: `start_session` (newest project or saved default;
+  restores prefs `ui_language`/`guide_hint_hidden`, caches, gym state/attempts/progress incl. dates; always ends with
+  a project), `autosave` (sha256 of the encoded snapshot; saves only on change; called at the top of each run, in a
+  `finally` around `current_page.run()`, and via `run_persisted_fragment` in the assistant + references fragments;
+  never raises; per-data error flags; failed account loads block that piece's writes and show the banner; store
+  retry ≤ 1 / 30 s with merge-before-flush recovery), `_save_project_snapshot` (one save path: encode once → size check
+  → `save_snapshot`), `activate_project` (clears every session key not in `PROJECT_SWITCH_KEEP_KEYS`),
+  `switch_project`. Practice attempts carry `attempt_id` (idempotent writes; legacy rows get a deterministic id).
+- Projects popover in the Mentor header (`mentor/ui/projects.py`): list (Open / Open now), New project, Download
+  (Markdown + project .json via deferred callables), Import (.json → new id, name suffix, transcript policy, saved
+  only after the current project saved), Delete (confirm; always activates a replacement). Header shows save status.
+- Markdown export `mentor/export/markdown.py::project_to_markdown(project, language)` (no Streamlit; details, stage
+  progress, memory, references, saved stage work via existing exporters + revision diagnostics / citation summaries /
+  reviewer ticks / literature criteria, conversation grouped by stage).
+- `refresh_memory` no longer writes files; memory.md / `memory_md` is written by the store on save.
+- Methods Lab qual: "Save transcripts to my account" checkbox only in `sql` mode; omitted text → notice + re-upload
+  restores it only if the segment count matches.
+- `[storage]` adds backend "file"|"sql" · database_url_env "DATABASE_URL" (URL from `st.secrets["database"]["url"]`
+  first) · max_projects 30 · max_project_bytes 8 000 000 · max_import_bytes 8 000 000 · max_practice_attempts 5000.
+  New deps: `sqlalchemy>=2.0,<3`, `psycopg[binary]>=3.2,<4`. Hosted DB choice: **Neon** free tier (0.5 GB / project,
+  100 CU-h / month, autosuspend + auto-wake; Supabase free pauses after 7 idle days and needs a manual unpause) —
+  re-check limits at deploy time (stage 8 DEPLOY.md).
+- Guide (generator `.scratch/build_guide.py.txt`) + README updated: autosave, where data lives, what stays
+  session-only (uploaded draft, datasets, reference search results, on-screen check results, transcripts in database
+  mode without the tick), last write wins across two tabs, Projects menu.
+- 898 tests green, ruff clean. Orchestrator probes: FileStore two-session create/reload/switch/delete; SQL (SQLite URL)
+  end to end in the real app; bad Postgres URL → generic banner, no password/host; Chromium 1440/390 popover.
+
+## Done earlier (Stage 6e Guide — sol: APPROVE after 2 luna fix loops + 1 targeted luna round, verified 2026-11-01)
 - Guide page (last nav item, vi "Hướng dẫn"): `mentor/pages/guide.py` → `mentor/ui/guide.py` (topic list card /
   ≤ 640 px selectbox, `st.query_params["topic"]`, header, section link row, Example mocks + Try it, Steps gutter +
   Notes with cost badge `free|call|chat`), CSS `GUIDE_CSS` in `mentor/ui/theme.py`, loader + `validate_guide` in
@@ -226,6 +270,15 @@ mentor/stages_work/{checklist,content,model}.py mentor/ui/{chat,upload}.py mento
 mentor/writing/feedback.py tests/test_{config,draft_card_ui,draft_feedback,draft_feedback_ui,stage_work_ui}.py`
 (+ PLAN.md, HANDOFF.md).
 
+## Files (Stage 7)
+New: `mentor/storage/{backend,caches,factory,file_store,owner,snapshot,sql_store}.py mentor/export/{__init__,markdown}.py
+mentor/ui/{persistence,projects}.py tests/test_{export_markdown,fragment_persistence,gym_attempt_ids,persistence,
+projects_actions,session_start,storage_backends,storage_caches}.py`.
+Changed: `README.md app.py config.toml requirements.txt data/guide/guide.json mentor/{config,i18n,models}.py
+mentor/guide/content.py mentor/gym/{modes,store}.py mentor/llm/memory.py mentor/ui/{assistant_panel,cards,chat,guide,gym,
+methods_qual,progress,references}.py mentor/ui/stage_work/revision.py tests/{conftest,test_chat,test_config,
+test_llm_memory,test_methods_ui,test_models,test_references_ui}.py` (+ PLAN.md, HANDOFF.md).
+
 ## Files (Stage 6g)
 New: `mentor/stages_work/{literature,alignment,outline}.py mentor/ui/stage_work/{literature_review,methodology,outline}.py
 data/stages/{databases,review_structures,alignment_rules,paper_types}.json tests/test_stage_work_literature.py`.
@@ -235,6 +288,12 @@ mentor/ui/references.py mentor/ui/stage_work/{workspace,topic_gap}.py tests/fixt
 tests/test_{config,i18n,references_ui,scholar,scholar_regressions,stage_work_logic,stage_work_ui}.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 7 leftovers (non-blocking, from the round-5 review): corrupt newest project.json → a new default project
+  opens silently (damaged one stays listed, errors on Open); `gym_daily_mix` not persisted (same-day reload may
+  reshuffle); hosted perf — sql snapshot re-segments every transcript on each autosave (store `segment_count` at upload
+  in 7b); `autosave` patches `updated_at` in the encoded JSON by string replace; imported name + " (2)" may exceed 80
+  chars (meta re-parsed per listing); SqlStore list rows not validated. Two tabs on one project: last write wins
+  (7b one-device sessions). No live Postgres/Neon run yet (SQLite only).
 - Stage 6h leftovers (non-blocking): diagnostics / citation checks are heuristics (labelled "check flagged items by
   hand"); reviewer checklist, section functions, declarations and phrases are our own wording, not reviewed by a
   methods lecturer / native vi teacher; strict review not exercised against a live API; venue counts use only the
@@ -288,6 +347,11 @@ tests/test_{config,i18n,references_ui,scholar,scholar_regressions,stage_work_log
 - Stage 5 leftovers still open: uploader hint not translatable; PDF paragraph heuristic approximate; S4 cosmetics.
 
 ## Gotchas
+- AppTests now persist: every AppTest in one test shares the tmp `projects_dir`, so prefs (e.g. `ui_language="vi"`)
+  carry into the next AppTest — pin `ui_language` per AppTest. `tests/conftest.py` still injects a project for legacy
+  UI tests; startup/persistence tests use the raw fixture without injection.
+- luna ran `ruff format` on touched files in stage 7 (i18n.py / gym.py / models.py churn is formatting only —
+  verified semantically). Ask luna not to reformat untouched code.
 - Keyed Streamlit widgets ignore later changes to `value=`/`index=` (state wins) — read-only computed ticks must not be
   keyed widgets; set state for a widget only in callbacks or before it renders in that run.
 - `st.chat_input` can be prefilled by setting `st.session_state["chat-input"] = text` before it renders (no send).
@@ -329,8 +393,9 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 7 — Save & export (spec in PLAN.md 7)
-Storage behind `mentor/storage/backend.py` `ProjectStore` (FileStore local; hosted option B per PLAN). Update the
-Guide in the same stage (saving & export; remove "Saving projects across sessions arrives in a later update").
-Then 7b, 8. Welcome-page design (Opus agent) was stopped by the user; the visuvate.com design clone was dropped —
-don't restart either unless asked.
+## Next: Stage 7b — Accounts, hosting & admin dashboard (spec in PLAN.md 7b)
+Hosted mode on Streamlit Community Cloud: `[deploy].mode`, Google sign-in (`st.login`), DB allow-list, one device at a
+time, per-user key policy + quota, admin dashboard (users / sessions / usage / projects / practice / audit). Build on
+Stage 7: `current_owner()` returns the signed-in email; `backend="sql"` forced in hosted mode (Neon Postgres via
+`st.secrets["database"]["url"]`); the transcripts opt-in already exists. Add a migration step for any schema change
+(SqlStore refuses mismatched tables). sol reviews again (the Opus substitution was for Stage 7 only). Then 8.

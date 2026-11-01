@@ -82,6 +82,12 @@ class ContextConfig:
 @dataclass(frozen=True)
 class StorageConfig:
     projects_dir: Path = Path("projects")
+    backend: str = "file"
+    database_url_env: str = "DATABASE_URL"
+    max_projects: int = 30
+    max_project_bytes: int = 8_000_000
+    max_import_bytes: int = 8_000_000
+    max_practice_attempts: int = 5000
 
 
 @dataclass(frozen=True)
@@ -256,7 +262,7 @@ _KEYS = {
     "anthropic": {"model", "api_key_env", "timeout_seconds", "max_retries", "effort", "max_output_tokens"},
     "memory": {"reset_every_requests", "summary_max_words"},
     "context": {"recent_messages", "max_upload_chars", "reference_summary_max_chars"},
-    "storage": {"projects_dir"},
+    "storage": set(StorageConfig.__dataclass_fields__),
     "scholar": {
         "per_source_limit",
         "recent_years",
@@ -385,6 +391,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 "openalex_key_env",
                 "core_key_env",
                 "semantic_scholar_key_env",
+                "database_url_env",
             }:
                 if not isinstance(value, str):
                     raise _config_error(config_path, f"[{section}].{key} must be a string")
@@ -396,6 +403,10 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                     raise _config_error(config_path, f"[{section}].{key} must be a non-empty identifier")
                 if key == "provider" and value not in PROVIDERS:
                     raise _config_error(config_path, f"[llm].provider must be one of {', '.join(PROVIDERS)}")
+                if key == "database_url_env" and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value):
+                    raise _config_error(
+                        config_path, "[storage].database_url_env must be a non-empty identifier"
+                    )
                 if (
                     section == "anthropic"
                     and key == "effort"
@@ -404,6 +415,10 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                     raise _config_error(
                         config_path, "[anthropic].effort must be low, medium, high, xhigh, or max"
                     )
+                parsed[key] = value
+            elif section == "storage" and key == "backend":
+                if not isinstance(value, str) or value not in {"file", "sql"}:
+                    raise _config_error(config_path, "[storage].backend must be file or sql")
                 parsed[key] = value
             elif key in {"temperature", "near_copy_ratio", "alpha"}:
                 if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -497,6 +512,11 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
 def config_path_override() -> str | None:
     """Read the optional config path while keeping environment access in this module."""
     return os.environ.get("MENTOR_CONFIG")
+
+
+def storage_database_url(env_name: str, secrets_url: str | None = None) -> str | None:
+    """Read the hosted database secret without exposing it to UI or error text."""
+    return secrets_url or os.environ.get(env_name)
 
 
 def load_system_prompt(cfg: AppConfig) -> str:

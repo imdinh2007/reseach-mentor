@@ -4,23 +4,34 @@ from __future__ import annotations
 
 import math
 import re
+import uuid
+from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
 from typing import Literal
 
 from mentor.stages import STAGE_IDS
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 GUIDE_QUESTION_MAX_CHARS = 500
 
 # The loader's safety ceilings are the same maximums accepted by MethodsConfig.
 METHODS_HARD_LIMITS = {
-    "max_transcripts": 30, "max_transcript_chars": 200_000, "max_codes": 200,
-    "max_themes": 50, "max_memos": 300, "max_journal_entries": 300,
-    "note_chars": 2000, "max_guide_items": 40,
-    "max_codebook_bytes": 1_000_000, "max_coding_rows": 20_000,
-    "id_chars": 32, "name_chars": 80, "transcript_name_chars": 120,
-    "guide_item_chars": GUIDE_QUESTION_MAX_CHARS, "segment_rows": 20_000,
+    "max_transcripts": 30,
+    "max_transcript_chars": 200_000,
+    "max_codes": 200,
+    "max_themes": 50,
+    "max_memos": 300,
+    "max_journal_entries": 300,
+    "note_chars": 2000,
+    "max_guide_items": 40,
+    "max_codebook_bytes": 1_000_000,
+    "max_coding_rows": 20_000,
+    "id_chars": 32,
+    "name_chars": 80,
+    "transcript_name_chars": 120,
+    "guide_item_chars": GUIDE_QUESTION_MAX_CHARS,
+    "segment_rows": 20_000,
 }
 
 STAGES_HARD_LIMITS = {
@@ -38,10 +49,20 @@ STAGES_HARD_LIMITS = {
     "max_sub_questions": 10,
     "max_ideas": 30,
     "question_chars": 600,
-    "max_sources": 200, "cell_chars": 2000, "max_themes": 30, "theme_min_sources": 20,
-    "max_criteria": 30, "criterion_chars": 600, "max_search_log": 60, "query_chars": 4000,
-    "max_prisma_reasons": 30, "max_sections": 30, "max_claims": 40, "claim_chars": 1000,
-    "max_figures": 20, "max_word_limit": 200000,
+    "max_sources": 200,
+    "cell_chars": 2000,
+    "max_themes": 30,
+    "theme_min_sources": 20,
+    "max_criteria": 30,
+    "criterion_chars": 600,
+    "max_search_log": 60,
+    "query_chars": 4000,
+    "max_prisma_reasons": 30,
+    "max_sections": 30,
+    "max_claims": 40,
+    "claim_chars": 1000,
+    "max_figures": 20,
+    "max_word_limit": 200000,
     "long_sentence_words": 100,
     "section_text_chars": 60000,
     "max_log_entries": 400,
@@ -127,7 +148,6 @@ class MethodsPlan:
     survey: dict[str, object] = field(default_factory=dict)
     qual_approach_id: str = ""
     interview_guide: dict[str, object] = field(default_factory=dict)
-    # Stage 7 adds hosted opt-in storage for transcripts; local project storage remains the default.
     transcripts: list[dict[str, object]] = field(default_factory=list)
     codebook: list[dict[str, object]] = field(default_factory=list)
     codings: list[dict[str, object]] = field(default_factory=list)
@@ -144,6 +164,8 @@ class MethodsPlan:
 @dataclass
 class Project:
     name: str
+    id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    save_transcripts: bool = False
     details: ProjectDetails = field(default_factory=ProjectDetails)
     current_stage_id: str = "topic_gap"
     stage_progress: dict[str, int] = field(default_factory=dict)
@@ -173,6 +195,8 @@ class Project:
         """Convert nested dataclasses and dates into JSON-serializable values."""
         return {
             "schema_version": SCHEMA_VERSION,
+            "id": self.id,
+            "save_transcripts": self.save_transcripts,
             "name": self.name,
             "details": {
                 **asdict(self.details),
@@ -184,8 +208,8 @@ class Project:
             "memory_summary": self.memory_summary,
             "memory_updated_at": self.memory_updated_at,
             "references": [asdict(reference) for reference in self.references],
-            "methods": asdict(self.methods),
-            "stage_work": self.stage_work,
+            "methods": deepcopy(asdict(self.methods)),
+            "stage_work": deepcopy(self.stage_work),
             "spelling_dictionary": list(self.spelling_dictionary),
             "requests_since_reset": self.requests_since_reset,
             "context_start_index": self.context_start_index,
@@ -200,8 +224,18 @@ class Project:
             if not isinstance(data, dict):
                 raise ValueError("project data must be an object")
             version = data.get("schema_version")
-            if isinstance(version, bool) or not isinstance(version, int) or version != SCHEMA_VERSION:
+            if (
+                isinstance(version, bool)
+                or not isinstance(version, int)
+                or version not in {1, SCHEMA_VERSION}
+            ):
                 raise ValueError(f"unsupported schema_version: {data.get('schema_version')!r}")
+            project_id = data.get("id", uuid.uuid4().hex) if version == 1 else data.get("id")
+            if not isinstance(project_id, str) or not re.fullmatch(r"[0-9a-f]{32}", project_id):
+                raise ValueError("id must be 32 lowercase hexadecimal characters")
+            save_transcripts = data.get("save_transcripts", False)
+            if not isinstance(save_transcripts, bool):
+                raise ValueError("save_transcripts must be a boolean")
             name = _string(data, "name")
             details_data = data.get("details", {})
             if not isinstance(details_data, dict):
@@ -297,6 +331,8 @@ class Project:
                 raise ValueError("context_start_index must be between 0 and the message count")
             return cls(
                 name=name,
+                id=project_id,
+                save_transcripts=save_transcripts,
                 details=details,
                 current_stage_id=current_stage,
                 stage_progress=progress,
@@ -551,7 +587,7 @@ def _methods_plan(value: object) -> MethodsPlan:
     guide_items = (
         [
             {"section": x["section"], "text": text_value(x, "text", limits["guide_item_chars"])}
-            for x in raw_guide_items[:limits["max_guide_items"]]
+            for x in raw_guide_items[: limits["max_guide_items"]]
             if isinstance(x, dict)
             and isinstance(x.get("section"), str)
             and x.get("section") in {"opening", "main", "probe", "closing"}
@@ -567,30 +603,43 @@ def _methods_plan(value: object) -> MethodsPlan:
     transcript_id_map = {}
     raw_transcripts = value.get("transcripts", [])
     if isinstance(raw_transcripts, list):
-        for x in raw_transcripts[:limits["max_transcripts"]]:
+        for x in raw_transcripts[: limits["max_transcripts"]]:
             if not isinstance(x, dict) or not isinstance(x.get("id"), str) or not x["id"]:
                 continue
-            identity = x["id"][:limits["id_chars"]]
+            identity = x["id"][: limits["id_chars"]]
             if not identity or identity in transcript_ids_seen:
                 continue
             transcript_ids_seen.add(identity)
             transcript_id_map[x["id"]] = identity
             text = text_value(x, "text", limits["max_transcript_chars"])
-            transcripts.append(
-                {
-                    "id": identity,
-                    "name": unique_name(
-                        text_value(x, "name", limits["transcript_name_chars"]),
-                        [item["name"] for item in transcripts],
-                    ),
-                    "text": text,
-                    "segment_mode": x.get("segment_mode")
-                    if isinstance(x.get("segment_mode"), str)
-                    and x.get("segment_mode") in {"paragraph", "speaker"}
-                    else "paragraph",
-                    "checked": x.get("checked") is True,
-                }
-            )
+            transcript_row = {
+                "id": identity,
+                "name": unique_name(
+                    text_value(x, "name", limits["transcript_name_chars"]),
+                    [item["name"] for item in transcripts],
+                ),
+                "text": text,
+                **(
+                    {
+                        "segment_count": (
+                            max(0, min(limits["segment_rows"], x.get("segment_count", 0)))
+                            if x.get("text_omitted") is True
+                            and isinstance(x.get("segment_count"), int)
+                            and not isinstance(x.get("segment_count"), bool)
+                            else 0
+                        ),
+                        "text_omitted": True,
+                    }
+                    if x.get("text_omitted") is True
+                    else {}
+                ),
+                "segment_mode": x.get("segment_mode")
+                if isinstance(x.get("segment_mode"), str)
+                and x.get("segment_mode") in {"paragraph", "speaker"}
+                else "paragraph",
+                "checked": x.get("checked") is True,
+            }
+            transcripts.append(transcript_row)
     codebook = []
     code_ids = set()
     code_names = set()
@@ -598,10 +647,10 @@ def _methods_plan(value: object) -> MethodsPlan:
     code_id_map = {}
     raw_codes = value.get("codebook", [])
     if isinstance(raw_codes, list):
-        for x in raw_codes[:limits["max_codes"]]:
+        for x in raw_codes[: limits["max_codes"]]:
             if not isinstance(x, dict) or not isinstance(x.get("id"), str) or not x["id"]:
                 continue
-            identity = x["id"][:limits["id_chars"]]
+            identity = x["id"][: limits["id_chars"]]
             name = text_value(x, "name", limits["name_chars"]).strip()
             if not identity or identity in code_ids_seen or not name:
                 continue
@@ -624,10 +673,15 @@ def _methods_plan(value: object) -> MethodsPlan:
     raw_codings = value.get("codings", [])
     if isinstance(raw_codings, list):
         segment_counts = {
-            item["id"]: len(segment(item["text"], item["segment_mode"]).segments) for item in transcripts
+            item["id"]: (
+                item.get("segment_count", 0)
+                if item.get("text_omitted") is True
+                else len(segment(item["text"], item["segment_mode"]).segments)
+            )
+            for item in transcripts
         }
         merged_codings = {}
-        for x in raw_codings[:limits["max_coding_rows"]]:
+        for x in raw_codings[: limits["max_coding_rows"]]:
             if (
                 isinstance(x, dict)
                 and isinstance(x.get("transcript_id"), str)
@@ -651,9 +705,9 @@ def _methods_plan(value: object) -> MethodsPlan:
     memo_ids_seen = set()
     raw_memos = value.get("memos", [])
     if isinstance(raw_memos, list):
-        for x in raw_memos[:limits["max_memos"]]:
+        for x in raw_memos[: limits["max_memos"]]:
             if isinstance(x, dict) and isinstance(x.get("id"), str):
-                identity = x["id"][:limits["id_chars"]]
+                identity = x["id"][: limits["id_chars"]]
                 if not identity or identity in memo_ids_seen:
                     continue
                 memo_ids_seen.add(identity)
@@ -674,9 +728,9 @@ def _methods_plan(value: object) -> MethodsPlan:
     theme_ids_seen = set()
     raw_themes = value.get("themes", [])
     if isinstance(raw_themes, list):
-        for x in raw_themes[:limits["max_themes"]]:
+        for x in raw_themes[: limits["max_themes"]]:
             if isinstance(x, dict) and isinstance(x.get("id"), str):
-                identity = x["id"][:limits["id_chars"]]
+                identity = x["id"][: limits["id_chars"]]
                 if not identity or identity in theme_ids_seen:
                     continue
                 theme_ids_seen.add(identity)
@@ -685,13 +739,15 @@ def _methods_plan(value: object) -> MethodsPlan:
                         "id": identity,
                         "name": unique_name(
                             text_value(x, "name", limits["name_chars"]),
-                            [theme["name"] for theme in themes], limits["name_chars"]
+                            [theme["name"] for theme in themes],
+                            limits["name_chars"],
                         ),
                         "definition": text_value(x, "definition", limits["note_chars"]),
                         "code_ids": [
-                            code_id_map[c] for c in x.get("code_ids", [])
+                            code_id_map[c]
+                            for c in x.get("code_ids", [])
                             if isinstance(c, str) and c in code_id_map
-                        ][:limits["max_codes"]]
+                        ][: limits["max_codes"]]
                         if isinstance(x.get("code_ids"), list)
                         else [],
                     }
@@ -699,7 +755,7 @@ def _methods_plan(value: object) -> MethodsPlan:
     journal = []
     raw_journal = value.get("journal", [])
     if isinstance(raw_journal, list):
-        for x in raw_journal[:limits["max_journal_entries"]]:
+        for x in raw_journal[: limits["max_journal_entries"]]:
             if (
                 isinstance(x, dict)
                 and isinstance(x.get("date"), str)
@@ -714,7 +770,7 @@ def _methods_plan(value: object) -> MethodsPlan:
         for criterion in ("credibility", "transferability", "dependability", "confirmability"):
             prefix = criterion + "_"
             for old_key in [key for key in trust if key.startswith(prefix)]:
-                strategy_id = old_key[len(prefix):]
+                strategy_id = old_key[len(prefix) :]
                 trust[strategy_id] = trust.pop(old_key)
     else:
         trust = {}
@@ -744,7 +800,7 @@ def _methods_plan(value: object) -> MethodsPlan:
         per_code_raw = agreement.get("per_code")
         if isinstance(per_code_raw, dict):
             per_code = {}
-            for code_id, fields in list(per_code_raw.items())[:limits["max_codes"]]:
+            for code_id, fields in list(per_code_raw.items())[: limits["max_codes"]]:
                 if not isinstance(code_id, str) or not isinstance(fields, dict):
                     continue
                 values = {
@@ -753,7 +809,7 @@ def _methods_plan(value: object) -> MethodsPlan:
                     if (number := safe_number(fields.get(field), field)) is not None
                 }
                 if values:
-                    per_code[code_id[:limits["id_chars"]]] = values
+                    per_code[code_id[: limits["id_chars"]]] = values
             if per_code:
                 cleaned_agreement["per_code"] = per_code
         agreement = cleaned_agreement

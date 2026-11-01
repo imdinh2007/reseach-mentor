@@ -554,6 +554,16 @@ def _mock_session_storage() -> str:
     )
 
 
+def _mock_projects_menu() -> str:
+    return _card(
+        f'<div class="mg-q-head">{_ico("folder_open")}{_x("projects.menu")}</div>'
+        f'<div class="mg-row"><b>{_x("projects.yours")}</b><span>{_x("projects.open_now")}</span></div>'
+        f'<div class="mg-row"><b>{_x("projects.new")}</b><span>{_btn(_x("projects.create"), "primary")}</span></div>'
+        f'<div class="mg-row"><span>{_x("projects.download_md")}</span><span>{_x("projects.download_json")}</span></div>'
+        f'<div class="mg-row"><span>{_x("projects.import")}</span><span>{_x("projects.delete")}</span></div>'
+    )
+
+
 def _mock_integrity() -> str:
     return _card(
         f'<div class="mg-notice left">{_x("chat.empty")}</div>'
@@ -655,6 +665,7 @@ _MOCKS: dict[str, Callable[[], str]] = {
     "cache-hit": _mock_cache_hit,
     "privacy-split": _mock_privacy_split,
     "session-storage": _mock_session_storage,
+    "projects-menu": _mock_projects_menu,
     "integrity": _mock_integrity,
     "key-box": _mock_key_box,
     "error-states": _mock_error_states,

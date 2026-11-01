@@ -9,3 +9,5 @@ python-dotenv
 pyspellchecker>=0.9,<1
 scipy>=1.15,<2
 openpyxl>=3.1,<4
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4

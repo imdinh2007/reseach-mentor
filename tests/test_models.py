@@ -19,6 +19,24 @@ def test_project_round_trip_and_fills_missing_stage_progress() -> None:
     assert Project.from_dict(minimal).stage_progress["methodology"] == 0
 
 
+def test_v1_projects_get_fresh_ids_and_transcript_opt_in_is_checked() -> None:
+    legacy = Project.new("Legacy").to_dict()
+    legacy["schema_version"] = 1
+    legacy.pop("id")
+    first = Project.from_dict(legacy)
+    second = Project.from_dict(legacy)
+    assert len(first.id) == 32 and first.id != second.id
+    assert first.to_dict()["schema_version"] == 2
+    bad = Project.new("Bad").to_dict()
+    bad["id"] = "A" * 32
+    with pytest.raises(ValueError, match="id"):
+        Project.from_dict(bad)
+    bad = Project.new("Bad").to_dict()
+    bad["save_transcripts"] = "yes"
+    with pytest.raises(ValueError, match="save_transcripts"):
+        Project.from_dict(bad)
+
+
 def test_legacy_reference_template_without_optional_fields_loads() -> None:
     data = Project.new("Legacy paper").to_dict()
     data["references"] = [
@@ -55,7 +73,7 @@ def test_progress_uses_rounded_mean() -> None:
 @pytest.mark.parametrize(
     "mutate, message",
     [
-        (lambda d: d.update(schema_version=2), "schema_version"),
+        (lambda d: d.update(schema_version=3), "schema_version"),
         (lambda d: d.update(schema_version=True), "schema_version"),
         (lambda d: d.update(schema_version=1.0), "schema_version"),
         (

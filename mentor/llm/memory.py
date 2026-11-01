@@ -9,7 +9,6 @@ from mentor.config import AppConfig
 from mentor.llm.client import LLMResponseError
 from mentor.models import LEVELS, Message, Project
 from mentor.stages import stage_by_id
-from mentor.storage.paths import atomic_write_text, project_dir
 
 
 class CompleteClient(Protocol):
@@ -22,10 +21,6 @@ class CompleteClient(Protocol):
     ) -> str:
         """Return one complete model response."""
         ...
-
-
-class MemoryWriteError(Exception):
-    """Raised when the safe memory file cannot be saved."""
 
 
 def needs_reset(project: Project, cfg: AppConfig) -> bool:
@@ -119,17 +114,9 @@ def refresh_memory(
     *,
     now: datetime | None = None,
 ) -> str:
-    """Write a fresh summary, then atomically move the project to a new session."""
+    """Update project memory, then move the chat context to a new session."""
     summary = summarise(client, project, cfg)
     timestamp = (now or datetime.now(UTC)).astimezone(UTC).isoformat()
-    path = project_dir(cfg, project.name) / "memory.md"
-    try:
-        atomic_write_text(path, memory_markdown(project.name, summary, timestamp))
-    except OSError:
-        # Keep the OS path and details out of the student-facing error chain.
-        raise MemoryWriteError(f"Could not save project memory to {path}.") from None
-
-    # Persist the memory before changing the in-memory project state.
     project.memory_summary = summary
     project.memory_updated_at = timestamp
     project.messages.append(Message("notice", reset_notice_text(), project.current_stage_id))

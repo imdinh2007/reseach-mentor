@@ -41,8 +41,8 @@ def _run_check(key, text, kind, project, cfg, max_chars, style="auto", reference
             diagnose(
                 text,
                 weak_phrases=list(
-                    __import__("mentor.gym.store", fromlist=["SessionPracticeStore"])
-                    .SessionPracticeStore()
+                    __import__("mentor.gym.store", fromlist=["practice_store"])
+                    .practice_store()
                     .load_state("gym_weak")
                     .values()
                 ),

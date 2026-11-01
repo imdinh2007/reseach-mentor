@@ -28,8 +28,10 @@ mentor/
   files/extract.py          extract_text(filename, data) for .txt/.pdf/.docx with size + char caps
   scholar/                  base.py (Paper, SourceError) · openalex/core/doaj/semantic_scholar/arxiv/europepmc.py
                             search.py (fan-out, dedupe by DOI, OA-only filter) · ranking.py · structure.py (section outline)
-  storage/projects.py       save/load/list projects → projects/<slug>/project.json (+ memory.md), atomic writes
-  export/markdown.py        project_to_markdown(project) -> str
+  storage/                  (7) backend.py (protocols, StoreError) · file_store.py · sql_store.py (SQLAlchemy Core) ·
+                            factory.py · owner.py · snapshot.py (transcript policy) · caches.py (paid-cache codecs) · paths.py
+  export/markdown.py        (7) project_to_markdown(project, language) -> str
+  ui/persistence.py · ui/projects.py  (7) session start, autosave, project activation · Projects popover
   ui/                       theme.py (CSS) · sidebar.py · cards.py (progress ring/bars, summary) · chat.py ·
                             project_form.py · assistant_panel.py · upload.py · references.py
   gym/                      (6b) bank.py (load/validate data/gym/*.json + NAWL csv) · drill.py (paraphrase grading) ·
@@ -59,7 +61,8 @@ tests/                      one test module per mentor module; no network (fakes
 ## Config (`config.toml`)
 `[llm]` base_url, model, api_key_env="DEEPSEEK_API_KEY", timeout_seconds, max_retries, temperature, max_output_tokens ·
 `[memory]` reset_every_requests=15, summary_max_words=300 · `[context]` recent_messages=10, max_upload_chars,
-reference_summary_max_chars · `[storage]` projects_dir="projects" · `[scholar]` per_source_limit, recent_years=5,
+reference_summary_max_chars · `[storage]` backend="file"|"sql", projects_dir="projects", database_url_env, max_projects, max_project_bytes,
+max_import_bytes, max_practice_attempts · `[scholar]` per_source_limit, recent_years=5,
 contact_email="" (OpenAlex/Crossref polite pool), timeout_seconds. Unknown keys → error; missing keys → defaults.
 
 ## Key handling rules (security)
@@ -505,6 +508,13 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S7: after 2 luna fix loops + 2 targeted luna rounds (paid caches never persisted → explicit codecs; hosted saves
+  dropping codings → `text_omitted` + `segment_count`; failed save before switch → stay; one activation path +
+  allow-list; practice write-through → fingerprint autosave + idempotent `attempt_id`; startup fallback + 30 s store
+  retry with merge-before-flush; fragment flush; aliasing `to_dict` → deepcopy; SQL schema check instead of
+  migrations; read failures ≠ empty data; import privacy); final re-check by the orchestrator (Opus 5.5) in sol's
+  place (user, 2026-11-01: codex usage limit; Stage 7 only). Hosted DB: Neon free tier. `user_state` replaces the
+  fixed `practice_state` table. Nits listed in HANDOFF "Open issues".
 - S6h: after 2 luna fix loops + 2 targeted luna rounds (body-only diagnostics via a shared last-references split,
   bounded numeric citation parsing (`_safe_int`, gaps ≤ 999, unusual numbers listed), page locators stripped before
   years, figure ranges vs lists, abbreviation definitions by initials, narrative co-authors before organisation

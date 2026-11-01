@@ -35,3 +35,8 @@ class SessionPracticeStore:
         if name not in {"srs_state", "gym_weak"}:
             raise KeyError(name)
         st.session_state[name] = value
+
+
+def practice_store():
+    """Practice changes stay in session until the normal autosave flush."""
+    return SessionPracticeStore()

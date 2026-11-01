@@ -34,13 +34,17 @@ def render_header(project: Project) -> None:
         number=str(stage.number),
         title=stage_title(stage),
     )
-    left, right = st.columns([5, 1])
+    left, menu_col, right = st.columns([5, 1, 1])
     with left:
         st.markdown(
             f'<div class="mentor-header"><div><h1>{escape(project.name)}</h1>'
             f'<div class="mentor-subline">{escape(subline)}</div></div></div>',
             unsafe_allow_html=True,
         )
+    with menu_col:
+        from mentor.ui.projects import render_projects_menu
+
+        render_projects_menu(project, st.session_state["_app_config"])
     with right:
         label = t("header.cta_edit") if project.details.is_complete() else t("header.cta_setup")
         if st.button(label, key="header-cta", type="primary", use_container_width=True):
@@ -48,6 +52,13 @@ def render_header(project: Project) -> None:
             st.session_state.details_auto_opened = False
             st.session_state.details_errors = {}
             st.rerun()
+    save_error = st.session_state.get("save_error")
+    from mentor.ui.persistence import storage_error_text
+
+    status = storage_error_text(save_error) if save_error else t("storage.saved")
+    st.markdown(
+        f'<div style="color:#6B7085;font-size:12px;margin-top:-10px">{status}</div>', unsafe_allow_html=True
+    )
 
 
 def render_heading(icon: str, title: str, pill: str | None = None, pill_title: str | None = None) -> None:

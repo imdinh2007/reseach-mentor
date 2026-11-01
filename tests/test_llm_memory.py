@@ -6,7 +6,6 @@ import pytest
 from mentor.config import load_config
 from mentor.llm.client import LLMResponseError
 from mentor.llm.memory import (
-    MemoryWriteError,
     needs_reset,
     refresh_memory,
     register_request,
@@ -87,7 +86,7 @@ def test_summarise_keeps_project_header_and_newest_session_with_large_history() 
     assert "old-session-0" not in user_content
 
 
-def test_refresh_writes_then_mutates_project(tmp_path) -> None:
+def test_refresh_updates_project_without_writing_a_file(tmp_path) -> None:
     cfg = load_config()
     cfg = replace(cfg, storage=replace(cfg.storage, projects_dir=tmp_path / "projects"))
     project = Project.new("A paper")
@@ -96,8 +95,7 @@ def test_refresh_writes_then_mutates_project(tmp_path) -> None:
     timestamp = datetime(2026, 10, 30, tzinfo=UTC)
 
     assert refresh_memory(FakeClient("Useful memory"), project, cfg, now=timestamp) == "Useful memory"
-    path = tmp_path / "projects" / "a-paper" / "memory.md"
-    assert "# Project memory — A paper" in path.read_text(encoding="utf-8")
+    assert not (tmp_path / "projects").exists()
     assert project.memory_updated_at == timestamp.isoformat()
     assert project.memory_summary == "Useful memory"
     assert project.messages[-1].role == "notice"
@@ -106,7 +104,7 @@ def test_refresh_writes_then_mutates_project(tmp_path) -> None:
     assert len(project.messages) == 2
 
 
-def test_refresh_failures_leave_project_unchanged(tmp_path, monkeypatch) -> None:
+def test_refresh_empty_reply_leaves_project_unchanged(tmp_path) -> None:
     cfg = load_config()
     cfg = replace(cfg, storage=replace(cfg.storage, projects_dir=tmp_path / "projects"))
     project = Project.new("Paper")
@@ -116,11 +114,4 @@ def test_refresh_failures_leave_project_unchanged(tmp_path, monkeypatch) -> None
         refresh_memory(FakeClient(""), project, cfg)
     assert project.to_dict() == original
 
-    def fail_write(path, text):
-        raise OSError("private system detail")
-
-    monkeypatch.setattr("mentor.llm.memory.atomic_write_text", fail_write)
-    with pytest.raises(MemoryWriteError) as error:
-        refresh_memory(FakeClient("memory"), project, cfg)
-    assert "private system detail" not in str(error.value)
     assert project.to_dict() == original

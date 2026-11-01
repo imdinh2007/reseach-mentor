@@ -23,7 +23,6 @@ from mentor.llm import make_client
 from mentor.llm.client import LLMError
 from mentor.llm.context import build_messages
 from mentor.llm.memory import (
-    MemoryWriteError,
     needs_reset,
     refresh_memory,
     register_request,
@@ -138,7 +137,7 @@ def _run_pending(project: Project, cfg: AppConfig, prompt: str, history) -> None
         if not pending.get("isolated") and needs_reset(project, cfg):
             try:
                 refresh_memory(client, project, cfg)
-            except (LLMError, MemoryWriteError):
+            except LLMError:
                 st.session_state.chat_warning = {"key": "warning.memory", "params": {}}
         user_message = register_request(project, pending["text"])
         pending["registered"] = True

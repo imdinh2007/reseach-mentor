@@ -224,6 +224,22 @@ def test_relative_project_path_is_based_on_config_directory(tmp_path: Path) -> N
     assert cfg.storage.projects_dir == tmp_path / "my-projects"
 
 
+@pytest.mark.parametrize(
+    "setting",
+    [
+        'backend="cloud"',
+        "max_projects=0",
+        "max_project_bytes=-1",
+        "max_import_bytes=0",
+        "max_practice_attempts=true",
+        'database_url_env=""',
+    ],
+)
+def test_storage_settings_reject_invalid_values(tmp_path: Path, setting: str) -> None:
+    with pytest.raises(ConfigError):
+        load_config(write_config(tmp_path, "[storage]\n" + setting))
+
+
 def test_missing_file_and_bad_toml(tmp_path: Path) -> None:
     with pytest.raises(ConfigError, match="file not found"):
         load_config(tmp_path / "absent.toml")

@@ -91,6 +91,42 @@
      }
     },
     {
+     "id": "projects-menu",
+     "title": {
+      "en": "Projects: open, new, export, import",
+      "vi": "Dự án: mở, tạo, xuất, nhập"
+     },
+     "example": "projects-menu",
+     "steps": {
+      "en": [
+       "In the Mentor header, open “Projects” and browse “Your projects”. Select “Open” beside another project; the current project is marked “Open now”.",
+       "Under “New project”, enter a name and choose “Create”. The current project saves before the new one opens.",
+       "Use “Download as Markdown” for a readable copy or “Download project file” for a complete JSON backup. Choose “Import project file” to restore a JSON copy; importing creates a new project.",
+       "To remove the open project, tick “Yes, delete” and choose “Delete”. This cannot be undone."
+      ],
+      "vi": [
+       "Trong đầu trang Cố vấn, mở “Dự án” rồi xem “Dự án của bạn”. Chọn “Mở” cạnh dự án khác; dự án hiện tại có nhãn “Đang mở”.",
+       "Trong “Dự án mới”, nhập tên rồi chọn “Tạo”. Dự án hiện tại được lưu trước khi mở dự án mới.",
+       "Dùng “Tải Markdown” để có bản dễ đọc hoặc “Tải tệp dự án” để sao lưu JSON đầy đủ. Chọn “Nhập tệp dự án” để khôi phục bản JSON; thao tác nhập tạo dự án mới.",
+       "Để xóa dự án đang mở, đánh dấu “Có, xóa” rồi chọn “Xóa”. Không thể hoàn tác thao tác này."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Saving, switching, downloading and importing do not use AI calls.",
+       "Uploaded drafts and datasets remain in the current tab and are not included in exports."
+      ],
+      "vi": [
+       "Lưu, chuyển dự án, tải xuống và nhập tệp không dùng lượt gọi AI.",
+       "Bản nháp và bộ dữ liệu tải lên chỉ ở tab hiện tại và không nằm trong tệp xuất."
+      ]
+     },
+     "cost": "free",
+     "try": {
+      "page": "mentor"
+     }
+    },
+    {
      "id": "suggested-routine",
      "title": {
       "en": "Suggested routine",
@@ -114,13 +150,15 @@
      "notes": {
       "en": [
        "A session may use chat calls, and each “Ask the mentor about this part” click on stages 6–8 can use one chat call plus a memory-refresh call at the 15-request boundary. Stage 7 strict review is one isolated call per part; paragraph checks, live-grammar batches and a paid “Daily mix” drill also use AI. Other listed tools are local.",
-       "Your work lasts for this browser session only: reloading the page starts again from empty. Saving projects arrives in a later update.",
-       "Use the exports in each workspace (CSV, Markdown, RIS) to keep what matters before you close the tab."
+       "Projects autosave to the projects/ folder on the computer running file mode, or to your account database in database mode. Open Projects to open or create projects, download Markdown or a project file, import, or delete.",
+       "Uploaded drafts and datasets stay in this tab. Database mode saves transcript text only when “Save transcripts to my account” is on; reference search results are not saved. Two tabs on one project use last write wins.",
+       "Open “Projects” in the Mentor header to manage your saved projects."
       ],
       "vi": [
        "Một phiên có thể tốn lượt chat; mỗi lần nhấn “Hỏi cố vấn về phần này” ở giai đoạn 6–8 có thể dùng một lượt chat và thêm một lượt làm mới ghi nhớ khi chạm mốc 15 yêu cầu. Phản biện nghiêm khắc ở giai đoạn 7 là một lượt gọi riêng cho mỗi phần; kiểm tra đoạn văn, mỗi lô ngữ pháp trực tiếp và bài luyện AI trong “Bài luyện hằng ngày” cũng dùng AI. Các công cụ còn lại chạy cục bộ.",
-       "Dữ liệu chỉ tồn tại trong phiên trình duyệt này: tải lại trang là bắt đầu lại từ đầu. Tính năng lưu dự án sẽ có trong bản cập nhật sau.",
-       "Hãy dùng các nút tải xuống trong từng không gian (CSV, Markdown, RIS) để giữ lại những gì quan trọng trước khi đóng tab."
+       "Dự án tự lưu vào thư mục projects/ trên máy chạy chế độ tệp, hoặc cơ sở dữ liệu tài khoản ở chế độ cơ sở dữ liệu. Mở Dự án để mở, tạo, tải Markdown hay tệp dự án, nhập hoặc xóa dự án.",
+       "Bản nháp và bộ dữ liệu tải lên chỉ ở tab này. Chế độ cơ sở dữ liệu chỉ lưu nội dung bản ghi khi bật “Lưu bản ghi vào tài khoản của tôi”; kết quả tìm tài liệu không được lưu. Nếu mở cùng dự án ở hai tab, lần lưu sau cùng sẽ được dùng.",
+       "Mở “Dự án” trong đầu trang Cố vấn để quản lý các dự án đã lưu."
       ]
      },
      "cost": "chat",
@@ -517,13 +555,13 @@
       "en": [
        "“Show all stages” changes only what you see; the mentor's context is the same either way.",
        "The 10 recent messages include both yours and the mentor's.",
-       "The summary is also saved as memory.md in the projects folder on the computer running the app.",
+       "The summary is saved with its project in projects/local/<id>/memory.md on the computer running the app, or in the account database in database mode.",
        "If the summary fails you see a warning, the chat continues with recent messages, and it retries next time."
       ],
       "vi": [
        "“Hiện tất cả giai đoạn” chỉ thay đổi những gì bạn thấy; ngữ cảnh gửi cho cố vấn vẫn như nhau.",
        "10 tin nhắn gần nhất gồm cả tin của bạn lẫn của cố vấn.",
-       "Bản tóm tắt cũng được lưu thành tệp memory.md trong thư mục projects trên máy chạy ứng dụng.",
+       "Bản tóm tắt được lưu cùng dự án tại projects/local/<id>/memory.md trên máy chạy ứng dụng, hoặc trong cơ sở dữ liệu tài khoản ở chế độ cơ sở dữ liệu.",
        "Nếu tóm tắt thất bại, bạn sẽ thấy cảnh báo; cuộc trò chuyện vẫn tiếp tục với các tin nhắn gần đây và lần sau sẽ thử lại."
       ]
      },
@@ -651,12 +689,12 @@
       "en": [
        "These actions make no AI call.",
        "Ignoring a spelling mark stops that word being flagged for the rest of the session.",
-       "Your dictionary belongs to the project; like the project, it lasts for this session for now."
+       "Your dictionary belongs to the project and autosaves with it."
       ],
       "vi": [
        "Các thao tác này không gọi AI.",
        "Bỏ qua một lỗi chính tả sẽ khiến từ đó không bị đánh dấu nữa trong suốt phiên làm việc.",
-       "Từ điển gắn với dự án; giống dự án, hiện tại nó chỉ tồn tại trong phiên này."
+       "Từ điển gắn với dự án và được tự lưu cùng dự án."
       ]
      },
      "cost": "free",
@@ -1173,13 +1211,13 @@
      },
      "notes": {
       "en": [
-       "Transcripts stay on this device and are never sent to the AI.",
+       "File mode saves transcript text with the project on this computer. Database mode saves text only when “Save transcripts to my account” is on; transcript text is never sent to the AI by these tools.",
        "Only “Review my questions” in “Interview guide” costs 1 AI call; it sends your interview questions only and is enabled for at most 30 items of up to 300 characters each.",
        "The name detector is a heuristic: read every transcript yourself before you mark it checked.",
        "Discuss disagreements and refine the codebook; don't just chase a high κ."
       ],
       "vi": [
-       "Bản ghi được lưu trên thiết bị này và không bao giờ được gửi cho AI.",
+       "Chế độ tệp lưu nội dung bản ghi cùng dự án trên máy này. Chế độ cơ sở dữ liệu chỉ lưu nội dung khi bật “Lưu bản ghi vào tài khoản của tôi”; các công cụ này không gửi bản ghi cho AI.",
        "Chỉ nút “Nhận xét câu hỏi” trong “Hướng dẫn phỏng vấn” tốn 1 lượt gọi AI; nút chỉ gửi câu hỏi phỏng vấn và bật khi có tối đa 30 mục, mỗi mục không quá 300 ký tự.",
        "Bộ phát hiện tên chỉ là heuristic: hãy tự đọc từng bản ghi trước khi đánh dấu đã kiểm tra.",
        "Hãy thảo luận các điểm bất đồng và hoàn thiện sổ mã, đừng chỉ chạy theo κ cao."
@@ -1505,12 +1543,12 @@
       "en": [
        "Computed on your computer; no AI call.",
        "“Average drill score” uses only “Make it academic” attempts.",
-       "Practice history lasts for this session only for now."
+       "Practice history and SRS progress autosave with your account."
       ],
       "vi": [
        "Được tính trên máy bạn; không gọi AI.",
        "“Điểm viết lại trung bình” chỉ tính các lần luyện “Viết theo văn phong học thuật”.",
-       "Hiện tại lịch sử luyện tập chỉ tồn tại trong phiên này."
+       "Lịch sử luyện tập và tiến độ ôn tập được tự lưu vào tài khoản."
       ]
      },
      "cost": "free",
@@ -1626,12 +1664,12 @@
       "en": [
        "Change one word and it is new text: finish editing before you press the button.",
        "Cached grades, question reviews and paragraph/live checks depend on their inputs and settings; a changed original sentence, feedback language, review language, checks or model can require a new call.",
-       "Caches last for this session and keep a limited number of entries; the oldest go first."
+       "Token-saving result caches autosave with your account and keep a limited number of recent entries. Reference search results and results shown only on screen are not saved unless they are stored summaries."
       ],
       "vi": [
        "Chỉ cần đổi một từ là thành văn bản mới: hãy sửa xong rồi mới nhấn nút.",
        "Điểm, nhận xét câu hỏi và kiểm tra đoạn văn/trực tiếp chỉ được lưu đệm theo đầu vào và thiết lập; đổi câu gốc, ngôn ngữ phản hồi/nhận xét, mục kiểm tra hoặc mô hình có thể cần gọi AI mới.",
-       "Bộ nhớ đệm chỉ tồn tại trong phiên và có giới hạn số mục; mục cũ nhất bị xóa trước."
+       "Bộ nhớ đệm kết quả giúp tiết kiệm lượt gọi được tự lưu vào tài khoản và chỉ giữ số mục gần đây có giới hạn. Kết quả tìm tài liệu và kết quả chỉ hiện trên màn hình không được lưu, trừ phần tóm tắt đã lưu."
       ]
      },
      "cost": "free"
@@ -1730,26 +1768,24 @@
      "example": "session-storage",
      "steps": {
       "en": [
-       "Your project, stage work, chat, checks and practice history live in this browser session.",
-       "Reloading the page or closing the tab ends the session and clears them. Saving across sessions arrives in a later update.",
-       "Two files are written on the computer running the app: .env (the key you saved) and memory.md (the chat summary).",
-       "Keep what matters with the downloads: workspace exports and “Download CSV” on My progress."
+       "Projects, stage work, chat, saved summaries, token-saving caches and practice history autosave. Checks and feedback shown only on screen, uploaded drafts, datasets and reference search results are session-only. File mode stores project data under projects/ on the computer running the app; database mode stores it in your account database.",
+       "Uploaded drafts and datasets are session-only. Database mode omits transcript text unless “Save transcripts to my account” is on; reference search results are not saved. Two tabs editing the same project use last write wins.",
+       "Open “Projects” to switch, create, download as Markdown or a project file, import a project file, or delete a project. The Markdown export includes the conversation and saved feedback and stage work."
       ],
       "vi": [
-       "Dự án, nội dung các giai đoạn, cuộc trò chuyện, kết quả kiểm tra và lịch sử luyện tập nằm trong phiên trình duyệt này.",
-       "Tải lại trang hoặc đóng tab sẽ kết thúc phiên và xóa hết. Tính năng lưu giữa các phiên sẽ có trong bản cập nhật sau.",
-       "Hai tệp được ghi trên máy chạy ứng dụng: .env (key bạn đã lưu) và memory.md (bản tóm tắt cuộc trò chuyện).",
-       "Giữ lại những gì quan trọng bằng các nút tải xuống: tệp xuất trong các giai đoạn và “Tải CSV” ở Tiến độ của tôi."
+       "Dự án, nội dung các giai đoạn, chat, phần tóm tắt đã lưu, bộ nhớ đệm tiết kiệm lượt gọi và lịch sử luyện tập được tự lưu. Kết quả kiểm tra và góp ý chỉ hiện trên màn hình, bản nháp, bộ dữ liệu tải lên và kết quả tìm tài liệu chỉ tồn tại trong phiên. Chế độ tệp lưu dữ liệu dự án trong projects/ trên máy chạy ứng dụng; chế độ cơ sở dữ liệu lưu trong cơ sở dữ liệu tài khoản.",
+       "Bản nháp và bộ dữ liệu tải lên chỉ tồn tại trong phiên. Chế độ cơ sở dữ liệu không lưu nội dung bản ghi trừ khi bật “Lưu bản ghi vào tài khoản của tôi”; kết quả tìm tài liệu không được lưu. Hai tab sửa cùng dự án sẽ dùng thay đổi được lưu sau cùng.",
+       "Mở “Dự án” để chuyển, tạo, tải Markdown hoặc tệp dự án, nhập tệp dự án hay xóa dự án. Bản Markdown có cuộc trò chuyện, góp ý và nội dung giai đoạn đã lưu."
       ]
      },
      "notes": {
       "en": [
        "“Forget key” removes the key from .env.",
-       "Uploaded drafts, datasets and transcripts are read in memory; the app does not save them as files."
+       "Uploaded drafts and datasets stay in the current tab. In database mode transcript text is saved only with the opt-in; file mode saves it with the project."
       ],
       "vi": [
        "Nút “Xóa key” sẽ xóa key khỏi tệp .env.",
-       "Bản nháp, bộ dữ liệu và bản ghi tải lên chỉ được đọc trong bộ nhớ; ứng dụng không lưu chúng thành tệp."
+       "Bản nháp và bộ dữ liệu tải lên chỉ ở tab hiện tại. Ở chế độ cơ sở dữ liệu, nội dung bản ghi chỉ được lưu khi đồng ý; chế độ tệp lưu cùng dự án."
       ]
      },
      "cost": "free"
@@ -1986,24 +2022,24 @@
      "example": "session-storage",
      "steps": {
       "en": [
-       "Reloading the page, closing the tab or restarting the app starts a new, empty session.",
+       "Your projects autosave. Open “Projects” on the Mentor page to open or create one, download Markdown or a project file, import, or delete.",
        "Move between pages with the top menu and the sidebar, not the browser's reload button.",
        "Before you stop, download what you need: matrix, outline, logs, cover letter, practice CSV."
       ],
       "vi": [
-       "Tải lại trang, đóng tab hoặc khởi động lại ứng dụng sẽ mở một phiên mới, trống.",
+       "Dự án được tự lưu. Mở “Dự án” trên trang Cố vấn để mở hoặc tạo dự án, tải Markdown hay tệp dự án, nhập hoặc xóa.",
        "Hãy chuyển trang bằng menu trên cùng và thanh bên, không dùng nút tải lại của trình duyệt.",
        "Trước khi nghỉ, hãy tải về những gì cần giữ: ma trận nguồn, dàn ý, nhật ký, thư xin đăng, CSV luyện tập."
       ]
      },
      "notes": {
       "en": [
-       "Saving projects across sessions arrives in a later update.",
-       "Your saved key in .env and memory.md stay on disk."
+       "In file mode, project memory is stored with the project at projects/local/<id>/; database mode keeps it in the account database.",
+       "Two tabs editing one project use last write wins. Uploaded drafts, datasets and reference search results are not saved."
       ],
       "vi": [
-       "Tính năng lưu dự án giữa các phiên sẽ có trong bản cập nhật sau.",
-       "Key đã lưu trong .env và tệp memory.md vẫn còn trên ổ đĩa."
+       "Ở chế độ tệp, ghi nhớ dự án được lưu cùng dự án tại projects/local/<id>/; chế độ cơ sở dữ liệu lưu trong cơ sở dữ liệu tài khoản.",
+       "Hai tab sửa cùng dự án sẽ dùng thay đổi được lưu sau cùng. Bản nháp, bộ dữ liệu tải lên và kết quả tìm tài liệu không được lưu."
       ]
      },
      "cost": "free"

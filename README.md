@@ -1,10 +1,18 @@
 # Research Paper Mentor
 
+## Saving your work
+
+Projects, stage work, chat, practice history and token-saving caches autosave. In local file mode, project data is
+stored under `projects/` on the computer running the app. Use the **Projects** menu on the Mentor page to open or
+create projects, download Markdown or a complete project file, import a project file, or delete a project. Database
+mode is intended for hosting and is used by Stage 7b; configure its URL through Streamlit secrets or the configured
+environment variable, never in `config.toml`.
+
 Research Paper Mentor is a Streamlit workspace for guiding students through the stages of planning, writing, and submitting an academic paper. It is designed to give field-aware feedback while keeping the student responsible for their research and writing.
 
 ## Build status
 
-Stages 1–3b of 8 are complete: the project dashboard, configuration, project data models, research mentor chat, and Claude model option are in place. Scholarly search, file analysis, persistence, and export are planned for later stages.
+Stages 1–7 of 8 are complete, including scholarly search, file analysis, automatic project and practice saving, and Markdown/project-file export. Database hosting is configured for Stage 7b.
 
 ## Setup
 
