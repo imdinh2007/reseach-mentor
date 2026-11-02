@@ -490,6 +490,10 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    - **Security:** secrets only in `st.secrets` (never in the repo — `.streamlit/secrets.toml` gitignored, an
      `secrets.example.toml` documents the shape); all DB access parameterised; admin pages unreachable by URL for
      non-admins; owner keys never shown in the dashboard; rate limit per user (requests/minute).
+   **Split (orchestrator, 2026-11-02):** 7b = sign-in gate, allow-list, one device at a time (Google ID-token `iat`:
+   a newer sign-in takes over), hosted keys, quota + rate limit, `usage` metering via `get_session_client`, admin
+   *service layer* (role re-checked per call, audit), `schema_meta` migrations. 7c = the admin dashboard pages
+   (Users / Sessions / Usage + charts + cost estimate / Projects / Practice / Audit / maintenance + defaults) on top.
    AC: AppTest with a mocked `st.user` for: signed-out, not allowed, suspended, expired, student, admin; second-session
    takeover; quota enforcement; hosted key box never touches disk; admin actions denied for students even when the
    admin page function is called directly; usage rows contain no message text; SQLite-backed tests; sol reviews auth.
@@ -508,6 +512,11 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S7b: build + 1 completion round (missing tests, admin global store, revocation reset) + 2 luna fix loops (shared
+  `authorize()` for gate/fragments/callbacks/LLM guard, atomic CAS session claims, fenced hosted writes, SQLite
+  `BEGIN IMMEDIATE`, user→session lock order, client bound to key policy, per-attempt usage, admin mutation + audit in
+  one transaction, recovery merge restored, one joined SELECT per execution, sign-in card layout); sol APPROVE round 3.
+  Split: dashboard UI → 7c. Nit: empty sidebar shell on blocked cards. No live OAuth / Postgres run yet.
 - S7: after 2 luna fix loops + 2 targeted luna rounds (paid caches never persisted → explicit codecs; hosted saves
   dropping codings → `text_omitted` + `segment_count`; failed save before switch → stay; one activation path +
   allow-list; practice write-through → fingerprint autosave + idempotent `attempt_id`; startup fallback + 30 s store

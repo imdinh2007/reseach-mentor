@@ -101,3 +101,7 @@ API keys belong only in the environment variable named by the selected provider'
 Reference search works without keys, but some free services have tighter shared limits. Optional keys are read at search time from the environment (or `.env`): OpenAlex from <https://openalex.org/settings/api>, CORE from <https://core.ac.uk/services/api>, and Semantic Scholar from <https://www.semanticscholar.org/product/api>. Their environment variable names are documented in `.env.example`. Keys are never placed in request URLs.
 
 Reference ranking uses citation counts, a venue impact proxy when OpenAlex has one, relevance, and recency. Free sources do not provide reliable journal quartiles; check SCImago or Scopus yourself. Full text is fetched only after choosing Structure or Use as template, analysed locally, and not saved.
+
+## Hosted mode
+
+Hosted mode requires Google sign-in, a database allow-list, and one active browser session per account. Student API keys stay in the current browser tab; teacher-owned keys use a monthly token allowance. Usage records contain token counts and model names, never prompts or replies. To configure the private Streamlit deployment, copy the section shapes and placeholder guidance from `.streamlit/secrets.example.toml` into Streamlit secrets. Deployment steps are planned for Stage 8; see the example file for `[deploy]`, `[auth]`, `[admin]`, `[database]`, `[llm_keys]`, and `[scholar_keys]`.

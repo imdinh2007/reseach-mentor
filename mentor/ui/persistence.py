@@ -6,6 +6,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from uuid import uuid4
 
 import streamlit as st
 
@@ -77,14 +78,21 @@ PROJECT_SWITCH_KEEP_KEYS = frozenset(
         "_weak_save_error",
         "_state_load_errors",
         "_state_load_retry_at",
+        "_hosted_email", "_hosted_role", "_hosted_key_policy", "_hosted_quota", "_hosted_session_id",
+        "_hosted_cached_row", "_hosted_cached_settings", "_hosted_access_checked_at",
+        "_session_claimed", "_session_taken_over", "_session_api_keys", "_session_key_revision",
+        "_session_authorization_blocked",
+        "_authorization_execution_id", "_authorization_result",
+        "_hosted_candidate_email", "_hosted_candidate_name", "_hosted_candidate_iat",
+        "_hosted_device_info", "_hosted_raw_store",
     }
 )
 
 
 @st.cache_resource
-def _cached_store(backend: str, key: str, cfg, url):
+def _cached_store(backend: str, key: str, cfg, _url):
     del backend, key
-    return open_stores(cfg, url)
+    return open_stores(cfg, _url)
 
 
 def get_stores(cfg):
@@ -92,10 +100,9 @@ def get_stores(cfg):
     try:
         secret = None
         if cfg.storage.backend == "sql":
-            try:
-                secret = st.secrets.get("database", {}).get("url")
-            except Exception:
-                secret = None
+            from mentor.hosted.secrets import secret_section
+
+            secret = secret_section("database", st).get("url")
         url = storage_database_url(cfg.storage.database_url_env, secret)
         s = cfg.storage
         material = json.dumps(
@@ -117,6 +124,9 @@ def get_stores(cfg):
 
 
 def storage_error_text(kind: str) -> str:
+    if kind == "taken_over":
+        st.session_state["_session_taken_over"] = True
+        return t("hosted.taken_over")
     if kind == "too_large":
         used, maximum = (
             st.session_state.get("_last_project_size", 0),
@@ -142,6 +152,11 @@ def _memory(project):
         if project.memory_summary and project.memory_updated_at
         else ""
     )
+
+
+def _hosted(cfg) -> bool:
+    # Some storage-only callers use a small config object without deploy settings.
+    return getattr(getattr(cfg, "deploy", None), "mode", "local") == "hosted"
 
 
 @dataclass(frozen=True)
@@ -281,9 +296,28 @@ def clean_gym_progress(value) -> dict:
 
 
 def start_session(cfg) -> None:
-    if st.session_state.get("_persistence_started"):
+    if _hosted(cfg) and not _authorize_hosted(cfg):
         return
-    store, _ = get_stores(cfg)
+    if st.session_state.get("_persistence_started"):
+        if st.session_state.get("_project_store") is None:
+            store = _acquire_store(cfg)
+            if store is not None:
+                owner = st.session_state.get("_storage_owner", current_owner())
+                try:
+                    if _hosted(cfg):
+                        projects = store.list_projects(owner)
+                        if projects and "project" not in st.session_state:
+                            project, _ = store.load_project(owner, projects[0].id)
+                            st.session_state.project = project
+                    _recover_account_state(store, owner, cfg)
+                    _sync_load_error_visibility()
+                except StoreError as exc:
+                    _record_store_error(exc)
+            if store is not None:
+                st.session_state["_project_store"] = store
+        return
+    raw_store, _ = get_stores(cfg)
+    store = _session_store(raw_store, cfg) if raw_store is not None else None
     owner = current_owner()
     st.session_state["_project_store"], st.session_state["_storage_owner"] = store, owner
     st.session_state["_storage_error"] = store is None
@@ -305,6 +339,9 @@ def start_session(cfg) -> None:
             _recover_account_state(store, owner, cfg)
             _sync_load_error_visibility()
     except StoreError as exc:
+        if exc.kind == "taken_over":
+            _record_store_error(exc)
+            return
         st.session_state["save_error"] = exc.kind
         st.session_state["_storage_error"] = True
         store = None
@@ -335,6 +372,8 @@ def _flush_practice(store, owner, cfg):
             saved_ids.add(row.get("attempt_id"))
             st.session_state.pop("_attempt_save_error", None)
         except StoreError as exc:
+            if exc.kind == "taken_over":
+                raise
             st.session_state["_attempt_save_error"] = exc.kind
             break
     cap = getattr(cfg.storage, "max_practice_attempts", 5000)
@@ -356,24 +395,27 @@ def _flush_practice(store, owner, cfg):
                 st.session_state[fk] = fp
                 st.session_state.pop(err, None)
             except StoreError as exc:
+                if exc.kind == "taken_over":
+                    raise
                 st.session_state[err] = exc.kind
 
 
 def autosave(cfg) -> bool:
-    if "project" not in st.session_state:
-        st.session_state.project = Project.new(t("project.default_name"))
-    store = st.session_state.get("_project_store")
-    if store is None and datetime.now(UTC).timestamp() - st.session_state.get("_stores_retry_at", 0) >= 30:
-        st.session_state["_stores_retry_at"] = datetime.now(UTC).timestamp()
-        store, _ = get_stores(cfg)
-        if store is not None:
-            st.session_state["_project_store"] = store
-            st.session_state["_storage_error"] = False
-            _recover_account_state(store, st.session_state.get("_storage_owner", current_owner()), cfg)
+    # Reconnect first: a failed startup must not permanently disable hosted persistence.
+    store = _acquire_store(cfg)
     if store is None:
         st.session_state["save_error"] = "unavailable"
         return False
+    if _hosted(cfg) and not _authorize_hosted(cfg):
+        return False
+    if "project" not in st.session_state:
+        st.session_state.project = Project.new(t("project.default_name"))
+    st.session_state["_project_store"] = store
+    st.session_state["_storage_error"] = False
     owner, project = st.session_state.get("_storage_owner", current_owner()), st.session_state.project
+    if not st.session_state.get("_account_state_recovered"):
+        _recover_account_state(store, owner, cfg)
+        _sync_load_error_visibility()
     project_saved = True
     error_flag = "_project_save_error"
     try:
@@ -445,6 +487,9 @@ def autosave(cfg) -> bool:
             st.session_state.pop("_gym_save_error", None)
         _flush_practice(store, owner, cfg)
     except StoreError as exc:
+        if exc.kind == "taken_over":
+            _record_store_error(exc)
+            return False
         st.session_state["save_error"] = exc.kind
         st.session_state[error_flag] = exc.kind
         _sync_load_error_visibility()
@@ -569,6 +614,11 @@ def persist_now() -> None:
     if cfg is not None:
         try:
             autosave(cfg)
+        except StoreError as error:
+            if error.kind == "taken_over":
+                _record_store_error(error)
+                return
+            st.session_state["save_error"] = error.kind
         except Exception:
             st.session_state["save_error"] = "unavailable"
 
@@ -576,9 +626,69 @@ def persist_now() -> None:
 def run_persisted_fragment(body, *args, **kwargs):
     """Run a fragment body and flush even when its action reruns, stops, or errors."""
     try:
+        st.session_state["_authorization_execution_id"] = uuid4().hex
+        cfg = st.session_state.get("_app_config")
+        hosted = getattr(getattr(cfg, "deploy", None), "mode", "local") == "hosted"
+        if cfg is not None and hosted and not _authorize_hosted(cfg):
+            return None
         return body(*args, **kwargs)
     finally:
         persist_now()
+
+
+def _session_store(store, cfg):
+    if store is None or not _hosted(cfg):
+        return store
+    from mentor.storage.fenced import FencedStore
+
+    email = st.session_state.get("_hosted_email")
+    session_id = st.session_state.get("_hosted_session_id")
+    if not email or not session_id:
+        return None
+    if isinstance(store, FencedStore) and store._fence == (email, session_id):
+        return store
+    return FencedStore(store, email, session_id)
+
+
+def _acquire_store(cfg):
+    store = st.session_state.get("_project_store")
+    if store is None:
+        store = st.session_state.get("_hosted_raw_store") if _hosted(cfg) else None
+        if store is None:
+            now = datetime.now(UTC).timestamp()
+            if now - st.session_state.get("_stores_retry_at", 0) < 30:
+                return None
+            st.session_state["_stores_retry_at"] = now
+            raw, _ = get_stores(cfg)
+            if raw is None:
+                return None
+            store = raw
+        if _hosted(cfg):
+            st.session_state["_hosted_raw_store"] = store._store if hasattr(store, "_store") else store
+    store = _session_store(store, cfg)
+    if store is not None:
+        st.session_state["_project_store"] = store
+    return store
+
+
+def _authorize_hosted(cfg):
+    from mentor.hosted.authorization import authorize
+
+    decision = authorize(cfg)
+    if decision.status == "ok":
+        return True
+    if decision.status in {"taken_over", "signed_out"}:
+        st.session_state["_session_taken_over"] = True
+    else:
+        st.session_state["_session_authorization_blocked"] = decision.status
+    return False
+
+
+def _record_store_error(error):
+    if error.kind == "taken_over":
+        st.session_state["_session_taken_over"] = True
+        return
+    st.session_state["save_error"] = error.kind
 
 
 def activate_project(project: Project, *, saved: bool) -> None:

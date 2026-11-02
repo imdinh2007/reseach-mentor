@@ -405,7 +405,9 @@ def _gap_finder(project, cfg):
                 cache=st.session_state.setdefault("stage_suggest_cache", OrderedDict()),
             )
             st.session_state["sw-gap-ideas"] = result
-        except (SuggestError, LLMError):
+        except LLMError as error:
+            st.error(t(error.message_key, **error.params))
+        except SuggestError:
             st.error(t("workspace.suggest_error"))
     if st.session_state.get("sw-gap-ideas"):
         st.caption(t("workspace.ideas_not_facts"))

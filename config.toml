@@ -153,3 +153,11 @@ cover_field_chars = 600
 max_authors = 15
 declaration_note_chars = 300
 max_issues_shown = 30
+
+[deploy]
+mode = "local"
+rate_limit_per_minute = 20
+default_key_policy = "student"
+default_monthly_token_quota = 200000
+access_recheck_seconds = 30
+session_touch_seconds = 60

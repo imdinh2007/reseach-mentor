@@ -21,6 +21,7 @@ from sqlalchemy import (
     Text,
     create_engine,
     delete,
+    event,
     insert,
     inspect,
     select,
@@ -88,17 +89,39 @@ def make_engine(url: str) -> Engine:
         url = "postgresql+psycopg://" + url[len("postgresql://") :]
     try:
         engine = create_engine(url, pool_pre_ping=True)
-        metadata.create_all(engine)
+        configure_sqlite_engine(engine)
+        from mentor.storage.migrations import migrate
+
+        migrate(engine)
         return engine
     except Exception:
         raise StoreError("unavailable") from None
+
+
+def configure_sqlite_engine(engine: Engine) -> Engine:
+    """Make SQLite transactions lock before their first read or fenced write."""
+    if engine.dialect.name != "sqlite" or getattr(engine, "_mentor_sqlite_immediate", False):
+        return engine
+    engine._mentor_sqlite_immediate = True
+
+    @event.listens_for(engine, "connect")
+    def _disable_driver_transactions(dbapi_connection, _connection_record):
+        dbapi_connection.isolation_level = None
+
+    @event.listens_for(engine, "begin")
+    def _begin_immediate(connection):
+        connection.exec_driver_sql("BEGIN IMMEDIATE")
+
+    return engine
 
 
 class SqlStore:
     def __init__(self, engine: Engine, cfg: StorageConfig):
         self.engine, self.cfg = engine, cfg
         try:
-            metadata.create_all(engine)
+            from mentor.storage.migrations import migrate
+
+            migrate(engine)
             inspector = inspect(engine)
             for table in metadata.sorted_tables:
                 actual = {column["name"] for column in inspector.get_columns(table.name)}
@@ -161,7 +184,7 @@ class SqlStore:
         except Exception:
             raise StoreError("invalid") from None
 
-    def save_project(self, owner: str, project: Project, memory_md: str) -> None:
+    def save_project(self, owner: str, project: Project, memory_md: str, *, fence=None) -> None:
         self.save_snapshot(
             owner,
             project.id,
@@ -173,9 +196,12 @@ class SqlStore:
             },
             json.dumps(project_for_storage(project, "sql"), ensure_ascii=False, separators=(",", ":")),
             memory_md,
+            fence=fence,
         )
 
-    def save_snapshot(self, owner: str, project_id: str, meta: dict, data_json: str, memory_md: str) -> None:
+    def save_snapshot(
+        self, owner: str, project_id: str, meta: dict, data_json: str, memory_md: str, *, fence=None
+    ) -> None:
         validate_project_id(project_id)
         validate_owner(owner)
         data = data_json
@@ -191,6 +217,7 @@ class SqlStore:
         }
         try:
             with self.engine.begin() as conn:
+                _assert_fence(conn, fence)
                 found = conn.execute(
                     select(projects.c.id).where(projects.c.owner_email == owner, projects.c.id == project_id)
                 ).first()
@@ -210,11 +237,12 @@ class SqlStore:
         except Exception:
             raise StoreError("unavailable") from None
 
-    def delete_project(self, owner: str, project_id: str) -> None:
+    def delete_project(self, owner: str, project_id: str, *, fence=None) -> None:
         validate_project_id(project_id)
         validate_owner(owner)
         try:
             with self.engine.begin() as conn:
+                _assert_fence(conn, fence)
                 result = conn.execute(
                     delete(projects).where(projects.c.owner_email == owner, projects.c.id == project_id)
                 )
@@ -225,7 +253,7 @@ class SqlStore:
         except Exception:
             raise StoreError("unavailable") from None
 
-    def add_attempt(self, owner: str, attempt: dict) -> None:
+    def add_attempt(self, owner: str, attempt: dict, *, fence=None) -> None:
         validate_owner(owner)
         attempt = ensure_attempt_id(attempt)
         if not valid_attempt(attempt):
@@ -235,6 +263,7 @@ class SqlStore:
             values["email"] = owner
             values["issue_kinds"] = json.dumps(values.get("issue_kinds", []), ensure_ascii=False)
             with self.engine.begin() as conn:
+                _assert_fence(conn, fence)
                 exists = conn.execute(
                     select(practice_attempts.c.row_id).where(
                         practice_attempts.c.email == owner,
@@ -254,6 +283,8 @@ class SqlStore:
                     conn.execute(
                         delete(practice_attempts).where(practice_attempts.c.row_id.in_([r[0] for r in old]))
                     )
+        except StoreError:
+            raise
         except Exception:
             raise StoreError("unavailable") from None
 
@@ -313,13 +344,14 @@ class SqlStore:
             return {}
         return parsed if isinstance(parsed, dict) else {}
 
-    def save_state(self, owner: str, name: str, value: dict) -> None:
+    def save_state(self, owner: str, name: str, value: dict, *, fence=None) -> None:
         if name not in STATE_NAMES:
             raise KeyError(name)
         validate_owner(owner)
         encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
         try:
             with self.engine.begin() as conn:
+                _assert_fence(conn, fence)
                 found = conn.execute(
                     select(user_state.c.name).where(user_state.c.email == owner, user_state.c.name == name)
                 ).first()
@@ -332,5 +364,23 @@ class SqlStore:
                     )
                 else:
                     conn.execute(insert(user_state).values(email=owner, name=name, **fields))
+        except StoreError:
+            raise
         except Exception:
             raise StoreError("unavailable") from None
+
+
+def _assert_fence(conn, fence) -> None:
+    """Hold the active session row while a hosted mutation commits."""
+    if fence is None:
+        return
+    email, session_id = fence
+    from mentor.hosted.tables import sessions
+
+    statement = select(sessions.c.session_id).where(
+        sessions.c.email == email, sessions.c.session_id == session_id
+    )
+    if conn.dialect.name == "postgresql":
+        statement = statement.with_for_update()
+    if conn.execute(statement).scalar_one_or_none() is None:
+        raise StoreError("taken_over")

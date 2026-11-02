@@ -26,6 +26,7 @@ def _session() -> LiveSession:
         last_seq=st.session_state.get("live_last_seq", 0),
         more_pending=st.session_state.get("live_more_pending", False),
         error_key=st.session_state.get("live_error"),
+        error_params=st.session_state.get("live_error_params", {}),
         status=st.session_state.get("live_status"),
     )
 
@@ -39,12 +40,14 @@ def _store(state: LiveSession) -> None:
     st.session_state.live_last_seq = state.last_seq
     st.session_state.live_more_pending = state.more_pending
     st.session_state.live_error = state.error_key
+    st.session_state.live_error_params = state.error_params
     st.session_state.live_status = state.status
 
 
 def _reset_transient_if_changed(scope: str, rev: int) -> None:
     if st.session_state.get("live_scope") != scope or st.session_state.get("live_text_rev") != rev:
         st.session_state.live_error = None
+        st.session_state.live_error_params = {}
         st.session_state.live_status = None
         st.session_state.live_more_pending = False
     st.session_state.live_scope = scope
@@ -54,6 +57,12 @@ def _reset_transient_if_changed(scope: str, rev: int) -> None:
 def _event_callback(cfg: AppConfig, project: Project, scope: str) -> None:
     # In Streamlit 1.66, on_event_change is a zero-argument widget callback;
     # the trigger payload is presented at st.session_state[component_key]["event"].
+    if cfg.deploy.mode == "hosted":
+        from mentor.hosted.authorization import authorize
+
+        if authorize(cfg, fresh=True).status != "ok":
+            st.session_state["_session_authorization_blocked"] = True
+            return
     component_state = st.session_state.get("assistant-live-editor", {})
     event = component_state.get("event") if isinstance(component_state, dict) else None
     _reset_transient_if_changed(scope, st.session_state.get("assistant_text_rev", 0))
@@ -80,7 +89,9 @@ def _status(marks: list[LiveMark], text: str, cfg: AppConfig, session_state=None
     if error:
         provider = state.get("llm_provider", cfg.llm.provider)
         section = "anthropic" if provider == "anthropic" else "llm"
-        message = t(error, env_name=api_key_env_for(cfg, provider), config_section=section)
+        params = {"env_name": api_key_env_for(cfg, provider), "config_section": section}
+        params.update(state.get("live_error_params") or {})
+        message = t(error, **params)
         return t("live.status.paused", error=message)
     status = state.get("live_status")
     if status and status != "spelling_only":

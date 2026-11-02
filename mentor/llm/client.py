@@ -32,6 +32,13 @@ class LLMError(Exception):
         super().__init__(self.user_message)
 
 
+class LLMHostedSessionError(LLMError):
+    """A hosted request reached an LLM feature without its verified session."""
+
+    def __init__(self):
+        super().__init__("hosted.client_unavailable")
+
+
 class LLMAuthError(LLMError):
     def __init__(self, env_name: str, status_code: int | None = None):
         """Create a safe API key error."""
@@ -135,10 +142,12 @@ class LLMClient:
         *,
         sdk_client: Any = None,
         sleep: Callable[[float], None] = time.sleep,
+        on_usage: Callable[[str, int, int, bool], None] | None = None,
     ):
         """Initialize the provider client and retry policy."""
         self.cfg = cfg
         self._sleep = sleep
+        self._on_usage = on_usage
         if sdk_client is None:
             sdk_client = openai.OpenAI(
                 api_key=get_api_key(cfg, "deepseek"),
@@ -188,10 +197,20 @@ class LLMClient:
         for attempt in range(self.cfg.llm.max_retries + 1):
             yielded = False
             stream = None
+            input_tokens = output_tokens = None
+            attempt_text = []
             try:
-                stream = self._client.chat.completions.create(**self._create_kwargs(messages, stream=True))
+                stream = self._client.chat.completions.create(
+                    **self._create_kwargs(messages, stream=True), stream_options={"include_usage": True}
+                )
                 for chunk in stream:
                     choices = getattr(chunk, "choices", None)
+                    usage = getattr(chunk, "usage", None)
+                    if usage is not None:
+                        input_tokens = getattr(usage, "prompt_tokens", None)
+                        output_tokens = getattr(usage, "completion_tokens", None)
+                        input_tokens = int(input_tokens) if input_tokens is not None else None
+                        output_tokens = int(output_tokens) if output_tokens is not None else None
                     if not choices:
                         continue
                     if not isinstance(choices, (list, tuple)):
@@ -202,6 +221,7 @@ class LLMClient:
                     content = getattr(delta, "content", None)
                     if isinstance(content, str) and content:
                         yielded = True
+                        attempt_text.append(content)
                         yield content
                 if not yielded:
                     raise LLMResponseError()
@@ -224,6 +244,20 @@ class LLMClient:
                     except Exception:
                         # Cleanup must never mask the real error or leak provider details.
                         pass
+                if self._on_usage:
+                    input_missing = input_tokens is None
+                    output_missing = output_tokens is None
+                    input_count = (
+                        sum(len(str(row.get("content", ""))) for row in messages) // 4
+                        if input_missing else input_tokens
+                    )
+                    output_count = (
+                        len("".join(attempt_text)) // 4 if output_missing else output_tokens
+                    )
+                    self._on_usage(
+                        self.cfg.llm.model, input_count, output_count,
+                        input_missing or output_missing,
+                    )
 
     def complete(
         self,
@@ -235,10 +269,19 @@ class LLMClient:
         """Return one complete response using the same bounded retry policy."""
         overrides = {"max_tokens": max_tokens, "temperature": temperature}
         overrides = {key: value for key, value in overrides.items() if value is not None}
+
         def call() -> str:
             response = self._client.chat.completions.create(
                 **self._create_kwargs(messages, stream=False, **overrides)
             )
+            usage = getattr(response, "usage", None)
+            if usage is not None and self._on_usage:
+                self._on_usage(
+                    self.cfg.llm.model,
+                    int(getattr(usage, "prompt_tokens", 0) or 0),
+                    int(getattr(usage, "completion_tokens", 0) or 0),
+                    False,
+                )
             choices = getattr(response, "choices", None)
             if not isinstance(choices, (list, tuple)) or not choices:
                 raise LLMResponseError()
@@ -246,8 +289,11 @@ class LLMClient:
             return getattr(message, "content", None)
 
         return _complete_with_retry(
-            call, retries=self.cfg.llm.max_retries, sleep=self._sleep,
-            retry_delay_for=self._retry_delay, map_error=self._mapped_error,
+            call,
+            retries=self.cfg.llm.max_retries,
+            sleep=self._sleep,
+            retry_delay_for=self._retry_delay,
+            map_error=self._mapped_error,
         )
 
     def complete_json(self, messages: list[dict[str, str]], *, schema: dict, max_tokens: int) -> str:
@@ -257,11 +303,21 @@ class LLMClient:
 
         def call() -> str:
             kwargs = self._create_kwargs(
-                messages, stream=False, max_tokens=max_tokens,
+                messages,
+                stream=False,
+                max_tokens=max_tokens,
                 temperature=self.cfg.assistant.temperature,
             )
             kwargs["response_format"] = {"type": "json_object"}
             response = self._client.chat.completions.create(**kwargs)
+            usage = getattr(response, "usage", None)
+            if usage is not None and self._on_usage:
+                self._on_usage(
+                    self.cfg.llm.model,
+                    int(getattr(usage, "prompt_tokens", 0) or 0),
+                    int(getattr(usage, "completion_tokens", 0) or 0),
+                    False,
+                )
             choices = getattr(response, "choices", None)
             if not isinstance(choices, (list, tuple)) or not choices:
                 raise LLMResponseError()
@@ -269,6 +325,9 @@ class LLMClient:
             return getattr(message, "content", None)
 
         return _complete_with_retry(
-            call, retries=self.cfg.llm.max_retries, sleep=self._sleep,
-            retry_delay_for=self._retry_delay, map_error=self._mapped_error,
+            call,
+            retries=self.cfg.llm.max_retries,
+            sleep=self._sleep,
+            retry_delay_for=self._retry_delay,
+            map_error=self._mapped_error,
         )

@@ -119,6 +119,11 @@ def _get_client(cfg: AppConfig) -> Any | None:
     except MissingAPIKeyError as error:
         st.session_state.chat_error = {"key": error.message_key, "params": error.params, "retryable": False}
         return None
+    except LLMError as error:
+        st.session_state.chat_error = {
+            "key": error.message_key, "params": error.params, "retryable": error.retryable
+        }
+        return None
 
 
 def _drop_stale_owned_client() -> None:
@@ -269,8 +274,15 @@ def render_chat_card(project: Project, cfg: AppConfig) -> None:
         env_name = api_key_env_for(cfg, provider)
         key_available = has_api_key(cfg, provider)
         if not key_available:
+            missing_key_text = t("chat.key_missing", env_name=escape(env_name))
+            if cfg.deploy.mode == "hosted":
+                missing_key_text = t(
+                    "hosted.owner_key_missing"
+                    if st.session_state.get("_hosted_key_policy") == "owner"
+                    else "hosted.chat_key_missing"
+                )
             st.markdown(
-                f'<div class="mentor-empty">{t("chat.key_missing", env_name=escape(env_name))}</div>',
+                f'<div class="mentor-empty">{missing_key_text}</div>',
                 unsafe_allow_html=True,
             )
         if warning := st.session_state.chat_warning:

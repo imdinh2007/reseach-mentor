@@ -50,6 +50,37 @@
      "cost": "free"
     },
     {
+     "id": "hosted-access",
+     "title": {
+      "en": "Hosted app: sign in and get access",
+      "vi": "Ứng dụng hosted: đăng nhập và xin quyền"
+     },
+     "example": "sidebar-setup",
+     "steps": {
+      "en": [
+       "Hosted mode only: sign in with Google. If your email is not on the list, ask your teacher to add it.",
+       "Hosted mode only: one browser session is active at a time. Signing in elsewhere moves the session there; your work is saved first when possible.",
+       "Use your own key, kept only in this browser tab, or your teacher's key with a monthly token allowance."
+      ],
+      "vi": [
+       "Chỉ áp dụng cho ứng dụng hosted: đăng nhập bằng Google. Nếu email chưa có trong danh sách, hãy nhờ giảng viên thêm email.",
+       "Chỉ áp dụng cho ứng dụng hosted: mỗi lần chỉ có một phiên trình duyệt hoạt động. Đăng nhập ở nơi khác sẽ chuyển phiên sang đó; bài được lưu trước nếu có thể.",
+       "Dùng khóa riêng chỉ được giữ trong tab này, hoặc khóa của giảng viên với hạn mức token hàng tháng."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Hosted mode only: teachers can see your account, usage numbers, project names and progress, not your writing.",
+       "Local mode has no sign-in and keeps the local key behavior described above."
+      ],
+      "vi": [
+       "Chỉ áp dụng cho ứng dụng hosted: giảng viên xem được tài khoản, số liệu sử dụng, tên dự án và tiến độ, không xem bài viết.",
+       "Chế độ local không yêu cầu đăng nhập và dùng cách lưu khóa trên máy như mô tả ở trên."
+      ]
+     },
+     "cost": "free"
+    },
+    {
      "id": "first-question",
      "title": {
       "en": "Your project and your first question",
@@ -1791,6 +1822,33 @@
      "cost": "free"
     },
     {
+     "id": "hosted-privacy",
+     "title": {
+      "en": "Hosted mode: account and usage data",
+      "vi": "Chế độ hosted: dữ liệu tài khoản và sử dụng"
+     },
+     "example": "privacy-split",
+     "steps": {
+      "en": [
+       "Hosted mode only: usage records contain numbers and model names, never prompts, replies or API keys.",
+       "The teacher can see your account, project names and progress, but not your writing."
+      ],
+      "vi": [
+       "Chỉ áp dụng cho ứng dụng hosted: nhật ký sử dụng chỉ có số liệu và tên mô hình, không có câu hỏi, câu trả lời hay API key.",
+       "Giảng viên xem được tài khoản, tên dự án và tiến độ, nhưng không xem được bài viết."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Ask your teacher about the access list or a suspended account."
+      ],
+      "vi": [
+       "Hãy hỏi giảng viên nếu cần thêm vào danh sách hoặc tài khoản bị tạm ngưng."
+      ]
+     },
+     "cost": "free"
+    },
+    {
      "id": "integrity",
      "title": {
       "en": "Academic integrity",
@@ -1843,6 +1901,35 @@
     "vi": "Cách xử lý nhanh những sự cố sinh viên hay gặp nhất."
    },
    "sections": [
+    {
+     "id": "hosted-troubleshooting",
+     "title": {
+      "en": "Hosted mode sign-in and limits",
+      "vi": "Đăng nhập và giới hạn ở chế độ hosted"
+     },
+     "example": "key-box",
+     "steps": {
+      "en": [
+       "Hosted mode only: an allowance message means ask your teacher; too many requests means wait a minute.",
+       "A signed-in-elsewhere message means the active session moved. Sign in again on the device you want.",
+       "If access is not listed, suspended or expired, ask your teacher to check your account."
+      ],
+      "vi": [
+       "Chỉ áp dụng cho ứng dụng hosted: khi hết hạn mức hãy hỏi giảng viên; nếu quá nhiều yêu cầu thì chờ một phút.",
+       "Thông báo đã đăng nhập ở nơi khác nghĩa là phiên đã chuyển. Hãy đăng nhập lại trên thiết bị muốn dùng.",
+       "Nếu email chưa có quyền, bị tạm ngưng hoặc hết hạn, hãy nhờ giảng viên kiểm tra tài khoản."
+      ]
+     },
+     "notes": {
+      "en": [
+       "These notes apply only to the hosted app."
+      ],
+      "vi": [
+       "Các lưu ý này chỉ áp dụng cho ứng dụng hosted."
+      ]
+     },
+     "cost": "free"
+    },
     {
      "id": "faq-key",
      "title": {

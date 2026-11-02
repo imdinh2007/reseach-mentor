@@ -90,7 +90,63 @@ def render_sidebar(project: Project, cfg: AppConfig, show_stages: bool = True) -
         )
         provider = st.session_state.llm_provider
         env_name = api_key_env_for(cfg, provider)
-        if key_status[provider]:
+        if cfg.deploy.mode == "hosted":
+            policy = st.session_state.get("_hosted_key_policy", "student")
+            if policy == "owner":
+                from mentor.hosted.admin import month_usage
+                from mentor.storage.backend import StoreError
+
+                quota = int(st.session_state.get("_hosted_quota", 0))
+                from mentor.hosted.accounts import AccountStore
+                from mentor.hosted.secrets import secret_section
+
+                stores = st.session_state.get("_project_store")
+                if stores is None or not getattr(stores, "engine", None):
+                    st.caption(t("hosted.unavailable"))
+                else:
+                    try:
+                        used_rows = month_usage(
+                            AccountStore(stores.engine),
+                            st.session_state.get("_hosted_email", ""),
+                            st.session_state.get("_hosted_email", ""),
+                            secret_section("admin").get("emails", []),
+                        )
+                    except StoreError:
+                        st.caption(t("hosted.unavailable"))
+                    else:
+                        used = sum(used_rows["owner"].values())
+                        st.caption(t("hosted.owner_key", used=max(0, quota - used), quota=quota))
+            elif key_status[provider]:
+                st.caption(t("sidebar.key_loaded", env_name=t("hosted.key_session")))
+                if st.button(
+                    t("hosted.forget_key"), key="forget-session-key", type="secondary", width="content"
+                ):
+                    st.session_state.get("_session_api_keys", {}).pop(provider, None)
+                    st.session_state["_session_key_revision"] = (
+                        st.session_state.get("_session_key_revision", 0) + 1
+                    )
+                    _clear_chat_client()
+                    st.rerun()
+            else:
+                with st.form("hosted-api-key-form", clear_on_submit=True, border=False):
+                    st.text_input(t("hosted.key_session"), type="password", key="hosted_api_key_input")
+                    submitted = st.form_submit_button(t("sidebar.save_key"))
+                if submitted:
+                    value = st.session_state.get("hosted_api_key_input", "").strip()
+                    if value:
+                        import re
+
+                        if not re.fullmatch(r"[A-Za-z0-9._~+/=-]{8,512}", value):
+                            st.error(t("error.invalid_key"))
+                            st.stop()
+                        st.session_state.setdefault("_session_api_keys", {})[provider] = value
+                        st.session_state["_session_key_revision"] = (
+                            st.session_state.get("_session_key_revision", 0) + 1
+                        )
+                        _clear_chat_client()
+                        st.rerun()
+                st.caption(t("hosted.key_help"))
+        elif key_status[provider]:
             st.caption(t("sidebar.key_loaded", env_name=env_name))
             if st.button(t("sidebar.forget_key"), key="forget-key", type="secondary", width="content"):
                 try:
@@ -129,3 +185,8 @@ def render_sidebar(project: Project, cfg: AppConfig, show_stages: bool = True) -
             key="ui_language",
             on_change=_save_language,
         )
+        if cfg.deploy.mode == "hosted":
+            st.caption(t("hosted.email", email=st.session_state.get("_hosted_email", "")))
+            if st.button(t("hosted.sign_out"), key="hosted-signout"):
+                st.logout()
+                st.stop()

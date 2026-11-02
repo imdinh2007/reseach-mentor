@@ -44,9 +44,11 @@ class AnthropicClient:
         *,
         sdk_client: Any = None,
         sleep: Callable[[float], None] = time.sleep,
+        on_usage: Callable[[str, int, int, bool], None] | None = None,
     ):
         self.cfg = cfg
         self._sleep = sleep
+        self._on_usage = on_usage
         if sdk_client is None:
             sdk_client = anthropic.Anthropic(
                 api_key=get_api_key(cfg, "anthropic"),
@@ -97,23 +99,60 @@ class AnthropicClient:
         return retry_delay(error, attempt_index)
 
     def stream_chat(self, messages: list[dict[str, str]]) -> Iterator[str]:
-        """Yield text and retry retryable failures only before the first chunk."""
+        """Yield text while retaining usage counters through retries and interruption."""
         kwargs = self._message_kwargs(messages, max_tokens=None)
         for attempt in range(self.cfg.anthropic.max_retries + 1):
             yielded = False
             manager = None
             stream = None
+            input_tokens = output_tokens = None
+            cache_read = cache_create = 0
+            attempt_text = []
             mapped_error: LLMError | None = None
             caught_error: Exception | None = None
             retryable = False
             try:
                 manager = self._client.messages.stream(**kwargs)
                 stream = manager.__enter__()
-                for text in stream.text_stream:
-                    if isinstance(text, str) and text:
-                        yielded = True
-                        yield text
+                event_source = stream if hasattr(stream, "__iter__") else stream.text_stream
+                for event in event_source:
+                    if isinstance(event, str):
+                        if event:
+                            yielded = True
+                            attempt_text.append(event)
+                            yield event
+                        continue
+                    event_type = getattr(event, "type", "")
+                    if event_type == "message_start":
+                        usage = getattr(getattr(event, "message", None), "usage", None)
+                        if usage is not None:
+                            input_tokens = getattr(usage, "input_tokens", input_tokens)
+                            cache_read = int(getattr(usage, "cache_read_input_tokens", cache_read) or 0)
+                            cache_create = int(
+                                getattr(usage, "cache_creation_input_tokens", cache_create) or 0
+                            )
+                    elif event_type == "message_delta":
+                        usage = getattr(event, "usage", None)
+                        if usage is not None:
+                            output_tokens = getattr(usage, "output_tokens", output_tokens)
+                    elif event_type == "content_block_delta":
+                        delta = getattr(event, "delta", None)
+                        content = (
+                            getattr(delta, "text", None)
+                            if getattr(delta, "type", "") == "text_delta"
+                            else None
+                        )
+                        if isinstance(content, str) and content:
+                            yielded = True
+                            attempt_text.append(content)
+                            yield content
                 final = stream.get_final_message()
+                usage = getattr(final, "usage", None)
+                if usage is not None:
+                    input_tokens = getattr(usage, "input_tokens", input_tokens)
+                    output_tokens = getattr(usage, "output_tokens", output_tokens)
+                    cache_read = int(getattr(usage, "cache_read_input_tokens", cache_read) or 0)
+                    cache_create = int(getattr(usage, "cache_creation_input_tokens", cache_create) or 0)
                 if getattr(final, "stop_reason", None) == "refusal":
                     raise LLMRefusalError()
                 if not yielded:
@@ -129,14 +168,25 @@ class AnthropicClient:
                     try:
                         manager.__exit__(None, None, None)
                     except Exception:
-                        # SDK cleanup must not hide a reply, mapped error, or generator close.
                         pass
+                if self._on_usage:
+                    input_missing, output_missing = input_tokens is None, output_tokens is None
+                    input_count = (
+                        sum(len(str(row.get("content", ""))) for row in messages) // 4
+                        if input_missing else int(input_tokens or 0) + cache_read + cache_create
+                    )
+                    output_count = (
+                        len("".join(attempt_text)) // 4 if output_missing else int(output_tokens or 0)
+                    )
+                    self._on_usage(
+                        self.cfg.anthropic.model, input_count, output_count,
+                        input_missing or output_missing,
+                    )
             if mapped_error is not None:
                 if retryable and not yielded and attempt < self.cfg.anthropic.max_retries:
                     assert caught_error is not None
                     self._sleep(self._retry_delay(caught_error, attempt))
                     continue
-                # Raise after leaving the provider exception handler so its details aren't chained.
                 raise mapped_error from None
 
     def complete(
@@ -152,6 +202,14 @@ class AnthropicClient:
 
         def call() -> str:
             response = self._client.messages.create(**kwargs)
+            usage = getattr(response, "usage", None)
+            if usage is not None and self._on_usage:
+                cache_tokens = int(getattr(usage, "cache_read_input_tokens", 0) or 0) + int(
+                    getattr(usage, "cache_creation_input_tokens", 0) or 0
+                )
+                self._on_usage(self.cfg.anthropic.model,
+                               int(getattr(usage, "input_tokens", 0) or 0) + cache_tokens,
+                               int(getattr(usage, "output_tokens", 0) or 0), False)
             if getattr(response, "stop_reason", None) == "refusal":
                 raise LLMRefusalError()
             return "".join(
@@ -184,6 +242,14 @@ class AnthropicClient:
 
         def call() -> str:
             response = self._client.messages.create(**kwargs)
+            usage = getattr(response, "usage", None)
+            if usage is not None and self._on_usage:
+                cache_tokens = int(getattr(usage, "cache_read_input_tokens", 0) or 0) + int(
+                    getattr(usage, "cache_creation_input_tokens", 0) or 0
+                )
+                self._on_usage(self.cfg.anthropic.model,
+                               int(getattr(usage, "input_tokens", 0) or 0) + cache_tokens,
+                               int(getattr(usage, "output_tokens", 0) or 0), False)
             if getattr(response, "stop_reason", None) == "refusal":
                 raise LLMRefusalError()
             return "".join(

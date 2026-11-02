@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 7 (Save & export)
+# HANDOFF — after Stage 7b (Accounts & hosted mode)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,45 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Done (Stage 7 Save & export — APPROVE after 2 luna fix loops + 2 targeted luna rounds, verified 2026-11-01)
+## Done (Stage 7b Accounts & hosted mode — sol APPROVE after build + 1 completion round + 2 luna fix loops, round 3, 2026-11-02)
+PLAN 7b was split by the orchestrator: **7b** (this) = everything except the admin dashboard pages; **7c** = dashboard UI.
+- `[deploy]` (`DeployConfig`): mode local|hosted (`st.secrets["deploy"]["mode"]` overrides via `effective_config`,
+  which also forces `storage.backend="sql"` in hosted), rate_limit_per_minute 20, default_key_policy student,
+  default_monthly_token_quota 200000, access_recheck_seconds 30, session_touch_seconds 60. Hosted never calls
+  `load_env_file` and never reads provider keys from `os.environ`. `mentor/hosted/secrets.py::secret_section` is the
+  only `st.secrets` reader for 7b (`{}` when missing). `.streamlit/secrets.example.toml` documents every section;
+  `.streamlit/secrets.toml` gitignored. New dep `Authlib>=1.3.2,<2` (st.login).
+- Tables (same `metadata`, `mentor/hosted/tables.py`): `users` (email PK, role, status, expires_at inclusive UTC,
+  key_policy, monthly_token_quota, sessions_revoked_before epoch), `sessions` (email PK = the one active session:
+  session_id, login_iat, device_label, ua_hash, started/last_seen), `usage` (numbers only: provider, model,
+  key_source, tokens, estimated, ok, error_kind), `audit`, `app_settings` (maintenance, defaults).
+  **Migrations:** `mentor/storage/migrations.py` (`schema_meta.schema_version`; step 1 = stage 7 baseline, step 2 =
+  7b tables; stage-7 DB recognised as v1; newer version refused). Any later schema change = a new step.
+- `mentor/hosted/`: `identity.py` (`current_identity()` from `st.user`: is_logged_in, verified email lower-cased,
+  `iat` → login_iat, bad/missing → 0; `current_session_id()`; `user_agent_info()` label + hash, raw UA never stored),
+  `access.py` (pure `decide_access` / `decide_session` rules: revoked → signed_out; no row → claim; mine → ok; newer
+  iat → claim; same iat + not claimed here → claim; else taken_over), `authorization.py` (`authorize(cfg)` —
+  non-rendering; one joined SELECT for user + cutoff + session; memoised per script execution; used by the gate,
+  autosave, fragments, pre-script callbacks and the LLM guard), `gate.py` (renders sign-in / access / maintenance /
+  taken-over / signed-out cards in `st.container(key="hosted-card")`, hides top nav, `st.stop()`; identity switch
+  clears session state), `accounts.py` (AccountStore; atomic compare-and-swap claim; **lock order: user row, then
+  session row**), `admin.py` (service layer, store + bootstrap list passed explicitly, role re-checked from DB on
+  every call, mutation + audit in one transaction, bootstrap admins protected), `keys.py`, `metering.py`
+  (`MeteredClient` + `UsageGuard`: quota (owner key, UTC month), rolling 60 s rate limit, session ownership, client
+  bound to its key policy + `_session_key_revision`; one usage row per logical call, per-attempt usage summed,
+  estimates only for missing parts).
+- `mentor/storage/fenced.py` `FencedStore(store, email, session_id)`: every hosted write (save/delete/create/import,
+  practice, state) checks the session row inside the same transaction → `StoreError("taken_over")`. SQLite engines use
+  `BEGIN IMMEDIATE` (pysqlite recipe in `make_engine`); Postgres uses `FOR UPDATE`.
+- `current_owner()` = `"local"` or the gate-verified `_hosted_email`. Sidebar (hosted): student policy → "Use my key
+  for this session" (session_state only); owner policy → "N of M tokens left this month"; signed-in email + Sign out at
+  the sidebar bottom. `save_api_key`/`forget_api_key` raise in hosted mode. Providers report usage via `on_usage`
+  (DeepSeek stream `include_usage`). Guide topics 1/11/12 + README "Hosted mode" updated.
+- 959 tests green, ruff clean. Orchestrator Playwright probe (real app, hosted, fake identity via a scratch wrapper,
+  SQLite) at 1440/390: sign-in, not listed, suspended, expired, student, owner-key student, bootstrap admin, takeover.
+  Records: `.scratch/sol_7b*_out.md`, `.scratch/luna_7b*.md`.
+
+## Done earlier (Stage 7 Save & export — APPROVE after 2 luna fix loops + 2 targeted luna rounds, verified 2026-11-01)
 **Review note:** sol rounds 1–4 by `gpt-6.1-sol`; the final re-check (round 5) was done by the orchestrator (Opus 5.5)
 in sol's place because codex was near its 5 h usage limit — user decision for **this stage only**; from 7b on sol
 reviews again. Record: `.scratch/opus_7_r5_out.md`.
@@ -288,6 +326,11 @@ mentor/ui/references.py mentor/ui/stage_work/{workspace,topic_gap}.py tests/fixt
 tests/test_{config,i18n,references_ui,scholar,scholar_regressions,stage_work_logic,stage_work_ui}.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 7b leftovers (non-blocking): blocked cards keep an empty sidebar shell (sol nit); no live Google OAuth or
+  Postgres/Neon run yet (SQLite + source inspection only; verify `st.user.iat` arrives and `st.logout()` starts a new
+  session at deploy time, stage 8); access changes (suspend / policy) take effect within `access_recheck_seconds`
+  for page renders (writes fenced, LLM guards fresh); one-device rule cannot tell two tabs on one browser apart from a
+  reload (newest tab wins); cost estimate / usage charts are 7c.
 - Stage 7 leftovers (non-blocking, from the round-5 review): corrupt newest project.json → a new default project
   opens silently (damaged one stays listed, errors on Open); `gym_daily_mix` not persisted (same-day reload may
   reshuffle); hosted perf — sql snapshot re-segments every transcript on each autosave (store `segment_count` at upload
@@ -393,9 +436,12 @@ extraction. Do not re-add a converter unless the user asks. Its lessons, if it e
 ~83 MB of deps and finds no PDF headings; on a real journal paper Markdown only saved ~2 % (the references section
 was ~37 %); PDF text must come from plain `extract_text()` (visitor chunks break spacing).
 
-## Next: Stage 7b — Accounts, hosting & admin dashboard (spec in PLAN.md 7b)
-Hosted mode on Streamlit Community Cloud: `[deploy].mode`, Google sign-in (`st.login`), DB allow-list, one device at a
-time, per-user key policy + quota, admin dashboard (users / sessions / usage / projects / practice / audit). Build on
-Stage 7: `current_owner()` returns the signed-in email; `backend="sql"` forced in hosted mode (Neon Postgres via
-`st.secrets["database"]["url"]`); the transcripts opt-in already exists. Add a migration step for any schema change
-(SqlStore refuses mismatched tables). sol reviews again (the Opus substitution was for Stage 7 only). Then 8.
+## Next: Stage 7c — Admin dashboard (spec in PLAN.md 7b, split note)
+Admin-only `st.navigation` page (shown when `_hosted_role == "admin"`; every action calls the `mentor/hosted/admin.py`
+service functions, which re-check the role): Users (add/edit/suspend/remove, expiry, key policy, quota, bulk add),
+Sessions (who, device, last seen, Sign out everywhere), Usage (per user/day/model + estimated cost from a config price
+table; charts via the dataviz skill), Projects (metadata only; explicit "view project" logged), Practice (class view +
+drill-down, no answer text), Audit log, maintenance switch + defaults. en + vi, Guide topic update. Local mode: no admin
+page. Probe harness for browser checks: scratchpad `pw/seed_app.py` (fake identity via `?as=<email>&iat=<n>` — iat must
+grow, an older iat is correctly "taken over") + `pw/probe.py` (Playwright 1.64 in `.venv`, `python -m playwright
+install chromium` done; not in requirements). Then 8.

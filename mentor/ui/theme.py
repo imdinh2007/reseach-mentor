@@ -435,6 +435,18 @@ def inject_css() -> None:
           color:var(--mentor-accent); font-size:12px; font-weight:600; padding:7px 12px; }
         .mentor-brand { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700;
           white-space:nowrap; letter-spacing:-.03em; padding:6px 4px 20px; }
+        [data-testid="stSidebar"] .st-key-hosted-signout { margin-top:8px; }
+        [data-testid="stSidebar"] .st-key-hosted-signout button { width:100%; border-radius:10px; }
+        .hosted-card { max-width:520px; margin:8vh auto 0; padding:28px; background:#FFFFFF;
+          border:1px solid #ECEEF4; border-radius:16px; box-shadow:0 2px 12px rgba(30,34,51,.06); }
+        .st-key-hosted-card { width:min(440px, calc(100% - 24px)); margin:8vh auto 0;
+          padding:24px; background:#FFFFFF; border:1px solid #ECEEF4; border-radius:16px;
+          box-shadow:0 2px 12px rgba(30,34,51,.06); }
+        .st-key-hosted-card [data-testid="stButton"] button { width:100%; }
+        .stApp:has(.st-key-hosted-card) [data-testid="stNavigation"],
+        .stApp:has(.st-key-hosted-card) [data-testid="stTopNav"],
+        .stApp:has(.st-key-hosted-card) [data-testid="stTopNavPopoverBody"],
+        .stApp:has(.st-key-hosted-card) [data-testid="stSidebarNav"] { display:none !important; }
         .mentor-brand span { display:grid; flex:0 0 28px; place-items:center; width:28px; height:28px;
           border-radius:8px;
           color:var(--mentor-accent); background:var(--mentor-soft); }

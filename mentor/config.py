@@ -8,7 +8,7 @@ import re
 import tempfile
 import threading
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -88,6 +88,16 @@ class StorageConfig:
     max_project_bytes: int = 8_000_000
     max_import_bytes: int = 8_000_000
     max_practice_attempts: int = 5000
+
+
+@dataclass(frozen=True)
+class DeployConfig:
+    mode: str = "local"
+    rate_limit_per_minute: int = 20
+    default_key_policy: str = "student"
+    default_monthly_token_quota: int = 200000
+    access_recheck_seconds: int = 30
+    session_touch_seconds: int = 60
 
 
 @dataclass(frozen=True)
@@ -233,6 +243,7 @@ class AppConfig:
     methods: MethodsConfig
     stages: StagesConfig
     root: Path
+    deploy: DeployConfig = field(default_factory=DeployConfig)
 
 
 _DEFAULTS = {
@@ -247,6 +258,7 @@ _DEFAULTS = {
     "gym": GymConfig,
     "methods": MethodsConfig,
     "stages": StagesConfig,
+    "deploy": DeployConfig,
 }
 _KEYS = {
     "llm": {
@@ -306,6 +318,7 @@ _KEYS = {
     },
     "methods": set(MethodsConfig.__dataclass_fields__),
     "stages": set(StagesConfig.__dataclass_fields__),
+    "deploy": set(DeployConfig.__dataclass_fields__),
 }
 
 
@@ -392,6 +405,8 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 "core_key_env",
                 "semantic_scholar_key_env",
                 "database_url_env",
+                "mode",
+                "default_key_policy",
             }:
                 if not isinstance(value, str):
                     raise _config_error(config_path, f"[{section}].{key} must be a string")
@@ -436,6 +451,8 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                 if isinstance(value, bool) or not isinstance(value, int):
                     raise _config_error(config_path, f"[{section}].{key} must be an integer")
                 minimum = 0 if key == "max_retries" else 1
+                if section == "deploy" and key in {"default_monthly_token_quota", "access_recheck_seconds"}:
+                    minimum = 0
                 if section == "assistant" and key == "check_max_tokens":
                     minimum = 200
                 if section == "assistant" and key == "live_check_seconds":
@@ -474,6 +491,14 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
                     )
                     raise _config_error(config_path, f"[{section}].{key} must be at least {minimum}{reason}")
                 parsed[key] = value
+            if section == "deploy" and key == "mode":
+                if not isinstance(value, str) or value not in {"local", "hosted"}:
+                    raise _config_error(config_path, "[deploy].mode must be local or hosted")
+                parsed[key] = value
+            if section == "deploy" and key == "default_key_policy":
+                if not isinstance(value, str) or value not in {"student", "owner"}:
+                    raise _config_error(config_path, "[deploy].default_key_policy must be student or owner")
+                parsed[key] = value
         configs[section] = cls(**parsed)
 
     llm = configs["llm"]
@@ -505,8 +530,24 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         gym=configs["gym"],
         methods=configs["methods"],
         stages=configs["stages"],
+        deploy=configs["deploy"],
         root=config_path.parent,
     )
+
+
+def effective_config(cfg: AppConfig, secrets: dict | None = None) -> AppConfig:
+    """Apply hosted deployment overrides without changing the source config."""
+    from dataclasses import replace
+
+    mode = cfg.deploy.mode
+    if secrets is not None:
+        section = secrets.get("deploy", {}) if isinstance(secrets, dict) else {}
+        if isinstance(section, dict) and "mode" in section:
+            mode = section["mode"]
+    if not isinstance(mode, str) or mode not in {"local", "hosted"}:
+        raise ConfigError("Invalid deploy mode; expected local or hosted")
+    storage = replace(cfg.storage, backend="sql") if mode == "hosted" else cfg.storage
+    return replace(cfg, deploy=replace(cfg.deploy, mode=mode), storage=storage)
 
 
 def config_path_override() -> str | None:
@@ -542,7 +583,13 @@ def load_env_file(cfg: AppConfig) -> None:
 def credential_revision() -> int:
     """Return the version of credentials saved or forgotten in this process."""
     with _ENV_FILE_LOCK:
-        return _CREDENTIAL_REVISION
+        revision = _CREDENTIAL_REVISION
+    try:
+        import streamlit as st
+
+        return revision + int(st.session_state.get("_session_key_revision", 0))
+    except Exception:
+        return revision
 
 
 def _is_env_binding(binding, env_name: str) -> bool:
@@ -581,6 +628,13 @@ def api_key_env_for(cfg: AppConfig, provider: str) -> str:
 def get_api_key(cfg: AppConfig, provider: str | None = None) -> str:
     """Return the configured key only to trusted caller code, never in errors."""
     provider = provider or cfg.llm.provider
+    if cfg.deploy.mode == "hosted":
+        from mentor.hosted.keys import resolve_key
+
+        value = resolve_key(cfg, provider)
+        if not value:
+            raise MissingAPIKeyError(api_key_env_for(cfg, provider))
+        return value
     env_name = api_key_env_for(cfg, provider)
     value = os.environ.get(env_name, "").strip()
     if not value:
@@ -590,11 +644,21 @@ def get_api_key(cfg: AppConfig, provider: str | None = None) -> str:
 
 def has_api_key(cfg: AppConfig, provider: str | None = None) -> bool:
     """Check key availability without exposing its value."""
+    if cfg.deploy.mode == "hosted":
+        from mentor.hosted.keys import resolve_key
+
+        return bool(resolve_key(cfg, provider or cfg.llm.provider))
     return bool(os.environ.get(api_key_env_for(cfg, provider or cfg.llm.provider), "").strip())
 
 
 def scholar_keys(cfg: AppConfig) -> dict[str, str]:
     """Read optional scholarly API keys only when a student starts a search."""
+    if cfg.deploy.mode == "hosted":
+        from mentor.hosted.secrets import secret_section
+
+        return {name: str(secret_section("scholar_keys").get(name, "")).strip() for name in (
+            "openalex", "core", "semantic_scholar"
+        )}
     return {
         "openalex": os.environ.get(cfg.scholar.openalex_key_env, "").strip(),
         "core": os.environ.get(cfg.scholar.core_key_env, "").strip(),
@@ -604,6 +668,8 @@ def scholar_keys(cfg: AppConfig) -> dict[str, str]:
 
 def save_api_key(cfg: AppConfig, provider: str, value: str) -> None:
     """Save one validated key locally and make it available to this process."""
+    if cfg.deploy.mode == "hosted":
+        raise ConfigError("Session keys are not saved in hosted mode")
     env_name = api_key_env_for(cfg, provider)
     value = value.strip()
     if not re.fullmatch(r"[A-Za-z0-9._~+/=-]{8,512}", value):
@@ -629,6 +695,8 @@ def save_api_key(cfg: AppConfig, provider: str, value: str) -> None:
 
 def forget_api_key(cfg: AppConfig, provider: str) -> None:
     """Remove one provider key from the local file and this process."""
+    if cfg.deploy.mode == "hosted":
+        raise ConfigError("Session keys are not saved in hosted mode")
     env_name = api_key_env_for(cfg, provider)
     path = cfg.root / ".env"
     global _CREDENTIAL_REVISION

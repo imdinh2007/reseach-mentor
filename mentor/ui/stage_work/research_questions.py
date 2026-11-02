@@ -396,7 +396,9 @@ def _my_questions(project, cfg):
                 cache=st.session_state.setdefault("stage_suggest_cache", OrderedDict()),
             )
             st.session_state["sw-rq-suggestions"] = rows
-        except (SuggestError, LLMError):
+        except LLMError as error:
+            st.error(t(error.message_key, **error.params))
+        except SuggestError:
             st.error(t("workspace.suggest_error"))
     for index, suggestion in enumerate(st.session_state.get("sw-rq-suggestions", [])):
         st.text(suggestion["question"])

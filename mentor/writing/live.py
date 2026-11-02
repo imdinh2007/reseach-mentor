@@ -73,6 +73,7 @@ class GrammarRun:
     calls: int
     more_pending: bool
     error_key: str | None = None
+    error_params: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -84,6 +85,7 @@ class LiveSession:
     last_seq: int = 0
     more_pending: bool = False
     error_key: str | None = None
+    error_params: dict[str, str] = field(default_factory=dict)
     status: str | None = None
     calls: int = 0
 
@@ -248,7 +250,7 @@ def run_grammar_check(client: Any, text: str, cfg: AppConfig, cache: dict, scope
                    cfg.assistant.live_cache_entries, current_keys)
         return GrammarRun(1, more, "live.error.parse")
     except (LLMError, MissingAPIKeyError) as error:
-        return GrammarRun(1, False, error.message_key)
+        return GrammarRun(1, False, error.message_key, error.params)
     for index, sentence in enumerate(batch, 1):
         _touch(cache, sentence_key(scope, sentence.text),
                {"status": "ok", "items": [_item_dict(item) for item in parsed[index]]},
@@ -402,6 +404,7 @@ def handle_live_event(event: object, state: LiveSession, *, client_factory: Call
         state.last_seq = seq
         if text != state.text:
             state.error_key = None
+            state.error_params = {}
             state.status = None
         state.text = text
         return
@@ -409,6 +412,7 @@ def handle_live_event(event: object, state: LiveSession, *, client_factory: Call
         state.last_seq = seq
         if text != state.text:
             state.error_key = None
+            state.error_params = {}
             state.status = None
         state.text = text
         if chat_pending:
@@ -419,9 +423,14 @@ def handle_live_event(event: object, state: LiveSession, *, client_factory: Call
         except MissingAPIKeyError:
             state.status, state.more_pending = None, False
             return
+        except LLMError as error:
+            state.status, state.more_pending = None, False
+            state.error_key, state.error_params = error.message_key, error.params
+            return
         run = run_grammar_check(client, text, cfg, state.cache, scope)
         state.calls += run.calls
         state.more_pending, state.error_key = run.more_pending, run.error_key
+        state.error_params = run.error_params
         state.status = None
         return
     marks = compute_marks(
@@ -441,6 +450,7 @@ def handle_live_event(event: object, state: LiveSession, *, client_factory: Call
     state.text = text
     if kind == "sync":
         state.error_key = None
+        state.error_params = {}
         state.status = None
         return
     if kind == "add_word":

@@ -19,7 +19,7 @@ class StoreError(Exception):
     """A safe storage error whose kind can be translated by the UI."""
 
     def __init__(self, kind: str, *, used_bytes: int | None = None):
-        if kind not in {"unavailable", "too_large", "limit", "not_found", "invalid"}:
+        if kind not in {"unavailable", "too_large", "limit", "not_found", "invalid", "taken_over"}:
             kind = "unavailable"
         self.kind = kind
         self.used_bytes = used_bytes

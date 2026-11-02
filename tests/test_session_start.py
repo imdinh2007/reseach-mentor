@@ -123,6 +123,25 @@ def test_start_session_falls_back_and_retries_store_after_interval(monkeypatch):
     assert store.saved
 
 
+def test_store_outage_recovery_merges_saved_srs_before_writing(monkeypatch):
+    saved_srs = {"saved-card": {"box": 3, "reviews": 2, "lapses": 0, "due": "2026-12-20"}}
+    state = prepare(monkeypatch, None)
+    cfg_value = cfg()
+    persistence.start_session(cfg_value)
+    assert state["_persistence_started"] is True
+    assert state.get("_account_state_recovered") is not True
+
+    recovered_store = StartupStore()
+    recovered_store.load_state = lambda _owner, name: saved_srs if name == "srs_state" else {}
+    monkeypatch.setattr(persistence, "get_stores", lambda _cfg: (recovered_store, None))
+    state["_stores_retry_at"] = 0
+    persistence.start_session(cfg_value)
+
+    assert state["srs_state"] == saved_srs
+    assert state["_account_state_recovered"] is True
+    assert not recovered_store.saved  # Loading saved state finishes before any recovery write.
+
+
 def test_store_retry_is_throttled_within_the_30_second_window(monkeypatch):
     from datetime import UTC, datetime
 
