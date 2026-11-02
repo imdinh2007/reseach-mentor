@@ -274,3 +274,27 @@ def test_load_system_prompt(tmp_path: Path) -> None:
     (tmp_path / "system_prompt.txt").write_text("  ", encoding="utf-8")
     with pytest.raises(ConfigError, match="blank"):
         load_system_prompt(cfg)
+
+
+def test_pricing_config_defaults_and_validation(tmp_path: Path) -> None:
+    cfg = load_config(write_config(tmp_path, ""))
+    assert cfg.pricing.checked == "2026-11-02"
+    assert [item.model for item in cfg.pricing.models] == ["deepseek-flash", "claude-haiku-5-5"]
+    good = load_config(
+        write_config(
+            tmp_path,
+            '[pricing]\nchecked="2026-01-31"\n'
+            'models=[{model="m", input_usd_per_mtok=0, output_usd_per_mtok=2}]',
+        )
+    )
+    assert good.pricing.models[0].output_usd_per_mtok == 2
+    invalid = [
+        "[pricing]\nextra=1",
+        '[pricing]\nchecked="2026-02-30"',
+        '[pricing]\nmodels=[{model="m", input_usd_per_mtok=-1, output_usd_per_mtok=2}]',
+        '[pricing]\nmodels=[{model="m", input_usd_per_mtok=1, output_usd_per_mtok=2}, '
+        '{model="m", input_usd_per_mtok=1, output_usd_per_mtok=2}]',
+    ]
+    for text in invalid:
+        with pytest.raises(ConfigError):
+            load_config(write_config(tmp_path, text))

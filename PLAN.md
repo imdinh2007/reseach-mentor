@@ -494,6 +494,7 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    a newer sign-in takes over), hosted keys, quota + rate limit, `usage` metering via `get_session_client`, admin
    *service layer* (role re-checked per call, audit), `schema_meta` migrations. 7c = the admin dashboard pages
    (Users / Sessions / Usage + charts + cost estimate / Projects / Practice / Audit / maintenance + defaults) on top.
+   **7c done 2026-11-02** (sol APPROVE round 5; `[pricing]` config added for cost estimates).
    AC: AppTest with a mocked `st.user` for: signed-out, not allowed, suspended, expired, student, admin; second-session
    takeover; quota enforcement; hosted key box never touches disk; admin actions denied for students even when the
    admin page function is called directly; usage rows contain no message text; SQLite-backed tests; sol reviews auth.
@@ -512,6 +513,11 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S7c: build + completion round + 2 luna fix loops (stale-tab callbacks re-authorize fresh; robustness to bad DB
+  values → per-tab error boundary + safe settings defaults; month upper bound; drill-down over full history; Other
+  last; ordinal day axis; unpriced cost stays None; Estimated column; number formats; readable Settings card) + 2
+  targeted rounds (malformed expiry / last_seen in the shared 7b auth path → `parse_expiry` / `expiry_label` single
+  source). Still no live OAuth / Postgres run — do it in stage 8.
 - S7b: build + 1 completion round (missing tests, admin global store, revocation reset) + 2 luna fix loops (shared
   `authorize()` for gate/fragments/callbacks/LLM guard, atomic CAS session claims, fenced hosted writes, SQLite
   `BEGIN IMMEDIATE`, user→session lock order, client bound to key policy, per-attempt usage, admin mutation + audit in

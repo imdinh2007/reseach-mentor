@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import math
 import os
 import re
 import tempfile
@@ -98,6 +99,22 @@ class DeployConfig:
     default_monthly_token_quota: int = 200000
     access_recheck_seconds: int = 30
     session_touch_seconds: int = 60
+
+
+@dataclass(frozen=True)
+class ModelPrice:
+    model: str
+    input_usd_per_mtok: float
+    output_usd_per_mtok: float
+
+
+@dataclass(frozen=True)
+class PricingConfig:
+    checked: str = "2026-11-02"
+    models: tuple[ModelPrice, ...] = (
+        ModelPrice("deepseek-flash", 0.30, 1.20),
+        ModelPrice("claude-haiku-5-5", 0.10, 0.50),
+    )
 
 
 @dataclass(frozen=True)
@@ -244,6 +261,7 @@ class AppConfig:
     stages: StagesConfig
     root: Path
     deploy: DeployConfig = field(default_factory=DeployConfig)
+    pricing: PricingConfig = field(default_factory=PricingConfig)
 
 
 _DEFAULTS = {
@@ -259,6 +277,7 @@ _DEFAULTS = {
     "methods": MethodsConfig,
     "stages": StagesConfig,
     "deploy": DeployConfig,
+    "pricing": PricingConfig,
 }
 _KEYS = {
     "llm": {
@@ -319,6 +338,7 @@ _KEYS = {
     "methods": set(MethodsConfig.__dataclass_fields__),
     "stages": set(StagesConfig.__dataclass_fields__),
     "deploy": set(DeployConfig.__dataclass_fields__),
+    "pricing": {"checked", "models"},
 }
 
 
@@ -382,6 +402,58 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         if unknown_keys:
             raise _config_error(config_path, f"unknown key [{section}].{sorted(unknown_keys)[0]}")
         defaults = cls()
+        if section == "pricing":
+            checked = values.get("checked", defaults.checked)
+            models = values.get(
+                "models",
+                [
+                    {
+                        "model": item.model,
+                        "input_usd_per_mtok": item.input_usd_per_mtok,
+                        "output_usd_per_mtok": item.output_usd_per_mtok,
+                    }
+                    for item in defaults.models
+                ],
+            )
+            try:
+                from datetime import date
+
+                if (
+                    not isinstance(checked, str)
+                    or len(checked) != 10
+                    or date.fromisoformat(checked).isoformat() != checked
+                ):
+                    raise ValueError
+            except ValueError as exc:
+                raise _config_error(config_path, "[pricing].checked must be a YYYY-MM-DD date") from exc
+            if not isinstance(models, list) or len(models) > 30:
+                raise _config_error(config_path, "[pricing].models must contain at most 30 entries")
+            prices, names = [], set()
+            for item in models:
+                if not isinstance(item, dict) or set(item) != {
+                    "model",
+                    "input_usd_per_mtok",
+                    "output_usd_per_mtok",
+                }:
+                    raise _config_error(
+                        config_path, "each [pricing].models entry needs exactly model and two prices"
+                    )
+                name = item["model"]
+                if not isinstance(name, str) or not name.strip() or name in names:
+                    raise _config_error(config_path, "[pricing].models names must be non-empty and unique")
+                names.add(name)
+                pair = (item["input_usd_per_mtok"], item["output_usd_per_mtok"])
+                if any(
+                    isinstance(price, bool)
+                    or not isinstance(price, (int, float))
+                    or not math.isfinite(price)
+                    or price < 0
+                    for price in pair
+                ):
+                    raise _config_error(config_path, "[pricing] prices must be finite numbers at least zero")
+                prices.append(ModelPrice(name, float(pair[0]), float(pair[1])))
+            configs[section] = PricingConfig(checked, tuple(prices))
+            continue
         parsed: dict[str, object] = {}
         for key, default in defaults.__dict__.items():
             value = values.get(key, default)
@@ -531,6 +603,7 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         methods=configs["methods"],
         stages=configs["stages"],
         deploy=configs["deploy"],
+        pricing=configs["pricing"],
         root=config_path.parent,
     )
 
@@ -656,9 +729,10 @@ def scholar_keys(cfg: AppConfig) -> dict[str, str]:
     if cfg.deploy.mode == "hosted":
         from mentor.hosted.secrets import secret_section
 
-        return {name: str(secret_section("scholar_keys").get(name, "")).strip() for name in (
-            "openalex", "core", "semantic_scholar"
-        )}
+        return {
+            name: str(secret_section("scholar_keys").get(name, "")).strip()
+            for name in ("openalex", "core", "semantic_scholar")
+        }
     return {
         "openalex": os.environ.get(cfg.scholar.openalex_key_env, "").strip(),
         "core": os.environ.get(cfg.scholar.core_key_env, "").strip(),

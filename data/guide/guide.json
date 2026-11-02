@@ -50,6 +50,53 @@
      "cost": "free"
     },
     {
+     "id": "hosted-admin",
+     "title": {
+      "en": "For teachers: the Admin page",
+      "vi": "Dành cho giáo viên: trang Quản trị"
+     },
+     "example": "privacy-split",
+     "steps": {
+      "en": [
+       "Hosted mode only: administrators see the Admin page; students do not.",
+       "“Users” manages access, roles, key policy and monthly quotas.",
+       "“Sessions” shows signed-in devices and lets you sign a user out everywhere.",
+       "“Usage” shows token counts and charts; its cost is an estimate from configured list prices.",
+       "“Projects” shows names and progress. Student writing stays hidden unless you choose “View project”; opening it is recorded in the audit log.",
+       "“Practice” shows scores and skill statistics, never answer text.",
+       "“Audit log” lists administrative changes and project views.",
+       "“Settings” controls maintenance and defaults for new users. Provider keys are never shown."
+      ],
+      "vi": [
+       "Chỉ trong ứng dụng hosted: quản trị viên thấy trang Quản trị; học viên không thấy trang này.",
+       "“Người dùng” quản lý quyền truy cập, vai trò, chính sách khóa và hạn mức tháng.",
+       "“Phiên” hiển thị thiết bị đã đăng nhập và cho phép đăng xuất người dùng khỏi mọi nơi.",
+       "“Sử dụng” hiển thị số token và biểu đồ; chi phí là ước tính theo giá niêm yết đã cấu hình.",
+       "“Dự án” hiển thị tên và tiến độ. Bài làm bị ẩn trừ khi bạn chọn “Xem dự án”; thao tác mở được ghi vào nhật ký kiểm tra.",
+       "“Luyện tập” hiển thị điểm và thống kê kỹ năng, không bao giờ hiển thị câu trả lời.",
+       "“Nhật ký kiểm tra” liệt kê thay đổi quản trị và lượt xem dự án.",
+       "“Cài đặt” điều khiển bảo trì và mặc định cho người dùng mới. Không bao giờ hiển thị khóa API."
+      ]
+     },
+     "notes": {
+      "en": [
+       "Only use “View project” when you have a clear reason; the access is logged.",
+       "The usage cost is a planning estimate, not the provider's bill.",
+       "Student answers are not stored in the practice history.",
+       "Keys, key lengths and key prefixes are never shown.",
+       "The Admin page is unavailable in local mode."
+      ],
+      "vi": [
+       "Chỉ dùng “Xem dự án” khi có lý do rõ ràng; thao tác được ghi nhật ký.",
+       "Chi phí sử dụng chỉ là ước tính để lập kế hoạch, không phải hóa đơn nhà cung cấp.",
+       "Câu trả lời của học viên không được lưu trong lịch sử luyện tập.",
+       "Không hiển thị khóa, độ dài khóa hay tiền tố khóa.",
+       "Trang Quản trị không khả dụng trong chế độ local."
+      ]
+     },
+     "cost": "free"
+    },
+    {
      "id": "hosted-access",
      "title": {
       "en": "Hosted app: sign in and get access",
@@ -70,11 +117,11 @@
      },
      "notes": {
       "en": [
-       "Hosted mode only: teachers can see your account, usage numbers, project names and progress, not your writing.",
+       "Hosted mode only: teachers can see your account, usage numbers, project names and progress, but not your writing unless an administrator opens a project; every opening is logged.",
        "Local mode has no sign-in and keeps the local key behavior described above."
       ],
       "vi": [
-       "Chỉ áp dụng cho ứng dụng hosted: giảng viên xem được tài khoản, số liệu sử dụng, tên dự án và tiến độ, không xem bài viết.",
+       "Chỉ áp dụng cho ứng dụng hosted: giảng viên xem được tài khoản, số liệu sử dụng, tên dự án và tiến độ, nhưng không xem bài viết trừ khi quản trị viên mở dự án; mọi lượt mở đều được ghi nhật ký.",
        "Chế độ local không yêu cầu đăng nhập và dùng cách lưu khóa trên máy như mô tả ở trên."
       ]
      },
@@ -1831,11 +1878,11 @@
      "steps": {
       "en": [
        "Hosted mode only: usage records contain numbers and model names, never prompts, replies or API keys.",
-       "The teacher can see your account, project names and progress, but not your writing."
+       "The teacher can see your account, project names, progress and practice scores, but not writing unless an administrator explicitly opens a project; every opening is logged."
       ],
       "vi": [
        "Chỉ áp dụng cho ứng dụng hosted: nhật ký sử dụng chỉ có số liệu và tên mô hình, không có câu hỏi, câu trả lời hay API key.",
-       "Giảng viên xem được tài khoản, tên dự án và tiến độ, nhưng không xem được bài viết."
+       "Giảng viên xem được tài khoản, tên dự án, tiến độ và điểm luyện tập, nhưng không xem bài viết trừ khi quản trị viên chủ động mở dự án; mọi lượt mở đều được ghi nhật ký."
       ]
      },
      "notes": {

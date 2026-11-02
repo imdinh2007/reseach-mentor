@@ -120,8 +120,8 @@ def authorize(cfg, *, fresh: bool = False) -> Decision:
                 return _remember(Decision("taken_over", email, row), execution_id, fresh)
             st.session_state["_session_claimed"] = True
         elif decision == "ok":
-            last = datetime.fromisoformat(session["last_seen"])
-            if (now - last).total_seconds() >= cfg.deploy.session_touch_seconds:
+            last = _parse_last_seen(session.get("last_seen")) if session else None
+            if last is None or (now - last).total_seconds() >= cfg.deploy.session_touch_seconds:
                 store.touch_session(email, session_id)
         st.session_state.pop("_session_taken_over", None)
         result = Decision("ok", email, row)
@@ -134,6 +134,17 @@ def _remember(result: Decision, execution_id, fresh: bool) -> Decision:
     if execution_id and not fresh:
         st.session_state["_authorization_result"] = (execution_id, result)
     return result
+
+
+def _parse_last_seen(value):
+    """Return an aware timestamp; malformed stored values are treated as stale."""
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed
 
 
 def _account_store(cfg):

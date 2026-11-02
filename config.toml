@@ -161,3 +161,15 @@ default_key_policy = "student"
 default_monthly_token_quota = 200000
 access_recheck_seconds = 30
 session_touch_seconds = 60
+
+[pricing]
+# List prices (USD per 1 million tokens) used only for admin estimates.
+# Checked 2026-11-02: DeepSeek api-docs.deepseek.com/quick_start/pricing, DeepSeek-V4.1-Flash-1017
+# peak cache-miss input $0.30 / output $1.20; Anthropic pricing, Claude Haiku 5.5 input $0.10 / output $0.50
+# for prompts up to 100K tokens.
+# Peak cache-miss rates are an upper-bound estimate; cache hits and off-peak rates are lower.
+checked = "2026-11-02"
+models = [
+  { model = "deepseek-flash", input_usd_per_mtok = 0.30, output_usd_per_mtok = 1.20 },
+  { model = "claude-haiku-5-5", input_usd_per_mtok = 0.10, output_usd_per_mtok = 0.50 },
+]

@@ -4,6 +4,7 @@ import json
 
 import streamlit as st
 
+from mentor.hosted.access import expiry_label
 from mentor.hosted.identity import current_identity, current_session_id, user_agent_info
 from mentor.hosted.secrets import secret_section
 from mentor.i18n import LANGUAGES, t
@@ -48,7 +49,10 @@ def hosted_gate(cfg) -> dict | None:
             st.title(t("hosted.access_title"))
             st.text(result.email)
             message = (
-                t("hosted.expired", date=result.row.get("expires_at", ""))
+                t(
+                    "hosted.expired",
+                    date=expiry_label(result.row.get("expires_at") if result.row else None),
+                )
                 if result.reason == "expired"
                 else t(f"hosted.{result.reason}")
             )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
+from mentor.hosted.access import expiry_label
 from mentor.hosted.accounts import AccountStore, now_text
 from mentor.llm.client import LLMError, LLMHostedSessionError
 from mentor.storage.backend import StoreError
@@ -33,11 +34,11 @@ class UsageGuard:
     def __init__(self, cfg, accounts: AccountStore, email: str, session_id: str):
         self.cfg, self.accounts, self.email, self.session_id = cfg, accounts, email, session_id
 
-    def check(self, *, expected_policy=None, expected_revision=None):
+    def check(self, *, fresh=True, expected_policy=None, expected_revision=None):
         try:
             from mentor.hosted.authorization import authorize
 
-            decision = authorize(self.cfg, fresh=True)
+            decision = authorize(self.cfg, fresh=fresh)
             if decision.status != "ok":
                 _raise_decision(decision)
             current_policy = decision.row["key_policy"] if decision.row else self._policy()
@@ -94,7 +95,8 @@ def _raise_decision(decision):
         raise LLMAccessError("hosted.maintenance", {"message": decision.message})
     if decision.status == "access":
         if decision.reason == "expired":
-            raise LLMAccessError("hosted.expired", {"date": decision.row.get("expires_at", "")})
+            value = decision.row.get("expires_at") if decision.row else None
+            raise LLMAccessError("hosted.expired", {"date": expiry_label(value)})
         raise LLMAccessError(f"hosted.{decision.reason}")
     raise LLMAccessError("hosted.unavailable")
 

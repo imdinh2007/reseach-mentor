@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 7b (Accounts & hosted mode)
+# HANDOFF — after Stage 7c (Admin dashboard)
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -9,6 +9,42 @@ An interrupted luna run can be continued with `codex exec resume <session id> -m
 Stage new files with `git add -N` before sol reviews (read-only sandbox can't; it also can't run pytest).
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
+
+## Next: Stage 8 (Final testing + deployment) — see PLAN.md 8 (run.sh / run.bat, DEPLOY.md, full smoke, sol final).
+
+## Done (Stage 7c Admin dashboard — sol APPROVE after build + 1 completion round + 2 luna fix loops + 2 targeted rounds, round 5, 2026-11-02)
+- Admin page (`mentor/pages/admin.py` → `mentor/ui/admin.py` + `mentor/ui/admin_usage.py`) registered in `app.py`
+  **only** in hosted mode for a gate-verified admin; `render_admin_page` authorizes + re-reads the role from the DB
+  before any data read. Tabs: Users (filter, bulk add, edit incl. "No end date", remove, sign out everywhere),
+  Sessions, Usage (period / email / model filters, metric row, Tokens per day + Tokens by user (top 10 + "Other (N
+  users)" last) Altair charts with table views, Per model, Per user per day, CSV), Projects (metadata only; "View
+  project" audited in the same transaction, isolated from the admin's own project/autosave/caches; Markdown export in
+  the viewer's `ui_language`), Practice (class view + drill-down; summary over full history, last 30 listed; answer
+  text never stored/shown), Audit log, Settings (maintenance, defaults, readable info table: key status only
+  "configured / not set").
+- Every privileged callback runs `authorize(cfg, fresh=True)` then the service-layer role check (stale tabs after
+  revocation / takeover change nothing). **Per-tab error boundary**: unexpected data errors → localized message,
+  exception type logged; Streamlit control flow, `PermissionDenied`, `StoreError` pass through.
+- `mentor/hosted/reports.py` (no Streamlit): `estimate_cost` / `summarize_usage` / `by_day` / `by_user` / `by_model`
+  (cost stays `None` when an aggregate has no priced usage → "—" / blank CSV cell) / `practice_summary` (bad or
+  missing ts excluded from date stats). New services in `mentor/hosted/admin.py`: `usage_report` (inclusive UTC
+  days, ≤ 92 days), `list_project_meta`, `view_project`, `practice_overview` / `practice_detail`,
+  `month_usage_totals` (`[month_start, next_month_start)`); `get_settings` returns safe defaults for bad stored JSON.
+- Expiry has one source of truth: `mentor/hosted/access.py::parse_expiry` / `expiry_label` (gate, metering
+  `LLMAccessError`, `_require_admin`, admin table). Malformed non-null expiry fails closed (expired, shown as "—");
+  bootstrap admins unaffected. `authorization._parse_last_seen`: naive → UTC, unparsable → stale + touch.
+- `[pricing]` (`PricingConfig` / `ModelPrice`, validated): checked 2026-11-02, deepseek-flash $0.30 / $1.20,
+  claude-haiku-5-5 $0.10 / $0.50 per 1M tokens (peak list prices = upper bound). Caption says so; Estimated column
+  counts requests without API usage numbers. Re-check prices at deploy time.
+- Chart rules: single colour, day bars `max(2, min(22, int(280 / days * 0.7)))` px on an ordinal `%d %b` axis,
+  user bars 14 px with band padding, card-level titles via `.admin-card-title` (17 px). Tables use NumberColumn
+  formats (thousands, `7.3%`, `$0.0292`); CSVs keep raw numbers via `csv_safe`.
+- Guide (generator `.scratch/build_guide.py.txt`) + README: admin section, privacy wording now says project viewing is
+  possible and audited. 0 LLM calls on the admin page.
+- 1022 tests green, ruff clean. Orchestrator: `.scratch/pw7c/verify_7c.py` independent recomputation ALL OK (incl.
+  month edges, 2099 row, 5003-attempt drill-down); Playwright real app hosted 1440 + 390 all 7 tabs, 0 exceptions,
+  no horizontal scroll (`.scratch/pw7c/shots7c_r3/`; harness usage in `.scratch/pw7c/` — see seed7c.py / probe7c.py).
+  Records: `.scratch/{luna,sol}_7c*.md`.
 
 ## Done (Stage 7b Accounts & hosted mode — sol APPROVE after build + 1 completion round + 2 luna fix loops, round 3, 2026-11-02)
 PLAN 7b was split by the orchestrator: **7b** (this) = everything except the admin dashboard pages; **7c** = dashboard UI.

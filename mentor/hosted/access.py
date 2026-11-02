@@ -3,6 +3,22 @@
 from datetime import date
 
 
+def parse_expiry(value):
+    """Parse a stored end date, returning None when it is absent or malformed."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def expiry_label(value) -> str:
+    """Show a normalized date or a placeholder, never an unchecked stored value."""
+    parsed = parse_expiry(value)
+    return parsed.isoformat() if parsed is not None else "—"
+
+
 def decide_access(user_row, email, admin_emails, today):
     email = email.lower()
     admins = {item.lower() for item in admin_emails}
@@ -13,8 +29,10 @@ def decide_access(user_row, email, admin_emails, today):
     if user_row.get("status") != "active":
         return "suspended"
     expires = user_row.get("expires_at")
-    if expires and date.fromisoformat(expires) < today:
-        return "expired"
+    if expires is not None:
+        parsed = parse_expiry(expires)
+        if parsed is None or parsed < today:
+            return "expired"
     return "allowed"
 
 

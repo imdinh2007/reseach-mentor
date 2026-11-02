@@ -60,7 +60,13 @@ pages = [
     st.Page("mentor/pages/progress.py", title=t("nav.progress"), icon=":material/monitoring:"),
     st.Page("mentor/pages/guide.py", title=t("nav.guide"), icon=":material/help:"),
 ]
+if config.deploy.mode == "hosted" and st.session_state.get("_hosted_role") == "admin":
+    pages.append(
+        st.Page("mentor/pages/admin.py", title=t("nav.admin"), icon=":material/admin_panel_settings:")
+    )
 current_page = st.navigation(pages, position="top")
+if current_page.title != t("nav.admin"):
+    st.session_state.pop("adm-view", None)
 render_sidebar(st.session_state.project, config, show_stages=current_page.title == t("nav.mentor"))
 try:
     current_page.run()

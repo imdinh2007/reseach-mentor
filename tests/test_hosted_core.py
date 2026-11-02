@@ -1,11 +1,11 @@
-from datetime import date
+from datetime import date, datetime
 
 import pytest
 from sqlalchemy import create_engine, insert, inspect, select
 from sqlalchemy.pool import StaticPool
 
 from mentor.hosted import admin
-from mentor.hosted.access import decide_access, decide_session
+from mentor.hosted.access import decide_access, decide_session, expiry_label
 from mentor.hosted.accounts import AccountStore, now_text
 from mentor.storage.backend import StoreError
 from mentor.storage.migrations import migrate, schema_meta
@@ -65,6 +65,54 @@ def test_access_and_session_decisions_cover_rules():
     assert decide_session(row, "two", 10, True, 0) == "taken_over"
     assert decide_session(row, "two", 9, True, 0) == "taken_over"
     assert decide_session(None, "two", 10, False, 10) == "signed_out"
+
+
+@pytest.mark.parametrize("expires", ["not-a-date", 123, ""])
+def test_malformed_access_expiry_fails_closed(expires):
+    assert (
+        decide_access(
+            {"status": "active", "expires_at": expires},
+            "student@example.edu",
+            [],
+            date(2026, 11, 2),
+        )
+        == "expired"
+    )
+    assert (
+        decide_access(
+            {"status": "active", "expires_at": expires},
+            "admin@example.edu",
+            ["admin@example.edu"],
+            date(2026, 11, 2),
+        )
+        == "allowed"
+    )
+
+
+def test_absent_access_expiry_stays_allowed():
+    assert (
+        decide_access(
+            {"status": "active", "expires_at": None},
+            "student@example.edu",
+            [],
+            date(2026, 11, 2),
+        )
+        == "allowed"
+    )
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("2026-11-02", "2026-11-02"),
+        ("20261102", "2026-11-02"),
+        ("invalid-expiry-marker", "—"),
+        (None, "—"),
+        (123, "—"),
+    ],
+)
+def test_expiry_label_only_returns_normalized_date_or_placeholder(value, expected):
+    assert expiry_label(value) == expected
 
 
 def test_migration_fresh_and_stage7_upgrade_is_idempotent():
@@ -455,6 +503,158 @@ def test_hosted_gate_blocks_access_reasons_without_starting_persistence(raw_app,
         assert not app.exception
         assert any(expected in item.value for item in app.markdown)
         assert not app.sidebar.button
+
+
+@pytest.mark.parametrize(
+    ("email", "role", "admin_emails"),
+    [
+        ("admin@example.edu", "admin", ()),
+        ("student@example.edu", "student", ()),
+    ],
+)
+def test_malformed_expiry_shows_safe_expired_card_without_starting_app_data(
+    raw_app, monkeypatch, tmp_path, email, role, admin_emails
+):
+    import mentor.ui.persistence as persistence
+
+    db_url = f"sqlite:///{tmp_path / (role + '-bad-expiry.db')}"
+    db_engine = create_engine(db_url)
+    migrate(db_engine)
+    store = AccountStore(db_engine)
+    store.put_user(user(email, role=role, expires_at="not-a-date"))
+    monkeypatch.setattr(
+        persistence, "start_session", lambda _cfg: pytest.fail("expired access reached app data")
+    )
+    monkeypatch.setattr(
+        persistence, "autosave", lambda _cfg: pytest.fail("expired access reached autosave")
+    )
+    app = _hosted_test_app(raw_app, monkeypatch, db_url, email, admin_emails=admin_emails).run()
+    assert not app.exception
+    assert any("Access ended on —." in item.value for item in app.markdown)
+
+
+def test_bootstrap_admin_with_malformed_expiry_remains_allowed(raw_app, monkeypatch, tmp_path):
+    db_url = f"sqlite:///{tmp_path / 'bootstrap-bad-expiry.db'}"
+    db_engine = create_engine(db_url)
+    migrate(db_engine)
+    store = AccountStore(db_engine)
+    store.put_user(user("admin@example.edu", role="admin", expires_at="not-a-date"))
+    app = _hosted_test_app(
+        raw_app, monkeypatch, db_url, "admin@example.edu", admin_emails=("admin@example.edu",)
+    ).run()
+    assert not app.exception
+    assert "project" in app.session_state
+    assert store.get_user("admin@example.edu")["expires_at"] is None
+
+
+def test_cached_admin_with_malformed_expiry_is_denied_and_usage_error_is_safe(
+    raw_app, monkeypatch, tmp_path
+):
+    from dataclasses import replace
+    from datetime import UTC, datetime, timedelta
+
+    import streamlit as st
+
+    import mentor.hosted.authorization as authorization
+    from mentor.config import load_config
+    from mentor.hosted.metering import LLMAccessError, UsageGuard
+
+    db_url = f"sqlite:///{tmp_path / 'cached-admin-bad-expiry.db'}"
+    db_engine = create_engine(db_url)
+    migrate(db_engine)
+    store = AccountStore(db_engine)
+    email = "admin@example.edu"
+    marker = "raw-invalid-expiry-marker"
+    future = (datetime.now(UTC).date() + timedelta(days=7)).isoformat()
+    store.put_user(user(email, role="admin", expires_at=future))
+
+    app = _hosted_test_app(raw_app, monkeypatch, db_url, email).run()
+    assert not app.exception
+    assert app.session_state["_hosted_cached_row"]["expires_at"] == future
+
+    store.put_user(user(email, role="admin", expires_at=marker))
+    app.switch_page("mentor/pages/admin.py").run()
+    assert not app.exception
+    assert any("Admins only" in item.value for item in app.error)
+    visible = " ".join(
+        item.value
+        for group in (
+            app.title,
+            app.header,
+            app.subheader,
+            app.markdown,
+            app.caption,
+            app.info,
+            app.error,
+            app.warning,
+            app.success,
+            app.text,
+            app.code,
+        )
+        for item in group
+        if isinstance(item.value, str)
+    )
+    assert marker not in visible
+
+    state = dict(app.session_state)
+    monkeypatch.setattr(st, "session_state", state)
+    monkeypatch.setattr(authorization, "_account_store", lambda _cfg: store)
+    cfg = replace(
+        load_config(),
+        deploy=replace(load_config().deploy, mode="hosted", access_recheck_seconds=60),
+    )
+    guard = UsageGuard(cfg, store, email, "session-" + email)
+    with pytest.raises(LLMAccessError) as raised:
+        guard.check(fresh=True)
+    assert "—" in str(raised.value)
+    assert marker not in str(raised.value)
+
+
+def test_invalid_last_seen_is_touched_and_page_renders(raw_app, monkeypatch, tmp_path):
+    from mentor.hosted.tables import sessions
+
+    db_url = f"sqlite:///{tmp_path / 'bad-last-seen.db'}"
+    db_engine = create_engine(db_url)
+    migrate(db_engine)
+    store = AccountStore(db_engine)
+    email = "student@example.edu"
+    store.put_user(user(email))
+    session_id = "session-" + email
+    store.claim_session(email, session_id, 100, "Chrome", "a" * 16)
+    store._update(sessions, sessions.c.email == email, {"last_seen": "not-a-timestamp"})
+
+    app = _hosted_test_app(raw_app, monkeypatch, db_url, email).run()
+    assert not app.exception
+    touched = store.get_session(email)
+    parsed = datetime.fromisoformat(touched["last_seen"])
+    assert parsed.tzinfo is not None and parsed.utcoffset().total_seconds() == 0
+    assert "project" in app.session_state
+
+
+def test_naive_last_seen_is_assumed_utc_without_crashing(raw_app, monkeypatch, tmp_path):
+    from datetime import UTC, datetime
+
+    from mentor.hosted.tables import sessions
+
+    db_url = f"sqlite:///{tmp_path / 'naive-last-seen.db'}"
+    db_engine = create_engine(db_url)
+    migrate(db_engine)
+    store = AccountStore(db_engine)
+    email = "student@example.edu"
+    store.put_user(user(email))
+    store.claim_session(email, "session-" + email, 100, "Chrome", "a" * 16)
+    naive_now = datetime.now(UTC).replace(tzinfo=None).isoformat(timespec="seconds")
+    store._update(sessions, sessions.c.email == email, {"last_seen": naive_now})
+
+    app = _hosted_test_app(raw_app, monkeypatch, db_url, email).run()
+    assert not app.exception
+    assert "project" in app.session_state
+
+
+def test_last_seen_parser_treats_null_as_stale():
+    from mentor.hosted.authorization import _parse_last_seen
+
+    assert _parse_last_seen(None) is None
 
 
 def test_hosted_gate_allows_today_and_repairs_bootstrap_without_resetting_revocation(

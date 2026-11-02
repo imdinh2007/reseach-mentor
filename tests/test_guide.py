@@ -394,7 +394,8 @@ def test_navigation_lists_guide_last_and_hint_controls_are_translated():
     assert translate("en", "guide.hide") == "Hide"
     assert translate("vi", "guide.hide") == "Ẩn"
     source = (ROOT / "app.py").read_text(encoding="utf-8")
-    page_lines = [line.strip() for line in source.splitlines() if "st.Page(" in line]
+    # The hosted-only Admin page is intentionally outside the workspace tab inventory.
+    page_lines = [line.strip() for line in source.splitlines() if "st.Page(" in line and "pages/admin.py" not in line]
     assert [line.split('"')[1] for line in page_lines] == [
         "mentor/pages/mentor.py", "mentor/pages/gym.py",
         "mentor/pages/progress.py", "mentor/pages/guide.py",

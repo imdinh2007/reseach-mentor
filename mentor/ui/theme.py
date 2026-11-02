@@ -358,6 +358,7 @@ def inject_css() -> None:
           border-radius:16px; box-shadow:0 2px 12px rgba(30,34,51,.06); padding:20px 22px; }
         [class*="st-key-card-progress-"] h3, [class*="st-key-card-gym-"] h3 {
           font-size:16px; line-height:1.3; font-weight:600; letter-spacing:-.02em; }
+        .admin-card-title { font-size:17px; font-weight:600; margin:8px 0 4px; line-height:1.3; }
         [data-testid="stMain"] h1 { font-size:28px; line-height:1.2; font-weight:650;
           letter-spacing:-.035em; }
         [data-testid="stSidebar"] .stButton { margin-bottom:0; }
