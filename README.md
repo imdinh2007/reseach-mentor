@@ -1,36 +1,73 @@
 # Research Paper Mentor
 
+Requires Python 3.12 or newer (tested with Python 3.12 and 3.14).
+
 ## Saving your work
 
 Projects, stage work, chat, practice history and token-saving caches autosave. In local file mode, project data is
 stored under `projects/` on the computer running the app. Use the **Projects** menu on the Mentor page to open or
 create projects, download Markdown or a complete project file, import a project file, or delete a project. Database
-mode is intended for hosting and is used by Stage 7b; configure its URL through Streamlit secrets or the configured
+mode is intended for hosting and is used when the app runs in hosted mode; configure its URL through Streamlit secrets or the configured
 environment variable, never in `config.toml`.
 
 Research Paper Mentor is a Streamlit workspace for guiding students through the stages of planning, writing, and submitting an academic paper. It is designed to give field-aware feedback while keeping the student responsible for their research and writing.
 
 ## Build status
 
-Stages 1–7 of 8 are complete, including scholarly search, file analysis, automatic project and practice saving, and Markdown/project-file export. Database hosting is configured for Stage 7b.
+All 8 stages are complete, including scholarly search, file analysis, automatic project and practice saving, hosted administration, and deployment guidance.
 
-## Setup
+## Setup and run
+
+Use the launcher for the simplest local setup:
 
 ```bash
-python3.14 -m venv .venv
+./run.sh
+```
+
+On Windows, double-click `run.bat` or run it from Command Prompt:
+
+```bat
+run.bat
+```
+
+The launchers:
+
+- find Python 3.12 or newer and create `.venv` the first time;
+- install or update dependencies when `requirements.txt` changes;
+- remind you if no AI key is configured (you can still open the app and paste one in the sidebar);
+- start Streamlit on `127.0.0.1:8501` by default.
+
+The default address lets only this computer connect. Set `HOST` and `PORT` to choose another address and port; a public or network-facing host lets other devices use the app and spend the configured API key. For example:
+
+```bash
+HOST=0.0.0.0 PORT=8501 ./run.sh
+```
+
+### Manual setup
+
+```bash
+python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 cp .env.example .env
 ```
 
+Use any Python 3.12 or newer. On Debian or Ubuntu, creating a venv may require `sudo apt install python3-venv` first.
+
 Edit `.env` and replace `your-key-here` with your DeepSeek API key. Keep `.env` private; it is ignored by Git.
 
-## Run
+The dashboard opens without an API key. Configure the key to start chatting.
+
+Start the app:
 
 ```bash
 .venv/bin/streamlit run app.py
 ```
 
-The dashboard opens without an API key. Configure the key to start chatting.
+On Windows, run:
+
+```bat
+.venv\Scripts\streamlit.exe run app.py
+```
 
 ### Choosing the mentor model
 
@@ -104,6 +141,6 @@ Reference ranking uses citation counts, a venue impact proxy when OpenAlex has o
 
 ## Hosted mode
 
-Hosted mode requires Google sign-in, a database allow-list, and one active browser session per account. Student API keys stay in the current browser tab; teacher-owned keys use a monthly token allowance. Usage records contain token counts and model names, never prompts or replies. To configure the private Streamlit deployment, copy the section shapes and placeholder guidance from `.streamlit/secrets.example.toml` into Streamlit secrets. Deployment steps are planned for Stage 8; see the example file for `[deploy]`, `[auth]`, `[admin]`, `[database]`, `[llm_keys]`, and `[scholar_keys]`.
+Hosted mode requires Google sign-in, a database allow-list, and one active browser session per account. Student API keys stay in the current browser tab; teacher-owned keys use a monthly token allowance. Usage records contain token counts and model names, never prompts or replies. Follow the step-by-step [deployment guide](DEPLOY.md); `.streamlit/secrets.example.toml` documents the secret fields.
 
 Administrators in hosted mode also get an Admin page for user access, sessions, token usage, project metadata, practice statistics, audit history and maintenance settings. Project writing is hidden unless an administrator explicitly opens it, which is logged; practice answers and provider keys are never shown. Usage cost is an estimate only. The optional `[pricing]` table in `config.toml` supplies list prices and a checked date for that estimate; it does not affect AI calls or billing.

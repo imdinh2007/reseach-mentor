@@ -498,7 +498,7 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    AC: AppTest with a mocked `st.user` for: signed-out, not allowed, suspended, expired, student, admin; second-session
    takeover; quota enforcement; hosted key box never touches disk; admin actions denied for students even when the
    admin page function is called directly; usage rows contain no message text; SQLite-backed tests; sol reviews auth.
-8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card and the Methods Lab / Writing Gym / My progress / Guide pages in en + vi (no untranslated UI keys), sol final review.
+8. **Final testing + deployment** — fresh venv install per README, full suite incl. sign-in/allow-list/admin flows, headless UI smoke of each card and the Methods Lab / Writing Gym / My progress / Guide pages in en + vi (no untranslated UI keys), sol final review. **Done 2026-11-02** (sol APPROVE round 4; see Leftovers S8).
    **Packaging (user, 2026-10-30): no .exe / PyInstaller / bundling.** Ship `run.sh` (POSIX sh, executable) that: checks
    python3 ≥ 3.12 → creates `.venv` if missing → `pip install -r requirements.txt` when requirements changed → warns if
    `.env`/`DEEPSEEK_API_KEY` missing → `exec .venv/bin/streamlit run app.py` and prints the URL. Binds `127.0.0.1` by
@@ -513,6 +513,10 @@ under a quota. Each luna prompt repeats these rules; sol reviews token cost as a
    admin) before handing it out.
 
 ## Leftovers
+- S8: build + 1 test fix (wrong state name in live PG test) + 2 luna fix loops (never delete a pre-existing .venv,
+  run.bat path quoting, dotenv-based key hint, DEPLOY access choice + Google basic-scope fact, PG guard vs `dbname`
+  override, controlled test env, deterministic race, full-mode smoke) + 1 targeted round (seeded Drafting smoke, PORT
+  overflow); sol APPROVE round 4. Live OAuth / Neon / Windows not run — DEPLOY.md step 8.
 - S7c: build + completion round + 2 luna fix loops (stale-tab callbacks re-authorize fresh; robustness to bad DB
   values → per-tab error boundary + safe settings defaults; month upper bound; drill-down over full history; Other
   last; ordinal day axis; unpriced cost stays None; Estimated column; number formats; readable Settings card) + 2

@@ -1,4 +1,4 @@
-# HANDOFF — after Stage 7c (Admin dashboard)
+# HANDOFF — after Stage 8 (Final testing + deployment) — all 8 stages done
 
 Read `PLAN.md` (design, tree, stage AC, "Token budget rules", Leftovers) first; `SPEC.md` is the user's full brief.
 Loop: luna (`gpt-6-luna`, workspace-write) codes → orchestrator runs `pytest` + `ruff check` + screenshots →
@@ -10,7 +10,35 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Next: Stage 8 (Final testing + deployment) — see PLAN.md 8 (run.sh / run.bat, DEPLOY.md, full smoke, sol final).
+## Next: live deployment (owner, by hand) — follow `DEPLOY.md` steps 1–8; step 8 is the first live Google OAuth +
+Neon run. Then any polish from "Open issues" the user picks. No planned stage is left.
+
+## Done (Stage 8 Final testing + deployment — sol APPROVE after build + 1 test fix + 2 luna fix loops + 1 targeted round, round 4, 2026-11-02)
+- `run.sh` (POSIX sh, dash-safe, 100755) / `run.bat` (CRLF via `.gitattributes`): pick Python ≥ 3.12 (`$PYTHON`, else
+  python3.14/3.13/3.12/python3; bat: `py -3`, `python`) → create `.venv` (`-m venv`; Debian without ensurepip → remove
+  only a half-made venv from *this* run → `uv venv` fallback); a pre-existing `.venv` without bin/python (e.g. a Windows
+  venv) is refused, never deleted → install when `requirements.txt` differs from `.venv/.mentor-requirements.txt`
+  (pip, else `uv pip`; marker written only after success) → key hint via the venv's `load_dotenv(".env",
+  override=False)` + env, exit code only, key never printed → HOST 127.0.0.1 / PORT 8501 defaults (PORT validated
+  structurally: digits, ≤ 5 chars, no leading zero, 1–65535; non-local HOST warns) → `exec streamlit run app.py …`.
+- `DEPLOY.md` (owner guide): private repo → Neon → Google OAuth client (basic scopes only: **no test-user list needed**
+  even in Testing) → secrets block → Community Cloud (**private-repo apps are private to workspace developers by
+  default** — the owner must either make the app public (recommended; in-app sign-in + allow-list gate it) or invite
+  each student as a viewer) → first admin → students → live smoke checklist → everyday running → troubleshooting.
+  Facts checked 2026-11-02 (Streamlit + Google + Neon docs). README: Build status 8/8, run.sh/run.bat first, manual
+  setup, DEPLOY.md link. `secrets.example.toml` uses Google's metadata URL.
+- Tests: `test_run_scripts.py` (fake executables, controlled env/PATH — no real python/uv/network; sh + dash; venv,
+  install marker, uv fallbacks, preserved foreign venv, key-hint cases, PORT/HOST, run.bat static CRLF/quoting
+  checks), `test_smoke_pages.py` (AppTest every page / tab / mode incl. Methods Lab modes + Coding views, Gym modes,
+  seeded Drafting Moves/Log, hosted cards + admin tabs, en + vi: no exception, no raw i18n keys),
+  `test_postgres_live.py` (opt-in `MENTOR_TEST_PG_URL`; guard: db name must end in `test`, no `dbname`/`service`
+  overrides, `current_database()` checked before migrations; migrations, SqlStore, FencedStore takeover, AccountStore
+  CAS + deterministic two-thread race, admin + audit atomicity, usage reports).
+- 1149 passed, 7 skipped (Postgres opt-in), ruff clean. Orchestrator: committed 7c code on a fresh Python 3.12.16
+  clone 1022 passed; live PostgreSQL 16 (pgserver in scratchpad, unix socket, `mentor_test`) 13 passed; real `run.sh`
+  fresh install (pip), rerun "up to date", uv fallback with Debian python3.13, key detection, foreign venv refused, PORT
+  edge cases; Playwright real app 1440 + 390 en + vi, 4 pages + 5 Mentor tabs: 36 checks clean.
+  Not verified: run.bat on Windows (static review only), live Google OAuth, live Neon. Records: `.scratch/{luna,sol}_8*.md`.
 
 ## Done (Stage 7c Admin dashboard — sol APPROVE after build + 1 completion round + 2 luna fix loops + 2 targeted rounds, round 5, 2026-11-02)
 - Admin page (`mentor/pages/admin.py` → `mentor/ui/admin.py` + `mentor/ui/admin_usage.py`) registered in `app.py`
@@ -362,6 +390,8 @@ mentor/ui/references.py mentor/ui/stage_work/{workspace,topic_gap}.py tests/fixt
 tests/test_{config,i18n,references_ui,scholar,scholar_regressions,stage_work_logic,stage_work_ui}.py` (+ PLAN.md, HANDOFF.md).
 
 ## Open issues
+- Stage 8 leftovers: run.bat never executed on Windows; live OAuth / Neon untested until DEPLOY.md step 8; luna's
+  probe touched an old local test project (`projects/local/72fddb…`, empty details, left as is).
 - Stage 7b leftovers (non-blocking): blocked cards keep an empty sidebar shell (sol nit); no live Google OAuth or
   Postgres/Neon run yet (SQLite + source inspection only; verify `st.user.iat` arrives and `st.logout()` starts a new
   session at deploy time, stage 8); access changes (suspend / policy) take effect within `access_recheck_seconds`

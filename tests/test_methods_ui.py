@@ -1,8 +1,15 @@
 import hashlib
+import os
 from dataclasses import replace
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
+
+
+def isolated_config(load_config):
+    """Keep config-limit tests on the temporary storage directory from conftest."""
+    override = os.environ.get("MENTOR_CONFIG")
+    return load_config(Path(override)) if override else load_config()
 
 
 def test_methods_page_loads_in_both_languages_without_a_model_call():
@@ -149,11 +156,13 @@ def test_exact_guide_question_cap_survives_project_save_load():
 def test_oversized_memo_is_rejected_and_memo_listing_shows_date_and_links(monkeypatch):
     from mentor.config import load_config
 
-    base = load_config()
+    base = isolated_config(load_config)
     monkeypatch.setattr(
         "mentor.config.load_config", lambda *args: replace(base, methods=replace(base.methods, note_chars=10))
     )
-    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["ui_language"] = "en"
+    app.run()
     methods = app.session_state.project.methods
     methods.codebook = [
         {
@@ -210,12 +219,14 @@ def test_frequency_display_disambiguates_transcript_label_collisions():
 def test_coding_row_ceiling_rejects_new_assignment_without_changing_saved_rows(monkeypatch):
     from mentor.config import load_config
 
-    base = load_config()
+    base = isolated_config(load_config)
     monkeypatch.setattr(
         "mentor.config.load_config",
         lambda *args: replace(base, methods=replace(base.methods, max_coding_rows=1)),
     )
-    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["ui_language"] = "en"
+    app.run()
     methods = app.session_state.project.methods
     methods.codebook = [
         {"id": "c", "name": "Context", "definition": "", "include": "", "exclude": "", "example": ""}
@@ -401,10 +412,12 @@ def test_duplicate_audit_trail_controls_share_one_saved_choice():
 def test_anonymisation_growth_past_configured_limit_is_rejected_without_data_loss(monkeypatch):
     from mentor.config import load_config
 
-    base = load_config()
+    base = isolated_config(load_config)
     small_config = replace(base, methods=replace(base.methods, max_transcript_chars=6))
     monkeypatch.setattr("mentor.config.load_config", lambda *args: small_config)
-    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30).run()
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py", default_timeout=30)
+    app.session_state["ui_language"] = "en"
+    app.run()
     app.session_state["methods-area"] = "qual"
     app.session_state["methods-mode-qual"] = "transcripts"
     app.run()
