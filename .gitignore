@@ -7,3 +7,5 @@ __pycache__/
 projects/
 exports/
 *.pyc
+.neon
+node_modules/
