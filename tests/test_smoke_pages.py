@@ -256,7 +256,16 @@ def test_drafting_moves_and_log_render_with_outline(language, tmp_path, monkeypa
 
 
 def _hosted_app(
-    raw_app, monkeypatch, tmp_path, language, *, email=None, admin=False, active_tab=None, signed_out=False
+    raw_app,
+    monkeypatch,
+    tmp_path,
+    language,
+    *,
+    email=None,
+    admin=False,
+    active_tab=None,
+    signed_out=False,
+    auth=True,
 ):
     import mentor.hosted.authorization as authorization
     import mentor.hosted.gate as gate
@@ -307,6 +316,8 @@ def _hosted_app(
         "database": {"url": database_url},
         "admin": {"emails": [email] if admin else []},
     }
+    if not auth:
+        del app.secrets["auth"]
     app.session_state["ui_language"] = language
     if active_tab:
         app.session_state["adm-tab"] = STRINGS[language][f"admin.tab.{active_tab}"]
@@ -327,7 +338,8 @@ def test_hosted_gate_cards_and_student_page_smoke(raw_app, monkeypatch, tmp_path
     assert_clean_render(app)
     texts = rendered_strings(app)
     if state == "signed_out":
-        assert STRINGS[language]["hosted.app_name"] in texts
+        assert STRINGS[language]["hosted.sign_in"] in texts
+        assert any(STRINGS[language]["welcome.title"] in text for text in texts)
     elif state == "not_allowed":
         assert STRINGS[language]["hosted.access_title"] in texts
     else:
@@ -346,3 +358,27 @@ def test_hosted_admin_tabs_smoke(raw_app, monkeypatch, tmp_path, language, tab):
     page_names = {page["page_name"] for page in app._registered_pages.values()}
     assert STRINGS[language]["nav.admin"] in page_names
     assert STRINGS[language][f"admin.tab.{tab}"] in rendered_strings(app)
+
+
+@pytest.mark.parametrize("language", ("en", "vi"))
+def test_signed_out_welcome_page_offers_three_sign_in_buttons(raw_app, monkeypatch, tmp_path, language):
+    app = _hosted_app(raw_app, monkeypatch, tmp_path, language, signed_out=True)
+    assert_clean_render(app)
+    keys = {button.key for button in app.button}
+    assert {"welcome-signin-top", "welcome-signin", "welcome-signin-bottom"} <= keys
+    assert "hosted-signin" not in keys
+    page = "\n".join(rendered_strings(app))
+    for key in ("welcome.features.title", "welcome.how.title", "welcome.about.title", "welcome.cta.how"):
+        assert STRINGS[language][key] in page
+    # The mock address bar shows the deployed host from [auth].redirect_uri.
+    assert "example.test" in page
+    # Signed-out visitors never reach the app's pages or sidebar.
+    page_names = {page_info["page_name"] for page_info in (app._registered_pages or {}).values()}
+    assert STRINGS[language]["nav.mentor"] not in page_names
+
+
+def test_signed_out_welcome_page_without_auth_secrets_shows_setup_error(raw_app, monkeypatch, tmp_path):
+    app = _hosted_app(raw_app, monkeypatch, tmp_path, "en", signed_out=True, auth=False)
+    assert not app.exception, app.exception
+    assert [item.value for item in app.error] == [STRINGS["en"]["hosted.auth_missing"]]
+    assert not [button for button in app.button if button.key.startswith("welcome-signin")]

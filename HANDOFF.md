@@ -10,8 +10,42 @@ Stage new files with `git add -N` before sol reviews (read-only sandbox can't; i
 **Codex workflow (user, 2026-10-30):** keep the stage 1–5 way — high effort for every luna and sol run, full
 spec in the luna prompt, full sol re-checks after each fix loop (a token-saving variant was proposed and declined).
 
-## Next: live deployment (owner, by hand) — follow `DEPLOY.md` steps 1–8; step 8 is the first live Google OAuth +
-Neon run. Then any polish from "Open issues" the user picks. No planned stage is left.
+## Next: finish `DEPLOY.md` step 7–8 on the live app (owner, by hand): add a test student, run the smoke checklist.
+Then any polish from "Open issues" the user picks. No planned stage is left.
+
+## Live deployment status (2026-11-03)
+- Pushed to private GitHub `imdinh2007/reseach-mentor`; deployed on Streamlit Community Cloud by the owner.
+- Neon: project `dark-art-64006357`, branch `production` (linked in git-ignored `.neon`; `neon.ts` = Postgres only,
+  new non-default branches TTL 7d; `.env` has pooled `DATABASE_URL` + `DATABASE_URL_UNPOOLED`). No app code change:
+  the app reads the pooled `DATABASE_URL` (`[database].url` in Streamlit secrets). Live Postgres suite 13/13 on a
+  throwaway Neon branch (pooled, incl. concurrency), then a save/reload round trip against `production`.
+- First live sign-in verified in Neon: owner row = admin/active, session row has `login_iat` (so `st.user.iat`
+  arrives — 7b open question closed), default project + prefs saved.
+- Neon CLI needs Node ≥ 22.20 (system Node is 20): run it as `PATH="$HOME/.npm/_npx/672ca3ae605f9ee2/node_modules/node/bin:$PATH" npx -y neon@latest …`.
+  Project-level Neon MCP (`.mcp.json`, `.codex/config.toml`, OAuth, no key) + Neon skills (`.claude/skills`, `.agents/skills`).
+- `.streamlit/secrets.deploy.toml` (git-excluded via `.git/info/exclude`, chmod 600) = the owner's filled secrets template.
+
+## Done (Welcome page — designed + coded by the orchestrator (Opus 5.5) at the user's request; sol APPROVE round 2, 2026-11-03)
+- Hosted signed-out visitors get `mentor/ui/welcome.py::render_welcome()` instead of the old `hosted-card` sign-in card
+  (gate.py; later cards unchanged). Layout after `welcome-reference.png`: mesh gradient, top bar (logo, 4 anchor links,
+  language select on `ui_language`, black "Sign in" pill), centred 2-line Poppins headline, black primary + outline
+  secondary pill, stacked browser window with a real app screenshot (`mentor/assets/welcome-preview.webp`, demo
+  project, 51 KB, inlined as data URI) fading out + scroll-mouse cue; Features / How it works / About sections; dark
+  closing CTA; footer pill. 3 sign-in buttons → `st.login()`; no `[auth]` → buttons hidden, `hosted.auth_missing`.
+  Address bar shows the `[auth].redirect_uri` host. Strings: `_WELCOME` table at the end of `mentor/i18n.py` (en + vi);
+  `hosted.purpose` removed (unused). 0 tokens.
+- Streamlit pitfalls handled: raw HTML built without newlines (markdown ends HTML blocks at blank lines); headings are
+  `role="heading"` divs (real `<h1>` gets Streamlit's anchor icon); `stMarkdownContainer` has `margin-bottom:-1rem`,
+  cancelled inside the centred CTA / nav rows (else the outline button sits 8px low); primary buttons need `!important`
+  to beat the theme purple; Streamlit paints `<a>` blue (`a.wl-mouse` colour forced). Preview servers cache imported
+  modules — restart after edits.
+- sol round 1 (3 should-fix, all fixed): copy no longer claims drills are AI-free (paraphrase grading uses AI) or that
+  the mentor "never invents" sources (it is instructed not to; students should check); footer contrast (dark pill).
+- Verified: ruff clean; pytest 1159 passed, 7 skipped (10 new: `tests/test_welcome.py` + 3 smoke tests); real hosted
+  server (dummy auth, SQLite) 1920/1440/1280/768/390 px en + vi: no exceptions / console errors / horizontal scroll,
+  all anchors scroll, buttons aligned.
+- To refresh the screenshot: run the app locally on a temp projects dir, fill a demo project, shoot 1400×900 with
+  Playwright, save as WebP q82 (Pillow).
 
 ## Done (Stage 8 Final testing + deployment — sol APPROVE after build + 1 test fix + 2 luna fix loops + 1 targeted round, round 4, 2026-11-02)
 - `run.sh` (POSIX sh, dash-safe, 100755) / `run.bat` (CRLF via `.gitattributes`): pick Python ≥ 3.12 (`$PYTHON`, else

@@ -10,7 +10,6 @@ DEFAULT_LANGUAGE = "en"
 STRINGS: dict[str, dict[str, str]] = {
     "en": {
         "hosted.app_name": "Research Paper Mentor",
-        "hosted.purpose": "Plan your study, develop your paper, and get research guidance.",
         "hosted.sign_in": "Sign in with Google",
         "hosted.auth_missing": "Sign-in is not set up yet (owner: see secrets.example.toml)",
         "hosted.access_title": "Ask your teacher for access",
@@ -874,7 +873,6 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "vi": {
         "hosted.app_name": "Người hướng dẫn bài báo nghiên cứu",
-        "hosted.purpose": "Lập kế hoạch nghiên cứu, phát triển bài báo và nhận hướng dẫn.",
         "hosted.sign_in": "Đăng nhập bằng Google",
         "hosted.auth_missing": "Chưa thiết lập đăng nhập (chủ sở hữu: xem secrets.example.toml)",
         "hosted.access_title": "Hãy hỏi giảng viên để được cấp quyền",
@@ -3899,5 +3897,100 @@ _GUIDE = {
     "guide.mock.ai_disclosure": ("AI-use disclosure", "Khai báo sử dụng AI"),
 }
 for _key, (_en, _vi) in _GUIDE.items():
+    STRINGS["en"][_key] = _en
+    STRINGS["vi"][_key] = _vi
+
+# Welcome page shown to signed-out visitors in hosted mode (en, vi).
+_WELCOME: dict[str, tuple[str, str]] = {
+    "welcome.nav.overview": ("Overview", "Tổng quan"),
+    "welcome.nav.features": ("Features", "Tính năng"),
+    "welcome.nav.how": ("How it works", "Cách hoạt động"),
+    "welcome.nav.about": ("About", "Giới thiệu"),
+    "welcome.nav.sign_in": ("Sign in", "Đăng nhập"),
+    "welcome.title": ("From a first idea to a finished paper", "Từ ý tưởng đầu tiên đến bài báo hoàn chỉnh"),
+    "welcome.lead": (
+        "A step-by-step research mentor for students. Find your gap, sharpen your questions, choose your "
+        "methods and draft your paper across eight guided stages, with feedback that helps you think "
+        "instead of writing it for you.",
+        "Người hướng dẫn nghiên cứu từng bước dành cho sinh viên. Tìm khoảng trống nghiên cứu, "
+        "làm rõ câu hỏi, chọn phương pháp và viết bài qua tám giai đoạn có hướng dẫn, "
+        "với phản hồi giúp bạn tự tư duy thay vì viết hộ bạn.",
+    ),
+    "welcome.cta.how": ("See how it works", "Xem cách hoạt động"),
+    "welcome.preview_alt": (
+        "The Mentor dashboard: research progress, project summary and the stage workspace",
+        "Bảng điều khiển Mentor: tiến độ nghiên cứu, tóm tắt dự án và không gian làm việc của giai đoạn",
+    ),
+    "welcome.scroll": ("Scroll to features", "Cuộn đến phần tính năng"),
+    "welcome.features.eyebrow": ("Features", "Tính năng"),
+    "welcome.features.title": (
+        "Everything a research paper needs, in order",
+        "Mọi thứ một bài báo cần, theo đúng thứ tự",
+    ),
+    "welcome.feature.stages.title": ("Eight stages, one clear path", "Tám giai đoạn, một lộ trình rõ ràng"),
+    "welcome.feature.stages.body": (
+        "From topic and research gap to submission. Each stage has its own workspace, checklist "
+        "and progress.",
+        "Từ chủ đề và khoảng trống nghiên cứu đến nộp bài. Mỗi giai đoạn có không gian làm việc, danh sách "
+        "kiểm tra và tiến độ riêng.",
+    ),
+    "welcome.feature.mentor.title": ("A mentor that asks first", "Người hướng dẫn biết hỏi trước"),
+    "welcome.feature.mentor.body": (
+        "The AI mentor learns your field, level and deadline, then guides one stage at a time. It is told "
+        "never to make up references or data, but always check sources yourself.",
+        "Người hướng dẫn AI tìm hiểu lĩnh vực, trình độ và hạn chót của bạn, rồi hướng dẫn từng giai đoạn. "
+        "AI được yêu cầu không bịa tài liệu hay dữ liệu, nhưng bạn vẫn nên tự kiểm tra mọi nguồn.",
+    ),
+    "welcome.feature.methods.title": ("Methods Lab", "Phòng thí nghiệm phương pháp"),
+    "welcome.feature.methods.body": (
+        "Choose a design and a test, work out sample size, analyse your data and build surveys or interview "
+        "guides.",
+        "Chọn thiết kế và phép kiểm định, tính cỡ mẫu, phân tích dữ liệu và xây dựng bảng hỏi hoặc "
+        "hướng dẫn phỏng vấn.",
+    ),
+    "welcome.feature.gym.title": ("Writing Gym", "Phòng luyện viết"),
+    "welcome.feature.gym.body": (
+        "Short daily drills for paraphrasing, academic vocabulary and phrases, with your progress tracked.",
+        "Bài luyện ngắn mỗi ngày về diễn đạt lại, từ vựng và cụm từ học thuật, có theo dõi tiến bộ.",
+    ),
+    "welcome.how.eyebrow": ("How it works", "Cách hoạt động"),
+    "welcome.how.title": ("Start in three steps", "Bắt đầu với ba bước"),
+    "welcome.how.1.title": ("Sign in with Google", "Đăng nhập bằng Google"),
+    "welcome.how.1.body": (
+        "Use the Google account your teacher added to the class list.",
+        "Dùng tài khoản Google mà giáo viên đã thêm vào danh sách lớp.",
+    ),
+    "welcome.how.2.title": ("Set up your project", "Thiết lập dự án"),
+    "welcome.how.2.body": (
+        "Add your field, topic, level and deadline so the mentor knows where you stand.",
+        "Nhập lĩnh vực, chủ đề, trình độ và hạn chót để người hướng dẫn hiểu bạn đang ở đâu.",
+    ),
+    "welcome.how.3.title": ("Work stage by stage", "Làm từng giai đoạn"),
+    "welcome.how.3.body": (
+        "Follow the checklist, ask the mentor, and pick up where you left off. Your work saves "
+        "automatically.",
+        "Làm theo danh sách kiểm tra, hỏi người hướng dẫn và tiếp tục từ chỗ đã dừng. Bài làm được "
+        "lưu tự động.",
+    ),
+    "welcome.about.eyebrow": ("About", "Giới thiệu"),
+    "welcome.about.title": (
+        "Run by your teacher, built for your own work",
+        "Do giáo viên quản lý, dành cho bài làm của chính bạn",
+    ),
+    "welcome.about.body": (
+        "Your teacher decides who can sign in and how AI use is paid for: your own key, or theirs with a "
+        "monthly allowance. Checklists, vocabulary practice and data analysis run without AI, so they cost "
+        "nothing.",
+        "Giáo viên quyết định ai được đăng nhập và cách chi trả cho việc dùng AI: key của bạn, hoặc key của "
+        "giáo viên với hạn mức hằng tháng. Danh sách kiểm tra, luyện từ vựng và phân tích dữ liệu chạy không "
+        "cần AI nên không tốn phí.",
+    ),
+    "welcome.final.title": ("Ready to start your paper?", "Sẵn sàng bắt đầu bài báo của bạn?"),
+    "welcome.footer": (
+        "Research Paper Mentor · Write in your own words and check every source",
+        "Người hướng dẫn bài báo nghiên cứu · Hãy tự viết bằng lời của bạn và kiểm tra mọi nguồn",
+    ),
+}
+for _key, (_en, _vi) in _WELCOME.items():
     STRINGS["en"][_key] = _en
     STRINGS["vi"][_key] = _vi

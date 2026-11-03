@@ -7,7 +7,7 @@ import streamlit as st
 from mentor.hosted.access import expiry_label
 from mentor.hosted.identity import current_identity, current_session_id, user_agent_info
 from mentor.hosted.secrets import secret_section
-from mentor.i18n import LANGUAGES, t
+from mentor.i18n import t
 
 
 def hosted_gate(cfg) -> dict | None:
@@ -18,14 +18,10 @@ def hosted_gate(cfg) -> dict | None:
     st.session_state.setdefault("ui_language", "en")
     identity = current_identity()
     if identity is None:
-        with st.container(key="hosted-card"):
-            _language()
-            st.title(t("hosted.app_name"))
-            st.write(t("hosted.purpose"))
-            if not secret_section("auth"):
-                st.error(t("hosted.auth_missing"))
-            elif st.button(t("hosted.sign_in"), type="primary", key="hosted-signin"):
-                st.login()
+        from mentor.ui.welcome import render_welcome
+
+        auth = secret_section("auth")
+        render_welcome(bool(auth), auth.get("redirect_uri") if auth else None)
         st.stop()
 
     if st.session_state.get("_hosted_email") not in {None, identity.email}:
@@ -80,11 +76,6 @@ def hosted_gate(cfg) -> dict | None:
                 st.logout()
         st.stop()
     return result.row
-
-def _language():
-    options = list(LANGUAGES)
-    st.selectbox(t("language.label"), options, format_func=lambda code: LANGUAGES[code], key="ui_language")
-
 
 def _setting(accounts, name, default):
 
