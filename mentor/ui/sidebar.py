@@ -15,6 +15,7 @@ from mentor.config import (
 from mentor.i18n import LANGUAGES, stage_title, t
 from mentor.models import Project
 from mentor.stages import STAGES
+from mentor.ui.brand import brand_logo
 
 
 def _provider_changed() -> None:
@@ -47,7 +48,7 @@ def render_sidebar(project: Project, cfg: AppConfig, show_stages: bool = True) -
     """Render stage navigation and rerun after a selection changes."""
     with st.sidebar:
         st.markdown(
-            f'<div class="mentor-brand"><span>✦</span> {t("brand.name")}</div>', unsafe_allow_html=True
+            f'<div class="mentor-brand">{brand_logo(28)} {t("brand.name")}</div>', unsafe_allow_html=True
         )
         if show_stages:
             st.caption(t("sidebar.workflow"))

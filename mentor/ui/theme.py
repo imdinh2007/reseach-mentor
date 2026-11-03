@@ -156,8 +156,7 @@ GUIDE_CSS = """
         .mg-sidebar { max-width:280px; margin:0 auto; }
         .mg-brand { display:flex; align-items:center; gap:7px; font-weight:700; font-size:13px;
           letter-spacing:-.02em; }
-        .mg-brand span { display:grid; place-items:center; width:22px; height:22px; border-radius:7px;
-          background:var(--mentor-soft); color:var(--mentor-accent); font-size:12px; }
+        .mg-brand img { flex:0 0 22px; display:block; }
         .mg-stagelist { display:flex; flex-direction:column; gap:2px; }
         .mg-stagerow { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:9px;
           color:var(--mentor-muted); font-size:12px; }
@@ -341,14 +340,53 @@ def inject_css() -> None:
         """
         <style>
         :root { --mentor-bg:#F4F5FA; --mentor-card:#FFFFFF; --mentor-border:#ECEEF4;
-          --mentor-text:#1E2233; --mentor-muted:#6B7085; --mentor-accent:#6D5DF6;
-          --mentor-soft:#EEEBFE; --mentor-success:#22A06B; }
+          --mentor-text:#1E2233; --mentor-muted:#565B70; --mentor-accent:#6D5DF6;
+          --mentor-soft:#EEEBFE; --mentor-success:#22A06B;
+          --mentor-glass:rgba(255,255,255,.9); --mentor-glass-edge:rgba(255,255,255,.72);
+          /* The welcome page's mesh gradient, shared by every page. */
+          --mentor-gradient:
+            radial-gradient(42% 52% at 9% 100%, #1B3797 0%, rgba(27,55,151,0) 100%),
+            radial-gradient(46% 58% at 24% 74%, #7D3CA8 0%, rgba(125,60,168,0) 100%),
+            radial-gradient(38% 46% at 41% 46%, #E0569A 0%, rgba(224,86,154,0) 100%),
+            radial-gradient(40% 48% at 55% 20%, #F2709F 0%, rgba(242,112,159,0) 100%),
+            radial-gradient(34% 42% at 62% 72%, #D9489A 0%, rgba(217,72,154,0) 100%),
+            radial-gradient(36% 40% at 14% 6%, #F9CFDA 0%, rgba(249,207,218,0) 100%),
+            radial-gradient(60% 70% at 100% 50%, #FFFFFF 0%, rgba(255,255,255,0) 100%),
+            #FDEFF4; }
         html, body, [class*="css"] { font-family: Inter, system-ui, sans-serif; }
-        .stApp { background:var(--mentor-bg); color:var(--mentor-text); }
+        .stApp { background:var(--mentor-gradient); background-attachment:fixed; color:var(--mentor-text); }
         [data-testid="stMainBlockContainer"] { padding-top:24px; }
-        [data-testid="stHeader"] { min-height:2rem; height:auto; }
-        [data-testid="stSidebar"] { background:#fff; border-right:1px solid var(--mentor-border);
+        /* Pages sit on a frosted panel over the gradient so text keeps its contrast. The blur lives on a
+           ::before layer: backdrop-filter on the panel itself would become the containing block for
+           position:fixed children (the live editor's suggestion popover) and shift them when scrolled. */
+        .stApp:not(:has(.st-key-welcome, .st-key-hosted-card)) [data-testid="stMainBlockContainer"] {
+          position:relative; isolation:isolate; margin:44px 24px 32px;
+          padding:28px clamp(20px, 3.4vw, 48px) 40px; border-radius:28px;
+          border:1px solid var(--mentor-glass-edge); box-shadow:0 24px 60px rgba(60,16,60,.12); }
+        .stApp:not(:has(.st-key-welcome, .st-key-hosted-card)) [data-testid="stMainBlockContainer"]::before,
+        [data-testid="stSidebar"]::before {
+          content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+          background:var(--mentor-glass);
+          backdrop-filter:blur(24px) saturate(1.15); -webkit-backdrop-filter:blur(24px) saturate(1.15); }
+        /* The header stays put while pages scroll under it, so back it with the same fixed gradient. */
+        [data-testid="stHeader"] { min-height:2rem; height:auto; background:var(--mentor-gradient);
+          background-attachment:fixed; }
+        /* Streamlit fades captions to 60% opacity, under 4.5:1 on glass; draw them in the muted token. */
+        [data-testid="stCaptionContainer"] { opacity:1; }
+        [data-testid="stCaptionContainer"],
+        [data-testid="stCaptionContainer"] p { color:var(--mentor-muted); }
+        /* Page links sit on the gradient above the panel; the current page gets a glass pill. */
+        [data-testid="stTopNavLink"] { border-radius:999px; }
+        [data-testid="stTopNavLink"]:hover { background:rgba(255,255,255,.45); }
+        [data-testid="stTopNavLink"][aria-current="page"] { background:rgba(255,255,255,.82);
+          box-shadow:0 2px 10px rgba(60,16,60,.1); }
+        [data-testid="stSidebar"] { --mentor-glass:rgba(255,255,255,.88); isolation:isolate;
+          background:transparent; border-right:1px solid var(--mentor-glass-edge);
           min-width:240px !important; max-width:240px !important; width:240px !important; }
+        @media (max-width: 720px) {
+          .stApp:not(:has(.st-key-welcome, .st-key-hosted-card)) [data-testid="stMainBlockContainer"] {
+            margin:40px 8px 16px; padding:20px 16px 28px; border-radius:20px; }
+        }
         [data-testid="stSidebarContent"] { padding-top:0; }
         [data-testid="stSidebarHeader"] { min-height:0; height:0; padding:0; }
         [data-testid="stSidebarUserContent"] { padding-top:8px; }
@@ -441,16 +479,15 @@ def inject_css() -> None:
         .hosted-card { max-width:520px; margin:8vh auto 0; padding:28px; background:#FFFFFF;
           border:1px solid #ECEEF4; border-radius:16px; box-shadow:0 2px 12px rgba(30,34,51,.06); }
         .st-key-hosted-card { width:min(440px, calc(100% - 24px)); margin:8vh auto 0;
-          padding:24px; background:#FFFFFF; border:1px solid #ECEEF4; border-radius:16px;
-          box-shadow:0 2px 12px rgba(30,34,51,.06); }
+          padding:24px; background:rgba(255,255,255,.9); border:1px solid var(--mentor-glass-edge);
+          border-radius:20px; backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+          box-shadow:0 24px 60px rgba(60,16,60,.14); }
         .st-key-hosted-card [data-testid="stButton"] button { width:100%; }
         .stApp:has(.st-key-hosted-card) [data-testid="stNavigation"],
         .stApp:has(.st-key-hosted-card) [data-testid="stTopNav"],
         .stApp:has(.st-key-hosted-card) [data-testid="stTopNavPopoverBody"],
         .stApp:has(.st-key-hosted-card) [data-testid="stSidebarNav"] { display:none !important; }
-        .mentor-brand span { display:grid; flex:0 0 28px; place-items:center; width:28px; height:28px;
-          border-radius:8px;
-          color:var(--mentor-accent); background:var(--mentor-soft); }
+        .mentor-brand svg { flex:0 0 28px; }
         .mentor-ring-wrap { display:flex; align-items:center; justify-content:center; flex-direction:column;
           margin:0 auto 18px; color:var(--mentor-muted); font-size:12px; }
         .mentor-ring { width:140px; height:140px; display:block; }

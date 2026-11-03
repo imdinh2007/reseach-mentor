@@ -14,6 +14,7 @@ from mentor.guide.content import Guide, Section, load_guide, resolve_topic
 from mentor.i18n import LANGUAGES, current_language, stage_title, t
 from mentor.stages import stage_by_id
 from mentor.textsafe import markdown_escape
+from mentor.ui.brand import brand_logo_img
 
 # ---------------------------------------------------------------------------
 # Small HTML helpers. Every visible string comes from i18n (or a fixed number)
@@ -118,7 +119,7 @@ def _mock_sidebar_setup() -> str:
     deepseek = t("sidebar.deepseek")
     language = LANGUAGES[current_language()]
     return _card(
-        f'<div class="mg-brand"><span>✦</span>{_x("brand.name")}</div>'
+        f'<div class="mg-brand">{brand_logo_img(22)}{_x("brand.name")}</div>'
         f'<div class="mg-caption">{_x("sidebar.model")} {_num(2)}</div>'
         f"{_select(_x('sidebar.no_key', model=deepseek))}"
         f'<div class="mg-label">{_x("sidebar.key_label", model=deepseek)} {_num(3)}</div>'

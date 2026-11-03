@@ -60,3 +60,70 @@ def test_welcome_css_hides_app_navigation_and_sidebar():
     for testid in ("stSidebar", "stSidebarCollapsedControl", "stTopNav", "stNavigation", "stSidebarNav"):
         assert f'.stApp:has(.st-key-welcome) [data-testid="{testid}"]' in css
     assert "prefers-reduced-motion" in css
+
+
+def _theme_css(monkeypatch):
+    import streamlit as st
+
+    from mentor.ui.theme import inject_css
+
+    captured = []
+    monkeypatch.setattr(st, "markdown", lambda value, **_kwargs: captured.append(value))
+    inject_css()
+    return "\n".join(captured)
+
+
+def test_every_page_uses_the_shared_gradient_with_a_glass_panel(monkeypatch):
+    css = _theme_css(monkeypatch)
+    assert "--mentor-gradient:" in css
+    assert ".stApp { background:var(--mentor-gradient); background-attachment:fixed;" in css
+    # App pages read on a frosted panel; the welcome page and the hosted cards sit directly on the gradient.
+    panel = '.stApp:not(:has(.st-key-welcome, .st-key-hosted-card)) [data-testid="stMainBlockContainer"]'
+    assert panel in css
+    assert "backdrop-filter:blur(24px)" in css
+    # The welcome page no longer carries its own copy of the gradient.
+    assert "radial-gradient" not in welcome.WELCOME_CSS
+
+
+def test_brand_logo_is_one_shared_mark():
+    from mentor.ui.brand import brand_logo
+
+    assert 'width="28" height="28"' in brand_logo(28)
+    assert brand_logo(44) in welcome._nav_html()
+    assert "✦" not in welcome._nav_html()
+
+
+def test_header_hides_scrolling_content_and_captions_keep_contrast(monkeypatch):
+    css = _theme_css(monkeypatch)
+    # Pages scroll under the fixed header; a transparent header would show text behind the page links.
+    header = '[data-testid="stHeader"] { min-height:2rem; height:auto; background:var(--mentor-gradient);'
+    assert header in css
+    # Streamlit fades captions to 60%; on glass that drops below 4.5:1.
+    assert '[data-testid="stCaptionContainer"] { opacity:1; }' in css
+    assert "--mentor-muted:#565B70;" in css
+
+
+def test_glass_blur_never_sits_on_the_panel_or_sidebar_themselves(monkeypatch):
+    import re
+
+    css = _theme_css(monkeypatch)
+    # backdrop-filter on an ancestor becomes the containing block for position:fixed children (the live editor
+    # popover), so the blur must live on the ::before layer only.
+    panel_rules = re.findall(r'\[data-testid="stMainBlockContainer"\] \{[^}]*\}', css)
+    sidebar_rules = re.findall(r'\[data-testid="stSidebar"\] \{[^}]*\}', css)
+    assert panel_rules and sidebar_rules
+    assert not any("backdrop-filter" in rule for rule in panel_rules + sidebar_rules)
+    assert '[data-testid="stSidebar"]::before {' in css
+
+
+def test_brand_logo_img_is_a_standalone_svg_for_sanitised_html():
+    import base64
+
+    from mentor.ui.brand import brand_logo_img
+
+    tag = brand_logo_img(22)
+    data = tag.split("base64,", 1)[1].split('"', 1)[0]
+    svg = base64.b64decode(data).decode("utf-8")
+    # A data-URI SVG only renders with its namespace.
+    assert svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"')
+    assert 'alt=""' in tag

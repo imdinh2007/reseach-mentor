@@ -25,6 +25,21 @@ Then any polish from "Open issues" the user picks. No planned stage is left.
   Project-level Neon MCP (`.mcp.json`, `.codex/config.toml`, OAuth, no key) + Neon skills (`.claude/skills`, `.agents/skills`).
 - `.streamlit/secrets.deploy.toml` (git-excluded via `.git/info/exclude`, chmod 600) = the owner's filled secrets template.
 
+## Done (Gradient background on every page — orchestrator (Opus 5.5) as UI designer; sol APPROVE round 3, 2026-11-03)
+- `theme.py`: `--mentor-gradient` token (moved out of welcome.py) on `.stApp`, fixed attachment. App pages read on a
+  frosted panel (`stMainBlockContainer`, white .9, radius 28, starts 44px down under the 32px header), excluded on the
+  welcome page and hosted cards via `.stApp:not(:has(.st-key-welcome, .st-key-hosted-card))`; glass sidebar (.88);
+  header backed by the same fixed gradient (content scrolls under it cleanly); current top-nav link = white pill;
+  hosted cards frosted. `--mentor-muted` darkened to #565B70 and Streamlit captions forced to `opacity:1` →
+  measured min text contrast 5.6:1 on glass (was 2.5:1).
+- **Gotcha:** never put `backdrop-filter` (or transform/filter) on the panel or sidebar themselves — it makes them the
+  containing block for `position:fixed` children (the live editor popover uses viewport coords). The blur is on a
+  `::before` layer (`z-index:-1`, parent `isolation:isolate`). A test pins this.
+- Shared logo `mentor/ui/brand.py` (`brand_logo()` inline SVG; `brand_logo_img()` data-URI `<img>` for `st.html`, which
+  strips inline SVG — needs `xmlns`): welcome page, sidebar, Guide sidebar mock. Welcome preview screenshot retaken.
+- sol: r1 contrast + header overlap; r2 backdrop-filter containing block + Guide logo stripped; r3 APPROVE.
+- Verified: ruff clean; pytest 1164 passed, 7 skipped; real browser Mentor/Gym/Progress/Guide + welcome at 1440/390.
+
 ## Done (Welcome page — designed + coded by the orchestrator (Opus 5.5) at the user's request; sol APPROVE round 2, 2026-11-03)
 - Hosted signed-out visitors get `mentor/ui/welcome.py::render_welcome()` instead of the old `hosted-card` sign-in card
   (gate.py; later cards unchanged). Layout after `welcome-reference.png`: mesh gradient, top bar (logo, 4 anchor links,

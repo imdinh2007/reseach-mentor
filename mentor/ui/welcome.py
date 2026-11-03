@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 import streamlit as st
 
 from mentor.i18n import LANGUAGES, t
+from mentor.ui.brand import brand_logo
 
 PREVIEW_PATH = Path(__file__).resolve().parents[1] / "assets" / "welcome-preview.webp"
 
@@ -45,14 +46,6 @@ def _svg(body: str, size: int = 20, stroke: float = 1.8) -> str:
         f"{body}</svg>"
     )
 
-
-_LOGO = (
-    '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">'
-    '<rect x="1" y="1" width="42" height="42" rx="13" fill="#0B0B12"/>'
-    '<path d="M22 9.5c1.1 6.3 6.2 11.4 12.5 12.5-6.3 1.1-11.4 6.2-12.5 12.5C20.9 28.2 15.8 23.1 9.5 22 '
-    '15.8 20.9 20.9 15.8 22 9.5Z" fill="#FFFFFF"/>'
-    '<circle cx="32.5" cy="11.5" r="2.2" fill="#F48FB1"/></svg>'
-)
 
 _ICONS = {
     "stages": _svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5"/>'
@@ -93,18 +86,6 @@ _MOUSE = (
 WELCOME_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
-.stApp:has(.st-key-welcome) {
-  background:
-    radial-gradient(42% 52% at 9% 100%, #1B3797 0%, rgba(27,55,151,0) 100%),
-    radial-gradient(46% 58% at 24% 74%, #7D3CA8 0%, rgba(125,60,168,0) 100%),
-    radial-gradient(38% 46% at 41% 46%, #E0569A 0%, rgba(224,86,154,0) 100%),
-    radial-gradient(40% 48% at 55% 20%, #F2709F 0%, rgba(242,112,159,0) 100%),
-    radial-gradient(34% 42% at 62% 72%, #D9489A 0%, rgba(217,72,154,0) 100%),
-    radial-gradient(36% 40% at 14% 6%, #F9CFDA 0%, rgba(249,207,218,0) 100%),
-    radial-gradient(60% 70% at 100% 50%, #FFFFFF 0%, rgba(255,255,255,0) 100%),
-    #FDEFF4;
-  background-attachment: fixed;
-}
 .stApp:has(.st-key-welcome) [data-testid="stHeader"] { background:transparent; }
 .stApp:has(.st-key-welcome) [data-testid="stSidebar"],
 .stApp:has(.st-key-welcome) [data-testid="stSidebarCollapsedControl"],
@@ -288,7 +269,7 @@ def _nav_html() -> str:
     )
     return (
         f'<div class="wl-navrow" id="wl-top"><a class="wl-logo" href="#wl-top" '
-        f'aria-label="{escape(t("hosted.app_name"))}">{_LOGO}</a>'
+        f'aria-label="{escape(t("hosted.app_name"))}">{brand_logo(44)}</a>'
         f'<nav class="wl-links" aria-label="{escape(t("hosted.app_name"))}">{links}</nav></div>'
     )
 
